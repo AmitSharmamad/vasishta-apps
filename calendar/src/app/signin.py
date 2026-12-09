@@ -1,0 +1,82 @@
+"""OAuth for the one test user: a code with PKCE, a token for an hour, a refresh token.
+
+Tokens live by the real clock, never by the calendar's own date, and outlive a reset.
+"""
+
+import base64
+import hashlib
+import hmac
+import secrets
+import time
+from collections.abc import Callable
+from dataclasses import dataclass, field
+
+TOKEN_S = 3600
+CODE_S = 300
+
+
+class Denied(Exception):
+    """A sign-in step turned down, by OAuth's own name for the reason."""
+
+
+def challenge(verifier: str) -> str:
+    digest = hashlib.sha256(verifier.encode()).digest()
+    return base64.urlsafe_b64encode(digest).decode().rstrip("=")
+
+
+@dataclass
+class SignIn:
+    client_id: str
+    client_secret: str
+    clock: Callable[[], float] = time.time
+    codes: dict[str, tuple[str, str, float]] = field(default_factory=dict)
+    access: dict[str, float] = field(default_factory=dict)
+    refresh: set[str] = field(default_factory=set)
+
+    def authorize(self, client_id: str, redirect: str, asked: str, method: str) -> str:
+        """The code the browser goes back with."""
+        if client_id != self.client_id:
+            raise Denied("unauthorized_client")
+        if method != "S256" or not asked:
+            raise Denied("invalid_request")
+        code = secrets.token_urlsafe(24)
+        self.codes[code] = (redirect, asked, self.clock() + CODE_S)
+        return code
+
+    def client(self, client_id: str, client_secret: str) -> None:
+        known = hmac.compare_digest(client_id.encode(), self.client_id.encode())
+        if not (known and hmac.compare_digest(client_secret.encode(), self.client_secret.encode())):
+            raise Denied("invalid_client")
+
+    def exchange(self, code: str, redirect: str, verifier: str) -> dict[str, object]:
+        """A code works once, for its own address and verifier."""
+        held = self.codes.pop(code, None)
+        if held is None or held[2] <= self.clock():
+            raise Denied("invalid_grant")
+        if held[0] != redirect or held[1] != challenge(verifier):
+            raise Denied("invalid_grant")
+        refresh = secrets.token_urlsafe(32)
+        self.refresh.add(refresh)
+        return {**self.issue(), "refresh_token": refresh}
+
+    def renew(self, refresh: str) -> dict[str, object]:
+        if refresh not in self.refresh:
+            raise Denied("invalid_grant")
+        return self.issue()
+
+    def issue(self) -> dict[str, object]:
+        token = secrets.token_urlsafe(32)
+        self.access[token] = self.clock() + TOKEN_S
+        return {"access_token": token, "token_type": "Bearer", "expires_in": TOKEN_S}
+
+    def valid(self, header: str | None) -> bool:
+        kind, _, token = (header or "").partition(" ")
+        return kind.lower() == "bearer" and self.access.get(token, 0) > self.clock()
+
+    def expire(self) -> None:
+        self.access.clear()
+
+    def revoke(self) -> None:
+        self.access.clear()
+        self.refresh.clear()
+        self.codes.clear()

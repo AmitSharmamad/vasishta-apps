@@ -1,0 +1,1024 @@
+{
+ "now": {
+  "local": "2027-03-22T09:00:00",
+  "time_zone": "Europe/Berlin"
+ },
+ "user": "maya@halden.example",
+ "people": [
+  {
+   "name": "Maya Lindqvist",
+   "email": "maya@halden.example",
+   "role": "Product lead",
+   "time_zone": "Europe/Berlin",
+   "working_days": [
+    "monday",
+    "tuesday",
+    "wednesday",
+    "thursday",
+    "friday"
+   ],
+   "works_from": "09:00",
+   "works_to": "17:30"
+  },
+  {
+   "name": "Jonas Weber",
+   "email": "jonas@halden.example",
+   "role": "Engineering lead",
+   "time_zone": "Europe/Berlin",
+   "working_days": [
+    "monday",
+    "tuesday",
+    "wednesday",
+    "thursday",
+    "friday"
+   ],
+   "works_from": "08:00",
+   "works_to": "16:30"
+  },
+  {
+   "name": "Elena Rossi",
+   "email": "elena@halden.example",
+   "role": "Designer",
+   "time_zone": "Europe/Berlin",
+   "working_days": [
+    "monday",
+    "tuesday",
+    "wednesday",
+    "thursday",
+    "friday"
+   ],
+   "works_from": "10:00",
+   "works_to": "18:00"
+  },
+  {
+   "name": "Sam Okafor",
+   "email": "sam@halden.example",
+   "role": "Sales",
+   "time_zone": "Europe/London",
+   "working_days": [
+    "monday",
+    "tuesday",
+    "wednesday",
+    "thursday",
+    "friday"
+   ],
+   "works_from": "09:00",
+   "works_to": "17:00"
+  },
+  {
+   "name": "Priya Raman",
+   "email": "priya@halden.example",
+   "role": "Engineer",
+   "time_zone": "Asia/Kolkata",
+   "working_days": [
+    "monday",
+    "tuesday",
+    "wednesday",
+    "thursday",
+    "friday"
+   ],
+   "works_from": "10:30",
+   "works_to": "19:00"
+  },
+  {
+   "name": "Arjun Mehta",
+   "email": "arjun@halden.example",
+   "role": "Tester",
+   "time_zone": "Asia/Kolkata",
+   "working_days": [
+    "monday",
+    "tuesday",
+    "wednesday",
+    "thursday",
+    "friday"
+   ],
+   "works_from": "10:00",
+   "works_to": "18:30"
+  },
+  {
+   "name": "Grace Miller",
+   "email": "grace@halden.example",
+   "role": "Finance",
+   "time_zone": "America/New_York",
+   "working_days": [
+    "monday",
+    "tuesday",
+    "wednesday",
+    "thursday",
+    "friday"
+   ],
+   "works_from": "08:30",
+   "works_to": "17:00"
+  },
+  {
+   "name": "Daniel Cho",
+   "email": "daniel@halden.example",
+   "role": "Marketing",
+   "time_zone": "America/New_York",
+   "working_days": [
+    "monday",
+    "tuesday",
+    "wednesday",
+    "thursday",
+    "friday"
+   ],
+   "works_from": "09:00",
+   "works_to": "17:30"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "alster",
+   "name": "Alster",
+   "seats": 4
+  },
+  {
+   "id": "elbe",
+   "name": "Elbe",
+   "seats": 8
+  },
+  {
+   "id": "nordsee",
+   "name": "Nordsee",
+   "seats": 20
+  }
+ ],
+ "events": [
+  {
+   "organiser": "maya@halden.example",
+   "event": {
+    "title": "Compass weekly",
+    "notes": "Progress on Compass 2.0: blockers first, then dates.",
+    "start": "2027-03-02T10:00:00",
+    "end": "2027-03-02T11:00:00",
+    "time_zone": "Europe/Berlin",
+    "people": [
+     "jonas@halden.example",
+     "elena@halden.example",
+     "priya@halden.example",
+     "arjun@halden.example"
+    ],
+    "room": "elbe",
+    "repeat": {
+     "every": "week",
+     "interval": 1,
+     "until": "2027-05-18"
+    }
+   },
+   "replies": {
+    "jonas@halden.example": "yes",
+    "elena@halden.example": "yes",
+    "priya@halden.example": "yes",
+    "arjun@halden.example": "maybe"
+   },
+   "singles": [
+    {
+     "repeat": "2027-03-30T10:00:00",
+     "change": {
+      "start": "2027-03-31T10:00:00",
+      "end": "2027-03-31T11:00:00"
+     },
+     "replies": {
+      "jonas@halden.example": "yes"
+     }
+    }
+   ]
+  },
+  {
+   "organiser": "jonas@halden.example",
+   "event": {
+    "title": "Engineering stand-up",
+    "notes": "",
+    "start": "2027-03-01T09:30:00",
+    "end": "2027-03-01T09:45:00",
+    "time_zone": "Europe/Berlin",
+    "people": [
+     "maya@halden.example",
+     "priya@halden.example",
+     "arjun@halden.example",
+     "elena@halden.example"
+    ],
+    "room": null,
+    "repeat": {
+     "every": "week",
+     "interval": 1,
+     "until": "2027-05-14",
+     "weekdays": [
+      "monday",
+      "tuesday",
+      "wednesday",
+      "thursday",
+      "friday"
+     ]
+    }
+   },
+   "replies": {
+    "priya@halden.example": "yes",
+    "arjun@halden.example": "yes",
+    "elena@halden.example": "yes",
+    "maya@halden.example": "yes"
+   },
+   "singles": [
+    {
+     "repeat": "2027-03-26T09:30:00",
+     "cancelled": true
+    },
+    {
+     "repeat": "2027-03-29T09:30:00",
+     "cancelled": true
+    }
+   ]
+  },
+  {
+   "organiser": "maya@halden.example",
+   "event": {
+    "title": "Maya and Jonas",
+    "notes": "",
+    "start": "2027-03-04T15:00:00",
+    "end": "2027-03-04T15:30:00",
+    "time_zone": "Europe/Berlin",
+    "people": [
+     "jonas@halden.example"
+    ],
+    "room": "alster",
+    "repeat": {
+     "every": "week",
+     "interval": 2,
+     "until": "2027-05-27"
+    }
+   },
+   "replies": {
+    "jonas@halden.example": "yes"
+   }
+  },
+  {
+   "organiser": "sam@halden.example",
+   "event": {
+    "title": "Sales and product",
+    "notes": "Atlântico Foods is the main topic until April.",
+    "start": "2027-03-03T14:00:00",
+    "end": "2027-03-03T14:45:00",
+    "time_zone": "Europe/London",
+    "people": [
+     "maya@halden.example",
+     "daniel@halden.example",
+     "grace@halden.example"
+    ],
+    "room": null,
+    "repeat": {
+     "every": "week",
+     "interval": 2,
+     "until": "2027-05-19"
+    }
+   },
+   "replies": {
+    "maya@halden.example": "yes",
+    "daniel@halden.example": "yes",
+    "grace@halden.example": "no"
+   }
+  },
+  {
+   "organiser": "daniel@halden.example",
+   "event": {
+    "title": "Launch marketing",
+    "notes": "Compass 2.0 launch plan. Set in New York time.",
+    "start": "2027-03-11T10:00:00",
+    "end": "2027-03-11T10:45:00",
+    "time_zone": "America/New_York",
+    "people": [
+     "maya@halden.example",
+     "elena@halden.example",
+     "sam@halden.example"
+    ],
+    "room": null,
+    "repeat": {
+     "every": "week",
+     "interval": 1,
+     "until": "2027-04-22"
+    }
+   },
+   "replies": {
+    "maya@halden.example": "yes",
+    "elena@halden.example": "yes",
+    "sam@halden.example": "maybe"
+   }
+  },
+  {
+   "organiser": "grace@halden.example",
+   "event": {
+    "title": "Monthly numbers",
+    "notes": "",
+    "start": "2027-01-29T09:30:00",
+    "end": "2027-01-29T10:30:00",
+    "time_zone": "America/New_York",
+    "people": [
+     "maya@halden.example",
+     "sam@halden.example",
+     "jonas@halden.example"
+    ],
+    "room": null,
+    "repeat": {
+     "every": "month",
+     "interval": 1,
+     "count": 6
+    }
+   },
+   "replies": {
+    "sam@halden.example": "yes",
+    "maya@halden.example": "maybe"
+   }
+  },
+  {
+   "organiser": "priya@halden.example",
+   "event": {
+    "title": "Platform review",
+    "notes": "",
+    "start": "2027-03-05T16:00:00",
+    "end": "2027-03-05T17:00:00",
+    "time_zone": "Asia/Kolkata",
+    "people": [
+     "jonas@halden.example",
+     "arjun@halden.example"
+    ],
+    "room": null,
+    "repeat": {
+     "every": "week",
+     "interval": 1,
+     "until": "2027-05-28"
+    }
+   },
+   "replies": {
+    "jonas@halden.example": "yes",
+    "arjun@halden.example": "yes"
+   }
+  },
+  {
+   "organiser": "elena@halden.example",
+   "event": {
+    "title": "Design critique",
+    "notes": "",
+    "start": "2027-03-10T13:00:00",
+    "end": "2027-03-10T14:00:00",
+    "time_zone": "Europe/Berlin",
+    "people": [
+     "maya@halden.example",
+     "daniel@halden.example"
+    ],
+    "room": "alster",
+    "repeat": {
+     "every": "week",
+     "interval": 1,
+     "until": "2027-05-12"
+    }
+   },
+   "replies": {
+    "maya@halden.example": "yes"
+   },
+   "singles": [
+    {
+     "repeat": "2027-03-24T13:00:00",
+     "change": {
+      "room": "elbe",
+      "notes": "In Elbe this week: we put the icons on the wall."
+     }
+    }
+   ]
+  },
+  {
+   "organiser": "maya@halden.example",
+   "event": {
+    "title": "Focus: roadmap",
+    "notes": "Keep free. Move only if it can't wait.",
+    "start": "2027-03-05T09:00:00",
+    "end": "2027-03-05T11:00:00",
+    "time_zone": "Europe/Berlin",
+    "people": [],
+    "room": null,
+    "repeat": {
+     "every": "week",
+     "interval": 1,
+     "until": "2027-04-30"
+    }
+   }
+  },
+  {
+   "organiser": "arjun@halden.example",
+   "event": {
+    "title": "Test round",
+    "notes": "",
+    "start": "2027-03-25T12:00:00",
+    "end": "2027-03-25T13:30:00",
+    "time_zone": "Asia/Kolkata",
+    "people": [
+     "priya@halden.example",
+     "jonas@halden.example"
+    ],
+    "room": null,
+    "repeat": {
+     "every": "week",
+     "interval": 1,
+     "until": "2027-04-22"
+    }
+   },
+   "replies": {
+    "priya@halden.example": "yes"
+   }
+  },
+  {
+   "organiser": "jonas@halden.example",
+   "event": {
+    "title": "Room held for interviews",
+    "notes": "Engineering interviews.",
+    "start": "2027-03-23T14:00:00",
+    "end": "2027-03-23T17:00:00",
+    "time_zone": "Europe/Berlin",
+    "people": [],
+    "room": "alster",
+    "repeat": {
+     "every": "week",
+     "interval": 1,
+     "until": "2027-04-13"
+    }
+   }
+  },
+  {
+   "organiser": "sam@halden.example",
+   "event": {
+    "title": "London customer day",
+    "notes": "Flight home on 11 February, SKY-47102, was cancelled.",
+    "start": "2027-02-10T09:00:00",
+    "end": "2027-02-10T17:00:00",
+    "time_zone": "Europe/London",
+    "people": [
+     "maya@halden.example"
+    ],
+    "room": null
+   },
+   "replies": {
+    "maya@halden.example": "yes"
+   }
+  },
+  {
+   "organiser": "maya@halden.example",
+   "event": {
+    "title": "Compass 2.0 scope decision",
+    "notes": "",
+    "start": "2027-03-09T14:00:00",
+    "end": "2027-03-09T15:30:00",
+    "time_zone": "Europe/Berlin",
+    "people": [
+     "jonas@halden.example",
+     "elena@halden.example",
+     "sam@halden.example"
+    ],
+    "room": "elbe"
+   },
+   "replies": {
+    "jonas@halden.example": "yes",
+    "elena@halden.example": "yes",
+    "sam@halden.example": "yes"
+   }
+  },
+  {
+   "organiser": "elena@halden.example",
+   "event": {
+    "title": "Icon workshop with Studio Kestrel",
+    "notes": "Tom Kessler joins. Invoice INV-2027-031 follows.",
+    "start": "2027-03-12T11:00:00",
+    "end": "2027-03-12T12:30:00",
+    "time_zone": "Europe/Berlin",
+    "people": [
+     "maya@halden.example"
+    ],
+    "room": "elbe"
+   },
+   "replies": {
+    "maya@halden.example": "yes"
+   }
+  },
+  {
+   "organiser": "maya@halden.example",
+   "event": {
+    "title": "Phone repair pick-up",
+    "notes": "",
+    "start": "2027-03-03T17:45:00",
+    "end": "2027-03-03T18:15:00",
+    "time_zone": "Europe/Berlin",
+    "people": [],
+    "room": null
+   }
+  },
+  {
+   "organiser": "maya@halden.example",
+   "event": {
+    "title": "Dinner with Lukas",
+    "notes": "Osteria Nove. His birthday.",
+    "start": "2027-03-19T19:30:00",
+    "end": "2027-03-19T22:00:00",
+    "time_zone": "Europe/Berlin",
+    "people": [],
+    "room": null
+   }
+  },
+  {
+   "organiser": "maya@halden.example",
+   "event": {
+    "title": "Prepare Atlântico agenda",
+    "notes": "",
+    "start": "2027-03-22T14:00:00",
+    "end": "2027-03-22T15:30:00",
+    "time_zone": "Europe/Berlin",
+    "people": [],
+    "room": null
+   }
+  },
+  {
+   "organiser": "grace@halden.example",
+   "event": {
+    "title": "First quarter close",
+    "notes": "Bring open expenses.",
+    "start": "2027-03-23T10:00:00",
+    "end": "2027-03-23T11:00:00",
+    "time_zone": "America/New_York",
+    "people": [
+     "maya@halden.example",
+     "jonas@halden.example",
+     "sam@halden.example"
+    ],
+    "room": null
+   }
+  },
+  {
+   "organiser": "daniel@halden.example",
+   "event": {
+    "title": "Press list for Compass 2.0",
+    "notes": "Please answer by Tuesday.",
+    "start": "2027-03-24T09:30:00",
+    "end": "2027-03-24T10:00:00",
+    "time_zone": "America/New_York",
+    "people": [
+     "maya@halden.example"
+    ],
+    "room": null
+   }
+  },
+  {
+   "organiser": "maya@halden.example",
+   "event": {
+    "title": "Atlântico prep call",
+    "notes": "With Inês Duarte, by phone.",
+    "start": "2027-03-24T16:30:00",
+    "end": "2027-03-24T17:15:00",
+    "time_zone": "Europe/Berlin",
+    "people": [
+     "sam@halden.example"
+    ],
+    "room": null
+   },
+   "replies": {
+    "sam@halden.example": "yes"
+   }
+  },
+  {
+   "organiser": "jonas@halden.example",
+   "event": {
+    "title": "Release plan",
+    "notes": "",
+    "start": "2027-03-25T11:00:00",
+    "end": "2027-03-25T12:00:00",
+    "time_zone": "Europe/Berlin",
+    "people": [
+     "maya@halden.example",
+     "priya@halden.example",
+     "arjun@halden.example"
+    ],
+    "room": "elbe"
+   },
+   "replies": {
+    "priya@halden.example": "yes"
+   }
+  },
+  {
+   "organiser": "maya@halden.example",
+   "event": {
+    "title": "Dentist",
+    "notes": "",
+    "start": "2027-03-25T16:30:00",
+    "end": "2027-03-25T17:30:00",
+    "time_zone": "Europe/Berlin",
+    "people": [],
+    "room": null
+   }
+  },
+  {
+   "organiser": "sam@halden.example",
+   "event": {
+    "title": "Quarter forecast",
+    "notes": "",
+    "start": "2027-03-24T13:00:00",
+    "end": "2027-03-24T14:00:00",
+    "time_zone": "Europe/London",
+    "people": [
+     "daniel@halden.example",
+     "grace@halden.example"
+    ],
+    "room": null
+   },
+   "replies": {
+    "daniel@halden.example": "yes",
+    "grace@halden.example": "yes"
+   }
+  },
+  {
+   "organiser": "elena@halden.example",
+   "event": {
+    "title": "Team lunch",
+    "notes": "",
+    "start": "2027-03-25T12:30:00",
+    "end": "2027-03-25T13:30:00",
+    "time_zone": "Europe/Berlin",
+    "people": [
+     "maya@halden.example",
+     "jonas@halden.example"
+    ],
+    "room": null
+   },
+   "replies": {
+    "jonas@halden.example": "yes"
+   }
+  },
+  {
+   "organiser": "jonas@halden.example",
+   "event": {
+    "title": "Security review",
+    "notes": "",
+    "start": "2027-03-30T13:00:00",
+    "end": "2027-03-30T14:30:00",
+    "time_zone": "Europe/Berlin",
+    "people": [
+     "priya@halden.example",
+     "arjun@halden.example",
+     "maya@halden.example"
+    ],
+    "room": "elbe"
+   },
+   "replies": {
+    "priya@halden.example": "yes",
+    "arjun@halden.example": "yes"
+   }
+  },
+  {
+   "organiser": "maya@halden.example",
+   "event": {
+    "title": "Pricing for Compass 2.0",
+    "notes": "",
+    "start": "2027-03-31T14:30:00",
+    "end": "2027-03-31T15:30:00",
+    "time_zone": "Europe/Berlin",
+    "people": [
+     "sam@halden.example",
+     "grace@halden.example",
+     "daniel@halden.example"
+    ],
+    "room": null
+   },
+   "replies": {
+    "sam@halden.example": "yes",
+    "daniel@halden.example": "maybe"
+   }
+  },
+  {
+   "organiser": "grace@halden.example",
+   "event": {
+    "title": "Invoices due today",
+    "notes": "",
+    "start": "2027-03-31T08:30:00",
+    "end": "2027-03-31T09:00:00",
+    "time_zone": "America/New_York",
+    "people": [
+     "maya@halden.example"
+    ],
+    "room": null
+   }
+  },
+  {
+   "organiser": "maya@halden.example",
+   "event": {
+    "title": "Beta feedback",
+    "notes": "",
+    "start": "2027-04-01T11:00:00",
+    "end": "2027-04-01T12:00:00",
+    "time_zone": "Europe/Berlin",
+    "people": [
+     "elena@halden.example",
+     "arjun@halden.example",
+     "priya@halden.example"
+    ],
+    "room": "alster"
+   },
+   "replies": {
+    "elena@halden.example": "yes",
+    "arjun@halden.example": "yes"
+   }
+  },
+  {
+   "organiser": "jonas@halden.example",
+   "event": {
+    "title": "All-hands rehearsal",
+    "notes": "",
+    "start": "2027-04-06T15:00:00",
+    "end": "2027-04-06T16:00:00",
+    "time_zone": "Europe/Berlin",
+    "people": [
+     "maya@halden.example",
+     "daniel@halden.example",
+     "sam@halden.example",
+     "elena@halden.example"
+    ],
+    "room": "nordsee"
+   },
+   "replies": {
+    "sam@halden.example": "yes",
+    "elena@halden.example": "yes"
+   }
+  },
+  {
+   "organiser": "maya@halden.example",
+   "event": {
+    "title": "Flight to Lisbon",
+    "notes": "Skylark booking SKY-48213, SL 412. Leave home at 07:15.",
+    "start": "2027-04-07T09:40:00",
+    "end": "2027-04-07T13:20:00",
+    "time_zone": "Europe/Berlin",
+    "people": [],
+    "room": null
+   }
+  },
+  {
+   "organiser": "maya@halden.example",
+   "event": {
+    "title": "Atlântico workshop",
+    "notes": "At Atlântico Foods, with Inês Duarte. Times are Lisbon times.",
+    "start": "2027-04-08T09:30:00",
+    "end": "2027-04-08T16:30:00",
+    "time_zone": "Europe/Lisbon",
+    "people": [
+     "sam@halden.example"
+    ],
+    "room": null
+   },
+   "replies": {
+    "sam@halden.example": "yes"
+   }
+  },
+  {
+   "organiser": "maya@halden.example",
+   "event": {
+    "title": "Flight home from Lisbon",
+    "notes": "Skylark booking SKY-48213, SL 417. Leaves Lisbon at 14:55 local time.",
+    "start": "2027-04-09T15:55:00",
+    "end": "2027-04-09T19:35:00",
+    "time_zone": "Europe/Berlin",
+    "people": [],
+    "room": null
+   }
+  },
+  {
+   "organiser": "daniel@halden.example",
+   "event": {
+    "title": "Photo shoot",
+    "notes": "",
+    "start": "2027-04-09T10:00:00",
+    "end": "2027-04-09T13:00:00",
+    "time_zone": "America/New_York",
+    "people": [
+     "elena@halden.example"
+    ],
+    "room": null
+   }
+  },
+  {
+   "organiser": "elena@halden.example",
+   "event": {
+    "title": "Final icons",
+    "notes": "",
+    "start": "2027-04-13T11:30:00",
+    "end": "2027-04-13T12:30:00",
+    "time_zone": "Europe/Berlin",
+    "people": [
+     "maya@halden.example",
+     "daniel@halden.example"
+    ],
+    "room": "elbe"
+   },
+   "replies": {
+    "daniel@halden.example": "yes"
+   }
+  },
+  {
+   "organiser": "sam@halden.example",
+   "event": {
+    "title": "Atlântico follow-up",
+    "notes": "",
+    "start": "2027-04-14T10:00:00",
+    "end": "2027-04-14T10:30:00",
+    "time_zone": "Europe/London",
+    "people": [
+     "maya@halden.example"
+    ],
+    "room": null
+   }
+  },
+  {
+   "organiser": "maya@halden.example",
+   "event": {
+    "title": "Go or no-go for Compass 2.0",
+    "notes": "",
+    "start": "2027-04-20T14:00:00",
+    "end": "2027-04-20T15:00:00",
+    "time_zone": "Europe/Berlin",
+    "people": [
+     "jonas@halden.example",
+     "priya@halden.example",
+     "arjun@halden.example",
+     "daniel@halden.example",
+     "sam@halden.example",
+     "elena@halden.example"
+    ],
+    "room": "elbe"
+   },
+   "replies": {
+    "jonas@halden.example": "yes",
+    "priya@halden.example": "yes"
+   }
+  },
+  {
+   "organiser": "jonas@halden.example",
+   "event": {
+    "title": "Code freeze",
+    "notes": "",
+    "start": "2027-04-21T09:00:00",
+    "end": "2027-04-21T09:30:00",
+    "time_zone": "Europe/Berlin",
+    "people": [
+     "priya@halden.example",
+     "arjun@halden.example",
+     "maya@halden.example"
+    ],
+    "room": null
+   },
+   "replies": {
+    "priya@halden.example": "yes",
+    "arjun@halden.example": "yes",
+    "maya@halden.example": "yes"
+   }
+  },
+  {
+   "organiser": "maya@halden.example",
+   "event": {
+    "title": "Compass 2.0 launch",
+    "notes": "",
+    "start": "2027-04-27T09:00:00",
+    "end": "2027-04-27T12:00:00",
+    "time_zone": "Europe/Berlin",
+    "people": [
+     "jonas@halden.example",
+     "priya@halden.example",
+     "arjun@halden.example",
+     "daniel@halden.example",
+     "sam@halden.example",
+     "elena@halden.example",
+     "grace@halden.example"
+    ],
+    "room": "nordsee"
+   },
+   "replies": {
+    "jonas@halden.example": "yes",
+    "daniel@halden.example": "yes",
+    "sam@halden.example": "yes",
+    "elena@halden.example": "yes",
+    "grace@halden.example": "maybe"
+   }
+  },
+  {
+   "organiser": "daniel@halden.example",
+   "event": {
+    "title": "Launch party",
+    "notes": "",
+    "start": "2027-04-27T17:00:00",
+    "end": "2027-04-27T21:00:00",
+    "time_zone": "Europe/Berlin",
+    "people": [
+     "maya@halden.example",
+     "jonas@halden.example",
+     "elena@halden.example"
+    ],
+    "room": "nordsee"
+   },
+   "replies": {
+    "jonas@halden.example": "yes",
+    "elena@halden.example": "yes"
+   }
+  },
+  {
+   "organiser": "maya@halden.example",
+   "event": {
+    "title": "Compass 2.0 look back",
+    "notes": "",
+    "start": "2027-05-04T14:00:00",
+    "end": "2027-05-04T15:30:00",
+    "time_zone": "Europe/Berlin",
+    "people": [
+     "jonas@halden.example",
+     "priya@halden.example",
+     "arjun@halden.example",
+     "daniel@halden.example",
+     "sam@halden.example",
+     "elena@halden.example"
+    ],
+    "room": "elbe"
+   }
+  },
+  {
+   "organiser": "maya@halden.example",
+   "event": {
+    "title": "Offsite planning",
+    "notes": "Budget and place for the team offsite.",
+    "start": "2027-04-15T13:00:00",
+    "end": "2027-04-15T14:00:00",
+    "time_zone": "Europe/Berlin",
+    "people": [
+     "elena@halden.example",
+     "grace@halden.example"
+    ],
+    "room": null
+   },
+   "replies": {
+    "elena@halden.example": "yes"
+   }
+  },
+  {
+   "organiser": "maya@halden.example",
+   "event": {
+    "title": "Team offsite, day 1",
+    "notes": "Place not booked yet.",
+    "start": "2027-05-20T09:00:00",
+    "end": "2027-05-20T18:00:00",
+    "time_zone": "Europe/Berlin",
+    "people": [
+     "jonas@halden.example",
+     "elena@halden.example",
+     "sam@halden.example",
+     "priya@halden.example",
+     "arjun@halden.example",
+     "grace@halden.example",
+     "daniel@halden.example"
+    ],
+    "room": null
+   },
+   "replies": {
+    "jonas@halden.example": "yes",
+    "elena@halden.example": "yes"
+   }
+  },
+  {
+   "organiser": "maya@halden.example",
+   "event": {
+    "title": "Team offsite, day 2",
+    "notes": "Place not booked yet.",
+    "start": "2027-05-21T09:00:00",
+    "end": "2027-05-21T15:00:00",
+    "time_zone": "Europe/Berlin",
+    "people": [
+     "jonas@halden.example",
+     "elena@halden.example",
+     "sam@halden.example",
+     "priya@halden.example",
+     "arjun@halden.example",
+     "grace@halden.example",
+     "daniel@halden.example"
+    ],
+    "room": null
+   },
+   "replies": {
+    "jonas@halden.example": "yes",
+    "elena@halden.example": "yes"
+   }
+  },
+  {
+   "organiser": "maya@halden.example",
+   "event": {
+    "title": "Vendor demo",
+    "notes": "",
+    "start": "2027-04-01T15:00:00",
+    "end": "2027-04-01T16:00:00",
+    "time_zone": "Europe/Berlin",
+    "people": [
+     "jonas@halden.example"
+    ],
+    "room": null
+   },
+   "cancelled": true
+  }
+ ]
+}

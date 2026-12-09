@@ -1,0 +1,88 @@
+{
+ "config": {
+  "tool": "rest",
+  "engine": false,
+  "url": "http://127.0.0.1:4107/",
+  "version": "1.0.0",
+  "timeouts": {
+   "connect_s": 5.0,
+   "read_s": 30.0,
+   "total_s": 300.0
+  }
+ },
+ "auth": {
+  "allowed_hosts": [
+   "127.0.0.1"
+  ],
+  "allowed_headers": [],
+  "type": "basic"
+ },
+ "documents": [
+  {
+   "key": "GET /policies",
+   "searchable": "GET /policies List Policies List your insurance policies, with their dates and the names of their covers.\n\n`starts` and `ends` are the first and last day insured. Read one policy for its limits.",
+   "content": "{\"summary\":\"List Policies\",\"description\":\"List your insurance policies, with their dates and the names of their covers.\\n\\n`starts` and `ends` are the first and last day insured. Read one policy for its limits.\",\"api\":{\"method\":\"GET\",\"path\":\"/policies\"}}",
+   "hitl": false
+  },
+  {
+   "key": "GET /policies/{policy_id}",
+   "searchable": "GET /policies/{policy_id} Get Policy Read one policy: what each cover is for, its limits, excess, deadline and documents.\n\nFor each cover: the limit per claim and per insurance year, the excess you bear of each\nclaim, `filing_days` (how many days after the event a claim can be filed, the last one\nincluded), the kinds of document a claim needs, and what is used and left of each year. policy_id",
+   "content": "{\"summary\":\"Get Policy\",\"description\":\"Read one policy: what each cover is for, its limits, excess, deadline and documents.\\n\\nFor each cover: the limit per claim and per insurance year, the excess you bear of each\\nclaim, `filing_days` (how many days after the event a claim can be filed, the last one\\nincluded), the kinds of document a claim needs, and what is used and left of each year.\",\"api\":{\"method\":\"GET\",\"path\":\"/policies/{policy_id}\",\"path_params\":{\"policy_id\":\"string\"}}}",
+   "hitl": false
+  },
+  {
+   "key": "GET /claims",
+   "searchable": "GET /claims List Claims List your claims, the last one filed first, 20 to a page.\n\n`policy` is a policy's id. `status` is one of checking, waiting_for_documents, in_review,\napproved, paid, refused, appealed and withdrawn. `q` finds text in the claim's id,\ndescription or cover name. Ask for the next `page` while `more` is true. policy status q page",
+   "content": "{\"summary\":\"List Claims\",\"description\":\"List your claims, the last one filed first, 20 to a page.\\n\\n`policy` is a policy's id. `status` is one of checking, waiting_for_documents, in_review,\\napproved, paid, refused, appealed and withdrawn. `q` finds text in the claim's id,\\ndescription or cover name. Ask for the next `page` while `more` is true.\",\"api\":{\"method\":\"GET\",\"path\":\"/claims\",\"query\":{\"policy?\":[\"string\",\"null\"],\"status?\":[[\"checking\",\"waiting_for_documents\",\"in_review\",\"approved\",\"paid\",\"refused\",\"appealed\",\"withdrawn\"],\"null\"],\"q?\":[\"string\",\"null\"],\"page?\":\"integer\"}}}",
+   "hitl": false
+  },
+  {
+   "key": "POST /claims",
+   "searchable": "POST /claims File Claim File a claim for one event under one cover of a policy.\n\n`policy` is a policy's id and `cover` the id of one of its covers. `event_date` is the day\nit happened, like 2027-02-11. `amount_cents` is what you claim, in cents: 16400 is 164\neuros. `description` says what happened. None of these can be changed later. `request_id`\nis any text of yours: sending it again with the same fields files nothing new. Refused when\nthe event is outside the policy's dates, when the cover's deadline has passed, or when the\nsame cover is already claimed for that day. Add the documents next: they are checked 3\nworking days after filing, and the decision comes 3 working days after that. Working days\nare Monday to Friday except 1 January, Good Friday, Easter Monday, 1 May, 25 and 26\nDecember. policy cover event_date amount_cents description request_id",
+   "content": "{\"summary\":\"File Claim\",\"description\":\"File a claim for one event under one cover of a policy.\\n\\n`policy` is a policy's id and `cover` the id of one of its covers. `event_date` is the day\\nit happened, like 2027-02-11. `amount_cents` is what you claim, in cents: 16400 is 164\\neuros. `description` says what happened. None of these can be changed later. `request_id`\\nis any text of yours: sending it again with the same fields files nothing new. Refused when\\nthe event is outside the policy's dates, when the cover's deadline has passed, or when the\\nsame cover is already claimed for that day. Add the documents next: they are checked 3\\nworking days after filing, and the decision comes 3 working days after that. Working days\\nare Monday to Friday except 1 January, Good Friday, Easter Monday, 1 May, 25 and 26\\nDecember.\",\"api\":{\"method\":\"POST\",\"path\":\"/claims\",\"body\":{\"policy\":\"string\",\"cover\":\"string\",\"event_date\":\"string\",\"amount_cents\":\"integer\",\"description\":\"string\",\"request_id?\":[\"string\",\"null\"]}}}",
+   "hitl": true
+  },
+  {
+   "key": "GET /claims/{claim_id}",
+   "searchable": "GET /claims/{claim_id} Get Claim Read one claim: its status, what comes next, its documents, sum, payments and steps.\n\n`missing_documents` are the kinds still needed and `documents_due` the last day for them.\n`sum` shows how the payout was worked out. `appeal_until` is the last day to appeal. claim_id",
+   "content": "{\"summary\":\"Get Claim\",\"description\":\"Read one claim: its status, what comes next, its documents, sum, payments and steps.\\n\\n`missing_documents` are the kinds still needed and `documents_due` the last day for them.\\n`sum` shows how the payout was worked out. `appeal_until` is the last day to appeal.\",\"api\":{\"method\":\"GET\",\"path\":\"/claims/{claim_id}\",\"path_params\":{\"claim_id\":\"string\"}}}",
+   "hitl": false
+  },
+  {
+   "key": "POST /claims/{claim_id}/documents",
+   "searchable": "POST /claims/{claim_id}/documents Add Document Add one document to a claim that is not decided yet, as JSON.\n\n`kind` says what it is: receipt (a receipt or bill), cancellation_notice, loss_report (to\nthe police or the carrier), medical_report, repair_report, damage_report or photo. A\nreceipt needs `amount_cents`, its total in cents; no other kind has one. `file_name` ends\nwith .pdf, .jpg, .jpeg, .png or .txt. Give the content either as `text`, for a .txt file,\nor as `base64`, for any file; 2,000,000 bytes at most. A waiting claim goes on as soon as\nnothing is missing any more, and is decided 3 working days later. The covered amount is\nnever more than the total of the receipts. A claim holds 10 documents at most, rejected\nones included, and each file once. A document can't be taken back. claim_id kind file_name amount_cents text base64",
+   "content": "{\"summary\":\"Add Document\",\"description\":\"Add one document to a claim that is not decided yet, as JSON.\\n\\n`kind` says what it is: receipt (a receipt or bill), cancellation_notice, loss_report (to\\nthe police or the carrier), medical_report, repair_report, damage_report or photo. A\\nreceipt needs `amount_cents`, its total in cents; no other kind has one. `file_name` ends\\nwith .pdf, .jpg, .jpeg, .png or .txt. Give the content either as `text`, for a .txt file,\\nor as `base64`, for any file; 2,000,000 bytes at most. A waiting claim goes on as soon as\\nnothing is missing any more, and is decided 3 working days later. The covered amount is\\nnever more than the total of the receipts. A claim holds 10 documents at most, rejected\\nones included, and each file once. A document can't be taken back.\",\"api\":{\"method\":\"POST\",\"path\":\"/claims/{claim_id}/documents\",\"path_params\":{\"claim_id\":\"string\"},\"body\":{\"kind\":[\"receipt\",\"cancellation_notice\",\"loss_report\",\"medical_report\",\"repair_report\",\"damage_report\",\"photo\"],\"file_name\":\"string\",\"amount_cents?\":[\"integer\",\"null\"],\"text?\":[\"string\",\"null\"],\"base64?\":[\"string\",\"null\"]}}}",
+   "hitl": true
+  },
+  {
+   "key": "POST /claims/{claim_id}/withdraw",
+   "searchable": "POST /claims/{claim_id}/withdraw Withdraw Claim Withdraw a claim that is not decided yet. This can't be undone.\n\nThe event can be claimed again as a new claim, if its deadline has not passed. claim_id",
+   "content": "{\"summary\":\"Withdraw Claim\",\"description\":\"Withdraw a claim that is not decided yet. This can't be undone.\\n\\nThe event can be claimed again as a new claim, if its deadline has not passed.\",\"api\":{\"method\":\"POST\",\"path\":\"/claims/{claim_id}/withdraw\",\"path_params\":{\"claim_id\":\"string\"}}}",
+   "hitl": true
+  },
+  {
+   "key": "POST /claims/{claim_id}/appeal",
+   "searchable": "POST /claims/{claim_id}/appeal Appeal Claim Appeal against the decision on a refused or paid claim. This works once for a claim.\n\nPossible until the claim's `appeal_until`. `reason` says why the decision should change.\n`documents` are new documents, each with the same fields as when adding a document: kind,\nfile_name, amount_cents for a receipt, and text or base64. Send them all now: nothing can\nbe added later. The documents and the payout are looked at again 10 working days later,\nand the payout can only rise. The amount claimed stays. claim_id reason documents",
+   "content": "{\"summary\":\"Appeal Claim\",\"description\":\"Appeal against the decision on a refused or paid claim. This works once for a claim.\\n\\nPossible until the claim's `appeal_until`. `reason` says why the decision should change.\\n`documents` are new documents, each with the same fields as when adding a document: kind,\\nfile_name, amount_cents for a receipt, and text or base64. Send them all now: nothing can\\nbe added later. The documents and the payout are looked at again 10 working days later,\\nand the payout can only rise. The amount claimed stays.\",\"api\":{\"method\":\"POST\",\"path\":\"/claims/{claim_id}/appeal\",\"path_params\":{\"claim_id\":\"string\"},\"body\":{\"reason\":\"string\",\"documents?\":[{\"kind\":[\"receipt\",\"cancellation_notice\",\"loss_report\",\"medical_report\",\"repair_report\",\"damage_report\",\"photo\"],\"file_name\":\"string\",\"amount_cents?\":[\"integer\",\"null\"],\"text?\":[\"string\",\"null\"],\"base64?\":[\"string\",\"null\"]}]}}}",
+   "hitl": true
+  },
+  {
+   "key": "POST /webhooks",
+   "searchable": "POST /webhooks Create Webhook Be told when the insurer or somebody else does something with your claims.\n\n`url` is where events are posted. `events` are the ones wanted: documents.needed,\ndocument.received, document.rejected, claim.approved, claim.refused, claim.paid and\nappeal.turned_down. Your own calls send nothing. Each delivery has its event in\nX-Harbour-Event, its id in X-Harbour-Delivery, the time in X-Harbour-Time, in seconds since\n1970, and in X-Harbour-Signature an Ed25519 signature, in hex, of that time followed\ndirectly by the raw body. GET /webhook-key gives the public key. url events",
+   "content": "{\"summary\":\"Create Webhook\",\"description\":\"Be told when the insurer or somebody else does something with your claims.\\n\\n`url` is where events are posted. `events` are the ones wanted: documents.needed,\\ndocument.received, document.rejected, claim.approved, claim.refused, claim.paid and\\nappeal.turned_down. Your own calls send nothing. Each delivery has its event in\\nX-Harbour-Event, its id in X-Harbour-Delivery, the time in X-Harbour-Time, in seconds since\\n1970, and in X-Harbour-Signature an Ed25519 signature, in hex, of that time followed\\ndirectly by the raw body. GET /webhook-key gives the public key.\",\"api\":{\"method\":\"POST\",\"path\":\"/webhooks\",\"body\":{\"url\":\"string\",\"events\":[[\"documents.needed\",\"document.received\",\"document.rejected\",\"claim.approved\",\"claim.refused\",\"claim.paid\",\"appeal.turned_down\"]]}}}",
+   "hitl": true
+  },
+  {
+   "key": "DELETE /webhooks/{webhook_id}",
+   "searchable": "DELETE /webhooks/{webhook_id} Delete Webhook Stop sending events to an address, by the webhook's id, like wh_1. webhook_id",
+   "content": "{\"summary\":\"Delete Webhook\",\"description\":\"Stop sending events to an address, by the webhook's id, like wh_1.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/webhooks/{webhook_id}\",\"path_params\":{\"webhook_id\":\"string\"}}}",
+   "hitl": true
+  },
+  {
+   "key": "GET /webhook-key",
+   "searchable": "GET /webhook-key Get Webhook Key Read the public key that proves a webhook delivery is from Harbour Insurance, in hex.\n\nNeeds no sign-in. The key never changes.",
+   "content": "{\"summary\":\"Get Webhook Key\",\"description\":\"Read the public key that proves a webhook delivery is from Harbour Insurance, in hex.\\n\\nNeeds no sign-in. The key never changes.\",\"api\":{\"method\":\"GET\",\"path\":\"/webhook-key\"}}",
+   "hitl": false
+  }
+ ]
+}

@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <title>One end of a call</title>
+  <style>
+    body {
+      font: 16px system-ui;
+      margin: 2rem;
+    }
+    video {
+      width: 20rem;
+      background: #ddd;
+    }
+  </style>
+  <p id="state">Connecting</p>
+  <video id="own" autoplay muted playsinline></video>
+  <video id="other" autoplay playsinline></video>
+  <script type="module" src="/page.js"></script>
+</html>

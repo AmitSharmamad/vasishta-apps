@@ -1,0 +1,3045 @@
+{
+ "now": {
+  "local": "2027-03-22T09:00:00",
+  "time_zone": "Europe/Berlin"
+ },
+ "user": "maya@halden.example",
+ "people": [
+  {
+   "email": "maya@halden.example",
+   "name": "Maya Lindqvist",
+   "role": "Product lead",
+   "time_zone": "Europe/Berlin"
+  },
+  {
+   "email": "jonas@halden.example",
+   "name": "Jonas Weber",
+   "role": "Engineering lead",
+   "time_zone": "Europe/Berlin"
+  },
+  {
+   "email": "elena@halden.example",
+   "name": "Elena Rossi",
+   "role": "Designer",
+   "time_zone": "Europe/Berlin"
+  },
+  {
+   "email": "sam@halden.example",
+   "name": "Sam Okafor",
+   "role": "Sales",
+   "time_zone": "Europe/London"
+  },
+  {
+   "email": "priya@halden.example",
+   "name": "Priya Raman",
+   "role": "Engineer",
+   "time_zone": "Asia/Kolkata"
+  },
+  {
+   "email": "arjun@halden.example",
+   "name": "Arjun Mehta",
+   "role": "Tester",
+   "time_zone": "Asia/Kolkata"
+  },
+  {
+   "email": "grace@halden.example",
+   "name": "Grace Miller",
+   "role": "Finance",
+   "time_zone": "America/New_York"
+  },
+  {
+   "email": "daniel@halden.example",
+   "name": "Daniel Cho",
+   "role": "Marketing",
+   "time_zone": "America/New_York"
+  }
+ ],
+ "holidays": [
+  {
+   "day": "2026-01-01",
+   "name": "New Year's Day"
+  },
+  {
+   "day": "2026-03-08",
+   "name": "International Women's Day"
+  },
+  {
+   "day": "2026-04-03",
+   "name": "Good Friday"
+  },
+  {
+   "day": "2026-04-06",
+   "name": "Easter Monday"
+  },
+  {
+   "day": "2026-05-01",
+   "name": "Labour Day"
+  },
+  {
+   "day": "2026-05-14",
+   "name": "Ascension Day"
+  },
+  {
+   "day": "2026-05-25",
+   "name": "Whit Monday"
+  },
+  {
+   "day": "2026-10-03",
+   "name": "German Unity Day"
+  },
+  {
+   "day": "2026-12-25",
+   "name": "Christmas Day"
+  },
+  {
+   "day": "2026-12-26",
+   "name": "Second Day of Christmas"
+  },
+  {
+   "day": "2027-01-01",
+   "name": "New Year's Day"
+  },
+  {
+   "day": "2027-03-08",
+   "name": "International Women's Day"
+  },
+  {
+   "day": "2027-03-26",
+   "name": "Good Friday"
+  },
+  {
+   "day": "2027-03-29",
+   "name": "Easter Monday"
+  },
+  {
+   "day": "2027-05-01",
+   "name": "Labour Day"
+  },
+  {
+   "day": "2027-05-06",
+   "name": "Ascension Day"
+  },
+  {
+   "day": "2027-05-17",
+   "name": "Whit Monday"
+  },
+  {
+   "day": "2027-10-03",
+   "name": "German Unity Day"
+  },
+  {
+   "day": "2027-12-25",
+   "name": "Christmas Day"
+  },
+  {
+   "day": "2027-12-26",
+   "name": "Second Day of Christmas"
+  },
+  {
+   "day": "2028-01-01",
+   "name": "New Year's Day"
+  },
+  {
+   "day": "2028-03-08",
+   "name": "International Women's Day"
+  },
+  {
+   "day": "2028-04-14",
+   "name": "Good Friday"
+  },
+  {
+   "day": "2028-04-17",
+   "name": "Easter Monday"
+  },
+  {
+   "day": "2028-05-01",
+   "name": "Labour Day"
+  },
+  {
+   "day": "2028-05-25",
+   "name": "Ascension Day"
+  },
+  {
+   "day": "2028-06-05",
+   "name": "Whit Monday"
+  },
+  {
+   "day": "2028-06-17",
+   "name": "75 Years since the Uprising of 17 June 1953"
+  },
+  {
+   "day": "2028-10-03",
+   "name": "German Unity Day"
+  },
+  {
+   "day": "2028-12-25",
+   "name": "Christmas Day"
+  },
+  {
+   "day": "2028-12-26",
+   "name": "Second Day of Christmas"
+  }
+ ],
+ "projects": [
+  {
+   "id": "project_1",
+   "name": "Compass 2.0 launch",
+   "description": "Everything needed to launch Compass 2.0 on 2027-04-27: the new map view, the CSV import, offline mode, the new icons, tests and release.\nScope was decided on 2027-03-09. Go or no-go on 2027-04-20, code freeze on 2027-04-21.",
+   "lead_email": "maya@halden.example",
+   "created_by": "maya@halden.example",
+   "created_at": "2027-01-11T14:56:01Z"
+  },
+  {
+   "id": "project_2",
+   "name": "Website",
+   "description": "The public website: the Compass 2.0 page, prices, the blog and the help centre.",
+   "lead_email": "daniel@halden.example",
+   "created_by": "daniel@halden.example",
+   "created_at": "2027-01-13T20:48:40Z"
+  },
+  {
+   "id": "project_3",
+   "name": "Support rota",
+   "description": "Who answers customers and when, and how support works during and after the launch.",
+   "lead_email": "jonas@halden.example",
+   "created_by": "jonas@halden.example",
+   "created_at": "2027-01-20T09:27:52Z"
+  },
+  {
+   "id": "project_4",
+   "name": "Atlântico workshop",
+   "description": "The workshop with Atlântico Foods in Lisbon on 2027-04-08, 09:30 to 16:30 Lisbon time. Maya and Sam go; our contact is Inês Duarte.",
+   "lead_email": "sam@halden.example",
+   "created_by": "maya@halden.example",
+   "created_at": "2027-02-15T08:46:47Z"
+  },
+  {
+   "id": "project_5",
+   "name": "Team offsite",
+   "description": "Two days for all eight of us on 2027-05-20 and 2027-05-21. The budget is 6,000 euros. No place is booked yet.",
+   "lead_email": "elena@halden.example",
+   "created_by": "maya@halden.example",
+   "created_at": "2027-02-22T08:59:46Z"
+  }
+ ],
+ "tasks": [
+  {
+   "id": "task_1",
+   "project_id": "project_1",
+   "title": "Decide the scope of Compass 2.0",
+   "description": "The list of what is in and what is out, agreed with engineering and sales.",
+   "owner_email": "maya@halden.example",
+   "state": "DONE",
+   "due_date": "2027-03-09",
+   "work_days": 3,
+   "blocked_by": [],
+   "created_by": "maya@halden.example",
+   "created_at": "2027-01-12T13:09:25Z",
+   "changed_by": "maya@halden.example",
+   "changed_at": "2027-03-09T08:04:52Z"
+  },
+  {
+   "id": "task_2",
+   "project_id": "project_1",
+   "title": "Launch Compass 2.0",
+   "description": "Switch it on for everybody on 2027-04-27, Tuesday, at 10:00 in Berlin.",
+   "owner_email": "maya@halden.example",
+   "state": "TODO",
+   "due_date": "2027-04-27",
+   "work_days": 1,
+   "blocked_by": [
+    "task_43",
+    "task_90",
+    "task_102"
+   ],
+   "created_by": "maya@halden.example",
+   "created_at": "2027-01-12T13:43:56Z",
+   "changed_by": "maya@halden.example",
+   "changed_at": "2027-03-12T14:14:09Z"
+  },
+  {
+   "id": "task_3",
+   "project_id": "project_1",
+   "title": "Build guest access",
+   "description": "People without an account can open a project.",
+   "owner_email": "priya@halden.example",
+   "state": "CANCELLED",
+   "due_date": null,
+   "work_days": 20,
+   "blocked_by": [],
+   "created_by": "sam@halden.example",
+   "created_at": "2027-01-14T09:13:28Z",
+   "changed_by": "maya@halden.example",
+   "changed_at": "2027-03-09T10:07:21Z"
+  },
+  {
+   "id": "task_4",
+   "project_id": "project_1",
+   "title": "Build shared views",
+   "description": "A view of a project that a whole team can open by a link.",
+   "owner_email": "jonas@halden.example",
+   "state": "IN_PROGRESS",
+   "due_date": "2027-04-01",
+   "work_days": 6,
+   "blocked_by": [
+    "task_1"
+   ],
+   "created_by": "maya@halden.example",
+   "created_at": "2027-01-14T09:23:39Z",
+   "changed_by": "jonas@halden.example",
+   "changed_at": "2027-03-17T07:04:55Z"
+  },
+  {
+   "id": "task_5",
+   "project_id": "project_1",
+   "title": "Test shared views",
+   "description": "With and without a connection. Offline they can only be read.",
+   "owner_email": "arjun@halden.example",
+   "state": "TODO",
+   "due_date": "2027-04-08",
+   "work_days": 2,
+   "blocked_by": [
+    "task_4"
+   ],
+   "created_by": "arjun@halden.example",
+   "created_at": "2027-01-15T07:38:23Z",
+   "changed_by": "arjun@halden.example",
+   "changed_at": "2027-03-10T08:07:07Z"
+  },
+  {
+   "id": "task_6",
+   "project_id": "project_1",
+   "title": "Prototype the new map view",
+   "description": "A prototype that can be clicked through, for phone and desktop.",
+   "owner_email": "elena@halden.example",
+   "state": "DONE",
+   "due_date": "2027-03-04",
+   "work_days": 5,
+   "blocked_by": [],
+   "created_by": "maya@halden.example",
+   "created_at": "2027-01-18T11:02:05Z",
+   "changed_by": "elena@halden.example",
+   "changed_at": "2027-03-03T12:26:04Z"
+  },
+  {
+   "id": "task_7",
+   "project_id": "project_3",
+   "title": "Agree on the hours of support",
+   "description": "",
+   "owner_email": "maya@halden.example",
+   "state": "DONE",
+   "due_date": "2027-02-12",
+   "work_days": 1,
+   "blocked_by": [],
+   "created_by": "jonas@halden.example",
+   "created_at": "2027-01-20T09:39:52Z",
+   "changed_by": "maya@halden.example",
+   "changed_at": "2027-02-11T15:42:59Z"
+  },
+  {
+   "id": "task_8",
+   "project_id": "project_3",
+   "title": "Make the support rota for January to March",
+   "description": "One person a week from Monday to Friday.",
+   "owner_email": "jonas@halden.example",
+   "state": "DONE",
+   "due_date": "2027-01-22",
+   "work_days": 1,
+   "blocked_by": [],
+   "created_by": "jonas@halden.example",
+   "created_at": "2027-01-20T10:30:56Z",
+   "changed_by": "jonas@halden.example",
+   "changed_at": "2027-01-21T09:27:50Z"
+  },
+  {
+   "id": "task_9",
+   "project_id": "project_1",
+   "title": "Build the CSV import",
+   "description": "Columns are matched by name, and the user can correct the match before anything is saved.",
+   "owner_email": "priya@halden.example",
+   "state": "IN_REVIEW",
+   "due_date": "2027-03-24",
+   "work_days": 6,
+   "blocked_by": [],
+   "created_by": "jonas@halden.example",
+   "created_at": "2027-01-25T09:34:07Z",
+   "changed_by": "priya@halden.example",
+   "changed_at": "2027-03-17T09:35:52Z"
+  },
+  {
+   "id": "task_10",
+   "project_id": "project_1",
+   "title": "Build the faster search",
+   "description": "Results in less than a second on the largest accounts.",
+   "owner_email": "priya@halden.example",
+   "state": "DONE",
+   "due_date": "2027-03-17",
+   "work_days": 10,
+   "blocked_by": [],
+   "created_by": "jonas@halden.example",
+   "created_at": "2027-01-25T10:39:24Z",
+   "changed_by": "priya@halden.example",
+   "changed_at": "2027-03-16T07:40:16Z"
+  },
+  {
+   "id": "task_11",
+   "project_id": "project_1",
+   "title": "Finish offline mode",
+   "description": "Read and change saved places without a connection, and send the changes later.",
+   "owner_email": "priya@halden.example",
+   "state": "IN_PROGRESS",
+   "due_date": "2027-04-08",
+   "work_days": 5,
+   "blocked_by": [
+    "task_12"
+   ],
+   "created_by": "jonas@halden.example",
+   "created_at": "2027-02-01T07:39:13Z",
+   "changed_by": "jonas@halden.example",
+   "changed_at": "2027-03-09T14:43:34Z"
+  },
+  {
+   "id": "task_12",
+   "project_id": "project_1",
+   "title": "Build the new map view",
+   "description": "As in the prototype. Clusters first, then the side panel, then the keyboard.",
+   "owner_email": "priya@halden.example",
+   "state": "IN_PROGRESS",
+   "due_date": "2027-03-31",
+   "work_days": 8,
+   "blocked_by": [
+    "task_1",
+    "task_6"
+   ],
+   "created_by": "jonas@halden.example",
+   "created_at": "2027-02-01T10:05:35Z",
+   "changed_by": "priya@halden.example",
+   "changed_at": "2027-03-18T11:03:52Z"
+  },
+  {
+   "id": "task_13",
+   "project_id": "project_3",
+   "title": "Write down what counts as urgent",
+   "description": "",
+   "owner_email": "jonas@halden.example",
+   "state": "DONE",
+   "due_date": "2027-02-19",
+   "work_days": 1,
+   "blocked_by": [
+    "task_7"
+   ],
+   "created_by": "jonas@halden.example",
+   "created_at": "2027-02-03T09:01:00Z",
+   "changed_by": "jonas@halden.example",
+   "changed_at": "2027-02-18T08:33:47Z"
+  },
+  {
+   "id": "task_14",
+   "project_id": "project_1",
+   "title": "Test the new map view",
+   "description": "On two phones, one tablet and the three browsers we support.",
+   "owner_email": "arjun@halden.example",
+   "state": "TODO",
+   "due_date": "2027-04-06",
+   "work_days": 3,
+   "blocked_by": [
+    "task_12"
+   ],
+   "created_by": "arjun@halden.example",
+   "created_at": "2027-02-03T09:07:14Z",
+   "changed_by": "jonas@halden.example",
+   "changed_at": "2027-03-10T07:36:37Z"
+  },
+  {
+   "id": "task_15",
+   "project_id": "project_3",
+   "title": "Clean up the standard answers",
+   "description": "There are 64, and many say the same.",
+   "owner_email": "sam@halden.example",
+   "state": "IN_REVIEW",
+   "due_date": "2027-03-16",
+   "work_days": 2,
+   "blocked_by": [],
+   "created_by": "jonas@halden.example",
+   "created_at": "2027-02-03T09:37:57Z",
+   "changed_by": "sam@halden.example",
+   "changed_at": "2027-03-15T12:51:41Z"
+  },
+  {
+   "id": "task_16",
+   "project_id": "project_1",
+   "title": "Dark mode",
+   "description": "",
+   "owner_email": "elena@halden.example",
+   "state": "CANCELLED",
+   "due_date": null,
+   "work_days": 5,
+   "blocked_by": [],
+   "created_by": "elena@halden.example",
+   "created_at": "2027-02-03T15:31:29Z",
+   "changed_by": "maya@halden.example",
+   "changed_at": "2027-03-09T15:30:19Z"
+  },
+  {
+   "id": "task_17",
+   "project_id": "project_1",
+   "title": "Write the way back for the database migration",
+   "description": "How to undo the migration in less than half an hour.",
+   "owner_email": "priya@halden.example",
+   "state": "IN_REVIEW",
+   "due_date": "2027-03-19",
+   "work_days": 2,
+   "blocked_by": [
+    "task_19"
+   ],
+   "created_by": "jonas@halden.example",
+   "created_at": "2027-02-08T10:05:36Z",
+   "changed_by": "priya@halden.example",
+   "changed_at": "2027-03-18T09:33:31Z"
+  },
+  {
+   "id": "task_18",
+   "project_id": "project_1",
+   "title": "Test the database migration on a full copy",
+   "description": "The migration and the way back, twice each.",
+   "owner_email": "jonas@halden.example",
+   "state": "TODO",
+   "due_date": "2027-04-01",
+   "work_days": 2,
+   "blocked_by": [
+    "task_17"
+   ],
+   "created_by": "jonas@halden.example",
+   "created_at": "2027-02-08T12:46:28Z",
+   "changed_by": "jonas@halden.example",
+   "changed_at": "2027-03-01T11:38:04Z"
+  },
+  {
+   "id": "task_19",
+   "project_id": "project_1",
+   "title": "Write the database migration for workspaces",
+   "description": "It must run while customers are working.",
+   "owner_email": "priya@halden.example",
+   "state": "DONE",
+   "due_date": "2027-03-16",
+   "work_days": 3,
+   "blocked_by": [],
+   "created_by": "jonas@halden.example",
+   "created_at": "2027-02-08T14:23:19Z",
+   "changed_by": "priya@halden.example",
+   "changed_at": "2027-03-15T08:50:11Z"
+  },
+  {
+   "id": "task_20",
+   "project_id": "project_1",
+   "title": "Start the second round of the beta",
+   "description": "Five more customers, on 2027-03-22. The 12 of the first round go on as before.",
+   "owner_email": "jonas@halden.example",
+   "state": "IN_PROGRESS",
+   "due_date": "2027-03-22",
+   "work_days": 1,
+   "blocked_by": [
+    "task_21"
+   ],
+   "created_by": "maya@halden.example",
+   "created_at": "2027-02-10T08:29:57Z",
+   "changed_by": "jonas@halden.example",
+   "changed_at": "2027-03-19T13:25:25Z"
+  },
+  {
+   "id": "task_21",
+   "project_id": "project_1",
+   "title": "Find five customers for the second round of the beta",
+   "description": "Not from the 12 who have tried it since January.",
+   "owner_email": "sam@halden.example",
+   "state": "DONE",
+   "due_date": "2027-03-12",
+   "work_days": 3,
+   "blocked_by": [],
+   "created_by": "maya@halden.example",
+   "created_at": "2027-02-10T13:08:44Z",
+   "changed_by": "sam@halden.example",
+   "changed_at": "2027-03-11T15:32:39Z"
+  },
+  {
+   "id": "task_22",
+   "project_id": "project_1",
+   "title": "Sort the feedback from the beta",
+   "description": "From both rounds, 17 customers in all.",
+   "owner_email": "sam@halden.example",
+   "state": "TODO",
+   "due_date": "2027-04-01",
+   "work_days": 3,
+   "blocked_by": [
+    "task_20"
+   ],
+   "created_by": "maya@halden.example",
+   "created_at": "2027-02-10T14:06:30Z",
+   "changed_by": "maya@halden.example",
+   "changed_at": "2027-03-18T14:03:12Z"
+  },
+  {
+   "id": "task_23",
+   "project_id": "project_2",
+   "title": "Simplify the cookie notice",
+   "description": "",
+   "owner_email": "jonas@halden.example",
+   "state": "CANCELLED",
+   "due_date": "2027-02-26",
+   "work_days": 1,
+   "blocked_by": [],
+   "created_by": "daniel@halden.example",
+   "created_at": "2027-02-11T15:30:12Z",
+   "changed_by": "daniel@halden.example",
+   "changed_at": "2027-02-24T16:13:30Z"
+  },
+  {
+   "id": "task_24",
+   "project_id": "project_2",
+   "title": "Add a search to the help pages",
+   "description": "",
+   "owner_email": "priya@halden.example",
+   "state": "TODO",
+   "due_date": null,
+   "work_days": 5,
+   "blocked_by": [],
+   "created_by": "daniel@halden.example",
+   "created_at": "2027-02-11T19:22:51Z",
+   "changed_by": "daniel@halden.example",
+   "changed_at": "2027-02-11T19:22:51Z"
+  },
+  {
+   "id": "task_25",
+   "project_id": "project_2",
+   "title": "Answer the ten most common questions on the website",
+   "description": "Short answers, with links to the help pages.",
+   "owner_email": "sam@halden.example",
+   "state": "IN_PROGRESS",
+   "due_date": "2027-03-30",
+   "work_days": 3,
+   "blocked_by": [],
+   "created_by": "daniel@halden.example",
+   "created_at": "2027-02-11T19:51:14Z",
+   "changed_by": "sam@halden.example",
+   "changed_at": "2027-03-10T10:33:31Z"
+  },
+  {
+   "id": "task_26",
+   "project_id": "project_4",
+   "title": "Agree on the goals of the Atlântico workshop with Inês",
+   "description": "",
+   "owner_email": "sam@halden.example",
+   "state": "DONE",
+   "due_date": "2027-03-12",
+   "work_days": 2,
+   "blocked_by": [],
+   "created_by": "maya@halden.example",
+   "created_at": "2027-02-15T08:58:47Z",
+   "changed_by": "sam@halden.example",
+   "changed_at": "2027-03-11T11:57:29Z"
+  },
+  {
+   "id": "task_27",
+   "project_id": "project_4",
+   "title": "Hold the Atlântico workshop",
+   "description": "At Atlântico Foods in Lisbon on 2027-04-08, with Sam and Inês.",
+   "owner_email": "maya@halden.example",
+   "state": "TODO",
+   "due_date": "2027-04-08",
+   "work_days": 1,
+   "blocked_by": [
+    "task_62",
+    "task_63",
+    "task_69",
+    "task_70"
+   ],
+   "created_by": "maya@halden.example",
+   "created_at": "2027-02-15T15:50:49Z",
+   "changed_by": "maya@halden.example",
+   "changed_at": "2027-03-03T09:56:35Z"
+  },
+  {
+   "id": "task_28",
+   "project_id": "project_1",
+   "title": "Switch off the old import API",
+   "description": "Two customers still use it.",
+   "owner_email": "jonas@halden.example",
+   "state": "TODO",
+   "due_date": "2027-05-12",
+   "work_days": 1,
+   "blocked_by": [
+    "task_2"
+   ],
+   "created_by": "jonas@halden.example",
+   "created_at": "2027-02-16T07:31:53Z",
+   "changed_by": "jonas@halden.example",
+   "changed_at": "2027-03-17T09:16:18Z"
+  },
+  {
+   "id": "task_29",
+   "project_id": "project_1",
+   "title": "Load test with twice the usual number of users",
+   "description": "Our usual peak is 1,800 users at the same time.",
+   "owner_email": "jonas@halden.example",
+   "state": "TODO",
+   "due_date": "2027-04-15",
+   "work_days": 3,
+   "blocked_by": [
+    "task_18",
+    "task_55"
+   ],
+   "created_by": "jonas@halden.example",
+   "created_at": "2027-02-16T08:32:26Z",
+   "changed_by": "jonas@halden.example",
+   "changed_at": "2027-03-12T09:48:21Z"
+  },
+  {
+   "id": "task_30",
+   "project_id": "project_1",
+   "title": "Make the CSV import fast with 100,000 rows",
+   "description": "Large files work, but they take too long.",
+   "owner_email": "jonas@halden.example",
+   "state": "IN_PROGRESS",
+   "due_date": "2027-03-30",
+   "work_days": 2,
+   "blocked_by": [
+    "task_9"
+   ],
+   "created_by": "jonas@halden.example",
+   "created_at": "2027-02-16T09:06:37Z",
+   "changed_by": "jonas@halden.example",
+   "changed_at": "2027-03-15T10:23:06Z"
+  },
+  {
+   "id": "task_31",
+   "project_id": "project_1",
+   "title": "Security check of the CSV import",
+   "description": "Formulas in cells, very large files, files that are not CSV at all.",
+   "owner_email": "jonas@halden.example",
+   "state": "TODO",
+   "due_date": "2027-04-02",
+   "work_days": 2,
+   "blocked_by": [
+    "task_9"
+   ],
+   "created_by": "jonas@halden.example",
+   "created_at": "2027-02-16T09:59:31Z",
+   "changed_by": "jonas@halden.example",
+   "changed_at": "2027-02-16T09:59:31Z"
+  },
+  {
+   "id": "task_32",
+   "project_id": "project_1",
+   "title": "Security check of offline mode",
+   "description": "What stays on a lost phone, and for how long.",
+   "owner_email": null,
+   "state": "TODO",
+   "due_date": "2027-04-14",
+   "work_days": 2,
+   "blocked_by": [
+    "task_11"
+   ],
+   "created_by": "jonas@halden.example",
+   "created_at": "2027-02-16T13:02:42Z",
+   "changed_by": "jonas@halden.example",
+   "changed_at": "2027-02-16T13:02:42Z"
+  },
+  {
+   "id": "task_33",
+   "project_id": "project_1",
+   "title": "Test offline mode",
+   "description": "Also what happens when two devices change the same place.",
+   "owner_email": "arjun@halden.example",
+   "state": "TODO",
+   "due_date": "2027-04-12",
+   "work_days": 2,
+   "blocked_by": [
+    "task_11"
+   ],
+   "created_by": "arjun@halden.example",
+   "created_at": "2027-02-17T08:49:20Z",
+   "changed_by": "jonas@halden.example",
+   "changed_at": "2027-03-09T14:37:59Z"
+  },
+  {
+   "id": "task_34",
+   "project_id": "project_1",
+   "title": "Test the CSV import",
+   "description": "With the files that customers sent us. Names and emails in them are replaced first.",
+   "owner_email": "arjun@halden.example",
+   "state": "TODO",
+   "due_date": "2027-04-05",
+   "work_days": 3,
+   "blocked_by": [
+    "task_30"
+   ],
+   "created_by": "arjun@halden.example",
+   "created_at": "2027-02-17T09:45:04Z",
+   "changed_by": "arjun@halden.example",
+   "changed_at": "2027-02-17T09:45:04Z"
+  },
+  {
+   "id": "task_35",
+   "project_id": "project_2",
+   "title": "Repair broken links on the website",
+   "description": "17 links.",
+   "owner_email": "daniel@halden.example",
+   "state": "DONE",
+   "due_date": "2027-03-05",
+   "work_days": 1,
+   "blocked_by": [],
+   "created_by": "daniel@halden.example",
+   "created_at": "2027-02-18T17:51:59Z",
+   "changed_by": "daniel@halden.example",
+   "changed_at": "2027-03-04T19:22:23Z"
+  },
+  {
+   "id": "task_36",
+   "project_id": "project_1",
+   "title": "Give feedback on the first icons",
+   "description": "From Studio Kestrel.",
+   "owner_email": "elena@halden.example",
+   "state": "DONE",
+   "due_date": "2027-02-26",
+   "work_days": 1,
+   "blocked_by": [],
+   "created_by": "elena@halden.example",
+   "created_at": "2027-02-19T09:48:35Z",
+   "changed_by": "elena@halden.example",
+   "changed_at": "2027-02-25T13:50:56Z"
+  },
+  {
+   "id": "task_37",
+   "project_id": "project_5",
+   "title": "Agree on the dates of the Team offsite",
+   "description": "",
+   "owner_email": "maya@halden.example",
+   "state": "DONE",
+   "due_date": "2027-03-05",
+   "work_days": 1,
+   "blocked_by": [],
+   "created_by": "maya@halden.example",
+   "created_at": "2027-02-22T09:28:20Z",
+   "changed_by": "maya@halden.example",
+   "changed_at": "2027-03-04T11:44:17Z"
+  },
+  {
+   "id": "task_38",
+   "project_id": "project_5",
+   "title": "Find places for the Team offsite",
+   "description": "Less than two hours from Berlin, with one room that seats eight.",
+   "owner_email": "elena@halden.example",
+   "state": "DONE",
+   "due_date": "2027-03-17",
+   "work_days": 3,
+   "blocked_by": [
+    "task_37",
+    "task_39"
+   ],
+   "created_by": "maya@halden.example",
+   "created_at": "2027-02-22T11:44:33Z",
+   "changed_by": "elena@halden.example",
+   "changed_at": "2027-03-16T11:59:35Z"
+  },
+  {
+   "id": "task_39",
+   "project_id": "project_5",
+   "title": "Agree on the budget of the Team offsite",
+   "description": "",
+   "owner_email": "grace@halden.example",
+   "state": "DONE",
+   "due_date": "2027-03-10",
+   "work_days": 1,
+   "blocked_by": [],
+   "created_by": "maya@halden.example",
+   "created_at": "2027-02-22T15:32:34Z",
+   "changed_by": "grace@halden.example",
+   "changed_at": "2027-03-10T19:30:32Z"
+  },
+  {
+   "id": "task_40",
+   "project_id": "project_2",
+   "title": "Write the text of the Compass 2.0 page",
+   "description": "Title, three paragraphs, six short points.",
+   "owner_email": "daniel@halden.example",
+   "state": "IN_REVIEW",
+   "due_date": "2027-03-25",
+   "work_days": 3,
+   "blocked_by": [
+    "task_87"
+   ],
+   "created_by": "daniel@halden.example",
+   "created_at": "2027-02-24T14:09:06Z",
+   "changed_by": "daniel@halden.example",
+   "changed_at": "2027-03-19T19:21:47Z"
+  },
+  {
+   "id": "task_41",
+   "project_id": "project_2",
+   "title": "Build the Compass 2.0 page",
+   "description": "",
+   "owner_email": "priya@halden.example",
+   "state": "TODO",
+   "due_date": "2027-04-12",
+   "work_days": 3,
+   "blocked_by": [
+    "task_42"
+   ],
+   "created_by": "daniel@halden.example",
+   "created_at": "2027-02-24T14:13:33Z",
+   "changed_by": "daniel@halden.example",
+   "changed_at": "2027-02-24T14:13:33Z"
+  },
+  {
+   "id": "task_42",
+   "project_id": "project_2",
+   "title": "Design the Compass 2.0 page",
+   "description": "Phone first.",
+   "owner_email": "elena@halden.example",
+   "state": "IN_PROGRESS",
+   "due_date": "2027-04-01",
+   "work_days": 3,
+   "blocked_by": [
+    "task_40"
+   ],
+   "created_by": "daniel@halden.example",
+   "created_at": "2027-02-24T16:30:53Z",
+   "changed_by": "elena@halden.example",
+   "changed_at": "2027-03-18T14:10:33Z"
+  },
+  {
+   "id": "task_43",
+   "project_id": "project_2",
+   "title": "Publish the Compass 2.0 page",
+   "description": "On the day before the launch, hidden until 10:00.",
+   "owner_email": "daniel@halden.example",
+   "state": "TODO",
+   "due_date": "2027-04-26",
+   "work_days": 1,
+   "blocked_by": [
+    "task_41",
+    "task_57",
+    "task_58"
+   ],
+   "created_by": "daniel@halden.example",
+   "created_at": "2027-02-24T20:33:19Z",
+   "changed_by": "daniel@halden.example",
+   "changed_at": "2027-03-12T19:55:05Z"
+  },
+  {
+   "id": "task_44",
+   "project_id": "project_1",
+   "title": "Put the final icons into the app",
+   "description": "All 49, also in the emails the app sends.",
+   "owner_email": "priya@halden.example",
+   "state": "TODO",
+   "due_date": "2027-04-14",
+   "work_days": 1,
+   "blocked_by": [
+    "task_45"
+   ],
+   "created_by": "elena@halden.example",
+   "created_at": "2027-02-26T09:17:30Z",
+   "changed_by": "elena@halden.example",
+   "changed_at": "2027-02-26T09:17:30Z"
+  },
+  {
+   "id": "task_45",
+   "project_id": "project_1",
+   "title": "Final icons from Studio Kestrel",
+   "description": "All 49 icons as SVG files, in two sizes.",
+   "owner_email": "elena@halden.example",
+   "state": "IN_PROGRESS",
+   "due_date": "2027-04-13",
+   "work_days": 3,
+   "blocked_by": [
+    "task_47"
+   ],
+   "created_by": "elena@halden.example",
+   "created_at": "2027-02-26T12:37:51Z",
+   "changed_by": "elena@halden.example",
+   "changed_at": "2027-03-12T12:04:53Z"
+  },
+  {
+   "id": "task_46",
+   "project_id": "project_1",
+   "title": "Check the icons on small screens",
+   "description": "At 16 and 20 pixels.",
+   "owner_email": "elena@halden.example",
+   "state": "TODO",
+   "due_date": "2027-04-16",
+   "work_days": 1,
+   "blocked_by": [
+    "task_44"
+   ],
+   "created_by": "elena@halden.example",
+   "created_at": "2027-02-26T14:42:04Z",
+   "changed_by": "elena@halden.example",
+   "changed_at": "2027-02-26T14:42:04Z"
+  },
+  {
+   "id": "task_47",
+   "project_id": "project_1",
+   "title": "Give feedback on the second icons",
+   "description": "From Studio Kestrel.",
+   "owner_email": "elena@halden.example",
+   "state": "DONE",
+   "due_date": "2027-03-12",
+   "work_days": 1,
+   "blocked_by": [
+    "task_36"
+   ],
+   "created_by": "elena@halden.example",
+   "created_at": "2027-02-26T15:20:21Z",
+   "changed_by": "elena@halden.example",
+   "changed_at": "2027-03-12T14:22:38Z"
+  },
+  {
+   "id": "task_48",
+   "project_id": "project_3",
+   "title": "Make the support rota for April to June",
+   "description": "One person a week from Monday to Friday, and nobody two weeks in a row.",
+   "owner_email": "jonas@halden.example",
+   "state": "IN_PROGRESS",
+   "due_date": "2027-03-25",
+   "work_days": 2,
+   "blocked_by": [],
+   "created_by": "jonas@halden.example",
+   "created_at": "2027-03-01T08:53:42Z",
+   "changed_by": "jonas@halden.example",
+   "changed_at": "2027-03-16T08:58:24Z"
+  },
+  {
+   "id": "task_49",
+   "project_id": "project_3",
+   "title": "Count the support questions of February",
+   "description": "",
+   "owner_email": "arjun@halden.example",
+   "state": "DONE",
+   "due_date": "2027-03-10",
+   "work_days": 1,
+   "blocked_by": [],
+   "created_by": "jonas@halden.example",
+   "created_at": "2027-03-01T09:27:55Z",
+   "changed_by": "arjun@halden.example",
+   "changed_at": "2027-03-09T06:52:55Z"
+  },
+  {
+   "id": "task_50",
+   "project_id": "project_3",
+   "title": "Count the support questions of March",
+   "description": "As for February, by topic.",
+   "owner_email": "arjun@halden.example",
+   "state": "TODO",
+   "due_date": "2027-04-02",
+   "work_days": 1,
+   "blocked_by": [],
+   "created_by": "jonas@halden.example",
+   "created_at": "2027-03-01T10:01:16Z",
+   "changed_by": "jonas@halden.example",
+   "changed_at": "2027-03-01T10:01:16Z"
+  },
+  {
+   "id": "task_51",
+   "project_id": "project_3",
+   "title": "Send everyone the support rota for April to June",
+   "description": "",
+   "owner_email": "jonas@halden.example",
+   "state": "TODO",
+   "due_date": "2027-03-31",
+   "work_days": 1,
+   "blocked_by": [
+    "task_48"
+   ],
+   "created_by": "jonas@halden.example",
+   "created_at": "2027-03-01T12:05:51Z",
+   "changed_by": "jonas@halden.example",
+   "changed_at": "2027-03-01T12:05:51Z"
+  },
+  {
+   "id": "task_52",
+   "project_id": "project_3",
+   "title": "Explain Compass 2.0 to everyone who does support",
+   "description": "What is new, what is gone, and the ten questions we expect.",
+   "owner_email": "arjun@halden.example",
+   "state": "TODO",
+   "due_date": "2027-04-22",
+   "work_days": 2,
+   "blocked_by": [
+    "task_56",
+    "task_95"
+   ],
+   "created_by": "jonas@halden.example",
+   "created_at": "2027-03-02T08:46:10Z",
+   "changed_by": "jonas@halden.example",
+   "changed_at": "2027-03-02T08:46:10Z"
+  },
+  {
+   "id": "task_53",
+   "project_id": "project_3",
+   "title": "Write standard answers for Compass 2.0",
+   "description": "About the map view, the CSV import and offline mode.",
+   "owner_email": "sam@halden.example",
+   "state": "TODO",
+   "due_date": "2027-04-21",
+   "work_days": 3,
+   "blocked_by": [
+    "task_76",
+    "task_95"
+   ],
+   "created_by": "jonas@halden.example",
+   "created_at": "2027-03-02T09:08:01Z",
+   "changed_by": "jonas@halden.example",
+   "changed_at": "2027-03-02T09:08:01Z"
+  },
+  {
+   "id": "task_54",
+   "project_id": "project_1",
+   "title": "Remove the old map view",
+   "description": "Only when the new one has passed its tests.",
+   "owner_email": "priya@halden.example",
+   "state": "TODO",
+   "due_date": "2027-04-13",
+   "work_days": 1,
+   "blocked_by": [
+    "task_14",
+    "task_55"
+   ],
+   "created_by": "jonas@halden.example",
+   "created_at": "2027-03-02T09:18:26Z",
+   "changed_by": "jonas@halden.example",
+   "changed_at": "2027-03-02T09:18:26Z"
+  },
+  {
+   "id": "task_55",
+   "project_id": "project_1",
+   "title": "Make the map view fast with 5,000 places",
+   "description": "It has to open in less than two seconds on a phone that is three years old.",
+   "owner_email": "jonas@halden.example",
+   "state": "TODO",
+   "due_date": "2027-04-09",
+   "work_days": 3,
+   "blocked_by": [
+    "task_12"
+   ],
+   "created_by": "jonas@halden.example",
+   "created_at": "2027-03-02T13:03:14Z",
+   "changed_by": "jonas@halden.example",
+   "changed_at": "2027-03-10T07:35:54Z"
+  },
+  {
+   "id": "task_56",
+   "project_id": "project_3",
+   "title": "Find two people for support in the launch week",
+   "description": "26 to 30 April. One in the morning and one in the afternoon, Berlin time.",
+   "owner_email": null,
+   "state": "TODO",
+   "due_date": "2027-04-09",
+   "work_days": 2,
+   "blocked_by": [
+    "task_48"
+   ],
+   "created_by": "jonas@halden.example",
+   "created_at": "2027-03-02T13:29:25Z",
+   "changed_by": "jonas@halden.example",
+   "changed_at": "2027-03-02T13:29:25Z"
+  },
+  {
+   "id": "task_57",
+   "project_id": "project_2",
+   "title": "Put the final icons on the website",
+   "description": "The same 49 icons as in the app.",
+   "owner_email": "daniel@halden.example",
+   "state": "TODO",
+   "due_date": "2027-04-16",
+   "work_days": 1,
+   "blocked_by": [
+    "task_41",
+    "task_45"
+   ],
+   "created_by": "daniel@halden.example",
+   "created_at": "2027-03-02T16:09:44Z",
+   "changed_by": "daniel@halden.example",
+   "changed_at": "2027-03-02T16:09:44Z"
+  },
+  {
+   "id": "task_58",
+   "project_id": "project_2",
+   "title": "Make new pictures of the app for the website",
+   "description": "Six pictures, with made-up places only.",
+   "owner_email": "elena@halden.example",
+   "state": "TODO",
+   "due_date": "2027-04-16",
+   "work_days": 2,
+   "blocked_by": [
+    "task_12",
+    "task_44"
+   ],
+   "created_by": "daniel@halden.example",
+   "created_at": "2027-03-02T18:58:01Z",
+   "changed_by": "daniel@halden.example",
+   "changed_at": "2027-03-02T18:58:01Z"
+  },
+  {
+   "id": "task_59",
+   "project_id": "project_2",
+   "title": "Write the newsletter for March",
+   "description": "",
+   "owner_email": "daniel@halden.example",
+   "state": "DONE",
+   "due_date": "2027-03-17",
+   "work_days": 2,
+   "blocked_by": [],
+   "created_by": "daniel@halden.example",
+   "created_at": "2027-03-02T19:14:39Z",
+   "changed_by": "daniel@halden.example",
+   "changed_at": "2027-03-16T20:50:48Z"
+  },
+  {
+   "id": "task_60",
+   "project_id": "project_4",
+   "title": "Write the summary of the Atlântico workshop",
+   "description": "What was decided, who does what, by when.",
+   "owner_email": "sam@halden.example",
+   "state": "TODO",
+   "due_date": "2027-04-13",
+   "work_days": 2,
+   "blocked_by": [
+    "task_27"
+   ],
+   "created_by": "maya@halden.example",
+   "created_at": "2027-03-03T08:15:12Z",
+   "changed_by": "maya@halden.example",
+   "changed_at": "2027-03-03T08:15:12Z"
+  },
+  {
+   "id": "task_61",
+   "project_id": "project_4",
+   "title": "Make the slides for the Atlântico workshop",
+   "description": "Fifteen at most.",
+   "owner_email": "maya@halden.example",
+   "state": "TODO",
+   "due_date": "2027-04-06",
+   "work_days": 2,
+   "blocked_by": [
+    "task_67"
+   ],
+   "created_by": "maya@halden.example",
+   "created_at": "2027-03-03T08:55:28Z",
+   "changed_by": "maya@halden.example",
+   "changed_at": "2027-03-03T08:55:28Z"
+  },
+  {
+   "id": "task_62",
+   "project_id": "project_4",
+   "title": "Try the demo from start to end",
+   "description": "With Sam. The whole demo has to fit into 40 minutes.",
+   "owner_email": "maya@halden.example",
+   "state": "TODO",
+   "due_date": "2027-04-06",
+   "work_days": 1,
+   "blocked_by": [
+    "task_66"
+   ],
+   "created_by": "sam@halden.example",
+   "created_at": "2027-03-03T10:33:32Z",
+   "changed_by": "sam@halden.example",
+   "changed_at": "2027-03-03T10:33:32Z"
+  },
+  {
+   "id": "task_63",
+   "project_id": "project_4",
+   "title": "Check the slides for the Atlântico workshop",
+   "description": "Only layout and spelling.",
+   "owner_email": "elena@halden.example",
+   "state": "TODO",
+   "due_date": "2027-04-07",
+   "work_days": 1,
+   "blocked_by": [
+    "task_61"
+   ],
+   "created_by": "maya@halden.example",
+   "created_at": "2027-03-03T10:38:00Z",
+   "changed_by": "maya@halden.example",
+   "changed_at": "2027-03-03T10:38:00Z"
+  },
+  {
+   "id": "task_64",
+   "project_id": "project_2",
+   "title": "Update the page about the team",
+   "description": "Arjun is missing, and Grace has the wrong title.",
+   "owner_email": "daniel@halden.example",
+   "state": "TODO",
+   "due_date": "2027-03-19",
+   "work_days": 1,
+   "blocked_by": [],
+   "created_by": "arjun@halden.example",
+   "created_at": "2027-03-03T11:00:30Z",
+   "changed_by": "arjun@halden.example",
+   "changed_at": "2027-03-03T11:00:30Z"
+  },
+  {
+   "id": "task_65",
+   "project_id": "project_4",
+   "title": "Print handouts for the Atlântico workshop",
+   "description": "",
+   "owner_email": null,
+   "state": "CANCELLED",
+   "due_date": "2027-04-01",
+   "work_days": 1,
+   "blocked_by": [
+    "task_61"
+   ],
+   "created_by": "sam@halden.example",
+   "created_at": "2027-03-03T11:02:49Z",
+   "changed_by": "sam@halden.example",
+   "changed_at": "2027-03-15T09:32:28Z"
+  },
+  {
+   "id": "task_66",
+   "project_id": "project_4",
+   "title": "Prepare the demo for the Atlântico workshop",
+   "description": "With their own kind of data: shops, warehouses, routes.",
+   "owner_email": "sam@halden.example",
+   "state": "TODO",
+   "due_date": "2027-04-05",
+   "work_days": 3,
+   "blocked_by": [
+    "task_30",
+    "task_67"
+   ],
+   "created_by": "sam@halden.example",
+   "created_at": "2027-03-03T13:08:34Z",
+   "changed_by": "sam@halden.example",
+   "changed_at": "2027-03-03T13:08:34Z"
+  },
+  {
+   "id": "task_67",
+   "project_id": "project_4",
+   "title": "Write the agenda for the Atlântico workshop",
+   "description": "09:30 to 16:30 in Lisbon, with an hour for lunch.",
+   "owner_email": "maya@halden.example",
+   "state": "IN_PROGRESS",
+   "due_date": "2027-03-24",
+   "work_days": 2,
+   "blocked_by": [
+    "task_26"
+   ],
+   "created_by": "maya@halden.example",
+   "created_at": "2027-03-03T13:16:34Z",
+   "changed_by": "maya@halden.example",
+   "changed_at": "2027-03-17T14:53:08Z"
+  },
+  {
+   "id": "task_68",
+   "project_id": "project_4",
+   "title": "Prepare the offer for Atlântico Foods",
+   "description": "After the workshop, with the prices that count from the launch.",
+   "owner_email": "sam@halden.example",
+   "state": "TODO",
+   "due_date": "2027-04-15",
+   "work_days": 3,
+   "blocked_by": [
+    "task_27"
+   ],
+   "created_by": "sam@halden.example",
+   "created_at": "2027-03-03T13:33:35Z",
+   "changed_by": "sam@halden.example",
+   "changed_at": "2027-03-03T13:33:35Z"
+  },
+  {
+   "id": "task_69",
+   "project_id": "project_4",
+   "title": "Try the routes from Atlântico Foods in the import",
+   "description": "Write down every column that does not match.",
+   "owner_email": "arjun@halden.example",
+   "state": "TODO",
+   "due_date": "2027-03-31",
+   "work_days": 2,
+   "blocked_by": [
+    "task_9",
+    "task_71"
+   ],
+   "created_by": "sam@halden.example",
+   "created_at": "2027-03-03T13:46:07Z",
+   "changed_by": "sam@halden.example",
+   "changed_at": "2027-03-03T13:46:07Z"
+  },
+  {
+   "id": "task_70",
+   "project_id": "project_4",
+   "title": "Send the agenda to Inês",
+   "description": "She wants it before Easter.",
+   "owner_email": "sam@halden.example",
+   "state": "TODO",
+   "due_date": "2027-03-25",
+   "work_days": 1,
+   "blocked_by": [
+    "task_67"
+   ],
+   "created_by": "maya@halden.example",
+   "created_at": "2027-03-03T14:52:58Z",
+   "changed_by": "maya@halden.example",
+   "changed_at": "2027-03-03T14:52:58Z"
+  },
+  {
+   "id": "task_71",
+   "project_id": "project_4",
+   "title": "Get one week of routes from Atlântico Foods",
+   "description": "For the workshop. Without the names of the drivers.",
+   "owner_email": "sam@halden.example",
+   "state": "TODO",
+   "due_date": "2027-03-18",
+   "work_days": 2,
+   "blocked_by": [
+    "task_26"
+   ],
+   "created_by": "sam@halden.example",
+   "created_at": "2027-03-03T15:51:09Z",
+   "changed_by": "sam@halden.example",
+   "changed_at": "2027-03-11T10:09:30Z"
+  },
+  {
+   "id": "task_72",
+   "project_id": "project_2",
+   "title": "Publish the blog post about the launch",
+   "description": "",
+   "owner_email": "daniel@halden.example",
+   "state": "TODO",
+   "due_date": "2027-04-27",
+   "work_days": 1,
+   "blocked_by": [
+    "task_43",
+    "task_73"
+   ],
+   "created_by": "daniel@halden.example",
+   "created_at": "2027-03-03T18:23:58Z",
+   "changed_by": "daniel@halden.example",
+   "changed_at": "2027-03-03T18:23:58Z"
+  },
+  {
+   "id": "task_73",
+   "project_id": "project_2",
+   "title": "Write the blog post about the launch",
+   "description": "About 600 words. Priya is happy to be quoted.",
+   "owner_email": "daniel@halden.example",
+   "state": "TODO",
+   "due_date": "2027-04-23",
+   "work_days": 3,
+   "blocked_by": [
+    "task_102"
+   ],
+   "created_by": "daniel@halden.example",
+   "created_at": "2027-03-03T19:54:16Z",
+   "changed_by": "daniel@halden.example",
+   "changed_at": "2027-03-03T19:54:16Z"
+  },
+  {
+   "id": "task_74",
+   "project_id": "project_5",
+   "title": "Plan the evening of the Team offsite",
+   "description": "Thursday, 20 May.",
+   "owner_email": "daniel@halden.example",
+   "state": "TODO",
+   "due_date": "2027-05-05",
+   "work_days": 2,
+   "blocked_by": [
+    "task_108"
+   ],
+   "created_by": "maya@halden.example",
+   "created_at": "2027-03-04T09:25:56Z",
+   "changed_by": "maya@halden.example",
+   "changed_at": "2027-03-04T09:25:56Z"
+  },
+  {
+   "id": "task_75",
+   "project_id": "project_2",
+   "title": "Repair broken links in the help pages",
+   "description": "Better after the old pages are gone.",
+   "owner_email": "daniel@halden.example",
+   "state": "TODO",
+   "due_date": null,
+   "work_days": 1,
+   "blocked_by": [
+    "task_82"
+   ],
+   "created_by": "daniel@halden.example",
+   "created_at": "2027-03-04T14:14:06Z",
+   "changed_by": "daniel@halden.example",
+   "changed_at": "2027-03-04T14:14:06Z"
+  },
+  {
+   "id": "task_76",
+   "project_id": "project_2",
+   "title": "Write the help page for the CSV import",
+   "description": "With the three example files.",
+   "owner_email": "daniel@halden.example",
+   "state": "TODO",
+   "due_date": "2027-04-15",
+   "work_days": 2,
+   "blocked_by": [
+    "task_34"
+   ],
+   "created_by": "daniel@halden.example",
+   "created_at": "2027-03-04T14:50:17Z",
+   "changed_by": "daniel@halden.example",
+   "changed_at": "2027-03-04T14:50:17Z"
+  },
+  {
+   "id": "task_77",
+   "project_id": "project_5",
+   "title": "Plan the programme of the Team offsite",
+   "description": "One half day is for work, the rest is open. Look back at the launch, but only at what we learned.",
+   "owner_email": "maya@halden.example",
+   "state": "TODO",
+   "due_date": "2027-05-04",
+   "work_days": 3,
+   "blocked_by": [
+    "task_108"
+   ],
+   "created_by": "maya@halden.example",
+   "created_at": "2027-03-04T15:14:47Z",
+   "changed_by": "maya@halden.example",
+   "changed_at": "2027-03-04T15:14:47Z"
+  },
+  {
+   "id": "task_78",
+   "project_id": "project_2",
+   "title": "Write the press text for Compass 2.0",
+   "description": "One page, with one sentence from Maya.",
+   "owner_email": "daniel@halden.example",
+   "state": "IN_REVIEW",
+   "due_date": "2027-03-25",
+   "work_days": 2,
+   "blocked_by": [
+    "task_87"
+   ],
+   "created_by": "daniel@halden.example",
+   "created_at": "2027-03-04T15:22:49Z",
+   "changed_by": "daniel@halden.example",
+   "changed_at": "2027-03-18T15:34:34Z"
+  },
+  {
+   "id": "task_79",
+   "project_id": "project_2",
+   "title": "Write the help page for the map view",
+   "description": "With pictures.",
+   "owner_email": "daniel@halden.example",
+   "state": "TODO",
+   "due_date": "2027-04-20",
+   "work_days": 2,
+   "blocked_by": [
+    "task_14"
+   ],
+   "created_by": "daniel@halden.example",
+   "created_at": "2027-03-04T16:46:01Z",
+   "changed_by": "daniel@halden.example",
+   "changed_at": "2027-03-04T16:46:01Z"
+  },
+  {
+   "id": "task_80",
+   "project_id": "project_5",
+   "title": "Order shirts for the Team offsite",
+   "description": "",
+   "owner_email": null,
+   "state": "CANCELLED",
+   "due_date": null,
+   "work_days": 2,
+   "blocked_by": [],
+   "created_by": "daniel@halden.example",
+   "created_at": "2027-03-04T17:10:42Z",
+   "changed_by": "grace@halden.example",
+   "changed_at": "2027-03-11T19:14:10Z"
+  },
+  {
+   "id": "task_81",
+   "project_id": "project_2",
+   "title": "Write the help page for offline mode",
+   "description": "",
+   "owner_email": null,
+   "state": "TODO",
+   "due_date": "2027-04-21",
+   "work_days": 2,
+   "blocked_by": [
+    "task_33"
+   ],
+   "created_by": "daniel@halden.example",
+   "created_at": "2027-03-04T17:16:12Z",
+   "changed_by": "daniel@halden.example",
+   "changed_at": "2027-03-04T17:16:12Z"
+  },
+  {
+   "id": "task_82",
+   "project_id": "project_2",
+   "title": "Take the old help pages off the website",
+   "description": "The ones for the old map view and the old import.",
+   "owner_email": "daniel@halden.example",
+   "state": "TODO",
+   "due_date": "2027-04-29",
+   "work_days": 1,
+   "blocked_by": [
+    "task_2",
+    "task_76",
+    "task_79"
+   ],
+   "created_by": "daniel@halden.example",
+   "created_at": "2027-03-04T19:38:22Z",
+   "changed_by": "daniel@halden.example",
+   "changed_at": "2027-03-04T19:38:22Z"
+  },
+  {
+   "id": "task_83",
+   "project_id": "project_2",
+   "title": "Write the newsletter for April",
+   "description": "Goes to all customers after the launch. 3,900 addresses.",
+   "owner_email": "daniel@halden.example",
+   "state": "TODO",
+   "due_date": "2027-04-23",
+   "work_days": 2,
+   "blocked_by": [],
+   "created_by": "daniel@halden.example",
+   "created_at": "2027-03-04T20:32:21Z",
+   "changed_by": "daniel@halden.example",
+   "changed_at": "2027-03-04T20:32:21Z"
+  },
+  {
+   "id": "task_84",
+   "project_id": "project_5",
+   "title": "Write the letters of invitation for Priya and Arjun",
+   "description": "One for each, signed by Maya.",
+   "owner_email": "grace@halden.example",
+   "state": "TODO",
+   "due_date": "2027-03-31",
+   "work_days": 1,
+   "blocked_by": [
+    "task_85"
+   ],
+   "created_by": "grace@halden.example",
+   "created_at": "2027-03-05T14:45:41Z",
+   "changed_by": "grace@halden.example",
+   "changed_at": "2027-03-15T18:23:09Z"
+  },
+  {
+   "id": "task_85",
+   "project_id": "project_5",
+   "title": "Find out what Priya and Arjun need to travel to Germany",
+   "description": "Letters of invitation, and how long the papers take.",
+   "owner_email": "grace@halden.example",
+   "state": "IN_PROGRESS",
+   "due_date": "2027-03-30",
+   "work_days": 2,
+   "blocked_by": [
+    "task_37"
+   ],
+   "created_by": "grace@halden.example",
+   "created_at": "2027-03-05T18:19:50Z",
+   "changed_by": "grace@halden.example",
+   "changed_at": "2027-03-15T13:57:49Z"
+  },
+  {
+   "id": "task_86",
+   "project_id": "project_1",
+   "title": "Tell the customers who asked for guest access",
+   "description": "It is not in Compass 2.0. Five customers asked for it.",
+   "owner_email": "sam@halden.example",
+   "state": "IN_PROGRESS",
+   "due_date": "2027-03-24",
+   "work_days": 2,
+   "blocked_by": [
+    "task_1",
+    "task_3"
+   ],
+   "created_by": "maya@halden.example",
+   "created_at": "2027-03-09T08:06:00Z",
+   "changed_by": "sam@halden.example",
+   "changed_at": "2027-03-17T13:09:34Z"
+  },
+  {
+   "id": "task_87",
+   "project_id": "project_1",
+   "title": "Write down what is left out of Compass 2.0",
+   "description": "One page that sales can show to customers.",
+   "owner_email": "maya@halden.example",
+   "state": "DONE",
+   "due_date": "2027-03-12",
+   "work_days": 1,
+   "blocked_by": [
+    "task_1"
+   ],
+   "created_by": "maya@halden.example",
+   "created_at": "2027-03-09T09:23:37Z",
+   "changed_by": "maya@halden.example",
+   "changed_at": "2027-03-11T08:58:32Z"
+  },
+  {
+   "id": "task_88",
+   "project_id": "project_1",
+   "title": "Write the test plan for Compass 2.0",
+   "description": "Which tests, on which devices, by whom.",
+   "owner_email": "arjun@halden.example",
+   "state": "DONE",
+   "due_date": "2027-03-18",
+   "work_days": 2,
+   "blocked_by": [
+    "task_1"
+   ],
+   "created_by": "arjun@halden.example",
+   "created_at": "2027-03-09T10:52:28Z",
+   "changed_by": "arjun@halden.example",
+   "changed_at": "2027-03-17T07:45:24Z"
+  },
+  {
+   "id": "task_89",
+   "project_id": "project_1",
+   "title": "Go or no-go for Compass 2.0",
+   "description": "A yes needs: no open fault that stops the launch, the load test passed, and the way back tried.",
+   "owner_email": "maya@halden.example",
+   "state": "TODO",
+   "due_date": "2027-04-20",
+   "work_days": 1,
+   "blocked_by": [
+    "task_29",
+    "task_31",
+    "task_32",
+    "task_46",
+    "task_98"
+   ],
+   "created_by": "maya@halden.example",
+   "created_at": "2027-03-09T11:25:25Z",
+   "changed_by": "maya@halden.example",
+   "changed_at": "2027-03-12T15:05:10Z"
+  },
+  {
+   "id": "task_90",
+   "project_id": "project_1",
+   "title": "Put the release candidate on the live servers",
+   "description": "Switched off for everyone until the launch.",
+   "owner_email": "jonas@halden.example",
+   "state": "TODO",
+   "due_date": "2027-04-26",
+   "work_days": 1,
+   "blocked_by": [
+    "task_18",
+    "task_99"
+   ],
+   "created_by": "jonas@halden.example",
+   "created_at": "2027-03-09T11:45:26Z",
+   "changed_by": "jonas@halden.example",
+   "changed_at": "2027-03-09T11:45:26Z"
+  },
+  {
+   "id": "task_91",
+   "project_id": "project_1",
+   "title": "Build the release candidate",
+   "description": "",
+   "owner_email": "jonas@halden.example",
+   "state": "TODO",
+   "due_date": "2027-04-22",
+   "work_days": 1,
+   "blocked_by": [
+    "task_54",
+    "task_92"
+   ],
+   "created_by": "jonas@halden.example",
+   "created_at": "2027-03-09T11:56:08Z",
+   "changed_by": "jonas@halden.example",
+   "changed_at": "2027-03-09T11:56:08Z"
+  },
+  {
+   "id": "task_92",
+   "project_id": "project_1",
+   "title": "Code freeze for Compass 2.0",
+   "description": "After this only fixes that two people have read.",
+   "owner_email": "jonas@halden.example",
+   "state": "TODO",
+   "due_date": "2027-04-21",
+   "work_days": 1,
+   "blocked_by": [
+    "task_89"
+   ],
+   "created_by": "jonas@halden.example",
+   "created_at": "2027-03-09T14:25:35Z",
+   "changed_by": "jonas@halden.example",
+   "changed_at": "2027-03-09T14:25:35Z"
+  },
+  {
+   "id": "task_93",
+   "project_id": "project_2",
+   "title": "Redesign the price table",
+   "description": "Three plans side by side also on a phone.",
+   "owner_email": "elena@halden.example",
+   "state": "TODO",
+   "due_date": "2027-04-30",
+   "work_days": 4,
+   "blocked_by": [
+    "task_94"
+   ],
+   "created_by": "daniel@halden.example",
+   "created_at": "2027-03-09T15:52:25Z",
+   "changed_by": "daniel@halden.example",
+   "changed_at": "2027-03-09T15:52:25Z"
+  },
+  {
+   "id": "task_94",
+   "project_id": "project_2",
+   "title": "Correct the prices on the website",
+   "description": "The yearly price of the small plan still shows the one of 2026.",
+   "owner_email": "daniel@halden.example",
+   "state": "TODO",
+   "due_date": "2027-03-15",
+   "work_days": 1,
+   "blocked_by": [],
+   "created_by": "grace@halden.example",
+   "created_at": "2027-03-09T19:12:51Z",
+   "changed_by": "grace@halden.example",
+   "changed_at": "2027-03-09T19:12:51Z"
+  },
+  {
+   "id": "task_95",
+   "project_id": "project_1",
+   "title": "Full test of Compass 2.0",
+   "description": "Everything in the test plan, from the first line to the last.",
+   "owner_email": "arjun@halden.example",
+   "state": "TODO",
+   "due_date": "2027-04-16",
+   "work_days": 4,
+   "blocked_by": [
+    "task_5",
+    "task_14",
+    "task_34",
+    "task_97"
+   ],
+   "created_by": "arjun@halden.example",
+   "created_at": "2027-03-10T09:07:31Z",
+   "changed_by": "arjun@halden.example",
+   "changed_at": "2027-03-18T05:13:49Z"
+  },
+  {
+   "id": "task_96",
+   "project_id": "project_3",
+   "title": "Answer the questions that are older than a week",
+   "description": "There were 19 on 10 March.",
+   "owner_email": "sam@halden.example",
+   "state": "IN_PROGRESS",
+   "due_date": "2027-03-17",
+   "work_days": 2,
+   "blocked_by": [],
+   "created_by": "jonas@halden.example",
+   "created_at": "2027-03-10T10:18:32Z",
+   "changed_by": "sam@halden.example",
+   "changed_at": "2027-03-16T10:48:37Z"
+  },
+  {
+   "id": "task_97",
+   "project_id": "project_1",
+   "title": "Prepare the test data for the full test",
+   "description": "A team with 200 people, 5,000 places and three years of history.",
+   "owner_email": "arjun@halden.example",
+   "state": "IN_PROGRESS",
+   "due_date": "2027-04-09",
+   "work_days": 3,
+   "blocked_by": [
+    "task_88"
+   ],
+   "created_by": "arjun@halden.example",
+   "created_at": "2027-03-10T10:22:01Z",
+   "changed_by": "arjun@halden.example",
+   "changed_at": "2027-03-19T08:22:10Z"
+  },
+  {
+   "id": "task_98",
+   "project_id": "project_1",
+   "title": "Fix what the full test finds",
+   "description": "Only what would stop the launch. The rest goes on a list.",
+   "owner_email": "jonas@halden.example",
+   "state": "TODO",
+   "due_date": "2027-04-19",
+   "work_days": 1,
+   "blocked_by": [
+    "task_33",
+    "task_95"
+   ],
+   "created_by": "jonas@halden.example",
+   "created_at": "2027-03-10T11:08:47Z",
+   "changed_by": "jonas@halden.example",
+   "changed_at": "2027-03-10T11:08:47Z"
+  },
+  {
+   "id": "task_99",
+   "project_id": "project_1",
+   "title": "Test the release candidate",
+   "description": "The short list, about 40 checks.",
+   "owner_email": "arjun@halden.example",
+   "state": "TODO",
+   "due_date": "2027-04-23",
+   "work_days": 1,
+   "blocked_by": [
+    "task_91"
+   ],
+   "created_by": "arjun@halden.example",
+   "created_at": "2027-03-10T11:27:55Z",
+   "changed_by": "arjun@halden.example",
+   "changed_at": "2027-03-10T11:27:55Z"
+  },
+  {
+   "id": "task_100",
+   "project_id": "project_3",
+   "title": "Set the away message for Easter",
+   "description": "For Good Friday, 26 March, and Easter Monday, 29 March.",
+   "owner_email": "jonas@halden.example",
+   "state": "TODO",
+   "due_date": "2027-03-25",
+   "work_days": 1,
+   "blocked_by": [],
+   "created_by": "jonas@halden.example",
+   "created_at": "2027-03-10T12:09:35Z",
+   "changed_by": "jonas@halden.example",
+   "changed_at": "2027-03-10T12:09:35Z"
+  },
+  {
+   "id": "task_101",
+   "project_id": "project_2",
+   "title": "Translate the Compass 2.0 page into Portuguese",
+   "description": "For Atlântico Foods and the other customers in Portugal.",
+   "owner_email": null,
+   "state": "TODO",
+   "due_date": "2027-04-23",
+   "work_days": 3,
+   "blocked_by": [
+    "task_40",
+    "task_41"
+   ],
+   "created_by": "sam@halden.example",
+   "created_at": "2027-03-10T13:57:39Z",
+   "changed_by": "sam@halden.example",
+   "changed_at": "2027-03-10T13:57:39Z"
+  },
+  {
+   "id": "task_102",
+   "project_id": "project_1",
+   "title": "Write the release notes for Compass 2.0",
+   "description": "Half a page in plain words, and a list below it.",
+   "owner_email": "daniel@halden.example",
+   "state": "IN_PROGRESS",
+   "due_date": "2027-04-20",
+   "work_days": 2,
+   "blocked_by": [
+    "task_87"
+   ],
+   "created_by": "daniel@halden.example",
+   "created_at": "2027-03-10T14:09:26Z",
+   "changed_by": "daniel@halden.example",
+   "changed_at": "2027-03-18T18:23:39Z"
+  },
+  {
+   "id": "task_103",
+   "project_id": "project_5",
+   "title": "Keep the list of costs for the Team offsite",
+   "description": "Every cost with its date, against the 6,000 euros.",
+   "owner_email": "grace@halden.example",
+   "state": "IN_PROGRESS",
+   "due_date": "2027-05-28",
+   "work_days": 1,
+   "blocked_by": [
+    "task_39"
+   ],
+   "created_by": "grace@halden.example",
+   "created_at": "2027-03-10T18:27:32Z",
+   "changed_by": "grace@halden.example",
+   "changed_at": "2027-03-12T16:21:26Z"
+  },
+  {
+   "id": "task_104",
+   "project_id": "project_1",
+   "title": "Watch errors for two days after the launch",
+   "description": "Look every two hours, and write down what you see here.",
+   "owner_email": "priya@halden.example",
+   "state": "TODO",
+   "due_date": "2027-04-29",
+   "work_days": 2,
+   "blocked_by": [
+    "task_2"
+   ],
+   "created_by": "jonas@halden.example",
+   "created_at": "2027-03-11T08:11:09Z",
+   "changed_by": "jonas@halden.example",
+   "changed_at": "2027-03-11T08:11:09Z"
+  },
+  {
+   "id": "task_105",
+   "project_id": "project_4",
+   "title": "Write a proposal for who may see what at Atlântico Foods",
+   "description": "Head office sees everything, each region its own places.",
+   "owner_email": "maya@halden.example",
+   "state": "TODO",
+   "due_date": "2027-04-01",
+   "work_days": 2,
+   "blocked_by": [
+    "task_26"
+   ],
+   "created_by": "maya@halden.example",
+   "created_at": "2027-03-11T08:20:43Z",
+   "changed_by": "maya@halden.example",
+   "changed_at": "2027-03-11T08:20:43Z"
+  },
+  {
+   "id": "task_106",
+   "project_id": "project_4",
+   "title": "Choose a small gift for the hosts in Lisbon",
+   "description": "Something from Berlin that fits into hand luggage.",
+   "owner_email": null,
+   "state": "TODO",
+   "due_date": null,
+   "work_days": 1,
+   "blocked_by": [],
+   "created_by": "sam@halden.example",
+   "created_at": "2027-03-11T13:01:48Z",
+   "changed_by": "sam@halden.example",
+   "changed_at": "2027-03-11T13:01:48Z"
+  },
+  {
+   "id": "task_107",
+   "project_id": "project_1",
+   "title": "Write the review of the launch",
+   "description": "What went well, what did not, and what we change next time.",
+   "owner_email": "maya@halden.example",
+   "state": "TODO",
+   "due_date": "2027-05-07",
+   "work_days": 3,
+   "blocked_by": [
+    "task_104"
+   ],
+   "created_by": "maya@halden.example",
+   "created_at": "2027-03-12T11:42:14Z",
+   "changed_by": "maya@halden.example",
+   "changed_at": "2027-03-12T11:42:14Z"
+  },
+  {
+   "id": "task_108",
+   "project_id": "project_5",
+   "title": "Book the place for the Team offsite",
+   "description": "For two days and eight people. Ask until when we can cancel for free.",
+   "owner_email": "elena@halden.example",
+   "state": "TODO",
+   "due_date": "2027-04-20",
+   "work_days": 2,
+   "blocked_by": [
+    "task_112"
+   ],
+   "created_by": "elena@halden.example",
+   "created_at": "2027-03-16T09:42:15Z",
+   "changed_by": "elena@halden.example",
+   "changed_at": "2027-03-16T09:42:15Z"
+  },
+  {
+   "id": "task_109",
+   "project_id": "project_5",
+   "title": "Compare Gut Birkenhof and Haus Seeblick",
+   "description": "Price for eight people, food, the way there, the room to work in.",
+   "owner_email": "elena@halden.example",
+   "state": "IN_PROGRESS",
+   "due_date": "2027-03-24",
+   "work_days": 2,
+   "blocked_by": [
+    "task_38"
+   ],
+   "created_by": "elena@halden.example",
+   "created_at": "2027-03-16T10:53:28Z",
+   "changed_by": "elena@halden.example",
+   "changed_at": "2027-03-18T10:26:07Z"
+  },
+  {
+   "id": "task_110",
+   "project_id": "project_5",
+   "title": "Ask everyone what they eat",
+   "description": "For the Team offsite.",
+   "owner_email": "elena@halden.example",
+   "state": "TODO",
+   "due_date": "2027-04-21",
+   "work_days": 1,
+   "blocked_by": [],
+   "created_by": "elena@halden.example",
+   "created_at": "2027-03-16T11:56:08Z",
+   "changed_by": "elena@halden.example",
+   "changed_at": "2027-03-16T11:56:08Z"
+  },
+  {
+   "id": "task_111",
+   "project_id": "project_5",
+   "title": "Plan the way to the Team offsite",
+   "description": "Train if possible. Grace, Daniel, Sam, Priya and Arjun come from abroad.",
+   "owner_email": "elena@halden.example",
+   "state": "TODO",
+   "due_date": "2027-04-28",
+   "work_days": 2,
+   "blocked_by": [
+    "task_108"
+   ],
+   "created_by": "elena@halden.example",
+   "created_at": "2027-03-16T12:04:13Z",
+   "changed_by": "elena@halden.example",
+   "changed_at": "2027-03-16T12:04:13Z"
+  },
+  {
+   "id": "task_112",
+   "project_id": "project_5",
+   "title": "Choose the place for the Team offsite",
+   "description": "Gut Birkenhof or Haus Seeblick.",
+   "owner_email": "maya@halden.example",
+   "state": "TODO",
+   "due_date": "2027-04-15",
+   "work_days": 1,
+   "blocked_by": [
+    "task_109"
+   ],
+   "created_by": "elena@halden.example",
+   "created_at": "2027-03-16T12:28:20Z",
+   "changed_by": "elena@halden.example",
+   "changed_at": "2027-03-16T12:28:20Z"
+  },
+  {
+   "id": "task_113",
+   "project_id": "project_1",
+   "title": "Pay Studio Kestrel invoice INV-2027-031",
+   "description": "1,450 euros for the Compass 2.0 icons, due 2027-03-31. Maya pays and Halden pays her back.",
+   "owner_email": "maya@halden.example",
+   "state": "TODO",
+   "due_date": "2027-03-31",
+   "work_days": 1,
+   "blocked_by": [],
+   "created_by": "grace@halden.example",
+   "created_at": "2027-03-16T13:46:44Z",
+   "changed_by": "grace@halden.example",
+   "changed_at": "2027-03-16T13:46:44Z"
+  },
+  {
+   "id": "task_114",
+   "project_id": "project_1",
+   "title": "Pay Maya back for invoice INV-2027-031",
+   "description": "I need to know the day it was paid.",
+   "owner_email": "grace@halden.example",
+   "state": "TODO",
+   "due_date": "2027-04-08",
+   "work_days": 3,
+   "blocked_by": [
+    "task_113"
+   ],
+   "created_by": "grace@halden.example",
+   "created_at": "2027-03-16T15:41:36Z",
+   "changed_by": "grace@halden.example",
+   "changed_at": "2027-03-16T15:41:36Z"
+  }
+ ],
+ "comments": [
+  {
+   "id": "comment_1",
+   "task_id": "task_7",
+   "author_email": "maya@halden.example",
+   "text": "09:00 to 18:00 in Berlin, Monday to Friday. Not on bank holidays.",
+   "created_at": "2027-02-11T10:52:27Z"
+  },
+  {
+   "id": "comment_2",
+   "task_id": "task_1",
+   "author_email": "sam@halden.example",
+   "text": "Files with semicolons are what customers ask me about most. Please keep the new import in.",
+   "created_at": "2027-02-18T10:22:20Z"
+  },
+  {
+   "id": "comment_3",
+   "task_id": "task_24",
+   "author_email": "priya@halden.example",
+   "text": "We could use the new search of Compass itself. After the launch, please.",
+   "created_at": "2027-02-24T05:01:46Z"
+  },
+  {
+   "id": "comment_4",
+   "task_id": "task_23",
+   "author_email": "daniel@halden.example",
+   "text": "We no longer use any cookies that need a notice, so it is gone altogether.",
+   "created_at": "2027-02-24T14:16:02Z"
+  },
+  {
+   "id": "comment_5",
+   "task_id": "task_6",
+   "author_email": "priya@halden.example",
+   "text": "Can the side panel stay open on phones? It closes at every tap in the prototype.",
+   "created_at": "2027-02-25T05:57:49Z"
+  },
+  {
+   "id": "comment_6",
+   "task_id": "task_36",
+   "author_email": "elena@halden.example",
+   "text": "Sent to Tom: the pin is good, the folder looks like a briefcase.",
+   "created_at": "2027-02-25T14:18:38Z"
+  },
+  {
+   "id": "comment_7",
+   "task_id": "task_37",
+   "author_email": "priya@halden.example",
+   "text": "Both weeks in May are fine for Arjun and me.",
+   "created_at": "2027-03-02T08:44:18Z"
+  },
+  {
+   "id": "comment_8",
+   "task_id": "task_6",
+   "author_email": "elena@halden.example",
+   "text": "It stays open now until the map is tapped.",
+   "created_at": "2027-03-02T10:17:48Z"
+  },
+  {
+   "id": "comment_9",
+   "task_id": "task_32",
+   "author_email": "jonas@halden.example",
+   "text": "I can't do both security checks. Who can take this one?",
+   "created_at": "2027-03-04T07:53:08Z"
+  },
+  {
+   "id": "comment_10",
+   "task_id": "task_37",
+   "author_email": "maya@halden.example",
+   "text": "20 and 21 May, Thursday and Friday. Everyone can come.",
+   "created_at": "2027-03-04T08:29:11Z"
+  },
+  {
+   "id": "comment_11",
+   "task_id": "task_21",
+   "author_email": "sam@halden.example",
+   "text": "Three have said yes.",
+   "created_at": "2027-03-04T13:43:11Z"
+  },
+  {
+   "id": "comment_12",
+   "task_id": "task_1",
+   "author_email": "jonas@halden.example",
+   "text": "Guest access alone is four weeks. I can't fit it in before the freeze.",
+   "created_at": "2027-03-05T08:46:23Z"
+  },
+  {
+   "id": "comment_13",
+   "task_id": "task_11",
+   "author_email": "priya@halden.example",
+   "text": "I can only finish this when the map view is done. Both change the same files.",
+   "created_at": "2027-03-09T06:17:01Z"
+  },
+  {
+   "id": "comment_14",
+   "task_id": "task_1",
+   "author_email": "maya@halden.example",
+   "text": "Decided today. In: offline mode, the new CSV import, also with semicolons, faster search, the new map view, shared views and the new icons. Out: guest access and dark mode.",
+   "created_at": "2027-03-09T08:21:35Z"
+  },
+  {
+   "id": "comment_15",
+   "task_id": "task_85",
+   "author_email": "arjun@halden.example",
+   "text": "Our office here says it takes four weeks, and we need a letter first.",
+   "created_at": "2027-03-09T10:47:44Z"
+  },
+  {
+   "id": "comment_16",
+   "task_id": "task_16",
+   "author_email": "maya@halden.example",
+   "text": "Out of 2.0, see the scope.",
+   "created_at": "2027-03-09T11:07:10Z"
+  },
+  {
+   "id": "comment_17",
+   "task_id": "task_49",
+   "author_email": "arjun@halden.example",
+   "text": "212 questions. 58 were about the import and 31 about prices.",
+   "created_at": "2027-03-09T11:45:57Z"
+  },
+  {
+   "id": "comment_18",
+   "task_id": "task_3",
+   "author_email": "maya@halden.example",
+   "text": "Out of 2.0, see the scope. It would take four weeks alone.",
+   "created_at": "2027-03-09T12:32:04Z"
+  },
+  {
+   "id": "comment_19",
+   "task_id": "task_51",
+   "author_email": "sam@halden.example",
+   "text": "Can it have the hours in London time as well?",
+   "created_at": "2027-03-09T13:40:27Z"
+  },
+  {
+   "id": "comment_20",
+   "task_id": "task_94",
+   "author_email": "grace@halden.example",
+   "text": "The right one is in the price list from January. The monthly price is correct.",
+   "created_at": "2027-03-09T19:16:32Z"
+  },
+  {
+   "id": "comment_21",
+   "task_id": "task_14",
+   "author_email": "arjun@halden.example",
+   "text": "I need three full days for this, and the test data from the CSV import is enough.",
+   "created_at": "2027-03-10T07:35:26Z"
+  },
+  {
+   "id": "comment_22",
+   "task_id": "task_55",
+   "author_email": "jonas@halden.example",
+   "text": "Measured today with the old view: 3.4 seconds.",
+   "created_at": "2027-03-10T07:52:43Z"
+  },
+  {
+   "id": "comment_23",
+   "task_id": "task_11",
+   "author_email": "maya@halden.example",
+   "text": "If this gets late, please tell me before the go or no-go, not on the day.",
+   "created_at": "2027-03-10T09:51:16Z"
+  },
+  {
+   "id": "comment_24",
+   "task_id": "task_16",
+   "author_email": "elena@halden.example",
+   "text": "I keep the colours I have. Please do not delete the files.",
+   "created_at": "2027-03-10T11:03:11Z"
+  },
+  {
+   "id": "comment_25",
+   "task_id": "task_48",
+   "author_email": "priya@halden.example",
+   "text": "Please not me in the week of 26 April. I watch the errors after the launch.",
+   "created_at": "2027-03-10T11:48:20Z"
+  },
+  {
+   "id": "comment_26",
+   "task_id": "task_77",
+   "author_email": "jonas@halden.example",
+   "text": "Please leave Thursday evening without any programme of work.",
+   "created_at": "2027-03-10T13:04:30Z"
+  },
+  {
+   "id": "comment_27",
+   "task_id": "task_25",
+   "author_email": "sam@halden.example",
+   "text": "Six of ten are written.",
+   "created_at": "2027-03-10T13:35:12Z"
+  },
+  {
+   "id": "comment_28",
+   "task_id": "task_101",
+   "author_email": "sam@halden.example",
+   "text": "I can ask who could check the language, but somebody has to own this.",
+   "created_at": "2027-03-10T14:10:09Z"
+  },
+  {
+   "id": "comment_29",
+   "task_id": "task_39",
+   "author_email": "grace@halden.example",
+   "text": "6,000 euros for everything: the place, food and travel. There is no more than that.",
+   "created_at": "2027-03-10T15:35:20Z"
+  },
+  {
+   "id": "comment_30",
+   "task_id": "task_41",
+   "author_email": "priya@halden.example",
+   "text": "This has to wait until the map view is done, whatever the design does.",
+   "created_at": "2027-03-11T05:05:16Z"
+  },
+  {
+   "id": "comment_31",
+   "task_id": "task_34",
+   "author_email": "arjun@halden.example",
+   "text": "I have nine customer files now. Two of them use semicolons.",
+   "created_at": "2027-03-11T05:05:42Z"
+  },
+  {
+   "id": "comment_32",
+   "task_id": "task_73",
+   "author_email": "priya@halden.example",
+   "text": "Happy to be quoted, but please show me the sentence first.",
+   "created_at": "2027-03-11T08:46:48Z"
+  },
+  {
+   "id": "comment_33",
+   "task_id": "task_92",
+   "author_email": "arjun@halden.example",
+   "text": "Does the freeze count for texts too?",
+   "created_at": "2027-03-11T09:12:19Z"
+  },
+  {
+   "id": "comment_34",
+   "task_id": "task_93",
+   "author_email": "elena@halden.example",
+   "text": "I start on this after the pictures.",
+   "created_at": "2027-03-11T09:18:29Z"
+  },
+  {
+   "id": "comment_35",
+   "task_id": "task_87",
+   "author_email": "sam@halden.example",
+   "text": "Thank you, this is what I needed. I will use the wording as it is.",
+   "created_at": "2027-03-11T09:31:17Z"
+  },
+  {
+   "id": "comment_36",
+   "task_id": "task_47",
+   "author_email": "maya@halden.example",
+   "text": "Much better. Archive and shared map are still not clear to me.",
+   "created_at": "2027-03-11T09:37:33Z"
+  },
+  {
+   "id": "comment_37",
+   "task_id": "task_38",
+   "author_email": "elena@halden.example",
+   "text": "Five looked at, two are left: Gut Birkenhof and Haus Seeblick.",
+   "created_at": "2027-03-11T10:17:28Z"
+  },
+  {
+   "id": "comment_38",
+   "task_id": "task_48",
+   "author_email": "arjun@halden.example",
+   "text": "I can take any week except for 12 to 16 April, because of the full test.",
+   "created_at": "2027-03-11T10:31:09Z"
+  },
+  {
+   "id": "comment_39",
+   "task_id": "task_52",
+   "author_email": "arjun@halden.example",
+   "text": "Half an hour is enough, and I will write the questions down.",
+   "created_at": "2027-03-11T10:44:51Z"
+  },
+  {
+   "id": "comment_40",
+   "task_id": "task_21",
+   "author_email": "sam@halden.example",
+   "text": "Five now. Atlântico Foods is not one of them, they are in the first round already.",
+   "created_at": "2027-03-11T11:22:51Z"
+  },
+  {
+   "id": "comment_41",
+   "task_id": "task_26",
+   "author_email": "sam@halden.example",
+   "text": "Three goals: see how they plan today, try 2.0 with their own data, and agree on the next steps.",
+   "created_at": "2027-03-11T13:30:15Z"
+  },
+  {
+   "id": "comment_42",
+   "task_id": "task_80",
+   "author_email": "grace@halden.example",
+   "text": "There is no money for this in the 6,000 euros.",
+   "created_at": "2027-03-11T13:39:40Z"
+  },
+  {
+   "id": "comment_43",
+   "task_id": "task_68",
+   "author_email": "grace@halden.example",
+   "text": "Please let me see the discount before it goes out. Above 15 percent needs Maya's yes.",
+   "created_at": "2027-03-11T13:47:47Z"
+  },
+  {
+   "id": "comment_44",
+   "task_id": "task_101",
+   "author_email": "daniel@halden.example",
+   "text": "I have no money left for a translator in April.",
+   "created_at": "2027-03-11T14:20:48Z"
+  },
+  {
+   "id": "comment_45",
+   "task_id": "task_74",
+   "author_email": "daniel@halden.example",
+   "text": "No karaoke this time, I promise.",
+   "created_at": "2027-03-11T15:14:47Z"
+  },
+  {
+   "id": "comment_46",
+   "task_id": "task_2",
+   "author_email": "daniel@halden.example",
+   "text": "The press text needs the exact hour. Is it 10:00 in Berlin?",
+   "created_at": "2027-03-11T17:28:45Z"
+  },
+  {
+   "id": "comment_47",
+   "task_id": "task_83",
+   "author_email": "grace@halden.example",
+   "text": "Please mention that invoices can be sent to a second address now.",
+   "created_at": "2027-03-11T18:12:04Z"
+  },
+  {
+   "id": "comment_48",
+   "task_id": "task_12",
+   "author_email": "priya@halden.example",
+   "text": "Clusters are done. The side panel is next.",
+   "created_at": "2027-03-12T06:38:54Z"
+  },
+  {
+   "id": "comment_49",
+   "task_id": "task_69",
+   "author_email": "arjun@halden.example",
+   "text": "Two days from the moment I have the file.",
+   "created_at": "2027-03-12T08:16:51Z"
+  },
+  {
+   "id": "comment_50",
+   "task_id": "task_19",
+   "author_email": "priya@halden.example",
+   "text": "Ran it on a copy of the live data: 11 minutes, nobody locked out.",
+   "created_at": "2027-03-12T08:18:28Z"
+  },
+  {
+   "id": "comment_51",
+   "task_id": "task_2",
+   "author_email": "maya@halden.example",
+   "text": "Yes, 10:00 in Berlin. That is 04:00 for you, so nothing has to be sent by hand.",
+   "created_at": "2027-03-12T08:24:21Z"
+  },
+  {
+   "id": "comment_52",
+   "task_id": "task_92",
+   "author_email": "jonas@halden.example",
+   "text": "Yes. Texts are code.",
+   "created_at": "2027-03-12T08:59:30Z"
+  },
+  {
+   "id": "comment_53",
+   "task_id": "task_104",
+   "author_email": "priya@halden.example",
+   "text": "I start at 10:30 my time, so somebody else has to look in the evening in Berlin.",
+   "created_at": "2027-03-12T09:16:23Z"
+  },
+  {
+   "id": "comment_54",
+   "task_id": "task_31",
+   "author_email": "jonas@halden.example",
+   "text": "A cell that starts with an equals sign must stay text when it is exported again.",
+   "created_at": "2027-03-12T09:25:22Z"
+  },
+  {
+   "id": "comment_55",
+   "task_id": "task_33",
+   "author_email": "jonas@halden.example",
+   "text": "Please leave one device offline for a whole day.",
+   "created_at": "2027-03-12T11:27:10Z"
+  },
+  {
+   "id": "comment_56",
+   "task_id": "task_66",
+   "author_email": "sam@halden.example",
+   "text": "If the large import is late, I can show it with 20,000 rows. Not nice, but possible.",
+   "created_at": "2027-03-12T12:16:00Z"
+  },
+  {
+   "id": "comment_57",
+   "task_id": "task_89",
+   "author_email": "maya@halden.example",
+   "text": "If it is a no, the launch moves by whole weeks, never to a Friday.",
+   "created_at": "2027-03-12T12:45:33Z"
+  },
+  {
+   "id": "comment_58",
+   "task_id": "task_58",
+   "author_email": "sam@halden.example",
+   "text": "Please use no names of real customers in the pictures this time.",
+   "created_at": "2027-03-12T14:14:05Z"
+  },
+  {
+   "id": "comment_59",
+   "task_id": "task_29",
+   "author_email": "jonas@halden.example",
+   "text": "The test machines are only free from 12 April.",
+   "created_at": "2027-03-12T14:34:53Z"
+  },
+  {
+   "id": "comment_60",
+   "task_id": "task_47",
+   "author_email": "elena@halden.example",
+   "text": "Tom was here today. Those two and export get one more round, the rest is agreed.",
+   "created_at": "2027-03-12T15:48:09Z"
+  },
+  {
+   "id": "comment_61",
+   "task_id": "task_48",
+   "author_email": "daniel@halden.example",
+   "text": "I am happy to take the first week of May.",
+   "created_at": "2027-03-12T16:46:39Z"
+  },
+  {
+   "id": "comment_62",
+   "task_id": "task_43",
+   "author_email": "daniel@halden.example",
+   "text": "If the launch moves, this moves with it. Nothing on the page names the date.",
+   "created_at": "2027-03-12T17:37:02Z"
+  },
+  {
+   "id": "comment_63",
+   "task_id": "task_103",
+   "author_email": "grace@halden.example",
+   "text": "So far: nothing spent.",
+   "created_at": "2027-03-12T18:00:57Z"
+  },
+  {
+   "id": "comment_64",
+   "task_id": "task_44",
+   "author_email": "priya@halden.example",
+   "text": "Half a day if the file names stay the same, a full day if not.",
+   "created_at": "2027-03-15T11:01:19Z"
+  },
+  {
+   "id": "comment_65",
+   "task_id": "task_89",
+   "author_email": "jonas@halden.example",
+   "text": "From me it needs the load test. Without it I will say no.",
+   "created_at": "2027-03-15T11:29:29Z"
+  },
+  {
+   "id": "comment_66",
+   "task_id": "task_15",
+   "author_email": "sam@halden.example",
+   "text": "Down to 38. Please look through the ones about payments, Grace.",
+   "created_at": "2027-03-15T11:39:08Z"
+  },
+  {
+   "id": "comment_67",
+   "task_id": "task_65",
+   "author_email": "sam@halden.example",
+   "text": "Inês prefers to have everything as files, so there is nothing to print.",
+   "created_at": "2027-03-15T13:43:15Z"
+  },
+  {
+   "id": "comment_68",
+   "task_id": "task_56",
+   "author_email": "sam@halden.example",
+   "text": "I can do the mornings if nobody else wants them.",
+   "created_at": "2027-03-15T13:51:57Z"
+  },
+  {
+   "id": "comment_69",
+   "task_id": "task_30",
+   "author_email": "sam@halden.example",
+   "text": "Atlântico Foods has 64,000 rows, so 100,000 is enough for them.",
+   "created_at": "2027-03-15T14:13:14Z"
+  },
+  {
+   "id": "comment_70",
+   "task_id": "task_90",
+   "author_email": "jonas@halden.example",
+   "text": "Not before 16:00 in Berlin, customers are at work until then.",
+   "created_at": "2027-03-15T14:49:07Z"
+  },
+  {
+   "id": "comment_71",
+   "task_id": "task_66",
+   "author_email": "jonas@halden.example",
+   "text": "It should be fine. Tell me if you need it before the 30th.",
+   "created_at": "2027-03-15T14:51:04Z"
+  },
+  {
+   "id": "comment_72",
+   "task_id": "task_67",
+   "author_email": "sam@halden.example",
+   "text": "My idea: the morning for how they plan today, and after lunch they try 2.0 in groups.",
+   "created_at": "2027-03-15T14:59:32Z"
+  },
+  {
+   "id": "comment_73",
+   "task_id": "task_85",
+   "author_email": "grace@halden.example",
+   "text": "Then the letters have to go out by 31 March at the latest.",
+   "created_at": "2027-03-15T15:39:36Z"
+  },
+  {
+   "id": "comment_74",
+   "task_id": "task_10",
+   "author_email": "priya@halden.example",
+   "text": "0.7 seconds on the largest account. It was 4.1.",
+   "created_at": "2027-03-16T07:27:57Z"
+  },
+  {
+   "id": "comment_75",
+   "task_id": "task_29",
+   "author_email": "arjun@halden.example",
+   "text": "I can look at the numbers with you on the last day.",
+   "created_at": "2027-03-16T08:32:19Z"
+  },
+  {
+   "id": "comment_76",
+   "task_id": "task_48",
+   "author_email": "jonas@halden.example",
+   "text": "Noted, all three. I still need somebody for the launch week.",
+   "created_at": "2027-03-16T09:02:52Z"
+  },
+  {
+   "id": "comment_77",
+   "task_id": "task_53",
+   "author_email": "arjun@halden.example",
+   "text": "You can have my list of known faults after the full test.",
+   "created_at": "2027-03-16T09:08:58Z"
+  },
+  {
+   "id": "comment_78",
+   "task_id": "task_38",
+   "author_email": "elena@halden.example",
+   "text": "Both are free on our dates, and both can be reached by train.",
+   "created_at": "2027-03-16T09:16:23Z"
+  },
+  {
+   "id": "comment_79",
+   "task_id": "task_105",
+   "author_email": "sam@halden.example",
+   "text": "They have five regions. The islands count as one.",
+   "created_at": "2027-03-16T09:25:24Z"
+  },
+  {
+   "id": "comment_80",
+   "task_id": "task_18",
+   "author_email": "priya@halden.example",
+   "text": "The copy of the live data is from 28 February. That is new enough.",
+   "created_at": "2027-03-16T09:33:48Z"
+  },
+  {
+   "id": "comment_81",
+   "task_id": "task_96",
+   "author_email": "sam@halden.example",
+   "text": "Seven left. Four of them wait for the CSV import.",
+   "created_at": "2027-03-16T10:00:31Z"
+  },
+  {
+   "id": "comment_82",
+   "task_id": "task_12",
+   "author_email": "jonas@halden.example",
+   "text": "How sure are we of the 31st?",
+   "created_at": "2027-03-16T10:04:16Z"
+  },
+  {
+   "id": "comment_83",
+   "task_id": "task_84",
+   "author_email": "maya@halden.example",
+   "text": "I can sign them on any day this month.",
+   "created_at": "2027-03-16T10:21:16Z"
+  },
+  {
+   "id": "comment_84",
+   "task_id": "task_76",
+   "author_email": "arjun@halden.example",
+   "text": "Please say clearly that semicolons work too. Half of the customer files have them.",
+   "created_at": "2027-03-16T10:29:31Z"
+  },
+  {
+   "id": "comment_85",
+   "task_id": "task_45",
+   "author_email": "elena@halden.example",
+   "text": "Tom says the date of 13 April is safe.",
+   "created_at": "2027-03-16T11:40:14Z"
+  },
+  {
+   "id": "comment_86",
+   "task_id": "task_27",
+   "author_email": "sam@halden.example",
+   "text": "Nine people come from Atlântico Foods.",
+   "created_at": "2027-03-16T12:06:42Z"
+  },
+  {
+   "id": "comment_87",
+   "task_id": "task_59",
+   "author_email": "daniel@halden.example",
+   "text": "Sent to 3,870 addresses. 41 came back, I took those off the list.",
+   "created_at": "2027-03-16T14:02:08Z"
+  },
+  {
+   "id": "comment_88",
+   "task_id": "task_113",
+   "author_email": "grace@halden.example",
+   "text": "The invoice is dated 15 March and fits what we agreed with Tom.",
+   "created_at": "2027-03-16T14:15:17Z"
+  },
+  {
+   "id": "comment_89",
+   "task_id": "task_56",
+   "author_email": "daniel@halden.example",
+   "text": "Afternoons in Berlin are my mornings, so that could be me. Let me check with Maya first.",
+   "created_at": "2027-03-16T19:43:44Z"
+  },
+  {
+   "id": "comment_90",
+   "task_id": "task_32",
+   "author_email": "priya@halden.example",
+   "text": "I know this code too well to check it myself.",
+   "created_at": "2027-03-17T05:04:40Z"
+  },
+  {
+   "id": "comment_91",
+   "task_id": "task_110",
+   "author_email": "arjun@halden.example",
+   "text": "No meat and no eggs for me, please.",
+   "created_at": "2027-03-17T05:53:42Z"
+  },
+  {
+   "id": "comment_92",
+   "task_id": "task_4",
+   "author_email": "jonas@halden.example",
+   "text": "Works in the test version, but the name of the owner is still missing.",
+   "created_at": "2027-03-17T08:58:50Z"
+  },
+  {
+   "id": "comment_93",
+   "task_id": "task_9",
+   "author_email": "priya@halden.example",
+   "text": "Ready for review. Semicolons and tabs work, and dates like 07.04.2027 are read as day, month, year.",
+   "created_at": "2027-03-17T09:25:09Z"
+  },
+  {
+   "id": "comment_94",
+   "task_id": "task_67",
+   "author_email": "maya@halden.example",
+   "text": "Good. Offline mode comes after lunch, and the next steps at the end.",
+   "created_at": "2027-03-17T09:42:33Z"
+  },
+  {
+   "id": "comment_95",
+   "task_id": "task_86",
+   "author_email": "sam@halden.example",
+   "text": "Two of the five know. One was angry, one had forgotten.",
+   "created_at": "2027-03-17T10:00:30Z"
+  },
+  {
+   "id": "comment_96",
+   "task_id": "task_88",
+   "author_email": "arjun@halden.example",
+   "text": "Finished. The full test takes five working days, and I can't make that shorter alone.",
+   "created_at": "2027-03-17T10:06:44Z"
+  },
+  {
+   "id": "comment_97",
+   "task_id": "task_110",
+   "author_email": "sam@halden.example",
+   "text": "Everything except for nuts. That one is serious.",
+   "created_at": "2027-03-17T11:40:59Z"
+  },
+  {
+   "id": "comment_98",
+   "task_id": "task_34",
+   "author_email": "priya@halden.example",
+   "text": "Please also try a file with the same row twice.",
+   "created_at": "2027-03-17T11:55:32Z"
+  },
+  {
+   "id": "comment_99",
+   "task_id": "task_60",
+   "author_email": "maya@halden.example",
+   "text": "Keep it to one page, please.",
+   "created_at": "2027-03-17T13:06:24Z"
+  },
+  {
+   "id": "comment_100",
+   "task_id": "task_113",
+   "author_email": "maya@halden.example",
+   "text": "I will pay it before the end of the month and tell you here.",
+   "created_at": "2027-03-17T14:32:20Z"
+  },
+  {
+   "id": "comment_101",
+   "task_id": "task_114",
+   "author_email": "grace@halden.example",
+   "text": "It goes out with the next round of expenses after I know the day.",
+   "created_at": "2027-03-17T14:49:23Z"
+  },
+  {
+   "id": "comment_102",
+   "task_id": "task_61",
+   "author_email": "maya@halden.example",
+   "text": "The slides from the customer day in London are a good start.",
+   "created_at": "2027-03-17T15:35:03Z"
+  },
+  {
+   "id": "comment_103",
+   "task_id": "task_28",
+   "author_email": "sam@halden.example",
+   "text": "Both customers know. One of them asked for time until 10 May.",
+   "created_at": "2027-03-17T15:41:27Z"
+  },
+  {
+   "id": "comment_104",
+   "task_id": "task_108",
+   "author_email": "grace@halden.example",
+   "text": "Please send me the total before you sign anything.",
+   "created_at": "2027-03-17T19:37:04Z"
+  },
+  {
+   "id": "comment_105",
+   "task_id": "task_5",
+   "author_email": "arjun@halden.example",
+   "text": "Two days are enough if the owner is shown by then.",
+   "created_at": "2027-03-18T05:16:17Z"
+  },
+  {
+   "id": "comment_106",
+   "task_id": "task_12",
+   "author_email": "priya@halden.example",
+   "text": "Sure for the panel. The keyboard part may need two more days, I will know on Wednesday.",
+   "created_at": "2027-03-18T06:29:00Z"
+  },
+  {
+   "id": "comment_107",
+   "task_id": "task_95",
+   "author_email": "arjun@halden.example",
+   "text": "I reduced this from five days to four, since Priya helps at the end.",
+   "created_at": "2027-03-18T07:56:07Z"
+  },
+  {
+   "id": "comment_108",
+   "task_id": "task_71",
+   "author_email": "sam@halden.example",
+   "text": "Their IT can export it. Inês asks in which form we want it, and by when.",
+   "created_at": "2027-03-18T09:54:16Z"
+  },
+  {
+   "id": "comment_109",
+   "task_id": "task_64",
+   "author_email": "arjun@halden.example",
+   "text": "I sent you a photo.",
+   "created_at": "2027-03-18T10:01:40Z"
+  },
+  {
+   "id": "comment_110",
+   "task_id": "task_95",
+   "author_email": "priya@halden.example",
+   "text": "I keep the last two days free for this.",
+   "created_at": "2027-03-18T10:14:31Z"
+  },
+  {
+   "id": "comment_111",
+   "task_id": "task_100",
+   "author_email": "arjun@halden.example",
+   "text": "Last year it stayed on until the Wednesday. Please put in an end date.",
+   "created_at": "2027-03-18T10:28:25Z"
+  },
+  {
+   "id": "comment_112",
+   "task_id": "task_88",
+   "author_email": "jonas@halden.example",
+   "text": "Priya can help on the last two days.",
+   "created_at": "2027-03-18T10:43:31Z"
+  },
+  {
+   "id": "comment_113",
+   "task_id": "task_108",
+   "author_email": "elena@halden.example",
+   "text": "Both places want a yes in writing.",
+   "created_at": "2027-03-18T11:59:27Z"
+  },
+  {
+   "id": "comment_114",
+   "task_id": "task_30",
+   "author_email": "jonas@halden.example",
+   "text": "60,000 rows take two minutes now. One minute is the goal.",
+   "created_at": "2027-03-18T12:12:53Z"
+  },
+  {
+   "id": "comment_115",
+   "task_id": "task_15",
+   "author_email": "grace@halden.example",
+   "text": "Number 12 and number 31 are wrong: we refund within 30 days, not 14.",
+   "created_at": "2027-03-18T13:33:45Z"
+  },
+  {
+   "id": "comment_116",
+   "task_id": "task_9",
+   "author_email": "jonas@halden.example",
+   "text": "Reading it now. Empty rows still stop it, otherwise good.",
+   "created_at": "2027-03-18T14:44:20Z"
+  },
+  {
+   "id": "comment_117",
+   "task_id": "task_42",
+   "author_email": "elena@halden.example",
+   "text": "The phone version is finished. The desktop version starts when the text is final.",
+   "created_at": "2027-03-18T15:05:09Z"
+  },
+  {
+   "id": "comment_118",
+   "task_id": "task_109",
+   "author_email": "elena@halden.example",
+   "text": "Gut Birkenhof has one large room, but shared bathrooms. Haus Seeblick has two smaller rooms, and a bathroom for everyone.",
+   "created_at": "2027-03-18T15:17:54Z"
+  },
+  {
+   "id": "comment_119",
+   "task_id": "task_94",
+   "author_email": "sam@halden.example",
+   "text": "A customer asked me about this again today.",
+   "created_at": "2027-03-18T15:40:32Z"
+  },
+  {
+   "id": "comment_120",
+   "task_id": "task_102",
+   "author_email": "daniel@halden.example",
+   "text": "First text is written. I need one picture of the map view for it.",
+   "created_at": "2027-03-18T16:53:25Z"
+  },
+  {
+   "id": "comment_121",
+   "task_id": "task_78",
+   "author_email": "daniel@halden.example",
+   "text": "The second version is ready. It needs a yes from Maya.",
+   "created_at": "2027-03-18T19:18:49Z"
+  },
+  {
+   "id": "comment_122",
+   "task_id": "task_9",
+   "author_email": "priya@halden.example",
+   "text": "I am on the empty rows. They will be skipped, and the result will say how many there were.",
+   "created_at": "2027-03-19T06:17:03Z"
+  },
+  {
+   "id": "comment_123",
+   "task_id": "task_102",
+   "author_email": "priya@halden.example",
+   "text": "You can have one next week, when the side panel is in.",
+   "created_at": "2027-03-19T06:59:12Z"
+  },
+  {
+   "id": "comment_124",
+   "task_id": "task_109",
+   "author_email": "elena@halden.example",
+   "text": "Still waiting for one last vote. Nothing is booked yet.",
+   "created_at": "2027-03-19T09:17:06Z"
+  },
+  {
+   "id": "comment_125",
+   "task_id": "task_4",
+   "author_email": "jonas@halden.example",
+   "text": "Links end after 14 days. The owner can make a new one.",
+   "created_at": "2027-03-19T10:56:06Z"
+  },
+  {
+   "id": "comment_126",
+   "task_id": "task_17",
+   "author_email": "jonas@halden.example",
+   "text": "I tried it on the copy and it took 41 minutes. Please look at the last step again.",
+   "created_at": "2027-03-19T10:59:19Z"
+  },
+  {
+   "id": "comment_127",
+   "task_id": "task_40",
+   "author_email": "daniel@halden.example",
+   "text": "Please read it, Maya. The title is \"Find it before you finish typing\".",
+   "created_at": "2027-03-19T15:02:56Z"
+  },
+  {
+   "id": "comment_128",
+   "task_id": "task_40",
+   "author_email": "elena@halden.example",
+   "text": "That one is long for a phone. Is there another?",
+   "created_at": "2027-03-19T15:06:22Z"
+  },
+  {
+   "id": "comment_129",
+   "task_id": "task_95",
+   "author_email": "maya@halden.example",
+   "text": "Thank you both.",
+   "created_at": "2027-03-19T15:25:01Z"
+  },
+  {
+   "id": "comment_130",
+   "task_id": "task_40",
+   "author_email": "daniel@halden.example",
+   "text": "The second choice is \"Your files, finally at home\". Maya has the last word.",
+   "created_at": "2027-03-19T15:32:49Z"
+  }
+ ]
+}

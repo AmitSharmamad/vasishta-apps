@@ -1,0 +1,120 @@
+{
+ "config": {
+  "tool": "rest",
+  "engine": false,
+  "url": "http://127.0.0.1:4104/",
+  "version": "1.0.0",
+  "timeouts": {
+   "connect_s": 5.0,
+   "read_s": 30.0,
+   "total_s": 300.0
+  }
+ },
+ "auth": {
+  "allowed_hosts": [
+   "127.0.0.1"
+  ],
+  "allowed_headers": [],
+  "type": "oauth",
+  "grant": "authorization_code",
+  "token_url": "http://127.0.0.1:4104/oauth/token",
+  "authorize_url": "http://127.0.0.1:4104/oauth/authorize",
+  "scopes": [
+   "mail"
+  ],
+  "header": "Authorization",
+  "prefix": "Bearer"
+ },
+ "documents": [
+  {
+   "key": "GET /mails",
+   "searchable": "GET /mails Search the mailbox, or list the inbox, sent mails, drafts or trash Gives mails newest first, 25 to a page, each with the id of its thread and the start of its text. While next_page is not null there are more: ask again with the same fields and page set to it. All fields can be combined, and a mail must match every one. from matches part of the sender's name or email; to, part of a name or email in to or cc; subject, part of the subject; text, part of the mail's text but not of its subject. These four are looked for as one piece, and capitals and accents don't matter. label is a label's whole name. has_attachment and unread are true or false. after (included) and before (not included) are times such as 2027-03-01T00:00:00Z. in is inbox, archive (received mails put away), sent, drafts or trash; without it, all received and sent mails outside the trash are searched, and no drafts. The date of a mail is in UTC. from to subject text label has_attachment after before unread in page",
+   "content": "{\"summary\":\"Search the mailbox, or list the inbox, sent mails, drafts or trash\",\"description\":\"Gives mails newest first, 25 to a page, each with the id of its thread and the start of its text. While next_page is not null there are more: ask again with the same fields and page set to it. All fields can be combined, and a mail must match every one. from matches part of the sender's name or email; to, part of a name or email in to or cc; subject, part of the subject; text, part of the mail's text but not of its subject. These four are looked for as one piece, and capitals and accents don't matter. label is a label's whole name. has_attachment and unread are true or false. after (included) and before (not included) are times such as 2027-03-01T00:00:00Z. in is inbox, archive (received mails put away), sent, drafts or trash; without it, all received and sent mails outside the trash are searched, and no drafts. The date of a mail is in UTC.\",\"api\":{\"method\":\"GET\",\"path\":\"/mails\",\"query\":{\"from?\":\"string\",\"to?\":\"string\",\"subject?\":\"string\",\"text?\":\"string\",\"label?\":\"string\",\"has_attachment?\":[\"true\",\"false\"],\"after?\":\"string\",\"before?\":\"string\",\"unread?\":[\"true\",\"false\"],\"in?\":[\"inbox\",\"archive\",\"sent\",\"drafts\",\"trash\"],\"page?\":\"string\"}}}",
+   "hitl": false
+  },
+  {
+   "key": "POST /mails",
+   "searchable": "POST /mails Send a new mail, which starts a new thread to and cc are lists of emails alone, without names, each address once. subject is one line and text is plain text. The mail can be taken back for 60 seconds. One to an address that does not exist comes back as a mail in the same thread. To answer a mail, use the reply operation instead. Each attachment is either name, type (text/plain or text/csv) and text; or name, type (application/pdf too) and content, the file in base64; or attachment_id alone, which attaches a copy of one already in the mailbox. There are 5 at most, each of 65,536 bytes at most. to cc subject text attachments",
+   "content": "{\"summary\":\"Send a new mail, which starts a new thread\",\"description\":\"to and cc are lists of emails alone, without names, each address once. subject is one line and text is plain text. The mail can be taken back for 60 seconds. One to an address that does not exist comes back as a mail in the same thread. To answer a mail, use the reply operation instead. Each attachment is either name, type (text/plain or text/csv) and text; or name, type (application/pdf too) and content, the file in base64; or attachment_id alone, which attaches a copy of one already in the mailbox. There are 5 at most, each of 65,536 bytes at most.\",\"api\":{\"method\":\"POST\",\"path\":\"/mails\",\"body\":{\"to\":[\"string\"],\"cc?\":[\"string\"],\"subject\":\"string\",\"text\":\"string\",\"attachments?\":[[{\"name\":\"string\",\"type\":[\"text/plain\",\"text/csv\"],\"text\":\"string\"},{\"name\":\"string\",\"type\":[\"text/plain\",\"text/csv\",\"application/pdf\"],\"content\":\"string\"},{\"attachment_id\":\"string\"}]]}}}",
+   "hitl": true
+  },
+  {
+   "key": "GET /threads/{id}",
+   "searchable": "GET /threads/{id} Read a thread: all its mails in full, oldest first, with their attachments Takes a thread's id, such as thr_5. Every mail comes with its whole text, its people, its attachments' ids and its state: received, draft, sending (it can still be taken back until undo_until) or sent. Drafts in the thread are included. bounced lists addresses a sent mail could not be delivered to. Reading does not mark a mail as read. id",
+   "content": "{\"summary\":\"Read a thread: all its mails in full, oldest first, with their attachments\",\"description\":\"Takes a thread's id, such as thr_5. Every mail comes with its whole text, its people, its attachments' ids and its state: received, draft, sending (it can still be taken back until undo_until) or sent. Drafts in the thread are included. bounced lists addresses a sent mail could not be delivered to. Reading does not mark a mail as read.\",\"api\":{\"method\":\"GET\",\"path\":\"/threads/{id}\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": false
+  },
+  {
+   "key": "PATCH /threads/{id}",
+   "searchable": "PATCH /threads/{id} Label, archive, trash or restore a thread, or mark it read or unread Changes the whole thread; only the fields given change. add_labels and remove_labels are lists of names of labels that exist already. place is inbox, archive or trash: a thread in the trash is deleted for good after 30 days, and is restored by giving inbox or archive. unread false marks all its mails as read, and true marks the newest received one as unread. id add_labels remove_labels place unread",
+   "content": "{\"summary\":\"Label, archive, trash or restore a thread, or mark it read or unread\",\"description\":\"Changes the whole thread; only the fields given change. add_labels and remove_labels are lists of names of labels that exist already. place is inbox, archive or trash: a thread in the trash is deleted for good after 30 days, and is restored by giving inbox or archive. unread false marks all its mails as read, and true marks the newest received one as unread.\",\"api\":{\"method\":\"PATCH\",\"path\":\"/threads/{id}\",\"path_params\":{\"id\":\"string\"},\"body\":{\"add_labels?\":[\"string\"],\"remove_labels?\":[\"string\"],\"place?\":[\"inbox\",\"archive\",\"trash\"],\"unread?\":\"boolean\"}}}",
+   "hitl": true
+  },
+  {
+   "key": "POST /mails/{id}/reply",
+   "searchable": "POST /mails/{id}/reply Reply to a mail's sender, or to everyone in it, and send the reply now Takes the id of the mail to answer, such as msg_12. The people and the subject are filled in: without all, the reply goes to the sender, or to the address the sender set for replies; with all true, also to everyone in to and cc, but never to the user. A reply to a mail the user sent goes to the people it was sent to. text is only the new text. attachments are given as when sending a mail: name, type and text; or name, type and content in base64; or attachment_id alone. To choose other people, save a draft with in_reply_to, change it and send it. The reply can be taken back for 60 seconds. id text all attachments",
+   "content": "{\"summary\":\"Reply to a mail's sender, or to everyone in it, and send the reply now\",\"description\":\"Takes the id of the mail to answer, such as msg_12. The people and the subject are filled in: without all, the reply goes to the sender, or to the address the sender set for replies; with all true, also to everyone in to and cc, but never to the user. A reply to a mail the user sent goes to the people it was sent to. text is only the new text. attachments are given as when sending a mail: name, type and text; or name, type and content in base64; or attachment_id alone. To choose other people, save a draft with in_reply_to, change it and send it. The reply can be taken back for 60 seconds.\",\"api\":{\"method\":\"POST\",\"path\":\"/mails/{id}/reply\",\"path_params\":{\"id\":\"string\"},\"body\":{\"text\":\"string\",\"all?\":\"boolean\",\"attachments?\":[[{\"name\":\"string\",\"type\":[\"text/plain\",\"text/csv\"],\"text\":\"string\"},{\"name\":\"string\",\"type\":[\"text/plain\",\"text/csv\",\"application/pdf\"],\"content\":\"string\"},{\"attachment_id\":\"string\"}]]}}}",
+   "hitl": true
+  },
+  {
+   "key": "POST /mails/{id}/undo",
+   "searchable": "POST /mails/{id}/undo Take back a mail sent less than 60 seconds ago Works before the mail's undo_until. Nobody gets the mail, and it becomes a draft with the same id, which can be changed, sent or deleted. id",
+   "content": "{\"summary\":\"Take back a mail sent less than 60 seconds ago\",\"description\":\"Works before the mail's undo_until. Nobody gets the mail, and it becomes a draft with the same id, which can be changed, sent or deleted.\",\"api\":{\"method\":\"POST\",\"path\":\"/mails/{id}/undo\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": true
+  },
+  {
+   "key": "POST /drafts",
+   "searchable": "POST /drafts Save a draft of a new mail or of a reply, without sending it For a new mail, give any of to, cc, subject, text and attachments, as when sending a mail. For a reply, give in_reply_to, the id of the mail it answers, with text and attachments, and all true to answer everyone: to, cc and subject are then filled in and must be left out, and can be changed afterwards. The answer's id, such as msg_12, is the draft's id. to cc subject text attachments in_reply_to all",
+   "content": "{\"summary\":\"Save a draft of a new mail or of a reply, without sending it\",\"description\":\"For a new mail, give any of to, cc, subject, text and attachments, as when sending a mail. For a reply, give in_reply_to, the id of the mail it answers, with text and attachments, and all true to answer everyone: to, cc and subject are then filled in and must be left out, and can be changed afterwards. The answer's id, such as msg_12, is the draft's id.\",\"api\":{\"method\":\"POST\",\"path\":\"/drafts\",\"body\":{\"to?\":[\"string\"],\"cc?\":[\"string\"],\"subject?\":\"string\",\"text?\":\"string\",\"attachments?\":[[{\"name\":\"string\",\"type\":[\"text/plain\",\"text/csv\"],\"text\":\"string\"},{\"name\":\"string\",\"type\":[\"text/plain\",\"text/csv\",\"application/pdf\"],\"content\":\"string\"},{\"attachment_id\":\"string\"}]],\"in_reply_to?\":\"string\",\"all?\":\"boolean\"}}}",
+   "hitl": true
+  },
+  {
+   "key": "DELETE /drafts/{id}",
+   "searchable": "DELETE /drafts/{id} Delete a draft for good The draft does not go to the trash and can't be brought back. id",
+   "content": "{\"summary\":\"Delete a draft for good\",\"description\":\"The draft does not go to the trash and can't be brought back.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/drafts/{id}\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": true
+  },
+  {
+   "key": "PATCH /drafts/{id}",
+   "searchable": "PATCH /drafts/{id} Change a draft; only the fields given change to, cc and attachments each replace the whole list. To keep an attachment while adding another, list it with its attachment_id. Drafts are found by searching with in=drafts. id to cc subject text attachments",
+   "content": "{\"summary\":\"Change a draft; only the fields given change\",\"description\":\"to, cc and attachments each replace the whole list. To keep an attachment while adding another, list it with its attachment_id. Drafts are found by searching with in=drafts.\",\"api\":{\"method\":\"PATCH\",\"path\":\"/drafts/{id}\",\"path_params\":{\"id\":\"string\"},\"body\":{\"to?\":[\"string\"],\"cc?\":[\"string\"],\"subject?\":\"string\",\"text?\":\"string\",\"attachments?\":[[{\"name\":\"string\",\"type\":[\"text/plain\",\"text/csv\"],\"text\":\"string\"},{\"name\":\"string\",\"type\":[\"text/plain\",\"text/csv\",\"application/pdf\"],\"content\":\"string\"},{\"attachment_id\":\"string\"}]]}}}",
+   "hitl": true
+  },
+  {
+   "key": "POST /drafts/{id}/send",
+   "searchable": "POST /drafts/{id}/send Send a draft as it is saved The draft needs at least one address in to, a subject and a text. It keeps its id and its thread, and can be taken back for 60 seconds. id",
+   "content": "{\"summary\":\"Send a draft as it is saved\",\"description\":\"The draft needs at least one address in to, a subject and a text. It keeps its id and its thread, and can be taken back for 60 seconds.\",\"api\":{\"method\":\"POST\",\"path\":\"/drafts/{id}/send\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": true
+  },
+  {
+   "key": "GET /labels",
+   "searchable": "GET /labels List the labels, with how many threads have each one Threads in the trash are not counted.",
+   "content": "{\"summary\":\"List the labels, with how many threads have each one\",\"description\":\"Threads in the trash are not counted.\",\"api\":{\"method\":\"GET\",\"path\":\"/labels\"}}",
+   "hitl": false
+  },
+  {
+   "key": "POST /labels",
+   "searchable": "POST /labels Make a new label name has 40 characters at most. Names that differ only in capitals are the same label. To put the label on a thread, change the thread. name",
+   "content": "{\"summary\":\"Make a new label\",\"description\":\"name has 40 characters at most. Names that differ only in capitals are the same label. To put the label on a thread, change the thread.\",\"api\":{\"method\":\"POST\",\"path\":\"/labels\",\"body\":{\"name\":\"string\"}}}",
+   "hitl": true
+  },
+  {
+   "key": "GET /attachments/{id}",
+   "searchable": "GET /attachments/{id} Download an attachment: the file itself, not JSON Takes an attachment's id, such as att_3, from the mail in its thread. The file is a plain text, a CSV or a PDF. id",
+   "content": "{\"summary\":\"Download an attachment: the file itself, not JSON\",\"description\":\"Takes an attachment's id, such as att_3, from the mail in its thread. The file is a plain text, a CSV or a PDF.\",\"api\":{\"method\":\"GET\",\"path\":\"/attachments/{id}\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": false
+  },
+  {
+   "key": "POST /webhooks",
+   "searchable": "POST /webhooks Be told at an address when a mail arrives or bounces events lists mail.arrived, mail.bounced or both. A test event of the type webhook.test goes to url first, and url must answer it with a 2xx status. The body of a delivery is JSON with id, type and, except in the test event, mail, the mail in full. Its type is in X-Mail-Event too, its id in X-Mail-Delivery and, in X-Mail-Signature, sha256= and the HMAC-SHA256 of the raw body under secret (16 to 100 characters), in hex. url secret events",
+   "content": "{\"summary\":\"Be told at an address when a mail arrives or bounces\",\"description\":\"events lists mail.arrived, mail.bounced or both. A test event of the type webhook.test goes to url first, and url must answer it with a 2xx status. The body of a delivery is JSON with id, type and, except in the test event, mail, the mail in full. Its type is in X-Mail-Event too, its id in X-Mail-Delivery and, in X-Mail-Signature, sha256= and the HMAC-SHA256 of the raw body under secret (16 to 100 characters), in hex.\",\"api\":{\"method\":\"POST\",\"path\":\"/webhooks\",\"body\":{\"url\":\"string\",\"secret\":\"string\",\"events\":[[\"mail.arrived\",\"mail.bounced\"]]}}}",
+   "hitl": true
+  },
+  {
+   "key": "DELETE /webhooks/{id}",
+   "searchable": "DELETE /webhooks/{id} Stop sending events to an address Takes the webhook's id, such as wh_1, from when it was made. id",
+   "content": "{\"summary\":\"Stop sending events to an address\",\"description\":\"Takes the webhook's id, such as wh_1, from when it was made.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/webhooks/{id}\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": true
+  }
+ ]
+}

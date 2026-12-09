@@ -1,0 +1,624 @@
+{
+ "asyncapi": "3.0.0",
+ "info": {
+  "title": "Hearth, as it happens",
+  "version": "1.0.0",
+  "description": "Everything the devices of one flat send, in Kafka, to be read only. Three topics with one partition each, so each has one order. The key is the device's id and the value is JSON. A record's own time is the home's time when it was published, so start at a time to get what came since then. Nothing is thrown away. To see how the home is now, give commands, or get sums and averages, use the REST API described at http://127.0.0.1:4111/openapi.json. Times in the values are written as Berlin shows them, with their offset."
+ },
+ "defaultContentType": "application/json",
+ "servers": {
+  "kafka": {
+   "host": "127.0.0.1:4311",
+   "protocol": "kafka",
+   "protocolVersion": "3.0.0",
+   "description": "Sign in with SASL, mechanism SCRAM-SHA-256, without TLS (SASL_PLAINTEXT). The user hearth-reader can list and read the topics and use consumer groups of any name.",
+   "security": [
+    {
+     "$ref": "#/components/securitySchemes/scram"
+    }
+   ]
+  }
+ },
+ "channels": {
+  "readings": {
+   "address": "home.readings",
+   "title": "Readings",
+   "description": "What the thermostats and the meter measure every 30 minutes, as it came. A device that was offline sends its readings late, when it is back; the oldest may be lost. A reading can come twice with the same id.",
+   "servers": [
+    {
+     "$ref": "#/servers/kafka"
+    }
+   ],
+   "messages": {
+    "reading": {
+     "$ref": "#/components/messages/reading"
+    }
+   },
+   "bindings": {
+    "kafka": {
+     "topic": "home.readings",
+     "partitions": 1,
+     "replicas": 1,
+     "topicConfiguration": {
+      "cleanup.policy": [
+       "delete"
+      ],
+      "retention.ms": -1,
+      "retention.bytes": -1
+     },
+     "bindingVersion": "0.5.0"
+    }
+   }
+  },
+  "events": {
+   "address": "home.events",
+   "title": "Events",
+   "description": "Door, window, lock, heating, light, water, washing machine, low batteries, and devices lost and back. Each event comes once.",
+   "servers": [
+    {
+     "$ref": "#/servers/kafka"
+    }
+   ],
+   "messages": {
+    "event": {
+     "$ref": "#/components/messages/event"
+    }
+   },
+   "bindings": {
+    "kafka": {
+     "topic": "home.events",
+     "partitions": 1,
+     "replicas": 1,
+     "topicConfiguration": {
+      "cleanup.policy": [
+       "delete"
+      ],
+      "retention.ms": -1,
+      "retention.bytes": -1
+     },
+     "bindingVersion": "0.5.0"
+    }
+   }
+  },
+  "alerts": {
+   "address": "home.alerts",
+   "title": "Alerts",
+   "description": "Each alert when it goes off. Whether it was seen is only in the REST API, at GET /alerts.",
+   "servers": [
+    {
+     "$ref": "#/servers/kafka"
+    }
+   ],
+   "messages": {
+    "alert": {
+     "$ref": "#/components/messages/alert"
+    }
+   },
+   "bindings": {
+    "kafka": {
+     "topic": "home.alerts",
+     "partitions": 1,
+     "replicas": 1,
+     "topicConfiguration": {
+      "cleanup.policy": [
+       "delete"
+      ],
+      "retention.ms": -1,
+      "retention.bytes": -1
+     },
+     "bindingVersion": "0.5.0"
+    }
+   }
+  }
+ },
+ "operations": {
+  "sendReadings": {
+   "action": "send",
+   "channel": {
+    "$ref": "#/channels/readings"
+   },
+   "summary": "Hearth sends readings",
+   "description": "Read them from home.readings.",
+   "messages": [
+    {
+     "$ref": "#/channels/readings/messages/reading"
+    }
+   ]
+  },
+  "sendEvents": {
+   "action": "send",
+   "channel": {
+    "$ref": "#/channels/events"
+   },
+   "summary": "Hearth sends events",
+   "description": "Read them from home.events.",
+   "messages": [
+    {
+     "$ref": "#/channels/events/messages/event"
+    }
+   ]
+  },
+  "sendAlerts": {
+   "action": "send",
+   "channel": {
+    "$ref": "#/channels/alerts"
+   },
+   "summary": "Hearth sends alerts",
+   "description": "Read them from home.alerts.",
+   "messages": [
+    {
+     "$ref": "#/channels/alerts/messages/alert"
+    }
+   ]
+  }
+ },
+ "components": {
+  "securitySchemes": {
+   "scram": {
+    "type": "scramSha256",
+    "description": "The user's name and password"
+   }
+  },
+  "messages": {
+   "reading": {
+    "name": "reading",
+    "title": "A reading",
+    "summary": "What a thermostat or the meter measured",
+    "contentType": "application/json",
+    "payload": {
+     "$ref": "#/components/schemas/Reading"
+    },
+    "bindings": {
+     "kafka": {
+      "key": {
+       "type": "string",
+       "description": "The device's id, like dv_3"
+      },
+      "bindingVersion": "0.5.0"
+     }
+    },
+    "examples": [
+     {
+      "name": "thermostat",
+      "payload": {
+       "id": "rd_912",
+       "device_id": "dv_2",
+       "device": "Kitchen thermostat",
+       "room": "Kitchen",
+       "measured_at": "2027-03-11T19:00:00+01:00",
+       "temperature": 19,
+       "humidity": 50
+      }
+     },
+     {
+      "name": "meter",
+      "payload": {
+       "id": "rd_915",
+       "device_id": "dv_12",
+       "device": "Electricity meter",
+       "room": "Hallway",
+       "measured_at": "2027-03-11T19:00:00+01:00",
+       "energy_wh": 18425702
+      }
+     }
+    ]
+   },
+   "event": {
+    "name": "event",
+    "title": "An event",
+    "summary": "Something a device told of",
+    "contentType": "application/json",
+    "payload": {
+     "$ref": "#/components/schemas/Event"
+    },
+    "bindings": {
+     "kafka": {
+      "key": {
+       "type": "string",
+       "description": "The device's id, like dv_3"
+      },
+      "bindingVersion": "0.5.0"
+     }
+    },
+    "examples": [
+     {
+      "name": "door",
+      "payload": {
+       "id": "ev_40",
+       "type": "opened",
+       "device_id": "dv_9",
+       "device": "Front door lock",
+       "room": "Hallway",
+       "at": "2027-03-09T08:27:00+01:00",
+       "by": "hand",
+       "state": {
+        "locked": false,
+        "door_open": true
+       }
+      }
+     }
+    ]
+   },
+   "alert": {
+    "name": "alert",
+    "title": "An alert",
+    "summary": "An alert rule went off",
+    "contentType": "application/json",
+    "payload": {
+     "$ref": "#/components/schemas/Alert"
+    },
+    "bindings": {
+     "kafka": {
+      "key": {
+       "type": "string",
+       "description": "The device's id, like dv_3"
+      },
+      "bindingVersion": "0.5.0"
+     }
+    },
+    "examples": [
+     {
+      "name": "cold",
+      "payload": {
+       "id": "al_1",
+       "rule_id": "ru_2",
+       "rule": "Bedroom too cold",
+       "device_id": "dv_3",
+       "device": "Bedroom thermostat",
+       "room": "Bedroom",
+       "at": "2027-03-11T09:30:00+01:00",
+       "text": "Bedroom thermostat: temperature 12 °C, below 15 °C for at least 60 minutes",
+       "cause": "rd_833"
+      }
+     }
+    ]
+   }
+  },
+  "schemas": {
+   "Reading": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "Like rd_912. The same id twice is the same reading sent twice: count it once"
+     },
+     "device_id": {
+      "type": "string",
+      "description": "Like dv_3"
+     },
+     "device": {
+      "type": "string",
+      "description": "The device's name"
+     },
+     "room": {
+      "type": "string"
+     },
+     "measured_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When it was measured, at a full or half hour. Older than the record's own time when the reading came late"
+     },
+     "temperature": {
+      "type": "number",
+      "description": "In °C; thermostats only"
+     },
+     "humidity": {
+      "type": "integer",
+      "description": "In percent; thermostats only"
+     },
+     "energy_wh": {
+      "type": "integer",
+      "description": "The meter's count in Wh, all use since it was put in; the meter only. The use between two readings is the difference"
+     }
+    },
+    "required": [
+     "id",
+     "device_id",
+     "device",
+     "room",
+     "measured_at"
+    ],
+    "additionalProperties": false
+   },
+   "Event": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "Like ev_40"
+     },
+     "type": {
+      "type": "string",
+      "enum": [
+       "opened",
+       "closed",
+       "locked",
+       "unlocked",
+       "target_changed",
+       "light_changed",
+       "water_found",
+       "water_gone",
+       "washing_started",
+       "washing_paused",
+       "washing_resumed",
+       "washing_done",
+       "battery_low",
+       "device_lost",
+       "device_back"
+      ],
+      "description": "What happened. opened and closed are the front door (kind lock) or a window"
+     },
+     "device_id": {
+      "type": "string",
+      "description": "Like dv_3"
+     },
+     "device": {
+      "type": "string",
+      "description": "The device's name"
+     },
+     "room": {
+      "type": "string"
+     },
+     "at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the device told of it. What happened while it was offline has the time it was back"
+     },
+     "by": {
+      "type": "string",
+      "enum": [
+       "command",
+       "hand",
+       "device"
+      ],
+      "description": "command: by this API or the away period. hand: by somebody at the device or with a key. device: by nobody"
+     },
+     "state": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/ThermostatState"
+       },
+       {
+        "$ref": "#/components/schemas/LightState"
+       },
+       {
+        "$ref": "#/components/schemas/LockState"
+       },
+       {
+        "$ref": "#/components/schemas/WaterSensorState"
+       },
+       {
+        "$ref": "#/components/schemas/WindowContactState"
+       },
+       {
+        "$ref": "#/components/schemas/WashingMachineState"
+       },
+       {
+        "$ref": "#/components/schemas/MeterState"
+       }
+      ],
+      "description": "What the device last reported, in the form of its kind"
+     }
+    },
+    "required": [
+     "id",
+     "type",
+     "device_id",
+     "device",
+     "room",
+     "at",
+     "by",
+     "state"
+    ],
+    "additionalProperties": false
+   },
+   "Alert": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "Like al_3"
+     },
+     "rule_id": {
+      "type": "string",
+      "description": "The rule that set it off, like ru_2; the rule may be deleted since"
+     },
+     "rule": {
+      "type": "string",
+      "description": "The rule's name"
+     },
+     "device_id": {
+      "type": "string",
+      "description": "Like dv_3"
+     },
+     "device": {
+      "type": "string",
+      "description": "The device's name"
+     },
+     "room": {
+      "type": "string"
+     },
+     "at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When it went off"
+     },
+     "text": {
+      "type": "string",
+      "description": "What happened, in words"
+     },
+     "cause": {
+      "type": "string",
+      "description": "The reading or event behind it, like rd_912 or ev_40"
+     }
+    },
+    "required": [
+     "id",
+     "rule_id",
+     "rule",
+     "device_id",
+     "device",
+     "room",
+     "at",
+     "text",
+     "cause"
+    ],
+    "additionalProperties": false
+   },
+   "ThermostatState": {
+    "type": "object",
+    "properties": {
+     "target": {
+      "type": "number",
+      "description": "What it heats to, in °C"
+     },
+     "temperature": {
+      "type": "number",
+      "description": "The room's temperature in °C at measured_at"
+     },
+     "humidity": {
+      "type": "integer",
+      "description": "Percent at measured_at"
+     },
+     "measured_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When temperature and humidity were measured"
+     }
+    },
+    "required": [
+     "target",
+     "temperature",
+     "humidity",
+     "measured_at"
+    ],
+    "additionalProperties": false
+   },
+   "LightState": {
+    "type": "object",
+    "properties": {
+     "on": {
+      "type": "boolean",
+      "description": "Whether it is on"
+     },
+     "brightness": {
+      "type": "integer",
+      "description": "1 to 100 percent; kept while it is off"
+     }
+    },
+    "required": [
+     "on",
+     "brightness"
+    ],
+    "additionalProperties": false
+   },
+   "LockState": {
+    "type": "object",
+    "properties": {
+     "locked": {
+      "type": "boolean",
+      "description": "Whether the door is locked"
+     },
+     "door_open": {
+      "type": "boolean",
+      "description": "Whether the door stands open"
+     }
+    },
+    "required": [
+     "locked",
+     "door_open"
+    ],
+    "additionalProperties": false
+   },
+   "WaterSensorState": {
+    "type": "object",
+    "properties": {
+     "water": {
+      "type": "boolean",
+      "description": "Whether there is water at the sensor"
+     }
+    },
+    "required": [
+     "water"
+    ],
+    "additionalProperties": false
+   },
+   "WindowContactState": {
+    "type": "object",
+    "properties": {
+     "open": {
+      "type": "boolean",
+      "description": "Whether the window is open"
+     }
+    },
+    "required": [
+     "open"
+    ],
+    "additionalProperties": false
+   },
+   "WashingMachineState": {
+    "type": "object",
+    "properties": {
+     "washing": {
+      "type": "string",
+      "enum": [
+       "idle",
+       "running",
+       "paused"
+      ],
+      "description": "idle when nothing runs"
+     },
+     "started_at": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "format": "date-time",
+      "description": "When the programme was started; null when idle"
+     },
+     "ends_at": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "format": "date-time",
+      "description": "When it will be done; null unless it runs"
+     },
+     "seconds_left": {
+      "type": [
+       "integer",
+       "null"
+      ],
+      "description": "What is left of the programme while paused; otherwise null"
+     }
+    },
+    "required": [
+     "washing",
+     "started_at",
+     "ends_at",
+     "seconds_left"
+    ],
+    "additionalProperties": false
+   },
+   "MeterState": {
+    "type": "object",
+    "properties": {
+     "energy_wh": {
+      "type": "integer",
+      "description": "The meter's count in Wh, all use since it was put in; the use over a period is in GET /devices/{id}/history"
+     },
+     "measured_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When it was measured"
+     }
+    },
+    "required": [
+     "energy_wh",
+     "measured_at"
+    ],
+    "additionalProperties": false
+   }
+  }
+ }
+}

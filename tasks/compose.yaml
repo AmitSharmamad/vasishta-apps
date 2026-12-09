@@ -1,0 +1,52 @@
+# Tasks alone: the API on 4108, the test controls on 4208 and the database on 4308, open to this
+# machine only. The agent reads the database as tasks_reader, never as tasks.
+name: apps-tasks
+services:
+  app:
+    build: .
+    image: apps-tasks:1.0.0
+    init: true
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:4108:4108"
+      - "127.0.0.1:4208:4208"
+    environment:
+      TASKS_DATA: /app/data/tasks.json
+      # Made up for this app alone: they guard nothing but the test data.
+      TASKS_DATABASE: postgres://tasks:tasks-test-owner@db:5432/tasks
+      TASKS_READER_PASSWORD: tasks-test-reader
+      TASKS_CLIENT_ID: tasks-test-client
+      TASKS_CLIENT_SECRET: tasks-test-secret
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://127.0.0.1:4208/health').then((r) => process.exit(r.ok ? 0 : 1), () => process.exit(1))",
+        ]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+  db:
+    image: postgres:17@sha256:97fb53376be3e4fb1a8a61421daa69dcc3bf2fa39bda3259f5245f9a455af1a9
+    ports:
+      - "127.0.0.1:4308:5432"
+    environment:
+      POSTGRES_DB: tasks
+      POSTGRES_USER: tasks
+      # Made up for this app alone: it guards nothing but the test data.
+      POSTGRES_PASSWORD: tasks-test-owner
+    volumes:
+      - kept:/var/lib/postgresql/data
+      - ./cluster.sql:/docker-entrypoint-initdb.d/cluster.sql:ro
+    healthcheck:
+      # Over TCP, since the server that first fills the volume listens only on its socket.
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "tasks", "-d", "tasks"]
+      interval: 2s
+      timeout: 5s
+      retries: 30
+volumes:
+  kept:

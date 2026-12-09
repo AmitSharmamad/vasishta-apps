@@ -1,0 +1,108 @@
+{
+ "config": {
+  "tool": "rest",
+  "engine": false,
+  "url": "http://127.0.0.1:4111/",
+  "version": "1.0.0",
+  "timeouts": {
+   "connect_s": 5.0,
+   "read_s": 30.0,
+   "total_s": 300.0
+  }
+ },
+ "auth": {
+  "allowed_hosts": [
+   "127.0.0.1"
+  ],
+  "allowed_headers": [],
+  "type": "key",
+  "place": "header",
+  "name": "X-Hearth-Key"
+ },
+ "documents": [
+  {
+   "key": "GET /home",
+   "searchable": "GET /home Read the home: all devices, the away period, alert rules and webhooks Everything at once: the present date and time, the electricity contract with its prices, the away period, every device with its room, what it last reported and whether it can be reached, the alert rules and the webhooks. Start here to find device ids. An offline device shows what it last reported, which may no longer be so.",
+   "content": "{\"summary\":\"Read the home: all devices, the away period, alert rules and webhooks\",\"description\":\"Everything at once: the present date and time, the electricity contract with its prices, the away period, every device with its room, what it last reported and whether it can be reached, the alert rules and the webhooks. Start here to find device ids. An offline device shows what it last reported, which may no longer be so.\",\"api\":{\"method\":\"GET\",\"path\":\"/home\"}}",
+   "hitl": false
+  },
+  {
+   "key": "GET /devices/{id}",
+   "searchable": "GET /devices/{id} Read one device What it last reported, whether it is online, its battery, what it can be asked to do, and a command that still waits for it. id",
+   "content": "{\"summary\":\"Read one device\",\"description\":\"What it last reported, whether it is online, its battery, what it can be asked to do, and a command that still waits for it.\",\"api\":{\"method\":\"GET\",\"path\":\"/devices/{id}\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": false
+  },
+  {
+   "key": "POST /devices/{id}/commands",
+   "searchable": "POST /devices/{id}/commands Ask a device to do something: heating, light, door lock, washing machine action says what, and each kind of device can do only its own. thermostat: set_target with target. light: set_light with on, brightness or both. lock: lock or unlock. washing_machine: pause or resume; it can't be started from afar. Give no value that the action does not take. An online device does it at once and the reply has status done. With an offline device the status is waiting: it is done if the device is back within 60 minutes, and otherwise it fails. Look again with GET /commands. A newer command to the same device replaces one that waits. An open door can't be locked. id action target on brightness",
+   "content": "{\"summary\":\"Ask a device to do something: heating, light, door lock, washing machine\",\"description\":\"action says what, and each kind of device can do only its own. thermostat: set_target with target. light: set_light with on, brightness or both. lock: lock or unlock. washing_machine: pause or resume; it can't be started from afar. Give no value that the action does not take. An online device does it at once and the reply has status done. With an offline device the status is waiting: it is done if the device is back within 60 minutes, and otherwise it fails. Look again with GET /commands. A newer command to the same device replaces one that waits. An open door can't be locked.\",\"api\":{\"method\":\"POST\",\"path\":\"/devices/{id}/commands\",\"path_params\":{\"id\":\"string\"},\"body\":{\"action\":[\"set_target\",\"set_light\",\"lock\",\"unlock\",\"pause\",\"resume\"],\"target?\":\"number\",\"on?\":\"boolean\",\"brightness?\":\"integer\"}}}",
+   "hitl": true
+  },
+  {
+   "key": "GET /devices/{id}/history",
+   "searchable": "GET /devices/{id}/history Read temperature, humidity or electricity use over a period One measure of one device. Thermostats have temperature and humidity, the electricity meter has energy_wh. per=reading gives each half-hourly reading, 7 days at most. per=hour gives each hour, 31 days at most, with from and to on full hours. per=day gives each day, 366 days at most, with from and to at midnight in Berlin. whole sums up the period, so nothing has to be added up by hand. Each reading counts once, at the time it was measured, however late or often it was sent; missing says how many are not there. Readings go back two weeks or more; the meter's days go back further. id measure per from to",
+   "content": "{\"summary\":\"Read temperature, humidity or electricity use over a period\",\"description\":\"One measure of one device. Thermostats have temperature and humidity, the electricity meter has energy_wh. per=reading gives each half-hourly reading, 7 days at most. per=hour gives each hour, 31 days at most, with from and to on full hours. per=day gives each day, 366 days at most, with from and to at midnight in Berlin. whole sums up the period, so nothing has to be added up by hand. Each reading counts once, at the time it was measured, however late or often it was sent; missing says how many are not there. Readings go back two weeks or more; the meter's days go back further.\",\"api\":{\"method\":\"GET\",\"path\":\"/devices/{id}/history\",\"path_params\":{\"id\":\"string\"},\"query\":{\"measure\":[\"temperature\",\"humidity\",\"energy_wh\"],\"per\":[\"reading\",\"hour\",\"day\"],\"from\":\"string\",\"to\":\"string\"}}}",
+   "hitl": false
+  },
+  {
+   "key": "GET /commands",
+   "searchable": "GET /commands List past and waiting commands Newest first, 50 to a page, with what became of each. Those with by away were given by the away period. device_id status page",
+   "content": "{\"summary\":\"List past and waiting commands\",\"description\":\"Newest first, 50 to a page, with what became of each. Those with by away were given by the away period.\",\"api\":{\"method\":\"GET\",\"path\":\"/commands\",\"query\":{\"device_id?\":\"string\",\"status?\":[\"waiting\",\"done\",\"failed\",\"replaced\"],\"page?\":\"integer\"}}}",
+   "hitl": false
+  },
+  {
+   "key": "GET /events",
+   "searchable": "GET /events List events: door, window, lock, water, washing machine, lights, devices lost and back What the devices told of, newest first, 50 to a page: who did it (by), when, and the device's state after it. Leave out what you don't want to narrow. from to type device_id page",
+   "content": "{\"summary\":\"List events: door, window, lock, water, washing machine, lights, devices lost and back\",\"description\":\"What the devices told of, newest first, 50 to a page: who did it (by), when, and the device's state after it. Leave out what you don't want to narrow.\",\"api\":{\"method\":\"GET\",\"path\":\"/events\",\"query\":{\"from?\":\"string\",\"to?\":\"string\",\"type?\":[\"opened\",\"closed\",\"locked\",\"unlocked\",\"target_changed\",\"light_changed\",\"water_found\",\"water_gone\",\"washing_started\",\"washing_paused\",\"washing_resumed\",\"washing_done\",\"battery_low\",\"device_lost\",\"device_back\"],\"device_id?\":\"string\",\"page?\":\"integer\"}}}",
+   "hitl": false
+  },
+  {
+   "key": "PUT /away",
+   "searchable": "PUT /away Set or change the away period, when the heating goes down At from, every thermostat is set to target, and at until each goes back to what it had at from. There is one away period: setting another before it has begun replaces it. While it runs, send the same from with a new until or target to change it. A thermostat that is offline at that moment gets the command when it is back within 60 minutes, otherwise it misses it. GET /home shows the period. from until target",
+   "content": "{\"summary\":\"Set or change the away period, when the heating goes down\",\"description\":\"At from, every thermostat is set to target, and at until each goes back to what it had at from. There is one away period: setting another before it has begun replaces it. While it runs, send the same from with a new until or target to change it. A thermostat that is offline at that moment gets the command when it is back within 60 minutes, otherwise it misses it. GET /home shows the period.\",\"api\":{\"method\":\"PUT\",\"path\":\"/away\",\"body\":{\"from\":\"string\",\"until\":\"string\",\"target\":\"number\"}}}",
+   "hitl": true
+  },
+  {
+   "key": "DELETE /away",
+   "searchable": "DELETE /away End the away period now, or drop the one planned While it runs, the thermostats go back to what they had, at once. Before it begins, it is only dropped.",
+   "content": "{\"summary\":\"End the away period now, or drop the one planned\",\"description\":\"While it runs, the thermostats go back to what they had, at once. Before it begins, it is only dropped.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/away\"}}",
+   "hitl": true
+  },
+  {
+   "key": "POST /rules",
+   "searchable": "POST /rules Add an alert rule An alert goes off when a measure is above or below a value for some minutes, or when an event happens. For a measure give measure, minutes, and above or below. For an event give event alone. A rule on a measure goes off once when it becomes true, and again only after it was false; a rule on an event goes off each time. A rule can't be changed: delete it and add another. GET /home lists the rules. name device_id measure above below minutes event",
+   "content": "{\"summary\":\"Add an alert rule\",\"description\":\"An alert goes off when a measure is above or below a value for some minutes, or when an event happens. For a measure give measure, minutes, and above or below. For an event give event alone. A rule on a measure goes off once when it becomes true, and again only after it was false; a rule on an event goes off each time. A rule can't be changed: delete it and add another. GET /home lists the rules.\",\"api\":{\"method\":\"POST\",\"path\":\"/rules\",\"body\":{\"name\":\"string\",\"device_id?\":\"string\",\"measure?\":[\"temperature\",\"humidity\",\"energy_wh\"],\"above?\":\"number\",\"below?\":\"number\",\"minutes?\":\"integer\",\"event?\":[\"opened\",\"closed\",\"locked\",\"unlocked\",\"target_changed\",\"light_changed\",\"water_found\",\"water_gone\",\"washing_started\",\"washing_paused\",\"washing_resumed\",\"washing_done\",\"battery_low\",\"device_lost\",\"device_back\"]}}}",
+   "hitl": true
+  },
+  {
+   "key": "DELETE /rules/{id}",
+   "searchable": "DELETE /rules/{id} Delete an alert rule It sets off nothing any more. Its past alerts stay. id",
+   "content": "{\"summary\":\"Delete an alert rule\",\"description\":\"It sets off nothing any more. Its past alerts stay.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/rules/{id}\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": true
+  },
+  {
+   "key": "GET /alerts",
+   "searchable": "GET /alerts List alerts that went off Newest first, 50 to a page, each with its text, its device and when it was marked as seen. seen page",
+   "content": "{\"summary\":\"List alerts that went off\",\"description\":\"Newest first, 50 to a page, each with its text, its device and when it was marked as seen.\",\"api\":{\"method\":\"GET\",\"path\":\"/alerts\",\"query\":{\"seen?\":\"boolean\",\"page?\":\"integer\"}}}",
+   "hitl": false
+  },
+  {
+   "key": "POST /alerts/{id}/seen",
+   "searchable": "POST /alerts/{id}/seen Mark an alert as seen It stays in the list. Marking it again changes nothing. id",
+   "content": "{\"summary\":\"Mark an alert as seen\",\"description\":\"It stays in the list. Marking it again changes nothing.\",\"api\":{\"method\":\"POST\",\"path\":\"/alerts/{id}/seen\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": true
+  },
+  {
+   "key": "POST /webhooks",
+   "searchable": "POST /webhooks Send every alert to a web address From now on, each alert that goes off is sent to url as a POST with {id, type: alert.raised, alert}. The header X-Hearth-Signature is t=<seconds since 1970>,v1=<hex>, where v1 is the HMAC-SHA256 under the secret of t, a full stop and the raw body. An address that does not answer with 2xx is tried twice more. GET /home lists the webhooks. url secret",
+   "content": "{\"summary\":\"Send every alert to a web address\",\"description\":\"From now on, each alert that goes off is sent to url as a POST with {id, type: alert.raised, alert}. The header X-Hearth-Signature is t=<seconds since 1970>,v1=<hex>, where v1 is the HMAC-SHA256 under the secret of t, a full stop and the raw body. An address that does not answer with 2xx is tried twice more. GET /home lists the webhooks.\",\"api\":{\"method\":\"POST\",\"path\":\"/webhooks\",\"body\":{\"url\":\"string\",\"secret\":\"string\"}}}",
+   "hitl": true
+  },
+  {
+   "key": "DELETE /webhooks/{id}",
+   "searchable": "DELETE /webhooks/{id} Stop sending alerts to an address What was still to be sent to it is dropped. id",
+   "content": "{\"summary\":\"Stop sending alerts to an address\",\"description\":\"What was still to be sent to it is dropped.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/webhooks/{id}\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": true
+  }
+ ]
+}

@@ -1,0 +1,1367 @@
+{
+ "openapi": "3.1.0",
+ "info": {
+  "title": "Clock",
+  "version": "1.0.0",
+  "description": "One user's alarms, reminders and timers, and every time one of them rings. al_12 is an alarm or a reminder, with a local time that may repeat. tm_3 is a timer. rg_41 is one single ring of either, which can be snoozed or dismissed without touching the rest."
+ },
+ "servers": [
+  {
+   "url": "http://127.0.0.1:4103"
+  }
+ ],
+ "paths": {
+  "/alarms": {
+   "get": {
+    "operationId": "list_alarms",
+    "summary": "List alarms and reminders",
+    "description": "Every alarm and reminder, by number, with its schedule, whether it is on, and next_ring, the moment it rings next. The reply also holds now, the present date and time here, and the user's time_zone. kind is alarm or reminder, on is true or false, and q finds text in the label or notes. Timers are in GET /timers, and what rings now or rang before is in GET /rings.",
+    "parameters": [
+     {
+      "name": "kind",
+      "in": "query",
+      "required": false,
+      "description": "Only this kind",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "alarm",
+        "reminder"
+       ]
+      }
+     },
+     {
+      "name": "on",
+      "in": "query",
+      "required": false,
+      "description": "Only those switched on, or only those switched off",
+      "schema": {
+       "type": "boolean"
+      }
+     },
+     {
+      "name": "q",
+      "in": "query",
+      "required": false,
+      "description": "Text in the label or notes; capital letters make no difference",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "The alarms and reminders found",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Alarms"
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "The request is malformed",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   },
+   "post": {
+    "operationId": "create_alarm",
+    "summary": "Create an alarm or a reminder, once or repeating",
+    "description": "kind is alarm or reminder: an alarm rings for 10 minutes before it counts as missed, a reminder for 60. time is the local time of day, like 06:45, and date the day it rings, or the first day of a repeating one, like 2027-03-23. Leave repeat out to ring once. repeat.every is day, week or month and repeat.interval counts them, so week with 2 is every second week. repeat.weekdays goes only with week and must include the weekday of date. month rings on the same day of the month as date and passes over a month without that day. repeat.until is the last day, included; leave it out for no end. The time stays the same local time when the clocks change or the user moves to another time zone. GET /alarms tells the present date and time.",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/NewAlarm"
+       }
+      }
+     }
+    },
+    "responses": {
+     "201": {
+      "description": "The new alarm or reminder, switched on",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Alarm"
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "The request is malformed",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "The values make no sense together or for the clock",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/alarms/{id}": {
+   "patch": {
+    "operationId": "change_alarm",
+    "summary": "Change an alarm or a reminder, switch it on or off, or skip its next ring",
+    "description": "Only the fields given change; give at least one. on switches it on or off; switching off also ends a ring of it that is ringing or snoozed now. skip_next true leaves out only the next ring of a repeating one, and false takes that back. repeat replaces the whole repeat, and null makes it ring once, on date. A new time, date or repeat takes effect from now on and undoes a skip. A new date on another weekday than repeat.weekdays allows needs a new repeat with it. It does not move a ring that is snoozed now, and does not switch on one that is off. For one that rang once, give a new date together with on true.",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "description": "An alarm's or a reminder's id, like al_12",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/AlarmChange"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "The alarm or reminder as it is now",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Alarm"
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "The request is malformed",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "There is no such thing",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "409": {
+      "description": "Its state does not allow this",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "The values make no sense together or for the clock",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   },
+   "delete": {
+    "operationId": "delete_alarm",
+    "summary": "Delete an alarm or a reminder",
+    "description": "It is gone for good; to stop it for a while, switch it off with PATCH, or skip one ring with skip_next. A ring of it that is ringing or snoozed now ends. Its past rings stay in GET /rings.",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "description": "An alarm's or a reminder's id, like al_12",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "204": {
+      "description": "It is deleted"
+     },
+     "404": {
+      "description": "There is no such thing",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/timers": {
+   "get": {
+    "operationId": "list_timers",
+    "summary": "List timers with the time they have left",
+    "description": "Every timer, by number, with its state (running, paused or done), seconds_left and, while it runs, ends_at. state narrows the list. The reply also holds now and the user's time_zone.",
+    "parameters": [
+     {
+      "name": "state",
+      "in": "query",
+      "required": false,
+      "description": "Only timers in this state",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "running",
+        "paused",
+        "done"
+       ]
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "The timers found",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Timers"
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "The request is malformed",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   },
+   "post": {
+    "operationId": "start_timer",
+    "summary": "Start a timer",
+    "description": "It starts at once and rings after the given number of seconds, 86400 at most, so 600 is ten minutes.",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/NewTimer"
+       }
+      }
+     }
+    },
+    "responses": {
+     "201": {
+      "description": "The new timer, running",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Timer"
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "The request is malformed",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/timers/{id}": {
+   "patch": {
+    "operationId": "set_timer_state",
+    "summary": "Pause or resume a timer",
+    "description": "state paused stops the countdown and keeps the time left; state running lets it go on from there. A timer that is done has gone off and can't run again: start a new one.",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "description": "A timer's id, like tm_3",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/TimerState"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "The timer as it is now",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Timer"
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "The request is malformed",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "There is no such thing",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "409": {
+      "description": "Its state does not allow this",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   },
+   "delete": {
+    "operationId": "delete_timer",
+    "summary": "Delete a timer, whether running, paused or done",
+    "description": "A running or paused timer will not ring. If the timer is ringing or snoozed now, that ring ends. Its past ring stays in GET /rings.",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "description": "A timer's id, like tm_3",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "204": {
+      "description": "It is deleted"
+     },
+     "404": {
+      "description": "There is no such thing",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/rings": {
+   "get": {
+    "operationId": "list_rings",
+    "summary": "List what rings now, what rang before and what will ring",
+    "description": "Every single ring of alarms, reminders and timers, earliest first, 50 to a page. state is ringing (going off now), snoozed (silent until again_at), waiting (still to come), dismissed (ended by the user) or missed (not answered). from and to are times with an offset, like 2027-03-22T00:00:00+01:00, 92 days apart at most, and go by when a ring was first due; leave both out for the last 24 and the next 24 hours. source_id is the id of one alarm, reminder or timer. Ask for the next page while more is true. A waiting ring has no id yet. The reply also holds now and the user's time_zone.",
+    "parameters": [
+     {
+      "name": "from",
+      "in": "query",
+      "required": false,
+      "description": "With an offset; included",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "to",
+      "in": "query",
+      "required": false,
+      "description": "With an offset; not included",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "state",
+      "in": "query",
+      "required": false,
+      "description": "Only rings in this state",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "waiting",
+        "ringing",
+        "snoozed",
+        "dismissed",
+        "missed"
+       ]
+      }
+     },
+     {
+      "name": "source_id",
+      "in": "query",
+      "required": false,
+      "description": "Only rings of this alarm, reminder or timer",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "page",
+      "in": "query",
+      "required": false,
+      "description": "The page wanted",
+      "schema": {
+       "type": "integer",
+       "minimum": 1,
+       "default": 1
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "One page of rings",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Rings"
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "The request is malformed",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "The values make no sense together or for the clock",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/rings/{id}/snooze": {
+   "post": {
+    "operationId": "snooze_ring",
+    "summary": "Snooze one ring",
+    "description": "Silences a ring that is ringing or already snoozed, and lets it ring again after the given minutes, 1 to 60, counted from now. A ring can be snoozed 3 times at most. Only this ring moves: the alarm, reminder or timer it belongs to keeps its schedule. The id is the ring's, from GET /rings, not the alarm's.",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "description": "A ring's id, like rg_41",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/Snooze"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "The ring, snoozed",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Ring"
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "The request is malformed",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "There is no such thing",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "409": {
+      "description": "Its state does not allow this",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/rings/{id}/dismiss": {
+   "post": {
+    "operationId": "dismiss_ring",
+    "summary": "Dismiss one ring",
+    "description": "Ends a ring that is ringing or snoozed. The alarm or reminder it belongs to stays as it is and rings again at its next time. To stop a ring that is still to come, use skip_next in PATCH /alarms/{id}. The id is the ring's, from GET /rings, not the alarm's.",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "description": "A ring's id, like rg_41",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "The ring, dismissed",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Ring"
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "The request is malformed",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "There is no such thing",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "409": {
+      "description": "Its state does not allow this",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/time-zone": {
+   "put": {
+    "operationId": "move_time_zone",
+    "summary": "Move the user to another time zone",
+    "description": "time_zone is a name like Europe/Lisbon. Every alarm and reminder keeps its local time, so 06:45 is then 06:45 there. Running timers and snoozed rings keep their moment. A day that has already rung does not ring again. A ring whose local time is jumped over by the move does not go off; it counts as missed and is listed under missed. GET /alarms tells the present time zone.",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/TimeZone"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "The new time zone, the time there, and the rings jumped over",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Moved"
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "The request is malformed",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "The values make no sense together or for the clock",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/webhooks": {
+   "post": {
+    "operationId": "create_webhook",
+    "summary": "Be told at an address each time something goes off",
+    "description": "Each time an alarm, a reminder or a timer goes off, also when it comes back after a snooze, an event of type ring.started with the ring in it is posted to url. token is a secret text of your own of 8 to 200 characters with no spaces; it comes back in the header X-Clock-Token, to prove that the event is from here. X-Clock-Event holds the type and X-Clock-Delivery an id that stays the same when the same event is sent again.",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/NewWebhook"
+       }
+      }
+     }
+    },
+    "responses": {
+     "201": {
+      "description": "The new webhook",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Webhook"
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "The request is malformed",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/webhooks/{id}": {
+   "delete": {
+    "operationId": "delete_webhook",
+    "summary": "Stop telling an address",
+    "description": "Nothing more is sent to it.",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "description": "A webhook's id, like wh_1",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "204": {
+      "description": "It is deleted"
+     },
+     "404": {
+      "description": "There is no such thing",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "components": {
+  "schemas": {
+   "Repeat": {
+    "type": "object",
+    "properties": {
+     "every": {
+      "type": "string",
+      "enum": [
+       "day",
+       "week",
+       "month"
+      ],
+      "description": "The unit the interval counts"
+     },
+     "interval": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 90,
+      "default": 1,
+      "description": "2 with week is every second week"
+     },
+     "weekdays": {
+      "anyOf": [
+       {
+        "type": "array",
+        "items": {
+         "type": "string",
+         "enum": [
+          "monday",
+          "tuesday",
+          "wednesday",
+          "thursday",
+          "friday",
+          "saturday",
+          "sunday"
+         ]
+        }
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Only with every week; must include the weekday of date, which is also what null means"
+     },
+     "until": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "The last day, included, like 2027-06-30; null for no end"
+     }
+    },
+    "required": [
+     "every"
+    ],
+    "additionalProperties": false
+   },
+   "NewAlarm": {
+    "type": "object",
+    "properties": {
+     "kind": {
+      "type": "string",
+      "enum": [
+       "alarm",
+       "reminder"
+      ],
+      "description": "Both work the same; an alarm rings for 10 minutes before it counts as missed, a reminder for 60"
+     },
+     "label": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100,
+      "description": "What it is called"
+     },
+     "notes": {
+      "type": "string",
+      "maxLength": 1000,
+      "description": "More text, shown when it rings",
+      "default": ""
+     },
+     "time": {
+      "type": "string",
+      "description": "Local time of day, like 06:45"
+     },
+     "date": {
+      "type": "string",
+      "description": "The day it rings, or the first day of a repeating one, like 2027-03-23"
+     },
+     "repeat": {
+      "oneOf": [
+       {
+        "$ref": "#/components/schemas/Repeat"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Null or left out to ring once"
+     }
+    },
+    "required": [
+     "kind",
+     "label",
+     "time",
+     "date"
+    ],
+    "additionalProperties": false
+   },
+   "AlarmChange": {
+    "type": "object",
+    "properties": {
+     "label": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100,
+      "description": "What it is called"
+     },
+     "notes": {
+      "type": "string",
+      "maxLength": 1000,
+      "description": "More text, shown when it rings"
+     },
+     "time": {
+      "type": "string",
+      "description": "Local time of day, like 06:45"
+     },
+     "date": {
+      "type": "string",
+      "description": "The day it rings, or the first day of a repeating one, like 2027-03-23"
+     },
+     "repeat": {
+      "oneOf": [
+       {
+        "$ref": "#/components/schemas/Repeat"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "The whole new repeat; null to ring once, on date"
+     },
+     "on": {
+      "type": "boolean",
+      "description": "False stops it, also a ring of it that is ringing or snoozed now"
+     },
+     "skip_next": {
+      "type": "boolean",
+      "description": "True leaves out the next ring only; false takes that back"
+     }
+    },
+    "additionalProperties": false,
+    "minProperties": 1
+   },
+   "Alarm": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "Like al_12"
+     },
+     "kind": {
+      "type": "string",
+      "enum": [
+       "alarm",
+       "reminder"
+      ],
+      "description": "Both work the same; an alarm rings for 10 minutes before it counts as missed, a reminder for 60"
+     },
+     "label": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100,
+      "description": "What it is called"
+     },
+     "notes": {
+      "type": "string",
+      "maxLength": 1000,
+      "description": "More text, shown when it rings"
+     },
+     "time": {
+      "type": "string",
+      "description": "Local time of day, like 06:45"
+     },
+     "date": {
+      "type": "string",
+      "description": "The day it rings, or the first day of a repeating one, like 2027-03-23"
+     },
+     "repeat": {
+      "oneOf": [
+       {
+        "$ref": "#/components/schemas/Repeat"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Null when it rings once"
+     },
+     "on": {
+      "type": "boolean",
+      "description": "Whether it will ring; it switches itself off after its last ring"
+     },
+     "skipped": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "The moment of the ring that will be skipped. Local time with its offset, like 2027-03-23T06:45:00+01:00"
+     },
+     "next_ring": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "When it rings next, the skipped one passed over. Local time with its offset, like 2027-03-23T06:45:00+01:00"
+     }
+    },
+    "required": [
+     "id",
+     "kind",
+     "label",
+     "notes",
+     "time",
+     "date",
+     "repeat",
+     "on",
+     "skipped",
+     "next_ring"
+    ]
+   },
+   "Alarms": {
+    "type": "object",
+    "properties": {
+     "now": {
+      "type": "string",
+      "description": "The present time here. Local time with its offset, like 2027-03-23T06:45:00+01:00"
+     },
+     "time_zone": {
+      "type": "string",
+      "description": "The user's time zone, like Europe/Berlin"
+     },
+     "alarms": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/Alarm"
+      }
+     }
+    },
+    "required": [
+     "now",
+     "time_zone",
+     "alarms"
+    ]
+   },
+   "NewTimer": {
+    "type": "object",
+    "properties": {
+     "label": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100,
+      "description": "What it is called"
+     },
+     "seconds": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 86400,
+      "description": "How long until it rings; 600 is ten minutes"
+     }
+    },
+    "required": [
+     "label",
+     "seconds"
+    ],
+    "additionalProperties": false
+   },
+   "TimerState": {
+    "type": "object",
+    "properties": {
+     "state": {
+      "type": "string",
+      "enum": [
+       "paused",
+       "running"
+      ],
+      "description": "paused stops the countdown, running lets it go on"
+     }
+    },
+    "required": [
+     "state"
+    ],
+    "additionalProperties": false
+   },
+   "Timer": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "Like tm_3"
+     },
+     "label": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100,
+      "description": "What it is called"
+     },
+     "seconds": {
+      "type": "integer",
+      "description": "Its whole length"
+     },
+     "state": {
+      "type": "string",
+      "enum": [
+       "running",
+       "paused",
+       "done"
+      ],
+      "description": "done once it has gone off"
+     },
+     "seconds_left": {
+      "type": "integer"
+     },
+     "ends_at": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "When it will ring, while it runs. Local time with its offset, like 2027-03-23T06:45:00+01:00"
+     }
+    },
+    "required": [
+     "id",
+     "label",
+     "seconds",
+     "state",
+     "seconds_left",
+     "ends_at"
+    ]
+   },
+   "Timers": {
+    "type": "object",
+    "properties": {
+     "now": {
+      "type": "string",
+      "description": "The present time here. Local time with its offset, like 2027-03-23T06:45:00+01:00"
+     },
+     "time_zone": {
+      "type": "string",
+      "description": "The user's time zone, like Europe/Berlin"
+     },
+     "timers": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/Timer"
+      }
+     }
+    },
+    "required": [
+     "now",
+     "time_zone",
+     "timers"
+    ]
+   },
+   "Ring": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "Like rg_41; null while waiting"
+     },
+     "source_id": {
+      "type": "string",
+      "description": "The alarm, reminder or timer it belongs to, also if that was deleted"
+     },
+     "kind": {
+      "type": "string",
+      "enum": [
+       "alarm",
+       "reminder",
+       "timer"
+      ]
+     },
+     "label": {
+      "type": "string",
+      "description": "As it was when it went off"
+     },
+     "notes": {
+      "type": "string"
+     },
+     "due": {
+      "type": "string",
+      "description": "When it was first due; a snooze does not change it. Local time with its offset, like 2027-03-23T06:45:00+01:00"
+     },
+     "state": {
+      "type": "string",
+      "enum": [
+       "waiting",
+       "ringing",
+       "snoozed",
+       "dismissed",
+       "missed"
+      ],
+      "description": "waiting: still to come; ringing: going off now; snoozed: silent until again_at; dismissed: ended by the user; missed: not answered, or jumped over by a change of time zone"
+     },
+     "snoozes": {
+      "type": "integer",
+      "description": "How often it was snoozed, 3 at most"
+     },
+     "rang_at": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "When it last began to ring"
+     },
+     "again_at": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "When it rings again, while snoozed"
+     },
+     "ended_at": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "When it was dismissed or missed"
+     }
+    },
+    "required": [
+     "id",
+     "source_id",
+     "kind",
+     "label",
+     "notes",
+     "due",
+     "state",
+     "snoozes",
+     "rang_at",
+     "again_at",
+     "ended_at"
+    ]
+   },
+   "Rings": {
+    "type": "object",
+    "properties": {
+     "now": {
+      "type": "string",
+      "description": "The present time here. Local time with its offset, like 2027-03-23T06:45:00+01:00"
+     },
+     "time_zone": {
+      "type": "string",
+      "description": "The user's time zone, like Europe/Berlin"
+     },
+     "rings": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/Ring"
+      }
+     },
+     "page": {
+      "type": "integer"
+     },
+     "more": {
+      "type": "boolean",
+      "description": "Whether there is a next page"
+     }
+    },
+    "required": [
+     "now",
+     "time_zone",
+     "rings",
+     "page",
+     "more"
+    ]
+   },
+   "Snooze": {
+    "type": "object",
+    "properties": {
+     "minutes": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 60,
+      "description": "Counted from now"
+     }
+    },
+    "required": [
+     "minutes"
+    ],
+    "additionalProperties": false
+   },
+   "TimeZone": {
+    "type": "object",
+    "properties": {
+     "time_zone": {
+      "type": "string",
+      "description": "A named time zone, like Europe/Berlin"
+     }
+    },
+    "required": [
+     "time_zone"
+    ],
+    "additionalProperties": false
+   },
+   "Moved": {
+    "type": "object",
+    "properties": {
+     "now": {
+      "type": "string",
+      "description": "The present time here. Local time with its offset, like 2027-03-23T06:45:00+01:00"
+     },
+     "time_zone": {
+      "type": "string",
+      "description": "The user's time zone, like Europe/Berlin"
+     },
+     "missed": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/Ring"
+      },
+      "description": "Rings whose local time the move jumped over"
+     }
+    },
+    "required": [
+     "now",
+     "time_zone",
+     "missed"
+    ]
+   },
+   "NewWebhook": {
+    "type": "object",
+    "properties": {
+     "url": {
+      "type": "string",
+      "description": "Where events are posted; starts with http:// or https://"
+     },
+     "token": {
+      "type": "string",
+      "minLength": 8,
+      "maxLength": 200,
+      "description": "Sent back in X-Clock-Token with every event; no spaces"
+     }
+    },
+    "required": [
+     "url",
+     "token"
+    ],
+    "additionalProperties": false
+   },
+   "Webhook": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "Like wh_1"
+     },
+     "url": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "id",
+     "url"
+    ]
+   },
+   "Error": {
+    "type": "object",
+    "properties": {
+     "error": {
+      "type": "object",
+      "properties": {
+       "code": {
+        "type": "string"
+       },
+       "message": {
+        "type": "string",
+        "description": "What is wrong and what to give"
+       },
+       "details": {
+        "type": "object"
+       }
+      },
+      "required": [
+       "code",
+       "message",
+       "details"
+      ]
+     }
+    },
+    "required": [
+     "error"
+    ]
+   }
+  }
+ }
+}

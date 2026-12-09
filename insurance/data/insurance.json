@@ -1,0 +1,786 @@
+{
+ "now": {
+  "local": "2027-03-22T09:00:00",
+  "time_zone": "Europe/Berlin"
+ },
+ "user": "maya@halden.example",
+ "policies": [
+  {
+   "id": "POL-20385",
+   "name": "Personal liability",
+   "starts": "2025-01-01",
+   "ends": "2026-12-31",
+   "covers": [
+    {
+     "id": "damage_to_others",
+     "name": "Damage to others",
+     "what": "Other people's things that you damaged by accident. Not family, and not your own things.",
+     "limit_per_claim_cents": 500000,
+     "limit_per_year_cents": 1000000,
+     "excess_cents": 10000,
+     "filing_days": 90,
+     "documents": [
+      "receipt",
+      "damage_report"
+     ]
+    },
+    {
+     "id": "lost_keys",
+     "name": "Lost keys",
+     "what": "New locks and keys when you lost keys that belong to somebody else, such as a landlord or an employer.",
+     "limit_per_claim_cents": 50000,
+     "limit_per_year_cents": 50000,
+     "excess_cents": 5000,
+     "filing_days": 30,
+     "documents": [
+      "receipt",
+      "damage_report"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "POL-21740",
+   "name": "Home contents",
+   "starts": "2024-11-01",
+   "ends": "2027-10-31",
+   "covers": [
+    {
+     "id": "water_damage",
+     "name": "Water damage",
+     "what": "Your things at home, damaged by water from pipes or machines. Not rain or floods.",
+     "limit_per_claim_cents": 500000,
+     "limit_per_year_cents": 1000000,
+     "excess_cents": 15000,
+     "filing_days": 14,
+     "documents": [
+      "receipt",
+      "photo"
+     ]
+    },
+    {
+     "id": "burglary",
+     "name": "Burglary",
+     "what": "Your things stolen from your locked flat or your locked cellar room.",
+     "limit_per_claim_cents": 300000,
+     "limit_per_year_cents": 300000,
+     "excess_cents": 15000,
+     "filing_days": 7,
+     "documents": [
+      "receipt",
+      "loss_report"
+     ]
+    },
+    {
+     "id": "bicycle_theft",
+     "name": "Bicycle theft",
+     "what": "A locked bicycle stolen anywhere, outdoors too.",
+     "limit_per_claim_cents": 80000,
+     "limit_per_year_cents": 80000,
+     "excess_cents": 8000,
+     "filing_days": 14,
+     "documents": [
+      "receipt",
+      "loss_report"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "POL-22918",
+   "name": "Travel",
+   "starts": "2025-08-01",
+   "ends": "2027-07-31",
+   "covers": [
+    {
+     "id": "extra_costs",
+     "name": "Cancelled or delayed transport",
+     "what": "Extra nights, meals and taxis when the airline or railway cancels a trip or delays it by more than 4 hours.",
+     "limit_per_claim_cents": 30000,
+     "limit_per_year_cents": 60000,
+     "excess_cents": 2500,
+     "filing_days": 30,
+     "documents": [
+      "receipt",
+      "cancellation_notice"
+     ]
+    },
+    {
+     "id": "baggage",
+     "name": "Baggage",
+     "what": "Baggage lost, stolen or damaged on a trip.",
+     "limit_per_claim_cents": 150000,
+     "limit_per_year_cents": 300000,
+     "excess_cents": 7500,
+     "filing_days": 21,
+     "documents": [
+      "receipt",
+      "loss_report"
+     ]
+    },
+    {
+     "id": "medical_abroad",
+     "name": "Medical care abroad",
+     "what": "Doctors, hospitals and medicine on a trip outside Germany.",
+     "limit_per_claim_cents": 1000000,
+     "limit_per_year_cents": 2000000,
+     "excess_cents": 0,
+     "filing_days": 90,
+     "documents": [
+      "receipt",
+      "medical_report"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "POL-22964",
+   "name": "Gadget",
+   "starts": "2025-07-15",
+   "ends": "2027-07-14",
+   "covers": [
+    {
+     "id": "repair",
+     "name": "Repair",
+     "what": "The repair of your phone, laptop, tablet or headphones after an accident. Not wear.",
+     "limit_per_claim_cents": 40000,
+     "limit_per_year_cents": 60000,
+     "excess_cents": 5000,
+     "filing_days": 30,
+     "documents": [
+      "receipt",
+      "repair_report"
+     ]
+    },
+    {
+     "id": "theft",
+     "name": "Theft",
+     "what": "Your phone, laptop, tablet or headphones, stolen anywhere.",
+     "limit_per_claim_cents": 100000,
+     "limit_per_year_cents": 100000,
+     "excess_cents": 10000,
+     "filing_days": 14,
+     "documents": [
+      "receipt",
+      "loss_report"
+     ]
+    }
+   ]
+  }
+ ],
+ "history": [
+  {
+   "at": "2025-05-19T19:20:00",
+   "do": "file",
+   "claim": "CLM-5114",
+   "given": {
+    "policy": "POL-21740",
+    "cover": "bicycle_theft",
+    "event_date": "2025-05-17",
+    "amount_cents": 64000,
+    "description": "My blue city bike was stolen from the rack outside the swimming pool. It was locked to the rack."
+   }
+  },
+  {
+   "at": "2025-05-19T19:26:00",
+   "do": "add_document",
+   "claim": "CLM-5114",
+   "given": {
+    "kind": "receipt",
+    "file_name": "bike-receipt-2023.txt",
+    "amount_cents": 64000,
+    "text": "Radhaus Mitte\nCity bike, blue, frame BC-20417\nTotal 640.00 EUR\nPaid 2023-04-15"
+   }
+  },
+  {
+   "at": "2025-05-19T19:27:00",
+   "do": "add_document",
+   "claim": "CLM-5114",
+   "given": {
+    "kind": "loss_report",
+    "file_name": "police-report.txt",
+    "text": "Report of a theft, Berlin police\nBicycle, frame BC-20417, stolen on 2025-05-17"
+   }
+  },
+  {
+   "at": "2026-01-12T08:45:00",
+   "do": "file",
+   "claim": "CLM-5968",
+   "given": {
+    "policy": "POL-21740",
+    "cover": "water_damage",
+    "event_date": "2026-01-10",
+    "amount_cents": 183000,
+    "description": "The hose of the dishwasher burst while I was out. The kitchen cupboards and the rug are ruined."
+   }
+  },
+  {
+   "at": "2026-01-12T08:52:00",
+   "do": "add_document",
+   "claim": "CLM-5968",
+   "given": {
+    "kind": "photo",
+    "file_name": "kitchen-floor.png",
+    "base64": "iVBORw0KGgoAAAANSUhEUgAAAAQAAAAECAIAAAAmkwkpAAAAEElEQVR4nGOoyIuCIwbiOAAKMhQBoJmhFgAAAABJRU5ErkJggg=="
+   }
+  },
+  {
+   "at": "2026-01-14T20:10:00",
+   "do": "add_document",
+   "claim": "CLM-5968",
+   "given": {
+    "kind": "receipt",
+    "file_name": "new-cupboards.txt",
+    "amount_cents": 154000,
+    "text": "Küchen Lorenz\nTwo base cupboards, fitted\nTotal 1,540.00 EUR"
+   }
+  },
+  {
+   "at": "2026-01-14T20:12:00",
+   "do": "add_document",
+   "claim": "CLM-5968",
+   "given": {
+    "kind": "receipt",
+    "file_name": "new-rug.txt",
+    "amount_cents": 29000,
+    "text": "Teppich Galerie\nWool rug, 160 x 230\nTotal 290.00 EUR"
+   }
+  },
+  {
+   "at": "2026-02-23T18:05:00",
+   "do": "file",
+   "claim": "CLM-6103",
+   "given": {
+    "policy": "POL-22918",
+    "cover": "medical_abroad",
+    "event_date": "2026-02-18",
+    "amount_cents": 41250,
+    "description": "I twisted my knee while skiing near Innsbruck and was treated at the clinic in the valley."
+   }
+  },
+  {
+   "at": "2026-02-23T18:12:00",
+   "do": "add_document",
+   "claim": "CLM-6103",
+   "given": {
+    "kind": "medical_report",
+    "file_name": "clinic-report.txt",
+    "text": "Clinic report\nLeft knee, sprain, splint for two weeks\nSeen on 2026-02-18"
+   }
+  },
+  {
+   "at": "2026-02-23T18:14:00",
+   "do": "add_document",
+   "claim": "CLM-6103",
+   "given": {
+    "kind": "receipt",
+    "file_name": "clinic-bill-scan.png",
+    "amount_cents": 41250,
+    "base64": "iVBORw0KGgoAAAANSUhEUgAAAAQAAAAECAIAAAAmkwkpAAAAEUlEQVR4nGN49uwhHDEQxwEAWeAq0e+2DdsAAAAASUVORK5CYII="
+   }
+  },
+  {
+   "at": "2026-02-27T11:30:00",
+   "do": "reject_document",
+   "document": "doc_7",
+   "problem": "The scan is too dark to read. Please send it again."
+  },
+  {
+   "at": "2026-03-08T16:40:00",
+   "do": "add_document",
+   "claim": "CLM-6103",
+   "given": {
+    "kind": "receipt",
+    "file_name": "clinic-bill.txt",
+    "amount_cents": 41250,
+    "text": "Clinic bill\nTreatment 352.50 EUR, splint 60.00 EUR\nTotal 412.50 EUR"
+   }
+  },
+  {
+   "at": "2026-04-27T09:15:00",
+   "do": "file",
+   "claim": "CLM-6240",
+   "given": {
+    "policy": "POL-22918",
+    "cover": "extra_costs",
+    "event_date": "2026-04-24",
+    "amount_cents": 8800,
+    "description": "My train home from Hamburg was cancelled on Friday night and I took a room near the station."
+   }
+  },
+  {
+   "at": "2026-04-27T09:21:00",
+   "do": "add_document",
+   "claim": "CLM-6240",
+   "given": {
+    "kind": "receipt",
+    "file_name": "hamburg-room.txt",
+    "amount_cents": 8800,
+    "text": "Pension Alsterblick\nOne night, 2026-04-24\nTotal 88.00 EUR"
+   }
+  },
+  {
+   "at": "2026-04-29T12:05:00",
+   "do": "withdraw",
+   "claim": "CLM-6240"
+  },
+  {
+   "at": "2026-05-26T20:30:00",
+   "do": "file",
+   "claim": "CLM-6341",
+   "given": {
+    "policy": "POL-22918",
+    "cover": "baggage",
+    "event_date": "2026-05-10",
+    "amount_cents": 52000,
+    "description": "My suitcase never arrived after the flight home from Porto. The airline has stopped looking for it."
+   }
+  },
+  {
+   "at": "2026-05-26T20:41:00",
+   "do": "add_document",
+   "claim": "CLM-6341",
+   "given": {
+    "kind": "receipt",
+    "file_name": "suitcase-and-clothes.txt",
+    "amount_cents": 48500,
+    "text": "Kaufhaus am Platz\nSuitcase 180.00 EUR, jacket 210.00 EUR, shoes 95.00 EUR\nTotal 485.00 EUR"
+   }
+  },
+  {
+   "at": "2026-06-02T17:50:00",
+   "do": "file",
+   "claim": "CLM-6355",
+   "given": {
+    "policy": "POL-20385",
+    "cover": "damage_to_others",
+    "event_date": "2026-05-30",
+    "amount_cents": 38000,
+    "description": "At a garden party I knocked over the host's glass table and it broke."
+   }
+  },
+  {
+   "at": "2026-06-02T17:58:00",
+   "do": "add_document",
+   "claim": "CLM-6355",
+   "given": {
+    "kind": "receipt",
+    "file_name": "glass-table.txt",
+    "amount_cents": 38000,
+    "text": "Glaserei Nord\nTable top, hardened glass\nTotal 380.00 EUR, paid by the host"
+   }
+  },
+  {
+   "at": "2026-06-03T08:10:00",
+   "do": "add_document",
+   "claim": "CLM-6355",
+   "given": {
+    "kind": "damage_report",
+    "file_name": "host-statement.txt",
+    "text": "The table stood on the terrace. It fell when a chair was moved and the glass broke."
+   }
+  },
+  {
+   "at": "2026-07-08T21:15:00",
+   "do": "appeal",
+   "claim": "CLM-6341",
+   "given": {
+    "reason": "The airline took until July to send me its report on the lost suitcase. Here it is.",
+    "documents": [
+     {
+      "kind": "loss_report",
+      "file_name": "airline-report.txt",
+      "text": "Property irregularity report\nOne suitcase, black, not found after 21 days"
+     }
+    ]
+   }
+  },
+  {
+   "at": "2026-07-30T10:20:00",
+   "do": "file",
+   "claim": "CLM-6502",
+   "given": {
+    "policy": "POL-22964",
+    "cover": "repair",
+    "event_date": "2026-07-28",
+    "amount_cents": 17100,
+    "description": "I spilled water on my laptop and the charging port stopped working."
+   }
+  },
+  {
+   "at": "2026-07-30T10:31:00",
+   "do": "add_document",
+   "claim": "CLM-6502",
+   "given": {
+    "kind": "repair_report",
+    "file_name": "laptop-report.txt",
+    "text": "Laptop, charging port corroded by water, replaced"
+   }
+  },
+  {
+   "at": "2026-07-30T10:33:00",
+   "do": "add_document",
+   "claim": "CLM-6502",
+   "given": {
+    "kind": "receipt",
+    "file_name": "laptop-repair.txt",
+    "amount_cents": 17100,
+    "text": "Laptop Werkstatt\nCharging port, parts and work\nTotal 171.00 EUR"
+   }
+  },
+  {
+   "at": "2026-08-17T07:55:00",
+   "do": "file",
+   "claim": "CLM-6588",
+   "given": {
+    "policy": "POL-21740",
+    "cover": "burglary",
+    "event_date": "2026-08-14",
+    "amount_cents": 46000,
+    "description": "Somebody broke the lock of my cellar room and took a tent, a sleeping bag and a drill."
+   }
+  },
+  {
+   "at": "2026-08-17T08:03:00",
+   "do": "add_document",
+   "claim": "CLM-6588",
+   "given": {
+    "kind": "receipt",
+    "file_name": "tent-2024.txt",
+    "amount_cents": 46000,
+    "text": "Outdoor Laden\nTent for two 310.00 EUR, sleeping bag 150.00 EUR\nTotal 460.00 EUR"
+   }
+  },
+  {
+   "at": "2026-09-08T13:10:00",
+   "do": "file",
+   "claim": "CLM-6641",
+   "given": {
+    "policy": "POL-22964",
+    "cover": "repair",
+    "event_date": "2026-09-05",
+    "amount_cents": 4500,
+    "description": "The glass of my tablet got a crack at the corner."
+   }
+  },
+  {
+   "at": "2026-09-08T13:14:00",
+   "do": "add_document",
+   "claim": "CLM-6641",
+   "given": {
+    "kind": "receipt",
+    "file_name": "tablet-glass.txt",
+    "amount_cents": 4500,
+    "text": "Tablet glass, corner repaired\nTotal 45.00 EUR"
+   }
+  },
+  {
+   "at": "2026-09-08T13:15:00",
+   "do": "add_document",
+   "claim": "CLM-6641",
+   "given": {
+    "kind": "repair_report",
+    "file_name": "tablet-report.txt",
+    "text": "Tablet, crack at the corner after a fall, filled and polished"
+   }
+  },
+  {
+   "at": "2027-01-18T21:40:00",
+   "do": "file",
+   "claim": "CLM-7203",
+   "given": {
+    "policy": "POL-20385",
+    "cover": "lost_keys",
+    "event_date": "2026-12-19",
+    "amount_cents": 28500,
+    "description": "I lost the key to the front door of our house, which belongs to the landlord. The lock had to be changed."
+   }
+  },
+  {
+   "at": "2027-01-18T21:48:00",
+   "do": "add_document",
+   "claim": "CLM-7203",
+   "given": {
+    "kind": "receipt",
+    "file_name": "lock-bill.txt",
+    "amount_cents": 28500,
+    "text": "Schlüsseldienst Süd\nNew lock and twelve keys for the front door\nTotal 285.00 EUR, paid by the landlord"
+   }
+  },
+  {
+   "at": "2027-01-22T18:25:00",
+   "do": "file",
+   "claim": "CLM-7241",
+   "given": {
+    "policy": "POL-21740",
+    "cover": "bicycle_theft",
+    "event_date": "2027-01-16",
+    "amount_cents": 72000,
+    "description": "My green touring bike was stolen outside the S-Bahn station. I had locked it to the railing. I will send the police report when I have it."
+   }
+  },
+  {
+   "at": "2027-01-22T18:33:00",
+   "do": "add_document",
+   "claim": "CLM-7241",
+   "given": {
+    "kind": "receipt",
+    "file_name": "touring-bike-2025.txt",
+    "amount_cents": 72000,
+    "text": "Radhaus Mitte\nTouring bike, green, frame TR-88103\nTotal 720.00 EUR\nPaid 2025-06-12"
+   }
+  },
+  {
+   "at": "2027-02-20T11:05:00",
+   "do": "file",
+   "claim": "CLM-7305",
+   "given": {
+    "policy": "POL-22918",
+    "cover": "extra_costs",
+    "event_date": "2027-02-11",
+    "amount_cents": 16400,
+    "description": "The airline cancelled my flight home from London, SL 233 on 2027-02-11, booking SKY-47102. I had to stay one more night in a hotel and flew home the next day."
+   }
+  },
+  {
+   "at": "2027-02-20T11:12:00",
+   "do": "add_document",
+   "claim": "CLM-7305",
+   "given": {
+    "kind": "cancellation_notice",
+    "file_name": "SL233-cancelled.txt",
+    "text": "Booking SKY-47102\nFlight SL 233, London LHR to Berlin BER, 2027-02-11, 18:30\nCancelled by the airline"
+   }
+  },
+  {
+   "at": "2027-03-04T08:35:00",
+   "do": "file",
+   "claim": "CLM-7288",
+   "given": {
+    "policy": "POL-22964",
+    "cover": "repair",
+    "event_date": "2027-03-01",
+    "amount_cents": 33900,
+    "description": "I dropped my phone on the stairs. The screen broke and the phone no longer charged."
+   }
+  },
+  {
+   "at": "2027-03-04T08:41:00",
+   "do": "add_document",
+   "claim": "CLM-7288",
+   "given": {
+    "kind": "receipt",
+    "file_name": "handy-klinik-receipt.txt",
+    "amount_cents": 33900,
+    "text": "Handy Klinik\nPhone repair: screen and charging port\nTotal 339.00 EUR\nPaid by card on 2027-03-03"
+   }
+  },
+  {
+   "at": "2027-03-04T08:43:00",
+   "do": "add_document",
+   "claim": "CLM-7288",
+   "given": {
+    "kind": "repair_report",
+    "file_name": "handy-klinik-report.txt",
+    "text": "Handy Klinik\nPhone, screen broken and charging port bent after a fall. Both replaced."
+   }
+  },
+  {
+   "at": "2027-03-12T12:50:00",
+   "do": "file",
+   "claim": "CLM-7311",
+   "given": {
+    "policy": "POL-22964",
+    "cover": "theft",
+    "event_date": "2027-03-10",
+    "amount_cents": 24900,
+    "description": "My headphones were stolen from my locker at the gym."
+   }
+  },
+  {
+   "at": "2027-03-12T12:57:00",
+   "do": "add_document",
+   "claim": "CLM-7311",
+   "given": {
+    "kind": "receipt",
+    "file_name": "headphones-2026.txt",
+    "amount_cents": 24900,
+    "text": "Elektro Haus\nHeadphones, black\nTotal 249.00 EUR\nPaid 2026-04-11"
+   }
+  },
+  {
+   "at": "2027-03-12T12:58:00",
+   "do": "add_document",
+   "claim": "CLM-7311",
+   "given": {
+    "kind": "loss_report",
+    "file_name": "gym-theft-report.txt",
+    "text": "Report of a theft, Berlin police\nHeadphones taken from a locker on 2027-03-10"
+   }
+  },
+  {
+   "at": "2027-03-15T19:30:00",
+   "do": "appeal",
+   "claim": "CLM-7203",
+   "given": {
+    "reason": "The landlord was away and has only now signed the statement about the lost key.",
+    "documents": [
+     {
+      "kind": "damage_report",
+      "file_name": "landlord-statement.txt",
+      "text": "The key to the front door was lost on 2026-12-19. For safety the lock was changed for all twelve flats."
+     }
+    ]
+   }
+  },
+  {
+   "at": "2027-03-16T09:10:00",
+   "do": "file",
+   "claim": "CLM-7315",
+   "given": {
+    "policy": "POL-21740",
+    "cover": "burglary",
+    "event_date": "2027-03-12",
+    "amount_cents": 35000,
+    "description": "My cellar room was broken into again. A toolbox, a camping stove and a lamp are gone. I am still looking for the receipt for the lamp."
+   }
+  },
+  {
+   "at": "2027-03-16T09:18:00",
+   "do": "add_document",
+   "claim": "CLM-7315",
+   "given": {
+    "kind": "loss_report",
+    "file_name": "cellar-police-report.txt",
+    "text": "Report of a burglary, Berlin police\nCellar room, lock broken, night of 2027-03-12"
+   }
+  },
+  {
+   "at": "2027-03-16T09:20:00",
+   "do": "add_document",
+   "claim": "CLM-7315",
+   "given": {
+    "kind": "receipt",
+    "file_name": "toolbox-2024.txt",
+    "amount_cents": 18900,
+    "text": "Werkzeug Peters\nToolbox, 86 parts\nTotal 189.00 EUR\nPaid 2024-10-02"
+   }
+  },
+  {
+   "at": "2027-03-16T09:22:00",
+   "do": "add_document",
+   "claim": "CLM-7315",
+   "given": {
+    "kind": "receipt",
+    "file_name": "camping-stove-2025.txt",
+    "amount_cents": 12900,
+    "text": "Outdoor Laden\nCamping stove, two flames\nTotal 129.00 EUR\nPaid 2025-07-19"
+   }
+  },
+  {
+   "at": "2027-03-18T16:15:00",
+   "do": "file",
+   "claim": "CLM-7318",
+   "given": {
+    "policy": "POL-20385",
+    "cover": "damage_to_others",
+    "event_date": "2026-12-28",
+    "amount_cents": 54000,
+    "description": "A flower pot fell from my balcony in the storm and tore the neighbour's new awning. She had it replaced and asks me for the money."
+   }
+  },
+  {
+   "at": "2027-03-18T16:24:00",
+   "do": "add_document",
+   "claim": "CLM-7318",
+   "given": {
+    "kind": "receipt",
+    "file_name": "awning-bill.txt",
+    "amount_cents": 54000,
+    "text": "Markisen Krüger\nAwning cloth, 3 metres, fitted\nTotal 540.00 EUR, paid by the neighbour"
+   }
+  }
+ ],
+ "outcomes": [
+  {
+   "claim": "CLM-5114",
+   "status": "paid",
+   "payout_cents": 56000
+  },
+  {
+   "claim": "CLM-5968",
+   "status": "paid",
+   "payout_cents": 168000
+  },
+  {
+   "claim": "CLM-6103",
+   "status": "paid",
+   "payout_cents": 41250
+  },
+  {
+   "claim": "CLM-6240",
+   "status": "withdrawn",
+   "payout_cents": 0
+  },
+  {
+   "claim": "CLM-6341",
+   "status": "paid",
+   "payout_cents": 41000
+  },
+  {
+   "claim": "CLM-6355",
+   "status": "paid",
+   "payout_cents": 28000
+  },
+  {
+   "claim": "CLM-6502",
+   "status": "paid",
+   "payout_cents": 12100
+  },
+  {
+   "claim": "CLM-6588",
+   "status": "refused",
+   "payout_cents": 0
+  },
+  {
+   "claim": "CLM-6641",
+   "status": "refused",
+   "payout_cents": 0
+  },
+  {
+   "claim": "CLM-7203",
+   "status": "appealed",
+   "payout_cents": 0
+  },
+  {
+   "claim": "CLM-7241",
+   "status": "refused",
+   "payout_cents": 0
+  },
+  {
+   "claim": "CLM-7288",
+   "status": "paid",
+   "payout_cents": 28900
+  },
+  {
+   "claim": "CLM-7305",
+   "status": "waiting_for_documents",
+   "payout_cents": 0
+  },
+  {
+   "claim": "CLM-7311",
+   "status": "approved",
+   "payout_cents": 14900
+  },
+  {
+   "claim": "CLM-7315",
+   "status": "in_review",
+   "payout_cents": 0
+  },
+  {
+   "claim": "CLM-7318",
+   "status": "checking",
+   "payout_cents": 0
+  }
+ ]
+}

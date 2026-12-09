@@ -1,0 +1,26 @@
+# Bank alone: gRPC and the sign-in on 4106, the test controls on 4206, open to this machine only.
+name: apps-bank
+services:
+  app:
+    build: .
+    image: apps-bank:1.0.0
+    init: true
+    ports:
+      - "127.0.0.1:4106:4106"
+      - "127.0.0.1:4206:4206"
+    environment:
+      BANK_ADDRESS: http://127.0.0.1:4106
+      BANK_DATA: /app/data/bank.json
+      BANK_FILE: /kept/bank.db
+      # Made up for this app alone: it guards nothing but the test data.
+      BANK_CLIENT_ID: bank-test-client
+      BANK_CLIENT_SECRET: bank-test-secret
+    volumes:
+      - kept:/kept
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:4206/health"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+volumes:
+  kept:

@@ -1,0 +1,1708 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Notes</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap"
+    />
+    <style>
+      :root {
+        color-scheme: light dark;
+      }
+      :root[data-mode="light"] {
+        color-scheme: light;
+      }
+      :root[data-mode="dark"] {
+        color-scheme: dark;
+      }
+      :root {
+        --bg: light-dark(#f1f2f3, #101113);
+        --card: light-dark(#fff, #24262a);
+        --ink: light-dark(#17181b, #f0f1f3);
+        --dim: light-dark(#63666d, #a3a7af);
+        --rule: light-dark(#dfe1e4, #3a3d43);
+        --f2: light-dark(#d9d3f5, #2c2748);
+        --f3: light-dark(#ffd3bf, #4a2a1e);
+        --f4: light-dark(#bfe3ea, #173b44);
+        --f5: light-dark(#cfe8ae, #2b3d1a);
+        --f6: light-dark(#f8cbdd, #472336);
+        --f1: light-dark(#dcdee2, #2a2c31);
+      }
+      * {
+        box-sizing: border-box;
+        min-width: 0;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          16px/1.45 Geist,
+          system-ui,
+          sans-serif;
+        overflow: hidden;
+      }
+      button,
+      input,
+      textarea {
+        font: inherit;
+        color: inherit;
+      }
+      button {
+        cursor: pointer;
+        border: 0;
+        background: none;
+      }
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0;
+      }
+      :focus-visible {
+        outline: 2px solid var(--ink);
+        outline-offset: 2px;
+      }
+      main {
+        height: 100dvh;
+        display: grid;
+        grid-template-rows: minmax(0, 1fr);
+      }
+      .desk {
+        position: relative;
+        overflow: clip;
+        touch-action: none;
+        cursor: grab;
+        user-select: none;
+        -webkit-user-select: none;
+      }
+      .desk.drag {
+        cursor: grabbing;
+      }
+      .desk.drag * {
+        pointer-events: none;
+      }
+      .pl {
+        position: absolute;
+        left: 0;
+        top: 0;
+        transform-origin: 0 0;
+      }
+      .pl svg {
+        position: absolute;
+        left: 0;
+        top: 0;
+        overflow: visible;
+        pointer-events: none;
+      }
+      .pl path {
+        fill: none;
+        stroke: var(--ink);
+        stroke-width: 1.5;
+        opacity: 0.2;
+      }
+      .pl path.on {
+        stroke-width: calc(2.4px / var(--c));
+        opacity: 1;
+      }
+      .sel path:not(.on) {
+        opacity: 0.07;
+      }
+      .fd,
+      .gr {
+        position: absolute;
+        border-radius: 26px;
+      }
+      .gr {
+        background: light-dark(#ffffff5c, #ffffff0b);
+        border-radius: 18px;
+      }
+      .fd > h2,
+      .gr > h2 {
+        position: absolute;
+        white-space: nowrap;
+        font-weight: 600;
+        letter-spacing: -0.03em;
+        line-height: 1;
+      }
+      .fd > h2 {
+        left: 30px;
+        top: 24px;
+        font-size: 38px;
+      }
+      .gr > h2 {
+        left: 22px;
+        top: 22px;
+        font-size: 25px;
+      }
+      .cd {
+        position: absolute;
+        width: 260px;
+        background: var(--card);
+        border-radius: 12px;
+        padding: 16px 18px 15px;
+        box-shadow: 0 1px 2px #0000001f;
+        overflow: hidden;
+        transition:
+          opacity 0.25s,
+          box-shadow 0.2s;
+        font-size: 15px;
+      }
+      .cd:hover {
+        box-shadow: 0 6px 20px #0002;
+      }
+      .cd h3 button {
+        padding: 0;
+        text-align: left;
+        font-size: 18px;
+        font-weight: 600;
+        line-height: 1.22;
+        letter-spacing: -0.015em;
+        width: 100%;
+        overflow-wrap: anywhere;
+      }
+      .bd {
+        margin-top: 8px;
+        overflow-wrap: anywhere;
+      }
+      .ln {
+        min-height: 9px;
+      }
+      .ln.h {
+        font-weight: 600;
+        margin-top: 4px;
+      }
+      .ln.li {
+        padding-left: 14px;
+        text-indent: -14px;
+      }
+      .ln label {
+        display: flex;
+        gap: 9px;
+        padding: 3px 0;
+      }
+      .ln input {
+        width: 17px;
+        height: 17px;
+        margin: 2px 0 0;
+        flex: none;
+        accent-color: var(--ink);
+      }
+      .done span {
+        color: var(--dim);
+        text-decoration: line-through;
+      }
+      .bd a {
+        color: inherit;
+        font-weight: 500;
+        text-decoration-thickness: 1px;
+        text-underline-offset: 3px;
+      }
+      .bd a:hover {
+        text-decoration-thickness: 2px;
+      }
+      .sel .cd:not(.me, .nb) {
+        opacity: 0.34;
+      }
+      .cd.me {
+        box-shadow:
+          0 0 0 calc(2.4px / var(--c)) var(--ink),
+          0 16px 44px #0003;
+        z-index: 3;
+      }
+      .cd.nb {
+        box-shadow: 0 0 0 calc(1.2px / var(--c)) var(--ink);
+      }
+      .cd.ed {
+        height: auto !important;
+        z-index: 6;
+        cursor: auto;
+        user-select: text;
+        -webkit-user-select: text;
+      }
+      .cd.ed input,
+      .cd.ed textarea {
+        width: 100%;
+        border: 0;
+        background: none;
+        padding: 0;
+        display: block;
+        font-size: 16px;
+      }
+      .cd.ed input {
+        font-size: 18px;
+        font-weight: 600;
+        padding-bottom: 8px;
+        margin-bottom: 8px;
+        border-bottom: 1px solid var(--rule);
+        border-radius: 0;
+      }
+      .cd.ed textarea {
+        min-height: 150px;
+        resize: none;
+        field-sizing: content;
+        max-height: 420px;
+      }
+      .cd.ed :is(input, textarea):focus {
+        outline: 0;
+      }
+      .er {
+        font-size: 14px;
+        color: light-dark(#b3261e, #ffa8a0);
+      }
+      .ro {
+        display: flex;
+        gap: 8px;
+        margin-top: 12px;
+      }
+      .k {
+        background: var(--ink);
+        color: var(--card);
+        border-radius: 8px;
+        min-height: 44px;
+        padding: 0 18px;
+        font-weight: 500;
+      }
+      .g {
+        min-height: 44px;
+        padding: 0 12px;
+        font-weight: 500;
+      }
+      [data-l="mid"] .bd,
+      [data-l="far"] .cd > * {
+        visibility: hidden;
+      }
+      [data-l="mid"] .cd h3 button {
+        font-size: min(calc(14.5px / var(--c)), 38px);
+        line-height: 1.1;
+      }
+      [data-l="far"] .gr > h2,
+      [data-l="far"] .fd.solo > h2 {
+        font-size: calc(var(--lf) / var(--c));
+        left: 0;
+        right: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        text-align: center;
+        z-index: 5;
+        white-space: normal;
+        text-wrap: balance;
+        line-height: 1.05;
+        padding: 0 10px;
+      }
+      [data-l="far"] .fd:not(.solo) > h2 {
+        font-size: min(calc(22px / var(--c)), 84px);
+        top: 16px;
+      }
+      .lb {
+        position: absolute;
+        pointer-events: none;
+      }
+      [data-l="far"] .cd {
+        box-shadow: none;
+        opacity: 0.5;
+      }
+      [data-l="far"] .cd.nb,
+      [data-l="far"] .cd.me {
+        opacity: 0.9;
+      }
+      .top {
+        position: absolute;
+        left: 16px;
+        right: 16px;
+        top: 14px;
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        pointer-events: none;
+        z-index: 8;
+      }
+      .top > *,
+      .bot > * {
+        pointer-events: auto;
+      }
+      .pan {
+        background: var(--card);
+        border-radius: 12px;
+        box-shadow:
+          0 2px 14px #0000001c,
+          0 0 0 1px var(--rule);
+      }
+      .q {
+        width: 250px;
+        min-height: 46px;
+        border: 0;
+        padding: 0 16px;
+        flex: none;
+      }
+      .q::placeholder {
+        color: var(--dim);
+        opacity: 1;
+      }
+      .ar {
+        display: flex;
+        overflow-x: auto;
+        scrollbar-width: none;
+        padding: 0 4px;
+        touch-action: pan-x;
+      }
+      .ar button {
+        min-height: 46px;
+        padding: 0 11px;
+        font-weight: 500;
+        white-space: nowrap;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 15px;
+      }
+      .ar i {
+        width: 13px;
+        height: 13px;
+        border-radius: 4px;
+        flex: none;
+      }
+      .ar button:hover {
+        text-decoration: underline;
+        text-underline-offset: 4px;
+      }
+      .bot {
+        position: absolute;
+        left: 16px;
+        right: 16px;
+        bottom: 14px;
+        display: flex;
+        gap: 10px;
+        justify-content: space-between;
+        align-items: end;
+        pointer-events: none;
+        z-index: 8;
+      }
+      .st {
+        display: flex;
+        align-items: center;
+        max-width: 860px;
+        padding: 0 6px 0 16px;
+        min-height: 50px;
+      }
+      .st:empty {
+        visibility: hidden;
+      }
+      .st p {
+        white-space: nowrap;
+        color: var(--dim);
+        font-size: 15px;
+        margin-right: 6px;
+      }
+      .ch {
+        display: flex;
+        overflow-x: auto;
+        scrollbar-width: none;
+        touch-action: pan-x;
+        flex: 1;
+      }
+      .ch button,
+      .ar button {
+        flex: none;
+      }
+      .ch button {
+        min-height: 44px;
+        padding: 0 9px;
+        white-space: nowrap;
+        font-size: 15px;
+        font-weight: 500;
+        text-decoration: underline;
+        text-decoration-color: var(--rule);
+        text-decoration-thickness: 2px;
+        text-underline-offset: 5px;
+      }
+      .ch button:hover {
+        text-decoration-color: var(--ink);
+      }
+      .ac {
+        display: flex;
+        gap: 4px;
+        flex: none;
+        margin-left: 8px;
+      }
+      .zo {
+        display: flex;
+        flex: none;
+      }
+      .zo button {
+        min-width: 46px;
+        min-height: 50px;
+        font-size: 20px;
+        font-weight: 500;
+      }
+      .zo button:nth-child(2) {
+        font-size: 15px;
+        padding: 0 6px;
+      }
+      @media (max-width: 860px) {
+        .q {
+          width: 190px;
+        }
+        .ar i {
+          display: none;
+        }
+      }
+      @media (max-width: 620px) {
+        .top {
+          flex-wrap: wrap;
+          left: 10px;
+          right: 10px;
+          top: 10px;
+          gap: 8px;
+        }
+        .q {
+          width: 100%;
+        }
+        .ar {
+          width: 100%;
+        }
+        .bot {
+          left: 10px;
+          right: 10px;
+          bottom: 10px;
+          flex-direction: column-reverse;
+          align-items: end;
+        }
+        .st {
+          width: 100%;
+          flex-wrap: wrap;
+          padding: 6px 6px 4px 14px;
+        }
+        .st p {
+          width: 100%;
+        }
+        .ch {
+          width: 100%;
+          flex: none;
+          margin-left: -9px;
+        }
+        .ac {
+          margin-left: -12px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          transition: none !important;
+        }
+      }
+      .se {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        font-size: 14px;
+        color: var(--dim);
+        margin-top: 8px;
+      }
+      .se .pick {
+        flex: 1;
+        min-height: 40px;
+        border: 1px solid var(--rule);
+        border-radius: 8px;
+        background: var(--card);
+        color: var(--ink);
+        font: inherit;
+      }
+      .cd.ed .ro {
+        flex-wrap: wrap;
+      }
+      .pick {
+        display: flex !important;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        text-align: left;
+        font-weight: inherit;
+        overflow: hidden;
+        white-space: nowrap;
+      }
+      .pick::after {
+        content: "";
+        flex: none;
+        width: 8px;
+        height: 8px;
+        border: solid currentColor;
+        border-width: 0 2px 2px 0;
+        transform: translateY(-2px) rotate(45deg);
+      }
+      .list {
+        position: fixed;
+        inset: auto;
+        margin: 0;
+        padding: 6px;
+        overflow: auto;
+        border: 1px solid color-mix(in srgb, currentColor 35%, transparent);
+        border-radius: 8px;
+        box-shadow: 0 14px 40px #0005;
+        max-width: calc(100vw - 16px);
+        font-size: 16px;
+        font-weight: 500;
+        letter-spacing: normal;
+        text-transform: none;
+      }
+      .list b {
+        display: block;
+        padding: 10px 12px 4px;
+        font-size: 14px;
+      }
+      .list [role="option"] {
+        min-height: 40px;
+        padding: 8px 12px;
+        border-radius: 5px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+      }
+      .list [role="option"]:hover {
+        background: color-mix(in srgb, currentColor 10%, transparent);
+      }
+      .list [aria-selected="true"] {
+        background: color-mix(in srgb, currentColor 18%, transparent) !important;
+      }
+
+      #trouble {
+        position: fixed;
+        left: 50%;
+        top: 16px;
+        transform: translateX(-50%);
+        z-index: 99;
+        background: #1a1a1a;
+        color: #fff;
+        border-radius: 10px;
+        padding: 12px 18px;
+        display: flex;
+        gap: 16px;
+        align-items: center;
+        max-width: calc(100vw - 24px);
+        font-size: 16px;
+      }
+      #trouble[hidden] {
+        display: none;
+      }
+      #trouble p {
+        margin: 0;
+      }
+      #trouble button {
+        background: #fff;
+        color: #1a1a1a;
+        border: 0;
+        border-radius: 7px;
+        min-height: 40px;
+        padding: 0 16px;
+        font-weight: 600;
+        flex: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="trouble" role="alert" hidden></div>
+
+    <main>
+      <section
+        class="desk"
+        id="dk"
+        tabindex="0"
+        aria-label="Desk. Arrow keys move, plus and minus zoom, 0 shows everything"
+      >
+        <div class="top">
+          <input class="q pan" id="q" type="search" placeholder="Find a card" aria-label="Find a card" />
+          <nav class="ar pan" id="ar" aria-label="Fields"></nav>
+        </div>
+        <div class="bot">
+          <div class="st pan" id="st" aria-live="polite"></div>
+          <div class="zo pan">
+            <button data-a="zoom" data-v="0.7" aria-label="Zoom out">−</button
+            ><button data-a="all">Everything</button
+            ><button data-a="zoom" data-v="1.43" aria-label="Zoom in">+</button>
+          </div>
+        </div>
+        <div class="pl" id="pl"></div>
+      </section>
+    </main>
+
+    <!-- bridge -->
+    <script type="module">
+      const SERVICE = "notes";
+      const $ = (id) => document.getElementById(id);
+      const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => "&#" + c.charCodeAt(0) + ";");
+      const M = "January February March April May June July August September October November December".split(
+        " ",
+      );
+      const W = "Sunday Monday Tuesday Wednesday Thursday Friday Saturday".split(" ");
+      const wd = (d) => new Date(d.slice(0, 10)).getUTCDay();
+      const add = (d, n) => new Date(Date.parse(d.slice(0, 10)) + n * 864e5).toISOString().slice(0, 10);
+      const day = (d) =>
+        `${+d.slice(8, 10)} ${M[d.slice(5, 7) - 1].slice(0, 3)}${d.slice(0, 4) === TODAY.slice(0, 4) ? "" : " " + d.slice(0, 4)}`;
+
+      /** A moment as it stands in Berlin: 2027-03-22T09:00. */
+      const berlin = (moment) =>
+        new Intl.DateTimeFormat("sv-SE", {
+          timeZone: "Europe/Berlin",
+          dateStyle: "short",
+          timeStyle: "short",
+        })
+          .format(new Date(moment))
+          .replace(" ", "T");
+
+      /** What the page shows, as the app last said it, and the app's own day. */
+      let D = {};
+      let TODAY = "2027-03-22";
+
+      /** The app said no: its own words, and its code where it has one. */
+      class Refused extends Error {
+        constructor(message, code) {
+          super(message);
+          this.code = code;
+        }
+      }
+      /** The app's own time, as its last answer gave it. */
+      let NOW = new Date(0);
+
+      /** One call of the app's API. The window makes it with Vasishta's rest tool, which adds the sign-in. */
+      async function call(reason, method, endpoint, { path = {}, query = {}, body, headers = {} } = {}) {
+        const answer = await fetch("/api/agent/tools/rest", {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({
+            reason,
+            service: SERVICE,
+            method,
+            endpoint,
+            path_params: path,
+            query_params: query,
+            headers,
+            ...(body ? { body } : {}),
+          }),
+        });
+        const out = await answer.json();
+        if (out.refusal) throw new Refused(out.message, out.refusal);
+        if (!out.status) throw new Refused(out.message ?? "Vasishta did not make the call.");
+        if (out.headers?.date) NOW = new Date(out.headers.date);
+        const error = out.body?.error;
+        if (out.body?.ok === false) throw new Refused(out.body.message, error);
+        if (out.status >= 400)
+          throw new Refused(
+            error?.message ?? `${SERVICE} answered ${out.status}.`,
+            error?.code ?? String(out.status),
+          );
+        return out.body;
+      }
+      /** Refusals that the user's sign-in in Vasishta settles. */
+      const SIGN_IN = [
+        "auth_missing",
+        "credential_missing",
+        "sign_in_required",
+        "credential_expired",
+        "credential_rejected",
+      ];
+      let shown = "";
+      let busy = 0;
+
+      /** Read everything again and draw it when something changed. */
+      async function refresh(force) {
+        const before = busy;
+        try {
+          const next = await load();
+          if (!force && (before !== busy || busy || held())) return;
+          const text = JSON.stringify(next);
+          $("trouble").hidden = true;
+          if (text === shown && !force) return;
+          shown = text;
+          D = next;
+          draw();
+        } catch (error) {
+          const signIn = SIGN_IN.includes(error.code);
+          $("trouble").hidden = false;
+          $("trouble").innerHTML =
+            `<p>${signIn ? "Vasishta is not signed in to this app yet." : `Can't read the app: ${esc(error.message)}`}</p>${signIn ? '<button data-a="signin">Sign in</button>' : ""}`;
+          if (!(error instanceof Refused)) console.error(error);
+        }
+      }
+
+      /** Do a change, then show what the app made of it. What it refuses is said in its own words. */
+      async function change(work, done) {
+        busy += 1;
+        let said = "";
+        try {
+          const result = await work();
+          said = typeof done === "function" ? done(result) : done;
+        } catch (error) {
+          said = error.message;
+          if (!(error instanceof Refused)) console.error(error);
+        }
+        busy -= 1;
+        await refresh(true);
+        if (said) toast(said);
+      }
+
+      /** A click on anything with data-a runs the action of that name with its data-v. */
+      const on = (actions) =>
+        document.addEventListener("click", (event) => {
+          const at = event.target.closest("[data-a]");
+          if (!at) return;
+          if (at.dataset.a === "signin") return window.openOutside?.(`/services/${SERVICE}`);
+          actions[at.dataset.a]?.(at.dataset.v, at, event);
+        });
+
+      /** The app is read again every few seconds, since the agent and the world change it too. */
+      function live() {
+        refresh(true);
+        setInterval(() => document.visibilityState === "visible" && !busy && !held() && refresh(), 4000);
+      }
+      const LONG = ".cd";
+
+      /** What is scrolled away is hidden until it comes near again, so whoever reads the page as words reads what is in view. What has the focus stays. */
+      const sight = new IntersectionObserver(
+        (all) => {
+          for (const { target, isIntersecting } of all) {
+            if (!target.isConnected) sight.unobserve(target);
+            else
+              target.style.visibility =
+                isIntersecting || target.contains(document.activeElement) ? "" : "hidden";
+          }
+        },
+        { root: document, rootMargin: "80px", scrollMargin: "80px" },
+      );
+      const watched = new WeakSet();
+      function sighted() {
+        for (const one of document.querySelectorAll(LONG)) {
+          if (watched.has(one)) continue;
+          watched.add(one);
+          sight.observe(one);
+        }
+      }
+      new MutationObserver(sighted).observe(document.body, { childList: true, subtree: true });
+      sighted();
+
+      /** The open list of a dropdown, with its button and its select. */
+      let picking = null;
+      const chosenName = (select, button) =>
+        (button.textContent = select.selectedOptions[0]?.text.trim() ?? "");
+
+      /** Close the open list. An option given is the new choice. */
+      function shut(option) {
+        if (!picking) return;
+        const { list, button, select } = picking;
+        picking = null;
+        list.remove();
+        button.setAttribute("aria-expanded", "false");
+        if (!option) return;
+        button.focus({ preventScroll: true });
+        if (select.value === option.dataset.o) return;
+        select.value = option.dataset.o;
+        for (const type of ["input", "change"]) select.dispatchEvent(new Event(type, { bubbles: true }));
+        chosenName(select, button);
+      }
+
+      function unfold(select, button) {
+        shut();
+        const list = document.createElement("div"),
+          option = (o) =>
+            `<div role="option" data-o="${esc(o.value)}" aria-selected="${o.selected}">${esc(o.text.trim())}</div>`;
+        list.className = "list";
+        list.popover = "manual";
+        list.setAttribute("role", "listbox");
+        list.setAttribute("aria-label", button.getAttribute("aria-label"));
+        list.innerHTML = [...select.children]
+          .map((one) =>
+            one.label && one.matches("optgroup")
+              ? `<div role="group" aria-label="${esc(one.label)}"><b>${esc(one.label)}</b>${[...one.children].map(option).join("")}</div>`
+              : option(one),
+          )
+          .join("");
+        button.after(list);
+        let ground = button;
+        while (ground.parentElement && getComputedStyle(ground).backgroundColor === "rgba(0, 0, 0, 0)")
+          ground = ground.parentElement;
+        const box = button.getBoundingClientRect(),
+          below = innerHeight - box.bottom - 12,
+          above = box.top - 12,
+          up = below < 220 && above > below;
+        Object.assign(list.style, {
+          background: getComputedStyle(ground).backgroundColor,
+          color: getComputedStyle(button).color,
+          left: `${box.left}px`,
+          minWidth: `${box.width}px`,
+          maxHeight: `${Math.min(340, up ? above : below)}px`,
+          ...(up ? { bottom: `${innerHeight - box.top + 4}px` } : { top: `${box.bottom + 4}px` }),
+        });
+        list.showPopover();
+        list.style.left = `${Math.max(8, Math.min(box.left, innerWidth - list.offsetWidth - 8))}px`;
+        button.setAttribute("aria-expanded", "true");
+        picking = { list, button, select };
+        list.querySelector("[aria-selected=true]")?.scrollIntoView({ block: "nearest" });
+        list.onclick = (event) => {
+          event.stopPropagation();
+          const at = event.target.closest("[role=option]");
+          if (at) shut(at);
+        };
+      }
+
+      /** Arrows walk the open list, a letter goes to the next name that starts with it, Enter takes it. */
+      function walk(event, select, button) {
+        if (!picking) {
+          if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
+          event.preventDefault();
+          return unfold(select, button);
+        }
+        const all = [...picking.list.querySelectorAll("[role=option]")],
+          i = all.findIndex((one) => one.getAttribute("aria-selected") === "true");
+        if (["Enter", " ", "Escape", "Tab"].includes(event.key)) {
+          if (event.key !== "Tab") event.preventDefault();
+          event.stopPropagation();
+          return shut(event.key === "Escape" ? null : all[i]);
+        }
+        const letter = event.key.length === 1 && event.key.toLowerCase();
+        const to = letter
+          ? [...all.slice(i + 1), ...all].find((one) => one.textContent.toLowerCase().startsWith(letter))
+          : all[i + ({ ArrowDown: 1, ArrowUp: -1 }[event.key] ?? 0)];
+        if (!to) return;
+        event.preventDefault();
+        all[i]?.setAttribute("aria-selected", "false");
+        to.setAttribute("aria-selected", "true");
+        to.scrollIntoView({ block: "nearest" });
+      }
+
+      /** Every select gets a button and a list that are part of the page: no script, and so no agent, can open the browser's own. The select stays behind them and keeps the value. */
+      function dropdowns() {
+        for (const select of document.querySelectorAll("select:not([hidden])")) {
+          const button = document.createElement("button"),
+            label = select.labels[0];
+          button.type = "button";
+          button.className = "pick";
+          button.id = `${select.id}-pick`;
+          const name = select.getAttribute("aria-label") ?? label?.firstChild.textContent.trim() ?? "";
+          for (const [key, value] of Object.entries({
+            role: "combobox",
+            "aria-haspopup": "listbox",
+            "aria-expanded": "false",
+            "aria-label": name,
+          }))
+            button.setAttribute(key, value);
+          if (label?.htmlFor) label.htmlFor = button.id;
+          const focused = document.activeElement === select;
+          select.before(button);
+          if (focused) button.focus({ preventScroll: true });
+          select.hidden = true;
+          chosenName(select, button);
+          new MutationObserver(() => chosenName(select, button)).observe(select, { childList: true });
+          button.onclick = () => (picking?.button === button ? shut() : unfold(select, button));
+          button.onkeydown = (event) => walk(event, select, button);
+        }
+        if (picking && !picking.button.isConnected) picking = null;
+      }
+      new MutationObserver(dropdowns).observe(document.body, { childList: true, subtree: true });
+      document.addEventListener(
+        "pointerdown",
+        (event) => picking && !event.target.closest(".list,.pick") && shut(),
+        true,
+      );
+      dropdowns();
+      const CARD = 260,
+        STEP = 278,
+        PAD = 26,
+        EDGE = 48,
+        GAP = 26;
+      const desk = $("dk"),
+        plane = $("pl"),
+        still = matchMedia("(prefers-reduced-motion:reduce)").matches;
+      let place = {},
+        fields = {},
+        size = { w: 1, h: 1 },
+        chosen = null,
+        editing = null,
+        from = null,
+        words = "",
+        hits = [],
+        hit = 0,
+        camera = { x: 0, y: 0, z: 1 },
+        moving,
+        removed = false,
+        first = true,
+        full = {},
+        told = "",
+        fading;
+      const pointers = new Map();
+
+      const held = () => editing !== null || pointers.size > 0;
+      const toast = (text) => {
+        told = text;
+        clearTimeout(fading);
+        fading = setTimeout(() => {
+          told = "";
+          bar();
+        }, 5000);
+        bar();
+      };
+
+      async function pages(reason, endpoint) {
+        const items = [];
+        for (let page = 1, more = true; more; page += 1) {
+          const got = await call(reason, "GET", endpoint, { query: { page } });
+          items.push(...got.pages);
+          more = got.more;
+        }
+        return items;
+      }
+
+      /**
+       * The tree, and the text of each page. A page is read again only when it was edited since, or at
+       * the app's present second, which can see several edits while the app's time stands still.
+       */
+      async function load() {
+        const tree = await pages("Show the pages", "/pages"),
+          deleted = await pages("Show the deleted pages", "/deleted-pages");
+        const changed = tree.filter(
+          (p) => full[p.id]?.edited_at !== p.edited_at || Date.parse(p.edited_at) >= NOW.getTime(),
+        );
+        for (let i = 0; i < changed.length; i += 8) {
+          const read = await Promise.all(
+            changed
+              .slice(i, i + 8)
+              .map((p) => call("Read a page", "GET", "/pages/{page_id}", { path: { page_id: p.id } })),
+          );
+          for (const p of read) full[p.id] = p;
+        }
+        return {
+          pages: tree.map((p) => ({ ...p, text: full[p.id].text, version: full[p.id].version })),
+          deleted,
+        };
+      }
+
+      const page = (id) => D.pages.find((p) => p.id === id);
+      const under = (id) => D.pages.filter((p) => p.parent_id === id);
+      const below = (id) => under(id).flatMap((p) => [p, ...below(p.id)]);
+      const title = (id) => page(id)?.title ?? "a removed card";
+
+      /** A text in pieces: plain ones, and what stands between [[ and ]]. */
+      function pieces(text) {
+        const [start, ...rest] = text.split("[["),
+          out = [{ text: start }];
+        for (const part of rest) {
+          const end = part.indexOf("]]");
+          if (end < 0 || part.slice(0, end).includes("\n")) out.push({ text: `[[${part}` });
+          else out.push({ link: part.slice(0, end) }, { text: part.slice(end + 2) });
+        }
+        return out;
+      }
+      const links = (p) => [
+        ...new Set(pieces(p.text).flatMap(({ link }) => (link && page(link) && link !== p.id ? [link] : []))),
+      ];
+      const titled = (text) =>
+        pieces(text)
+          .map(({ text, link }) => (link ? `[[${page(link) ? title(link) : link}]]` : text))
+          .join("");
+
+      /** Titles in brackets back to ids: first among what the page linked to before, then any page. */
+      function linked(text, old) {
+        return pieces(text)
+          .map(({ text, link }) => {
+            if (!link) return text;
+            const id = page(link)
+              ? link
+              : (old.find((i) => title(i) === link) ?? D.pages.find((p) => p.title === link)?.id);
+            return `[[${id ?? link}]]`;
+          })
+          .join("");
+      }
+
+      const bold = (text) =>
+        esc(text)
+          .split("**")
+          .map((part, i, all) =>
+            i % 2 && i < all.length - 1 ? `<strong>${part}</strong>` : i % 2 ? `**${part}` : part,
+          )
+          .join("");
+      const inline = (text) =>
+        pieces(text)
+          .map(({ text, link }) =>
+            link
+              ? page(link)
+                ? `<a href="#" data-a="go" data-v="${link}">${esc(title(link))}</a>`
+                : link.startsWith("pg_")
+                  ? "<i>a removed card</i>"
+                  : `[[${esc(link)}]]`
+              : bold(text),
+          )
+          .join("");
+
+      function line(text, at, id) {
+        for (const [mark, done] of [
+          ["- [ ] ", false],
+          ["- [x] ", true],
+        ]) {
+          if (text.startsWith(mark))
+            return `<div class="ln ${done ? "done" : ""}"><label><input type="checkbox" data-a="tick" data-v="${id}|${at}" ${done ? "checked" : ""}><span>${inline(text.slice(6))}</span></label></div>`;
+        }
+        if (text.startsWith("- ")) return `<div class="ln li">•&ensp;${inline(text.slice(2))}</div>`;
+        let level = 0;
+        while (text[level] === "#") level += 1;
+        return level && text[level] === " "
+          ? `<div class="ln h">${inline(text.slice(level + 1))}</div>`
+          : `<div class="ln">${inline(text)}</div>`;
+      }
+
+      function card(p) {
+        if (editing !== p.id)
+          return `<h3><button data-a="go" data-v="${p.id}">${esc(p.title)}</button></h3>${
+            p.text
+              ? `<div class="bd">${p.text
+                  .split("\n")
+                  .map((l, i) => line(l, i, p.id))
+                  .join("")}</div>`
+              : ""
+          }`;
+        const inside = new Set([p.id, ...below(p.id).map((o) => o.id)]);
+        const parents = D.pages
+          .filter((o) => !inside.has(o.id))
+          .map(
+            (o) =>
+              `<option value="${o.id}" ${o.id === p.parent_id ? "selected" : ""}>${" ".repeat(o.path.length)}${esc(o.title)}</option>`,
+          )
+          .join("");
+        const own = p.id === "new" ? "" : `<button class="g" data-a="remove">Delete</button>`;
+        return `<input id="et" aria-label="Title" placeholder="Title" maxlength="200" value="${esc(p.title)}"><textarea id="ex" aria-label="Text" placeholder="Write here. “- [ ]” makes a box to tick, [[Title]] a link.">${esc(titled(p.text))}</textarea><label class="se">Under<select id="ep"><option value="">Nothing, on its own</option>${parents}</select></label>${p.version > 1 ? `<label class="se">Go back to<select id="ev"><option value="">This version</option></select></label>` : ""}<p class="er" id="er" role="alert"></p><div class="ro"><button class="k" data-a="save">Save</button><button class="g" data-a="stop">Cancel</button>${own}</div>`;
+      }
+
+      /** The fields of the desk: the largest top page in groups, one for each page inside it that has some. */
+      function plan() {
+        const tops = under(null),
+          count = (p) => below(p.id).length + 1;
+        const main = tops.reduce((a, b) => (count(b) > count(a) ? b : a));
+        const groups = under(main.id).filter((p) => under(p.id).length > 2),
+          inGroup = new Set(groups.flatMap((p) => [p.id, ...below(p.id).map((o) => o.id)]));
+        const loose = [main, ...below(main.id)].filter((p) => !inGroup.has(p.id));
+        const wide = (cards) => Math.max(1, Math.min(4, Math.round(Math.sqrt(cards.length * 0.9))));
+        const field = (id, name, cards) => ({ id, name, cards, columns: wide(cards) });
+        const parts = [
+          field("loose", "Basics", loose),
+          ...groups.map((p) => field(p.id, p.title, [p, ...below(p.id)])),
+        ];
+        const half = Math.ceil(parts.length / 2),
+          rest = tops.filter((p) => p !== main).map((p) => field(p.id, p.title, [p, ...below(p.id)]));
+        const rows = [];
+        for (const f of rest) {
+          const last = rows.at(-1),
+            used = last?.reduce((sum, o) => sum + o.columns, 0);
+          if (last && used + f.columns <= 3) last.push(f);
+          else rows.push([f]);
+        }
+        return {
+          tops,
+          main,
+          left: [parts.slice(0, half), parts.slice(half)].filter((row) => row.length),
+          right: rows,
+        };
+      }
+      const colour = (id) => `var(--f${(under(null).findIndex((p) => p.id === id) % 6) + 1})`;
+
+      function layout() {
+        const { main, left, right } = plan(),
+          width = (columns) => columns * STEP + 34;
+        const all = [...left, ...right].flat().flatMap((f) => f.cards);
+        plane.innerHTML = `<div id="bk"></div><svg id="sv" width="1" height="1"></svg><div id="cs">${all.map((p) => `<article class="cd ${editing === p.id ? "ed" : ""}" data-c="${p.id}">${card(p)}</article>`).join("")}</div> <div id="lb"></div>`;
+        const cards = Object.fromEntries([...plane.querySelectorAll(".cd")].map((e) => [e.dataset.c, e]));
+        const box = (r) => `left:${r.x}px;top:${r.y}px;width:${r.w}px;height:${r.h}px`;
+        let back = "",
+          names = "";
+        place = {};
+        fields = {};
+        /** Cards in columns, each under the shortest; gives the height they take. */
+        const put = (f, x, y) => {
+          const ends = Array(f.columns).fill(y + 68);
+          for (const p of f.cards) {
+            const i = ends.indexOf(Math.min(...ends)),
+              h = Math.max(74, cards[p.id].offsetHeight);
+            place[p.id] = { x: x + PAD + i * STEP, y: ends[i], w: CARD, h };
+            cards[p.id].style.cssText = box(place[p.id]);
+            ends[i] += h + 18;
+          }
+          return Math.max(...ends) - y + 8;
+        };
+        let y = 92,
+          across = 0;
+        for (const row of left) {
+          let x = EDGE;
+          const set = row.map((f) => {
+            const at = { f, x, y, w: width(f.columns), h: put(f, x, y) };
+            x += at.w + GAP;
+            return at;
+          });
+          const h = Math.max(...set.map((at) => at.h));
+          for (const at of set) {
+            at.h = h;
+            fields[at.f.id] = at;
+            back += `<div class="gr" style="${box(at)}"></div>`;
+            names += `<div class="gr lb" style="background:none;${box(at)}"><h2>${esc(at.f.name)}</h2></div>`;
+          }
+          across = Math.max(across, x - GAP + EDGE);
+          y += h + GAP;
+        }
+        const tall = y - GAP + EDGE;
+        fields[main.id] = { x: 0, y: 0, w: across, h: tall };
+        back = `<div class="fd" style="${box(fields[main.id])};background:${colour(main.id)}"><h2>${esc(main.title)}</h2></div>${back}`;
+        const start = across + 20,
+          room = Math.max(0, ...right.map((row) => row.reduce((sum, f) => sum + width(f.columns) + 20, -20)));
+        y = 0;
+        for (const row of right) {
+          const extra = (room - row.reduce((sum, f) => sum + width(f.columns) + 20, -20)) / row.length;
+          let x = start;
+          const set = row.map((f) => {
+            const at = { f, x, y, w: width(f.columns) + extra, h: put(f, x + extra / 2, y) + 14 };
+            x += at.w + 20;
+            return at;
+          });
+          const h = Math.max(...set.map((at) => at.h));
+          for (const at of set) {
+            at.h = h;
+            fields[at.f.id] = at;
+            back += `<div class="fd" style="${box(at)};background:${colour(at.f.id)}"></div>`;
+            names += `<div class="fd solo lb" style="${box(at)}"><h2>${esc(at.f.name)}</h2></div>`;
+          }
+          y += h + 20;
+        }
+        size = { w: start + room, h: Math.max(tall, y - 20) };
+        $("bk").innerHTML = back;
+        $("lb").innerHTML = names;
+        paint();
+      }
+
+      const near = (id) =>
+        id && page(id)
+          ? [
+              ...new Set([
+                ...links(page(id)),
+                ...D.pages.filter((o) => links(o).includes(id)).map((o) => o.id),
+              ]),
+            ]
+          : [];
+
+      function curve(one, two) {
+        const a = place[one],
+          b = place[two],
+          ax = a.x + a.w / 2,
+          bx = b.x + b.w / 2,
+          ay = a.y + a.h / 2,
+          by = b.y + b.h / 2;
+        if (Math.abs(ax - bx) > a.w) {
+          const s = bx > ax ? 1 : -1,
+            x1 = ax + (s * a.w) / 2,
+            x2 = bx - (s * b.w) / 2,
+            d = Math.max(40, Math.abs(x2 - x1) / 2) * s;
+          return `M${x1} ${ay}C${x1 + d} ${ay} ${x2 - d} ${by} ${x2} ${by}`;
+        }
+        const s = by > ay ? 1 : -1,
+          y1 = ay + (s * a.h) / 2,
+          y2 = by - (s * b.h) / 2,
+          d = Math.max(20, Math.abs(y2 - y1) / 2) * s;
+        return `M${ax} ${y1}C${ax} ${y1 + d} ${bx} ${y2 - d} ${bx} ${y2}`;
+      }
+
+      function bar() {
+        const list = (ids) =>
+          `<div class="ch">${ids.map((i) => `<button data-a="go" data-v="${i}">${esc(title(i))}</button>`).join("")}</div>`;
+        const by = near(chosen);
+        if (told) $("st").innerHTML = `<p role="status">${esc(told)}</p>`;
+        else if (editing) $("st").innerHTML = "";
+        else if (removed)
+          $("st").innerHTML = `<p>Deleted, pick one to bring back</p><div class="ch">${D.deleted
+            .filter((p) => p.deleted_with === p.id)
+            .map((p) => `<button data-a="restore" data-v="${p.id}">${esc(p.title)}</button>`)
+            .join("")}</div> <div class="ac"><button class="g" data-a="removed">Close</button></div>`;
+        else if (words)
+          $("st").innerHTML =
+            `<p>${hits.length ? `${hits.length} card${hits.length > 1 ? "s" : ""}` : "No card has that"}</p>${list(hits)}`;
+        else
+          $("st").innerHTML = chosen
+            ? `<p>${by.length ? "Linked with" : "No links yet"}</p>${list(by)}<div class="ac"><button class="g" data-a="new">New card</button><button class="k" data-a="edit">Edit</button></div>`
+            : "";
+      }
+
+      function paint() {
+        const lit = words ? hits : near(chosen);
+        plane.classList.toggle("sel", Boolean(chosen || words));
+        for (const c of plane.querySelectorAll(".cd")) {
+          c.classList.toggle("me", c.dataset.c === chosen);
+          c.classList.toggle("nb", lit.includes(c.dataset.c));
+        }
+        // The chosen card and those it is linked with stand first in the page, for whoever reads it as words.
+        const focus = document.activeElement;
+        for (const id of [...lit, chosen]) {
+          const one = plane.querySelector(`[data-c="${id}"]`);
+          if (one) $("cs").prepend(one);
+        }
+        if (focus !== document.activeElement) focus.focus({ preventScroll: true });
+        $("sv").innerHTML = D.pages
+          .flatMap((p) =>
+            links(p).map(
+              (i) =>
+                `<path class="${!words && (p.id === chosen || i === chosen) ? "on" : ""}" d="${curve(p.id, i)}"/>`,
+            ),
+          )
+          .join("");
+        bar();
+        look();
+      }
+
+      const least = () =>
+        Math.max(
+          innerWidth < 620 ? 0.2 : 0.08,
+          Math.min(desk.clientWidth / (size.w + 80), (desk.clientHeight - 140) / (size.h + 40)),
+        );
+
+      function look() {
+        plane.style.transform = `translate(${camera.x}px,${camera.y}px) scale(${camera.z})`;
+        plane.style.setProperty("--c", camera.z);
+        plane.style.setProperty("--lf", innerWidth < 620 ? "13px" : "19px");
+        plane.dataset.l = camera.z < 0.36 ? "far" : camera.z < 0.6 ? "mid" : "near";
+      }
+
+      /** Keep the desk in sight. */
+      function hold() {
+        const w = desk.clientWidth,
+          h = desk.clientHeight;
+        camera.z = Math.max(least(), Math.min(1.8, camera.z));
+        camera.x = Math.min(w * 0.6, Math.max(w * 0.4 - size.w * camera.z, camera.x));
+        camera.y = Math.min(h * 0.6, Math.max(h * 0.4 - size.h * camera.z, camera.y));
+      }
+
+      function fly(to) {
+        cancelAnimationFrame(moving);
+        if (still) {
+          camera = to;
+          return look();
+        }
+        const start = { ...camera },
+          w = desk.clientWidth / 2,
+          h = desk.clientHeight / 2,
+          middle = (c) => [(w - c.x) / c.z, (h - c.y) / c.z];
+        const [ax, ay] = middle(start),
+          [bx, by] = middle(to),
+          began = performance.now(),
+          time = Math.min(800, 420 + Math.hypot(ax - bx, ay - by) * 0.2);
+        const step = (now) => {
+          const k = Math.max(0, Math.min(1, (now - began) / time)),
+            e = k < 0.5 ? 4 * k ** 3 : 1 - (2 - 2 * k) ** 3 / 2,
+            z = start.z * (to.z / start.z) ** e;
+          camera = { z, x: w - (ax + (bx - ax) * e) * z, y: h - (ay + (by - ay) * e) * z };
+          look();
+          if (k < 1) moving = requestAnimationFrame(step);
+        };
+        moving = requestAnimationFrame(step);
+      }
+
+      function fit(r, most = 1, pad = 40) {
+        const w = desk.clientWidth,
+          h = desk.clientHeight,
+          [top, bottom] = innerWidth < 620 ? [124, 150] : [76, 78];
+        const z = Math.max(least(), Math.min(most, (w - pad * 2) / r.w, (h - top - bottom) / r.h));
+        return {
+          z,
+          x: r.w * z > w - 20 ? 14 - r.x * z : w / 2 - (r.x + r.w / 2) * z,
+          y: top + (h - top - bottom) / 2 - (r.y + r.h / 2) * z,
+        };
+      }
+      function around(ids) {
+        const r = ids.map((i) => place[i]),
+          x = Math.min(...r.map((a) => a.x)),
+          y = Math.min(...r.map((a) => a.y));
+        return {
+          x,
+          y,
+          w: Math.max(...r.map((a) => a.x + a.w)) - x,
+          h: Math.max(...r.map((a) => a.y + a.h)) - y,
+        };
+      }
+      const show = (id, z = 1) => place[id] && fly(fit(place[id], z));
+
+      function zoom(by, x, y) {
+        const z = Math.max(least(), Math.min(1.8, camera.z * by)),
+          k = z / camera.z;
+        camera = { z, x: x - (x - camera.x) * k, y: y - (y - camera.y) * k };
+        hold();
+        look();
+      }
+
+      function choose(id) {
+        if (editing || !place[id]) return;
+        words = $("q").value = "";
+        removed = false;
+        chosen = id;
+        paint();
+        const r = place[id],
+          x = r.x * camera.z + camera.x,
+          y = r.y * camera.z + camera.y;
+        const seen =
+          camera.z >= 0.6 &&
+          x > 10 &&
+          y > 70 &&
+          x + r.w * camera.z < desk.clientWidth - 10 &&
+          y + r.h * camera.z < desk.clientHeight - 80;
+        if (!seen) show(id, Math.max(0.9, Math.min(camera.z, 1.1)));
+      }
+
+      function edit(id) {
+        editing = chosen = id;
+        words = $("q").value = "";
+        layout();
+        show(id);
+        $("et").focus({ preventScroll: true });
+        if ($("ev")) older(id);
+      }
+
+      /** The earlier versions of the card being edited; picking one puts its words in the fields. */
+      async function older(id) {
+        const { versions } = await call("Show the versions", "GET", "/pages/{page_id}/versions", {
+          path: { page_id: id },
+        });
+        const pick = $("ev");
+        if (!pick || editing !== id) return;
+        pick.insertAdjacentHTML(
+          "beforeend",
+          versions
+            .slice(1)
+            .map(
+              (v) => `<option value="${v.number}">Version ${v.number}, ${day(berlin(v.saved_at))}</option>`,
+            )
+            .join(""),
+        );
+        pick.onchange = async () => {
+          const old = pick.value
+            ? await call("Read a version", "GET", "/pages/{page_id}/versions/{number}", {
+                path: { page_id: id, number: pick.value },
+              })
+            : page(id);
+          $("et").value = old.title;
+          $("ex").value = titled(old.text);
+        };
+      }
+
+      function draw() {
+        if (chosen && !page(chosen)) chosen = null;
+        if (first)
+          chosen =
+            [...D.pages].sort((a, b) => Date.parse(b.edited_at) - Date.parse(a.edited_at))[0]?.id ?? null;
+        $("ar").innerHTML =
+          under(null)
+            .map(
+              (p) =>
+                `<button data-a="field" data-v="${p.id}"><i style="background:${colour(p.id)}"></i>${esc(p.title)}</button>`,
+            )
+            .join("") + (D.deleted.length ? '<button data-a="removed">Deleted</button>' : "");
+        layout();
+        if (first) home();
+        first = false;
+      }
+
+      function home() {
+        const r = place[chosen],
+          narrow = innerWidth < 620,
+          z = narrow ? 0.92 : 0.74;
+        camera = {
+          z,
+          x: (narrow ? desk.clientWidth / 2 - 130 * z : desk.clientWidth * 0.3) - r.x * z,
+          y: (narrow ? 150 : 150) - r.y * z,
+        };
+        look();
+      }
+
+      on({
+        go(id, _, event) {
+          event.preventDefault();
+          choose(id);
+        },
+        tick(v) {
+          const [id, at] = v.split("|"),
+            p = page(id),
+            lines = p.text.split("\n");
+          lines[at] = `- [${lines[at].startsWith("- [x]") ? " " : "x"}${lines[at].slice(4)}`;
+          change(() =>
+            call("Tick the box", "PATCH", "/pages/{page_id}", {
+              path: { page_id: id },
+              body: { version: p.version, text: lines.join("\n") },
+            }),
+          );
+        },
+        edit: () => edit(chosen),
+        new() {
+          const beside = page(chosen);
+          from = chosen;
+          const parent = beside.parent_id === null ? beside : page(beside.parent_id);
+          D.pages.splice(D.pages.indexOf(beside) + 1, 0, {
+            id: "new",
+            title: "",
+            text: "",
+            parent_id: parent.id,
+            path: [...parent.path, parent.title],
+            version: 0,
+            edited_at: beside.edited_at,
+          });
+          edit("new");
+        },
+        async save(_, button) {
+          const p = page(editing),
+            parent = $("ep").value || null,
+            body = { title: $("et").value, text: linked($("ex").value, links(p)) };
+          button.disabled = true;
+          busy += 1;
+          try {
+            let id = p.id;
+            if (id === "new")
+              id = (
+                await call("Make a page", "POST", "/pages", {
+                  body: { ...body, ...(parent ? { parent_id: parent } : {}) },
+                })
+              ).id;
+            else {
+              if (body.title !== p.title || body.text !== p.text)
+                await call("Change the page", "PATCH", "/pages/{page_id}", {
+                  path: { page_id: id },
+                  body: { version: p.version, ...body },
+                });
+              if (parent !== p.parent_id)
+                await call("Move the page", "POST", "/pages/{page_id}/move", {
+                  path: { page_id: id },
+                  body: { parent_id: parent },
+                });
+            }
+            editing = null;
+            chosen = id;
+          } catch (error) {
+            $("er").textContent = error.message;
+            button.disabled = false;
+            return;
+          } finally {
+            busy -= 1;
+          }
+          await refresh(true);
+          show(chosen);
+        },
+        stop() {
+          if (editing === "new") {
+            D.pages = D.pages.filter((p) => p.id !== "new");
+            chosen = from;
+          }
+          editing = null;
+          layout();
+          show(chosen);
+        },
+        async remove(_, button) {
+          const more = below(editing).length,
+            { title: name, parent_id } = page(editing);
+          if (!button.dataset.sure) {
+            button.dataset.sure = "1";
+            button.textContent = more ? `Delete it and ${more} under it?` : "Really delete?";
+            return;
+          }
+          const id = editing;
+          editing = null;
+          chosen = parent_id;
+          await change(
+            () => call("Delete the page", "DELETE", "/pages/{page_id}", { path: { page_id: id } }),
+            `${name} is deleted.`,
+          );
+        },
+        removed() {
+          if (editing) return;
+          removed = !removed;
+          bar();
+        },
+        async restore(id) {
+          removed = false;
+          await change(
+            async () =>
+              (chosen = (
+                await call("Bring the page back", "POST", "/pages/{page_id}/restore", {
+                  path: { page_id: id },
+                })
+              ).id),
+          );
+          show(chosen);
+        },
+        zoom(by) {
+          const w = desk.clientWidth / 2,
+            h = desk.clientHeight / 2,
+            z = Math.max(least(), Math.min(1.8, camera.z * by)),
+            k = z / camera.z;
+          fly({ z, x: w - (w - camera.x) * k, y: h - (h - camera.y) * k });
+        },
+        all: everything,
+        field(id) {
+          if (editing) return;
+          chosen = null;
+          words = $("q").value = "";
+          paint();
+          fly(fit(fields[id], 1, 24));
+        },
+      });
+
+      function everything() {
+        if (editing) return;
+        chosen = null;
+        words = $("q").value = "";
+        paint();
+        fly(fit({ x: 0, y: 0, ...size }));
+      }
+
+      let typing;
+      $("q").oninput = () => {
+        clearTimeout(typing);
+        typing = setTimeout(async () => {
+          if (editing) return;
+          words = $("q").value.trim();
+          hit = 0;
+          hits = words
+            ? (await call("Search the pages", "GET", "/search", { query: { q: words } })).pages
+                .map((p) => p.id)
+                .filter((id) => place[id])
+            : [];
+          paint();
+          if (hits.length) fly(fit(around(hits)));
+        }, 250);
+      };
+      $("q").onkeydown = (event) => {
+        if (event.key !== "Enter" || !hits.length) return;
+        show(hits[hit % hits.length]);
+        hit += 1;
+      };
+
+      let moved = 0,
+        spread = 0,
+        dragged = false;
+      const outside = (event) => event.target.closest(".top,.bot,.cd.ed");
+      function spot(event) {
+        const r = desk.getBoundingClientRect();
+        return [event.clientX - r.x, event.clientY - r.y];
+      }
+      desk.addEventListener("pointerdown", (event) => {
+        if (outside(event) || event.button) return;
+        cancelAnimationFrame(moving);
+        pointers.set(event.pointerId, spot(event));
+        spread = 0;
+        if (pointers.size > 1) return;
+        moved = 0;
+        dragged = false;
+      });
+      desk.addEventListener("pointermove", (event) => {
+        const old = pointers.get(event.pointerId);
+        if (!old) return;
+        const now = spot(event);
+        if (pointers.size === 1) {
+          moved += Math.hypot(now[0] - old[0], now[1] - old[1]);
+          if (moved > 6 && !dragged) {
+            dragged = true;
+            desk.classList.add("drag");
+            if (event.isTrusted) desk.setPointerCapture(event.pointerId);
+          }
+          camera.x += now[0] - old[0];
+          camera.y += now[1] - old[1];
+          hold();
+          look();
+        }
+        pointers.set(event.pointerId, now);
+        if (pointers.size !== 2) return;
+        dragged = true;
+        const [a, b] = [...pointers.values()],
+          apart = Math.hypot(a[0] - b[0], a[1] - b[1]);
+        if (spread) zoom(apart / spread, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2);
+        spread = apart;
+      });
+      for (const end of ["pointerup", "pointercancel"]) {
+        addEventListener(end, (event) => {
+          pointers.delete(event.pointerId);
+          if (!pointers.size) desk.classList.remove("drag");
+        });
+      }
+      desk.addEventListener(
+        "click",
+        (event) => {
+          if (outside(event)) return;
+          if (dragged) {
+            event.stopPropagation();
+            event.preventDefault();
+            dragged = false;
+            return;
+          }
+          if (event.target.closest("a,button,label") || editing) return;
+          const card = event.target.closest(".cd"),
+            [x, y] = spot(event),
+            wx = (x - camera.x) / camera.z,
+            wy = (y - camera.y) / camera.z;
+          if (card) return choose(card.dataset.c);
+          const field =
+            camera.z < 0.36 &&
+            Object.values(fields).find(
+              (r) => r.f && wx > r.x && wx < r.x + r.w && wy > r.y && wy < r.y + r.h,
+            );
+          if (field) return fly(fit(field, 1, 24));
+          chosen = null;
+          paint();
+        },
+        true,
+      );
+      desk.addEventListener(
+        "wheel",
+        (event) => {
+          if (event.target.closest(".top,.bot,textarea")) return;
+          event.preventDefault();
+          cancelAnimationFrame(moving);
+          if (event.ctrlKey || event.metaKey) return zoom(Math.exp(-event.deltaY * 0.01), ...spot(event));
+          const unit = event.deltaMode ? 30 : 1;
+          camera.x -= (event.shiftKey ? event.deltaY : event.deltaX) * unit;
+          camera.y -= (event.shiftKey ? 0 : event.deltaY) * unit;
+          hold();
+          look();
+        },
+        { passive: false },
+      );
+      desk.addEventListener("keydown", (event) => {
+        if (event.target.matches("input:not([type=checkbox]),textarea,select")) {
+          if (event.key === "Escape" && editing) document.querySelector("[data-a=stop]").click();
+          return;
+        }
+        if (event.ctrlKey || event.metaKey || event.altKey) return;
+        const move = { ArrowLeft: [90, 0], ArrowRight: [-90, 0], ArrowUp: [0, 90], ArrowDown: [0, -90] }[
+            event.key
+          ],
+          middle = [desk.clientWidth / 2, desk.clientHeight / 2];
+        if (move) {
+          camera.x += move[0];
+          camera.y += move[1];
+          hold();
+          look();
+          event.preventDefault();
+        } else if (event.key === "+" || event.key === "=") zoom(1.2, ...middle);
+        else if (event.key === "-") zoom(0.83, ...middle);
+        else if (event.key === "0") everything();
+        else if (event.key === "Escape" && !editing) {
+          chosen = null;
+          paint();
+        }
+      });
+      desk.addEventListener("focusin", (event) => {
+        const card = event.target.closest(".cd");
+        if (!card || editing || !event.target.matches(":focus-visible")) return;
+        const r = place[card.dataset.c],
+          x = r.x * camera.z + camera.x,
+          y = r.y * camera.z + camera.y;
+        if (x < 0 || y < 60 || x + r.w * camera.z > desk.clientWidth || y > desk.clientHeight - 130)
+          show(card.dataset.c, Math.max(0.8, Math.min(1, camera.z)));
+      });
+      document.fonts.ready.then(() => !first && !editing && layout());
+      addEventListener("resize", () => {
+        if (first) return;
+        hold();
+        look();
+      });
+
+      live();
+    </script>
+  </body>
+</html>

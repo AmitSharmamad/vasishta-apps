@@ -1,0 +1,255 @@
+syntax = "proto3";
+
+package linden.bank.v1;
+
+// Linden Bank: one customer's accounts, payments, standing orders and card.
+// In a reply, a field marked 'optional' is always sent, so that a zero or a false can be seen.
+service Bank {
+  // Show both accounts, the card and today's limit.
+  // Money is in euro cents: 23840 is 238.40 euros. 'balance' counts what has settled; 'available'
+  // is the balance less what is held for pending payments. 'limit_left' is what can still go to
+  // payees today.
+  rpc GetAccounts(GetAccountsRequest) returns (GetAccountsReply);
+
+  // Get an account's statement: each entry between two days, oldest first.
+  // 'account' is CURRENT or SAVINGS. 'from_day' and 'to_day' are days such as 2027-03-31, both
+  // included, 366 days apart at most. 'contains' keeps entries whose name or reference holds that
+  // text, capitals or not. An entry's 'cents' is below zero when money left, and its 'day' is the
+  // day the money moved: for a card payment that is the second working day after the purchase, for
+  // a payment to a payee the next working day after it went out. Payments that are still pending
+  // are not on the statement; see ListPayments.
+  rpc GetStatement(GetStatementRequest) returns (stream Entry);
+
+  // List the payees: the people and companies that can be paid, with their IBAN.
+  // 'contains' keeps those whose name holds that text, capitals or not.
+  rpc ListPayees(ListPayeesRequest) returns (ListPayeesReply);
+
+  // Add a payee, so that they can be paid.
+  // 'name' and 'iban' are needed. The bank does not check that the name belongs to the IBAN.
+  rpc AddPayee(AddPayeeRequest) returns (Payee);
+
+  // Make a payment: transfer money to a payee, or between the customer's own two accounts.
+  // Give exactly one of 'payee_id' and 'to_account'. 'from_account' is CURRENT or SAVINGS; payees
+  // are paid from CURRENT only. 'cents' is the amount in euro cents. 'day' is a day such as
+  // 2027-03-31, up to 365 days ahead; leave it out to pay today. A later payment goes out at 06:00
+  // on its day, or on the next working day; the money and the daily limit are checked only then, and
+  // if either is too low it is FAILED and not tried again. 'reference' is the text the payee sees, 140 characters
+  // at most. 'request_id' is needed, any text of 64 characters at most: sending the same one again
+  // gives back the first payment and never pays twice. A payment to a payee is PENDING until 06:00
+  // on the next working day.
+  rpc CreatePayment(CreatePaymentRequest) returns (Payment);
+
+  // Get one payment and its status.
+  // SCHEDULED waits for its day, PENDING is on its way with its money held, SETTLED is done, FAILED
+  // did not go through and 'failure' says why, CANCELLED was stopped. 'day' is the day asked for,
+  // 'goes_out' the day it is sent off, 'settles' the day it arrives.
+  rpc GetPayment(GetPaymentRequest) returns (Payment);
+
+  // List payments, newest first, with their status.
+  // 'status' keeps only those; leave it out for all. 50 come at a time, and 'page' counts from 1.
+  // Card payments that are still pending are listed under 'card_payments', on the first page, when
+  // 'status' is left out or PENDING.
+  rpc ListPayments(ListPaymentsRequest) returns (ListPaymentsReply);
+
+  // Cancel a payment that is SCHEDULED or PENDING.
+  // A pending payment's money is free again at once. One that has settled can't be cancelled.
+  rpc CancelPayment(CancelPaymentRequest) returns (Payment);
+
+  // Create a standing order: a payment to a payee that repeats each week or month.
+  // 'frequency' is WEEKLY or MONTHLY. 'first_day' is later than today; 'last_day' may be left out.
+  // It is paid from CURRENT, in euro 'cents', with the same 'reference' each time. A monthly one
+  // falls on the same day of each month, or on the last day of a shorter month. Each payment goes
+  // out at 06:00 on its day, or on the next working day; if the money or the daily limit is too low
+  // then, that payment is FAILED and not tried again, and the order goes on. 'request_id' is
+  // needed: sending the same one again gives back the first order and never makes a second.
+  rpc CreateStandingOrder(CreateStandingOrderRequest) returns (StandingOrder);
+
+  // List the standing orders, with the next day each one pays.
+  // Cancelled and ended ones are listed too, with no 'next_day'.
+  rpc ListStandingOrders(ListStandingOrdersRequest) returns (ListStandingOrdersReply);
+
+  // Cancel a standing order, so that it makes no more payments.
+  // A payment it has already made stays; cancel that one with CancelPayment.
+  rpc CancelStandingOrder(CancelStandingOrderRequest) returns (StandingOrder);
+
+  // Freeze or unfreeze the card.
+  // While 'frozen' is true, new card payments are declined. False, or left out, unfreezes it.
+  rpc SetCardFrozen(SetCardFrozenRequest) returns (Card);
+}
+
+enum AccountName {
+  ACCOUNT_NAME_UNSPECIFIED = 0;
+  CURRENT = 1;
+  SAVINGS = 2;
+}
+
+enum PaymentStatus {
+  PAYMENT_STATUS_UNSPECIFIED = 0;
+  SCHEDULED = 1;
+  PENDING = 2;
+  SETTLED = 3;
+  FAILED = 4;
+  CANCELLED = 5;
+}
+
+enum Failure {
+  FAILURE_UNSPECIFIED = 0;
+  NO_MONEY = 1;
+  OVER_LIMIT = 2;
+  ACCOUNT_CLOSED = 3;
+}
+
+enum Frequency {
+  FREQUENCY_UNSPECIFIED = 0;
+  WEEKLY = 1;
+  MONTHLY = 2;
+}
+
+message Account {
+  AccountName name = 1;
+  string iban = 2;
+  optional int64 balance = 3;
+  optional int64 available = 4;
+}
+
+message Card {
+  string last_digits = 1;
+  optional bool frozen = 2;
+}
+
+message GetAccountsRequest {}
+
+message GetAccountsReply {
+  repeated Account accounts = 1;
+  Card card = 2;
+  int64 daily_limit = 3;
+  optional int64 limit_left = 4;
+  string today = 5;
+}
+
+message GetStatementRequest {
+  AccountName account = 1;
+  string from_day = 2;
+  string to_day = 3;
+  string contains = 4;
+}
+
+message Entry {
+  string id = 1;
+  string day = 2;
+  string name = 3;
+  string iban = 4;
+  string reference = 5;
+  int64 cents = 6;
+  optional int64 balance_after = 7;
+  string payment_id = 8;
+}
+
+message Payee {
+  string id = 1;
+  string name = 2;
+  string iban = 3;
+}
+
+message ListPayeesRequest {
+  string contains = 1;
+}
+
+message ListPayeesReply {
+  repeated Payee payees = 1;
+}
+
+message AddPayeeRequest {
+  string name = 1;
+  string iban = 2;
+}
+
+message CreatePaymentRequest {
+  string request_id = 1;
+  AccountName from_account = 2;
+  string payee_id = 3;
+  AccountName to_account = 4;
+  int64 cents = 5;
+  string reference = 6;
+  string day = 7;
+}
+
+message Payment {
+  string id = 1;
+  PaymentStatus status = 2;
+  Failure failure = 3;
+  AccountName from_account = 4;
+  string payee_id = 5;
+  AccountName to_account = 6;
+  int64 cents = 7;
+  string reference = 8;
+  string day = 9;
+  string goes_out = 10;
+  string settles = 11;
+  string standing_order_id = 12;
+  string made_at = 13;
+}
+
+message GetPaymentRequest {
+  string payment_id = 1;
+}
+
+message ListPaymentsRequest {
+  PaymentStatus status = 1;
+  int32 page = 2;
+}
+
+message CardPayment {
+  string id = 1;
+  string name = 2;
+  string reference = 3;
+  int64 cents = 4;
+  string day = 5;
+  string settles = 6;
+}
+
+message ListPaymentsReply {
+  repeated Payment payments = 1;
+  optional bool more = 2;
+  repeated CardPayment card_payments = 3;
+}
+
+message CancelPaymentRequest {
+  string payment_id = 1;
+}
+
+message CreateStandingOrderRequest {
+  string request_id = 1;
+  string payee_id = 2;
+  int64 cents = 3;
+  string reference = 4;
+  Frequency frequency = 5;
+  string first_day = 6;
+  string last_day = 7;
+}
+
+message StandingOrder {
+  string id = 1;
+  string payee_id = 2;
+  int64 cents = 3;
+  string reference = 4;
+  Frequency frequency = 5;
+  string first_day = 6;
+  string last_day = 7;
+  string next_day = 8;
+  optional bool cancelled = 9;
+}
+
+message ListStandingOrdersRequest {}
+
+message ListStandingOrdersReply {
+  repeated StandingOrder orders = 1;
+}
+
+message CancelStandingOrderRequest {
+  string order_id = 1;
+}
+
+message SetCardFrozenRequest {
+  bool frozen = 1;
+}

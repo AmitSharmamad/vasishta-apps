@@ -1,0 +1,1366 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sheets</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Doto:wght@900&family=Share+Tech+Mono&display=swap"
+    />
+    <style>
+      :root {
+        color-scheme: light dark;
+      }
+      :root[data-mode="light"] {
+        color-scheme: light;
+      }
+      :root[data-mode="dark"] {
+        color-scheme: dark;
+      }
+      * {
+        box-sizing: border-box;
+        min-width: 0;
+      }
+      body {
+        margin: 0;
+        overflow-x: clip;
+      }
+      button,
+      input,
+      textarea {
+        font: inherit;
+        color: inherit;
+      }
+      button {
+        cursor: pointer;
+      }
+      h1,
+      h2,
+      h3,
+      p,
+      ul,
+      ol,
+      dl,
+      dd {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+      .f {
+        display: grid;
+        gap: 5px;
+        margin-top: 14px;
+      }
+      .f input,
+      .f .pick,
+      .f textarea {
+        width: 100%;
+        min-height: 46px;
+        font-size: 16px;
+        padding: 8px 12px;
+      }
+      .f textarea {
+        min-height: 96px;
+        resize: vertical;
+      }
+      .pair {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+      .end {
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+        margin-top: 20px;
+        flex-wrap: wrap;
+      }
+      .err:empty,
+      .toast:empty {
+        display: none;
+      }
+      .err {
+        margin-top: 12px;
+      }
+      dialog {
+        width: min(520px, calc(100vw - 24px));
+        max-height: calc(100dvh - 24px);
+        overflow: auto;
+        padding: 24px;
+      }
+      .toast {
+        position: fixed;
+        left: 50%;
+        bottom: 22px;
+        transform: translateX(-50%);
+        width: max-content;
+        max-width: calc(100vw - 24px);
+        z-index: 9;
+        padding: 12px 20px;
+      }
+      .vh {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          animation: none !important;
+          transition: none !important;
+        }
+      }
+      :root {
+        --pa: light-dark(#fff, #0c150e);
+        --bar: light-dark(#d3efd5, #16301c);
+        --ink: light-dark(#15201a, #c9f5cf);
+        --dim: light-dark(#3f6349, #86b890);
+        --line: light-dark(#8fc79a, #2d5938);
+        --top: light-dark(#234f30, #06100a);
+        --hole: light-dark(#74827a, #000);
+      }
+      body {
+        background: var(--pa);
+        color: var(--ink);
+        font:
+          17px/28px "Share Tech Mono",
+          Menlo,
+          monospace;
+      }
+      :focus-visible {
+        outline: 3px solid #ff7a00;
+        outline-offset: -1px;
+      }
+      main {
+        height: 100dvh;
+        display: grid;
+        grid-template-rows: auto auto minmax(0, 1fr) auto;
+      }
+      .top {
+        background: var(--top);
+        color: #e9ffec;
+        display: flex;
+        gap: 10px 18px;
+        align-items: center;
+        padding: 10px 16px;
+        flex-wrap: wrap;
+      }
+      h1 {
+        font:
+          900 clamp(24px, 3.6vw, 38px)/1.05 Doto,
+          monospace;
+        margin-right: auto;
+        letter-spacing: -0.02em;
+      }
+      .top .pick {
+        min-height: 44px;
+        max-width: 100%;
+        background: #0b2413;
+        color: #e9ffec;
+        border: 1px solid #8fc79a;
+        padding: 0 10px;
+        font-size: 16px;
+      }
+      .fx {
+        display: grid;
+        grid-template-columns: 74px minmax(0, 1fr) auto auto;
+        border-bottom: 2px solid var(--ink);
+        align-items: center;
+      }
+      .fx #ref {
+        text-align: center;
+        border-left: 0;
+        padding: 0 4px;
+        text-transform: uppercase;
+      }
+      .fx .pick {
+        min-height: 46px;
+        border: 0;
+        border-left: 1px solid var(--line);
+        background: none;
+        color: inherit;
+        padding: 0 14px;
+        font-size: 17px;
+      }
+      .fx input {
+        min-height: 46px;
+        border: 0;
+        border-left: 1px solid var(--line);
+        background: none;
+        padding: 0 12px;
+        font-size: 17px;
+        width: 100%;
+      }
+      .btn {
+        min-height: 46px;
+        padding: 0 16px;
+        border: 0;
+        border-left: 1px solid var(--line);
+        background: none;
+      }
+      .btn:hover {
+        background: var(--bar);
+      }
+      .btn:disabled {
+        color: var(--dim);
+        cursor: default;
+      }
+      .pap {
+        overflow: auto;
+        position: relative;
+        overscroll-behavior: contain;
+        --h: radial-gradient(circle at 50% 50%, var(--hole) 0 6px, transparent 6.8px);
+      }
+      table {
+        border-collapse: separate;
+        border-spacing: 0;
+        min-width: 100%;
+      }
+      td,
+      th {
+        height: 28px;
+        padding: 0 10px;
+        white-space: nowrap;
+        font-weight: 400;
+        border-right: 1px dotted var(--line);
+        max-width: 360px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      tr:nth-child(6n + 1) td,
+      tr:nth-child(6n + 2) td,
+      tr:nth-child(6n + 3) td {
+        background: var(--bar);
+      }
+      tbody td:not(.h) {
+        cursor: cell;
+      }
+      .h {
+        min-width: 34px;
+        width: 34px;
+        padding: 0;
+        border-right: 1px dashed var(--dim);
+        background:
+          var(--h) center/34px 28px,
+          var(--pa) !important;
+      }
+      .h.r {
+        border-right: 0;
+        border-left: 1px dashed var(--dim);
+      }
+      th {
+        color: var(--dim);
+        background: var(--pa);
+        text-align: center;
+      }
+      thead th {
+        position: sticky;
+        top: 0;
+        z-index: 2;
+        border-bottom: 1px solid var(--ink);
+      }
+      tbody th {
+        position: sticky;
+        left: 0;
+        z-index: 1;
+        min-width: 44px;
+        font-size: 15px;
+      }
+      .n {
+        text-align: right;
+      }
+      .bad {
+        color: light-dark(#b3121b, #ff9a8c);
+      }
+      td.at {
+        outline: 3px solid #ff7a00;
+        outline-offset: -3px;
+      }
+      tr.b1 td:not(.h) {
+        font-weight: 700;
+        -webkit-text-stroke: 0.5px currentColor;
+      }
+      .tabs {
+        display: flex;
+        overflow-x: auto;
+        border-top: 2px dashed var(--dim);
+      }
+      .tabs button {
+        flex: none;
+        min-height: 46px;
+        border: 0;
+        border-right: 2px dashed var(--dim);
+        background: none;
+        padding: 0 18px;
+      }
+      .tabs [aria-current="true"] {
+        background: var(--ink);
+        color: var(--pa);
+      }
+      .sum {
+        margin-left: auto;
+        padding: 9px 16px;
+        white-space: nowrap;
+        color: var(--dim);
+      }
+      .note {
+        font-size: 14px;
+        line-height: 1.35;
+        padding: 6px 16px 8px;
+        color: var(--dim);
+      }
+      .toast {
+        background: var(--ink);
+        color: var(--pa);
+      }
+      @media (max-width: 560px) {
+        .top .pick {
+          width: 100%;
+        }
+        .fx {
+          grid-template-columns: 56px minmax(0, 1fr) auto auto;
+        }
+        .h {
+          min-width: 22px;
+          width: 22px;
+          background-size:
+            22px 28px,
+            auto !important;
+        }
+      }
+      #do {
+        width: 74px;
+        min-height: 46px;
+        border: 0;
+        border-left: 1px solid var(--line);
+        background: var(--pa);
+        padding: 0 10px;
+      }
+      .none {
+        padding: 16px;
+      }
+      .tabs .on {
+        color: light-dark(#a04800, #ffb27a);
+      }
+      dialog {
+        background: var(--pa);
+        color: var(--ink);
+        border: 2px solid var(--ink);
+      }
+      dialog::backdrop {
+        background: #0009;
+      }
+      dialog h2 {
+        font:
+          900 26px/1.1 Doto,
+          monospace;
+      }
+      .f input,
+      .f .pick,
+      .f textarea {
+        background: var(--pa);
+        border: 1px solid var(--dim);
+      }
+      dialog .btn {
+        border: 1px solid var(--dim);
+      }
+      dialog .go {
+        background: var(--ink);
+        color: var(--pa);
+      }
+      .tick {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        min-height: 44px;
+        margin-top: 8px;
+      }
+      .tick input {
+        width: 18px;
+        height: 18px;
+      }
+      .err {
+        color: light-dark(#b3121b, #ff9a8c);
+      }
+      .pick {
+        display: flex !important;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        text-align: left;
+        font-weight: inherit;
+        overflow: hidden;
+        white-space: nowrap;
+      }
+      .pick::after {
+        content: "";
+        flex: none;
+        width: 8px;
+        height: 8px;
+        border: solid currentColor;
+        border-width: 0 2px 2px 0;
+        transform: translateY(-2px) rotate(45deg);
+      }
+      .list {
+        position: fixed;
+        inset: auto;
+        margin: 0;
+        padding: 6px;
+        overflow: auto;
+        border: 1px solid color-mix(in srgb, currentColor 35%, transparent);
+        border-radius: 8px;
+        box-shadow: 0 14px 40px #0005;
+        max-width: calc(100vw - 16px);
+        font-size: 16px;
+        font-weight: 500;
+        letter-spacing: normal;
+        text-transform: none;
+      }
+      .list b {
+        display: block;
+        padding: 10px 12px 4px;
+        font-size: 14px;
+      }
+      .list [role="option"] {
+        min-height: 40px;
+        padding: 8px 12px;
+        border-radius: 5px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+      }
+      .list [role="option"]:hover {
+        background: color-mix(in srgb, currentColor 10%, transparent);
+      }
+      .list [aria-selected="true"] {
+        background: color-mix(in srgb, currentColor 18%, transparent) !important;
+      }
+
+      #trouble {
+        position: fixed;
+        left: 50%;
+        top: 16px;
+        transform: translateX(-50%);
+        z-index: 99;
+        background: #1a1a1a;
+        color: #fff;
+        border-radius: 10px;
+        padding: 12px 18px;
+        display: flex;
+        gap: 16px;
+        align-items: center;
+        max-width: calc(100vw - 24px);
+        font-size: 16px;
+      }
+      #trouble[hidden] {
+        display: none;
+      }
+      #trouble p {
+        margin: 0;
+      }
+      #trouble button {
+        background: #fff;
+        color: #1a1a1a;
+        border: 0;
+        border-radius: 7px;
+        min-height: 40px;
+        padding: 0 16px;
+        font-weight: 600;
+        flex: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="trouble" role="alert" hidden></div>
+    <dialog id="dlg" aria-labelledby="dt"></dialog>
+    <div class="toast" id="toast" role="status"></div>
+    <main>
+      <header class="top">
+        <h1 id="h"></h1>
+        <select id="bk" aria-label="Workbook"></select>
+      </header>
+      <div class="fx">
+        <input id="ref" aria-label="Cell, type another to go there" autocomplete="off" /><input
+          id="fx"
+          aria-label="Value or formula of the cell"
+          autocomplete="off"
+          spellcheck="false"
+        /><button class="btn" id="un" data-a="undo" disabled>Undo</button
+        ><select id="do" aria-label="Rows, columns and sheets"></select>
+      </div>
+      <div class="pap" id="pap" tabindex="0" aria-label="Sheet, move with the arrow keys"></div>
+      <nav class="tabs" id="tabs" aria-label="Sheets"></nav>
+    </main>
+
+    <!-- bridge -->
+    <script type="module">
+      const SERVICE = "sheets";
+      const $ = (id) => document.getElementById(id);
+      const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => "&#" + c.charCodeAt(0) + ";");
+      const M = "January February March April May June July August September October November December".split(
+        " ",
+      );
+      const W = "Sunday Monday Tuesday Wednesday Thursday Friday Saturday".split(" ");
+      const wd = (d) => new Date(d.slice(0, 10)).getUTCDay();
+      const add = (d, n) => new Date(Date.parse(d.slice(0, 10)) + n * 864e5).toISOString().slice(0, 10);
+      const day = (d) =>
+        `${+d.slice(8, 10)} ${M[d.slice(5, 7) - 1].slice(0, 3)}${d.slice(0, 4) === TODAY.slice(0, 4) ? "" : " " + d.slice(0, 4)}`;
+
+      /** A moment as it stands in Berlin: 2027-03-22T09:00. */
+      const berlin = (moment) =>
+        new Intl.DateTimeFormat("sv-SE", {
+          timeZone: "Europe/Berlin",
+          dateStyle: "short",
+          timeStyle: "short",
+        })
+          .format(new Date(moment))
+          .replace(" ", "T");
+
+      /** What the page shows, as the app last said it, and the app's own day. */
+      let D = {};
+      let TODAY = "2027-03-22";
+
+      /** The app said no: its own words, and its code where it has one. */
+      class Refused extends Error {
+        constructor(message, code) {
+          super(message);
+          this.code = code;
+        }
+      }
+      /** The app's own time, as its last answer gave it. */
+      let NOW = new Date(0);
+
+      /*
+       * Protocol Buffers as the app's .proto has them. MESSAGE gives each message's fields in the order of
+       * their numbers, which run from 1: a name with its type, which is "string", "int", "bool", the names
+       * of an enum, or another message; "?" marks one that may be missing, and "*" one that repeats.
+       */
+      const words = new TextEncoder(),
+        letters = new TextDecoder();
+      const field = ([name, type]) => {
+        const many = name.endsWith("*"),
+          maybe = name.endsWith("?");
+        return { name: many || maybe ? name.slice(0, -1) : name, type, many, maybe };
+      };
+      const blank = { string: "", int: 0, bool: false };
+
+      function varint(number) {
+        const bytes = [];
+        let rest = BigInt.asUintN(64, BigInt(number));
+        for (; rest > 127n; rest >>= 7n) bytes.push(Number(rest & 127n) | 128);
+        return [...bytes, Number(rest)];
+      }
+
+      function packed(message, value) {
+        const bytes = [];
+        MESSAGE[message].map(field).forEach(({ name, type, many }, i) => {
+          for (const one of many ? (value[name] ?? []) : value[name] ? [value[name]] : []) {
+            if (type === "string" || MESSAGE[type]) {
+              const inner = type === "string" ? words.encode(one) : packed(type, one);
+              bytes.push(...varint((i + 1) * 8 + 2), ...varint(inner.length));
+              for (const byte of inner) bytes.push(byte);
+            } else
+              bytes.push(
+                ...varint((i + 1) * 8),
+                ...varint(Array.isArray(type) ? type.indexOf(one) : Number(one)),
+              );
+          }
+        });
+        return bytes;
+      }
+
+      function unpacked(message, bytes) {
+        const fields = MESSAGE[message].map(field),
+          value = {};
+        for (const { name, type, many, maybe } of fields)
+          if (!maybe) value[name] = many ? [] : (blank[type] ?? null);
+        let at = 0;
+        const number = () => {
+          let all = 0n,
+            shift = 0n,
+            byte;
+          do {
+            byte = bytes[at];
+            at += 1;
+            all |= BigInt(byte & 127) << shift;
+            shift += 7n;
+          } while (byte > 127);
+          return Number(BigInt.asIntN(64, all));
+        };
+        while (at < bytes.length) {
+          const tag = number(),
+            { name, type, many } = fields[Math.floor(tag / 8) - 1];
+          let one = number();
+          if (tag % 8 === 2) {
+            at += one;
+            const inner = bytes.subarray(at - one, at);
+            one = type === "string" ? letters.decode(inner) : unpacked(type, inner);
+          } else if (type === "bool") one = one === 1;
+          else if (Array.isArray(type)) one = type[one];
+          if (many) value[name].push(one);
+          else value[name] = one;
+        }
+        return value;
+      }
+
+      /** A refusal of the app, sent as "CODE: what is wrong". */
+      function refusal(status, text) {
+        const message = decodeURIComponent(text ?? ""),
+          end = message.indexOf(": ");
+        return end > 0 && message.slice(0, end) === message.slice(0, end).toUpperCase()
+          ? new Refused(message.slice(end + 2), message.slice(0, end))
+          : new Refused(message || `The app answered ${status}.`);
+      }
+
+      /** One call with gRPC-Web, straight to the app; gives every message of the answer. */
+      async function stream(method, asked, reply, value = {}) {
+        const body = packed(asked, value),
+          frame = new Uint8Array(5 + body.length);
+        new DataView(frame.buffer).setUint32(1, body.length);
+        frame.set(body, 5);
+        const answer = await fetch(`${ADDRESS}/${GRPC}/${method}`, {
+          method: "POST",
+          headers: { "content-type": "application/grpc-web+proto", "x-grpc-web": "1", ...(await signed()) },
+          body: frame,
+        });
+        if (answer.headers.get("date")) NOW = new Date(answer.headers.get("date"));
+        const early = answer.headers.get("grpc-status");
+        if (early && early !== "0") throw refusal(early, answer.headers.get("grpc-message"));
+        if (!answer.ok) throw new Refused(`The app answered ${answer.status}.`);
+        const bytes = new Uint8Array(await answer.arrayBuffer()),
+          view = new DataView(bytes.buffer),
+          messages = [];
+        for (let at = 0; at < bytes.length;) {
+          const end = at + 5 + view.getUint32(at + 1),
+            part = bytes.subarray(at + 5, end);
+          if (bytes[at] < 128) messages.push(unpacked(reply, part));
+          else {
+            const last = Object.fromEntries(
+              letters
+                .decode(part)
+                .split("\r\n")
+                .filter(Boolean)
+                .map((line) => [line.slice(0, line.indexOf(":")), line.slice(line.indexOf(":") + 1).trim()]),
+            );
+            if (last["grpc-status"] !== "0") throw refusal(last["grpc-status"], last["grpc-message"]);
+          }
+          at = end;
+        }
+        return messages;
+      }
+      let hide;
+      const toast = (text) => {
+        $("toast").textContent = text;
+        clearTimeout(hide);
+        hide = setTimeout(() => ($("toast").textContent = ""), 5000);
+      };
+
+      /** A dialog, without a form, which the window's sandbox would block; `work` gives a fault in words, or nothing and the dialog closes. */
+      function ask(title, body, go, work) {
+        const at = $("dlg");
+        at.innerHTML = `<div class="form"><h2 id="dt">${title}</h2>${body}<p class="err" id="err" role="alert"></p><div class="end"><button type="button" class="btn" data-x>Close</button>${go ? `<button type="button" class="btn go">${go}</button>` : ""}</div></div>`;
+        at.showModal();
+        at.querySelector("[data-x]").onclick = () => at.close();
+        const button = at.querySelector(".end .go");
+        at.onkeydown = (event) => {
+          if (!button || event.key !== "Enter" || event.target.tagName !== "INPUT") return;
+          event.preventDefault();
+          button.click();
+        };
+        if (!button) return;
+        button.onclick = async () => {
+          button.disabled = true;
+          busy += 1;
+          let fault;
+          try {
+            fault = await work();
+          } catch (error) {
+            fault = error.message;
+          }
+          busy -= 1;
+          button.disabled = false;
+          if (fault) return ($("err").textContent = fault);
+          at.close();
+          refresh(true);
+        };
+      }
+      /** Escape closes it wherever the focus is: the browser does that only for a person's own key. */
+      document.addEventListener(
+        "keydown",
+        (event) => event.key === "Escape" && $("dlg").open && $("dlg").close(),
+      );
+      /** Refusals that the user's sign-in in Vasishta settles. */
+      const SIGN_IN = [
+        "auth_missing",
+        "credential_missing",
+        "sign_in_required",
+        "credential_expired",
+        "credential_rejected",
+      ];
+      let shown = "";
+      let busy = 0;
+
+      /** Read everything again and draw it when something changed. */
+      async function refresh(force) {
+        const before = busy;
+        try {
+          const next = await load();
+          if (!force && (before !== busy || busy || held())) return;
+          const text = JSON.stringify(next);
+          $("trouble").hidden = true;
+          if (text === shown && !force) return;
+          shown = text;
+          D = next;
+          draw();
+        } catch (error) {
+          const signIn = SIGN_IN.includes(error.code);
+          $("trouble").hidden = false;
+          $("trouble").innerHTML =
+            `<p>${signIn ? "Vasishta is not signed in to this app yet." : `Can't read the app: ${esc(error.message)}`}</p>${signIn ? '<button data-a="signin">Sign in</button>' : ""}`;
+          if (!(error instanceof Refused)) console.error(error);
+        }
+      }
+
+      /** Do a change, then show what the app made of it. What it refuses is said in its own words. */
+      async function change(work, done) {
+        busy += 1;
+        let said = "";
+        try {
+          const result = await work();
+          said = typeof done === "function" ? done(result) : done;
+        } catch (error) {
+          said = error.message;
+          if (!(error instanceof Refused)) console.error(error);
+        }
+        busy -= 1;
+        await refresh(true);
+        if (said) toast(said);
+      }
+
+      /** A click on anything with data-a runs the action of that name with its data-v. */
+      const on = (actions) =>
+        document.addEventListener("click", (event) => {
+          const at = event.target.closest("[data-a]");
+          if (!at) return;
+          if (at.dataset.a === "signin") return window.openOutside?.(`/services/${SERVICE}`);
+          actions[at.dataset.a]?.(at.dataset.v, at, event);
+        });
+
+      /** The app is read again every few seconds, since the agent and the world change it too. */
+      function live() {
+        refresh(true);
+        setInterval(() => document.visibilityState === "visible" && !busy && !held() && refresh(), 4000);
+      }
+      const SIDE = "#tabs";
+
+      /** A strip that goes sideways takes the wheel too: the agent's only goes up and down, and so do many mice. */
+      document.addEventListener(
+        "wheel",
+        (event) => {
+          const strip = event.target.closest(SIDE);
+          if (!strip || event.deltaX || event.ctrlKey || strip.scrollHeight > strip.clientHeight + 1) return;
+          for (let at = event.target; at !== strip; at = at.parentElement)
+            if (at.scrollHeight > at.clientHeight + 1 && getComputedStyle(at).overflowY === "auto") return;
+          const before = strip.scrollLeft;
+          strip.scrollBy({ left: event.deltaY, behavior: "instant" });
+          if (strip.scrollLeft !== before) event.preventDefault();
+        },
+        { passive: false },
+      );
+      const LONG = "tbody tr";
+
+      /** What is scrolled away is hidden until it comes near again, so whoever reads the page as words reads what is in view. What has the focus stays. */
+      const sight = new IntersectionObserver(
+        (all) => {
+          for (const { target, isIntersecting } of all) {
+            if (!target.isConnected) sight.unobserve(target);
+            else
+              target.style.visibility =
+                isIntersecting || target.contains(document.activeElement) ? "" : "hidden";
+          }
+        },
+        { root: document, rootMargin: "80px", scrollMargin: "80px" },
+      );
+      const watched = new WeakSet();
+      function sighted() {
+        for (const one of document.querySelectorAll(LONG)) {
+          if (watched.has(one)) continue;
+          watched.add(one);
+          sight.observe(one);
+        }
+      }
+      new MutationObserver(sighted).observe(document.body, { childList: true, subtree: true });
+      sighted();
+
+      /** The open list of a dropdown, with its button and its select. */
+      let picking = null;
+      const chosenName = (select, button) =>
+        (button.textContent = select.selectedOptions[0]?.text.trim() ?? "");
+
+      /** Close the open list. An option given is the new choice. */
+      function shut(option) {
+        if (!picking) return;
+        const { list, button, select } = picking;
+        picking = null;
+        list.remove();
+        button.setAttribute("aria-expanded", "false");
+        if (!option) return;
+        button.focus({ preventScroll: true });
+        if (select.value === option.dataset.o) return;
+        select.value = option.dataset.o;
+        for (const type of ["input", "change"]) select.dispatchEvent(new Event(type, { bubbles: true }));
+        chosenName(select, button);
+      }
+
+      function unfold(select, button) {
+        shut();
+        const list = document.createElement("div"),
+          option = (o) =>
+            `<div role="option" data-o="${esc(o.value)}" aria-selected="${o.selected}">${esc(o.text.trim())}</div>`;
+        list.className = "list";
+        list.popover = "manual";
+        list.setAttribute("role", "listbox");
+        list.setAttribute("aria-label", button.getAttribute("aria-label"));
+        list.innerHTML = [...select.children]
+          .map((one) =>
+            one.label && one.matches("optgroup")
+              ? `<div role="group" aria-label="${esc(one.label)}"><b>${esc(one.label)}</b>${[...one.children].map(option).join("")}</div>`
+              : option(one),
+          )
+          .join("");
+        button.after(list);
+        let ground = button;
+        while (ground.parentElement && getComputedStyle(ground).backgroundColor === "rgba(0, 0, 0, 0)")
+          ground = ground.parentElement;
+        const box = button.getBoundingClientRect(),
+          below = innerHeight - box.bottom - 12,
+          above = box.top - 12,
+          up = below < 220 && above > below;
+        Object.assign(list.style, {
+          background: getComputedStyle(ground).backgroundColor,
+          color: getComputedStyle(button).color,
+          left: `${box.left}px`,
+          minWidth: `${box.width}px`,
+          maxHeight: `${Math.min(340, up ? above : below)}px`,
+          ...(up ? { bottom: `${innerHeight - box.top + 4}px` } : { top: `${box.bottom + 4}px` }),
+        });
+        list.showPopover();
+        list.style.left = `${Math.max(8, Math.min(box.left, innerWidth - list.offsetWidth - 8))}px`;
+        button.setAttribute("aria-expanded", "true");
+        picking = { list, button, select };
+        list.querySelector("[aria-selected=true]")?.scrollIntoView({ block: "nearest" });
+        list.onclick = (event) => {
+          event.stopPropagation();
+          const at = event.target.closest("[role=option]");
+          if (at) shut(at);
+        };
+      }
+
+      /** Arrows walk the open list, a letter goes to the next name that starts with it, Enter takes it. */
+      function walk(event, select, button) {
+        if (!picking) {
+          if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
+          event.preventDefault();
+          return unfold(select, button);
+        }
+        const all = [...picking.list.querySelectorAll("[role=option]")],
+          i = all.findIndex((one) => one.getAttribute("aria-selected") === "true");
+        if (["Enter", " ", "Escape", "Tab"].includes(event.key)) {
+          if (event.key !== "Tab") event.preventDefault();
+          event.stopPropagation();
+          return shut(event.key === "Escape" ? null : all[i]);
+        }
+        const letter = event.key.length === 1 && event.key.toLowerCase();
+        const to = letter
+          ? [...all.slice(i + 1), ...all].find((one) => one.textContent.toLowerCase().startsWith(letter))
+          : all[i + ({ ArrowDown: 1, ArrowUp: -1 }[event.key] ?? 0)];
+        if (!to) return;
+        event.preventDefault();
+        all[i]?.setAttribute("aria-selected", "false");
+        to.setAttribute("aria-selected", "true");
+        to.scrollIntoView({ block: "nearest" });
+      }
+
+      /** Every select gets a button and a list that are part of the page: no script, and so no agent, can open the browser's own. The select stays behind them and keeps the value. */
+      function dropdowns() {
+        for (const select of document.querySelectorAll("select:not([hidden])")) {
+          const button = document.createElement("button"),
+            label = select.labels[0];
+          button.type = "button";
+          button.className = "pick";
+          button.id = `${select.id}-pick`;
+          const name = select.getAttribute("aria-label") ?? label?.firstChild.textContent.trim() ?? "";
+          for (const [key, value] of Object.entries({
+            role: "combobox",
+            "aria-haspopup": "listbox",
+            "aria-expanded": "false",
+            "aria-label": name,
+          }))
+            button.setAttribute(key, value);
+          if (label?.htmlFor) label.htmlFor = button.id;
+          const focused = document.activeElement === select;
+          select.before(button);
+          if (focused) button.focus({ preventScroll: true });
+          select.hidden = true;
+          chosenName(select, button);
+          new MutationObserver(() => chosenName(select, button)).observe(select, { childList: true });
+          button.onclick = () => (picking?.button === button ? shut() : unfold(select, button));
+          button.onkeydown = (event) => walk(event, select, button);
+        }
+        if (picking && !picking.button.isConnected) picking = null;
+      }
+      new MutationObserver(dropdowns).observe(document.body, { childList: true, subtree: true });
+      document.addEventListener(
+        "pointerdown",
+        (event) => picking && !event.target.closest(".list,.pick") && shut(),
+        true,
+      );
+      dropdowns();
+      const ADDRESS = "http://127.0.0.1:4110",
+        GRPC = "gridline.sheets.v1.Sheets";
+      const SEPARATOR = [null, "COMMA", "SEMICOLON", "TAB"],
+        GUARD = [
+          ["if_version", "int"],
+          ["request_id", "string"],
+        ];
+      const MESSAGE = {
+        Find: [["contains", "string"]],
+        Sheet: [
+          ["id", "string"],
+          ["name", "string"],
+          ["used", "string"],
+        ],
+        Workbook: [
+          ["id", "string"],
+          ["name", "string"],
+          ["version", "int"],
+          ["sheets*", "Sheet"],
+        ],
+        Workbooks: [["workbooks*", "Workbook"]],
+        Cell: [
+          ["cell", "string"],
+          ["number?", "string"],
+          ["text?", "string"],
+          ["truth?", "bool"],
+          ["error?", "string"],
+          ["formula", "string"],
+        ],
+        Row: [
+          ["row", "int"],
+          ["cells*", "Cell"],
+          ["version", "int"],
+        ],
+        Filter: [
+          ["column", "string"],
+          ["criterion", "string"],
+        ],
+        AskRows: [
+          ["sheet_id", "string"],
+          ["range", "string"],
+          ["filters*", "Filter"],
+        ],
+        Changed: [
+          ["version", "int"],
+          ["range", "string"],
+          ["cells*", "Cell"],
+        ],
+        CellInput: [
+          ["cell", "string"],
+          ["input", "string"],
+        ],
+        Write: [["sheet_id", "string"], ["cells*", "CellInput"], ...GUARD],
+        Lines: [["sheet_id", "string"], ["lines", "string"], ...GUARD],
+        SortColumn: [
+          ["column", "string"],
+          ["descending", "bool"],
+        ],
+        Sort: [["sheet_id", "string"], ["range", "string"], ["by*", "SortColumn"], ...GUARD],
+        Import: [
+          ["sheet_id", "string"],
+          ["at", "string"],
+          ["separator", SEPARATOR],
+          ["decimal_comma", "bool"],
+          ["text", "string"],
+          ...GUARD,
+        ],
+        NewBook: [
+          ["name", "string"],
+          ["sheets*", "string"],
+          ["request_id", "string"],
+        ],
+        NewSheet: [["workbook_id", "string"], ["name", "string"], ...GUARD],
+        Rename: [["sheet_id", "string"], ["name", "string"], ...GUARD],
+        Drop: [["sheet_id", "string"], ...GUARD],
+      };
+
+      /** The test key of compose.yaml; it guards only made-up data. */
+      const signed = () => ({ "x-api-key": "sheets-test-key" });
+      const call = async (...asked) => (await stream(...asked))[0];
+
+      const MOST = { rows: 5000, columns: 100 };
+      let bookId = null,
+        sheetId = null,
+        at = "A1",
+        filter = null,
+        undo = [],
+        cells = new Map();
+      const held = () => $("dlg").open || editing !== null;
+      const book = () => D.books.find((b) => b.id === bookId);
+
+      async function load() {
+        const { workbooks: books } = await call("ListWorkbooks", "Find", "Workbooks");
+        const open = books.find((b) => b.id === bookId) ?? books[0],
+          sheet = open?.sheets.find((s) => s.id === sheetId) ?? open?.sheets[0];
+        bookId = open?.id ?? null;
+        if (sheetId !== sheet?.id) filter = null;
+        sheetId = sheet?.id ?? null;
+        return {
+          books,
+          rows: sheet
+            ? await stream("ReadRows", "AskRows", "Row", {
+                sheet_id: sheet.id,
+                filters: filter ? [filter] : [],
+              })
+            : [],
+        };
+      }
+
+      const letters26 = (n) =>
+        (n < 26 ? "" : letters26(Math.floor(n / 26) - 1)) + String.fromCharCode(65 + (n % 26));
+      function split(cell) {
+        const digit = [...cell].findIndex((c) => c >= "0" && c <= "9");
+        return [
+          [...cell.slice(0, digit)].reduce((all, c) => all * 26 + c.charCodeAt(0) - 64, 0) - 1,
+          +cell.slice(digit),
+        ];
+      }
+      const name = (column, row) => letters26(column) + row;
+      const shownValue = (c) =>
+        c?.error ?? c?.number ?? c?.text ?? (c?.truth === undefined ? "" : String(c.truth).toUpperCase());
+
+      /** What to write into a cell to make it as it is: a text that looks like something else gets a '. */
+      function input(cell) {
+        const c = cells.get(cell);
+        if (!c) return "";
+        if (c.formula) return c.formula;
+        if (c.text === undefined) return shownValue(c).toLowerCase();
+        const other =
+          c.text === "" ||
+          ["=", "'"].includes(c.text[0]) ||
+          ["true", "false"].includes(c.text.toLowerCase()) ||
+          (c.text.trim() !== "" && !Number.isNaN(Number(c.text)));
+        return other ? `'${c.text}` : c.text;
+      }
+
+      /** How far the paper goes: past what is used, so there is room to write. */
+      function size() {
+        const [columns, rows] = [...cells.keys()]
+          .map(split)
+          .reduce(([c, r], [x, y]) => [Math.max(c, x + 1), Math.max(r, y)], [0, 0]);
+        return {
+          used: { columns, rows },
+          columns: Math.min(MOST.columns, Math.max(8, columns + 1)),
+          rows: Math.min(MOST.rows, Math.max(24, rows + 3)),
+        };
+      }
+
+      function grid() {
+        const { columns, rows } = size(),
+          paper = $("pap"),
+          { scrollTop, scrollLeft } = paper;
+        const numbers = filter ? D.rows.map((r) => r.row) : Array.from({ length: rows }, (_, i) => i + 1);
+        const cell = (id) => {
+          const c = cells.get(id);
+          return `<td data-r="${id}" class="${c?.number === undefined ? (c?.error ? "bad" : "") : "n"}">${esc(shownValue(c))}</td>`;
+        };
+        const across = Array.from({ length: columns }, (_, i) => i);
+        paper.innerHTML = `<table><thead><tr><th></th><th class="h"></th>${across.map((i) => `<th>${letters26(i)}</th>`).join("")}<th class="h r"></th></tr></thead><tbody>${numbers.map((r) => `<tr class="${r === 1 ? "b1" : ""}"><th>${r}</th><td class="h"></td>${across.map((i) => cell(name(i, r))).join("")}<td class="h r"></td></tr>`).join("")}</tbody></table>${numbers.length ? "" : '<p class="none">No row fits.</p>'}`;
+        paper.scrollTop = scrollTop;
+        paper.scrollLeft = scrollLeft;
+        select(at);
+      }
+
+      function select(cell, follow) {
+        document.querySelector("td.at")?.classList.remove("at");
+        at = cell;
+        const e = document.querySelector(`[data-r="${cell}"]`),
+          paper = $("pap");
+        e?.classList.add("at");
+        if (follow && e) {
+          const x = e.offsetLeft,
+            y = e.offsetTop;
+          if (x - 50 < paper.scrollLeft) paper.scrollLeft = x - 50;
+          if (x + e.offsetWidth > paper.scrollLeft + paper.clientWidth)
+            paper.scrollLeft = x + e.offsetWidth - paper.clientWidth;
+          if (y - 30 < paper.scrollTop) paper.scrollTop = y - 30;
+          if (y + 30 > paper.scrollTop + paper.clientHeight) paper.scrollTop = y + 30 - paper.clientHeight;
+        }
+        if (document.activeElement !== $("ref")) $("ref").value = cell;
+        $("fx").value = input(cell);
+      }
+
+      function draw() {
+        cells = new Map(D.rows.flatMap((r) => r.cells).map((c) => [c.cell, c]));
+        const open = book();
+        $("h").textContent = open?.name ?? "No workbook";
+        $("bk").innerHTML = D.books
+          .map((b) => `<option value="${b.id}" ${b.id === bookId ? "selected" : ""}>${esc(b.name)}</option>`)
+          .join("");
+        $("tabs").innerHTML =
+          (open?.sheets ?? [])
+            .map(
+              (s) =>
+                `<button data-a="tab" data-v="${s.id}" aria-current="${s.id === sheetId}">${esc(s.name)}</button>`,
+            )
+            .join("") +
+          (open ? '<button data-a="sheet" aria-label="Add a sheet">+</button>' : "") +
+          (filter
+            ? `<button class="on" data-a="clear">Only rows where ${filter.column} is ${esc(filter.criterion)}: show all</button>`
+            : "");
+        $("un").disabled = !undo.length;
+        grid();
+      }
+
+      /** One change to the workbook as the page last saw it; refused if somebody changed it since. */
+      const alter = (method, asked, value, reply = "Changed") =>
+        call(method, asked, reply, {
+          sheet_id: sheetId,
+          if_version: book().version,
+          request_id: `window-${Date.now()}-${Math.random()}`.slice(0, 64),
+          ...value,
+        });
+
+      async function put(cell, text) {
+        const before = input(cell);
+        if (text === before) return;
+        const entry = { bookId, sheetId, cell, text: before };
+        await change(async () => {
+          await alter("WriteCells", "Write", { cells: [{ cell, input: text }] });
+          undo.push(entry);
+        });
+      }
+
+      function step(dx, dy) {
+        const [c, r] = split(at),
+          { columns } = size(),
+          numbers = [...document.querySelectorAll("tbody th")].map((e) => +e.textContent),
+          i = numbers.indexOf(r) + dy;
+        if (numbers.length)
+          select(
+            name(
+              Math.max(0, Math.min(columns - 1, c + dx)),
+              numbers[Math.max(0, Math.min(numbers.length - 1, i))],
+            ),
+            true,
+          );
+      }
+
+      const f = (id, label, control) => `<div class="f"><label for="${id}">${label}</label>${control}</div>`;
+      const tick = (id, label) => `<label class="tick"><input id="${id}" type="checkbox">${label}</label>`;
+
+      /** Rows and columns move, so earlier cells can't be put back by their names any more. */
+      async function shifted(work) {
+        await change(async () => {
+          await work();
+          undo = [];
+        });
+      }
+
+      const TOOLS = {
+        "Insert a row above": () => shifted(() => alter("Insert", "Lines", { lines: String(split(at)[1]) })),
+        "Delete this row": () => shifted(() => alter("Delete", "Lines", { lines: String(split(at)[1]) })),
+        "Insert a column before": () =>
+          shifted(() => alter("Insert", "Lines", { lines: letters26(split(at)[0]) })),
+        "Delete this column": () =>
+          shifted(() => alter("Delete", "Lines", { lines: letters26(split(at)[0]) })),
+        "Sort by this column": () => {
+          const { used } = size(),
+            column = letters26(split(at)[0]);
+          ask(
+            `Sort by column ${column}`,
+            `${f("range", "The rows, without headings and totals", `<input id="range" value="A2:${name(Math.max(0, used.columns - 1), Math.max(2, used.rows))}">`)}${tick("down", "Largest first")}`,
+            "Sort",
+            async () => {
+              await alter("SortRows", "Sort", {
+                range: $("range").value.trim(),
+                by: [{ column, descending: $("down").checked }],
+              });
+              undo = [];
+            },
+          );
+        },
+        "Show only some rows": () => {
+          const column = letters26(split(at)[0]);
+          ask(
+            `Rows by column ${column}`,
+            f(
+              "criterion",
+              "Keep rows where it is, such as Travel, >=100 or <>paid",
+              `<input id="criterion" value="${esc(shownValue(cells.get(at)))}">`,
+            ),
+            "Show them",
+            async () => {
+              const next = { column, criterion: $("criterion").value };
+              await stream("ReadRows", "AskRows", "Row", { sheet_id: sheetId, filters: [next] });
+              filter = next;
+            },
+          );
+        },
+        "Import a CSV": () => {
+          ask(
+            `Import at ${at}`,
+            `${f("file", "CSV file", '<input id="file" type="file" accept=".csv,.txt,.tsv">')}${f("csv", "Or paste the lines", '<textarea id="csv"></textarea>')}${f("sep", "Between the fields", '<select id="sep"><option value="COMMA">Comma</option><option value="SEMICOLON">Semicolon</option><option value="TAB">Tab</option></select>')}${tick("dec", "Numbers are written as 1.234,50")}`,
+            "Import",
+            async () => {
+              const file = $("file").files[0],
+                text = file ? await file.text() : $("csv").value,
+                start = at;
+              if (!text) return "Choose a file or paste its lines.";
+              const made = await alter("ImportCsv", "Import", {
+                at: start,
+                separator: $("sep").value,
+                decimal_comma: $("dec").checked,
+                text,
+              });
+              undo = [];
+              toast(`Written to ${made.range}.`);
+            },
+          );
+        },
+        "Rename this sheet": () => {
+          const sheet = book().sheets.find((s) => s.id === sheetId);
+          ask(
+            "Rename the sheet",
+            f("name", "Name", `<input id="name" value="${esc(sheet.name)}">`),
+            "Rename",
+            async () => {
+              await alter("RenameSheet", "Rename", { name: $("name").value }, "Workbook");
+            },
+          );
+        },
+        "Delete this sheet": () => {
+          const sheet = book().sheets.find((s) => s.id === sheetId);
+          ask(
+            `Delete ${esc(sheet.name)}?`,
+            "<p>Everything in it goes, and this can't be undone. Formulas that name it show #REF!.</p>",
+            "Delete it",
+            async () => {
+              await alter("DeleteSheet", "Drop", {}, "Workbook");
+              undo = [];
+            },
+          );
+        },
+        "New workbook": () => {
+          ask("New workbook", f("name", "Name", '<input id="name">'), "Make it", async () => {
+            const made = await call("CreateWorkbook", "NewBook", "Workbook", {
+              name: $("name").value,
+              request_id: `window-${Date.now()}`,
+            });
+            [bookId, sheetId, at] = [made.id, made.sheets[0].id, "A1"];
+          });
+        },
+      };
+      $("do").innerHTML = `<option value="">Do</option>${Object.keys(TOOLS)
+        .map((tool) => `<option>${tool}</option>`)
+        .join("")}`;
+      $("do").onchange = () => {
+        const tool = $("do").value;
+        $("do").value = "";
+        if (tool && (book() || tool === "New workbook")) TOOLS[tool]();
+      };
+
+      $("pap").onclick = (event) => {
+        const cell = event.target.closest("[data-r]");
+        if (cell) select(cell.dataset.r);
+      };
+      $("pap").ondblclick = () => $("fx").focus();
+      $("pap").onkeydown = (event) => {
+        const move = { ArrowUp: [0, -1], ArrowDown: [0, 1], ArrowLeft: [-1, 0], ArrowRight: [1, 0] }[
+            event.key
+          ],
+          command = event.metaKey || event.ctrlKey;
+        if (move) step(...move);
+        else if (event.key === "Enter" || event.key === "F2") $("fx").focus();
+        else if (event.key === "Delete" || event.key === "Backspace") put(at, "");
+        else if (command && event.key === "z") $("un").click();
+        else {
+          if (event.key.length === 1 && !command && !event.altKey) {
+            $("fx").value = "";
+            $("fx").focus();
+          }
+          return;
+        }
+        event.preventDefault();
+      };
+
+      /** Keep what was typed on the line, for the cell it was typed for. */
+      let editing = null;
+      function keep() {
+        const [cell, text] = [editing, $("fx").value];
+        editing = null;
+        if (cell && text !== input(cell)) put(cell, text);
+      }
+      $("fx").onfocus = () => (editing = at);
+      $("fx").onblur = keep;
+      $("fx").onkeydown = (event) => {
+        if (event.key === "Enter") {
+          keep();
+          step(0, 1);
+          $("pap").focus();
+        } else if (event.key === "Escape") {
+          editing = null;
+          select(at);
+          $("pap").focus();
+        }
+      };
+      $("ref").onfocus = () => $("ref").select();
+      $("ref").onblur = () => ($("ref").value = at);
+      $("ref").onkeydown = (event) => {
+        if (event.key !== "Enter") return;
+        const cell = document.querySelector(`[data-r="${CSS.escape($("ref").value.trim().toUpperCase())}"]`);
+        if (!cell) return toast("This sheet shows no such cell.");
+        select(cell.dataset.r, true);
+        $("pap").focus();
+      };
+      $("bk").onchange = () => {
+        [bookId, sheetId, at, filter] = [$("bk").value, null, "A1", null];
+        refresh(true);
+      };
+
+      on({
+        tab(id) {
+          [sheetId, at, filter] = [id, "A1", null];
+          $("pap").scrollTop = 0;
+          refresh(true);
+        },
+        sheet() {
+          ask("Add a sheet", f("name", "Name", '<input id="name">'), "Add it", async () => {
+            const made = await call("AddSheet", "NewSheet", "Workbook", {
+              workbook_id: bookId,
+              name: $("name").value,
+              if_version: book().version,
+            });
+            [sheetId, at] = [made.sheets.at(-1).id, "A1"];
+          });
+        },
+        clear() {
+          filter = null;
+          refresh(true);
+        },
+        async undo() {
+          const last = undo.pop();
+          [bookId, sheetId, at, filter] = [last.bookId, last.sheetId, last.cell, null];
+          await refresh(true);
+          await change(() =>
+            alter("WriteCells", "Write", { cells: [{ cell: last.cell, input: last.text }] }),
+          );
+          select(at, true);
+        },
+      });
+
+      live();
+    </script>
+  </body>
+</html>

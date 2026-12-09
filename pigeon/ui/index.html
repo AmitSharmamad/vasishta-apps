@@ -1,0 +1,1342 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pigeon</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;800&display=swap"
+    />
+    <style>
+      :root {
+        color-scheme: light dark;
+      }
+      :root[data-mode="light"] {
+        color-scheme: light;
+      }
+      :root[data-mode="dark"] {
+        color-scheme: dark;
+      }
+      :root {
+        --bg: light-dark(#2457f0, #0a1330);
+        --pan: light-dark(#fff, #16224a);
+        --ink: light-dark(#0e1a3d, #edf1ff);
+        --dim: light-dark(#59668c, #a4b0d8);
+        --soft: light-dark(#eef2ff, #22305f);
+        --mine: light-dark(#2457f0, #4a74f5);
+        --hot: #ff5a4e;
+        --ht: light-dark(#c9281c, #ff9c93);
+      }
+      * {
+        box-sizing: border-box;
+        min-width: 0;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          400 17px/1.42 "Albert Sans",
+          system-ui,
+          sans-serif;
+        overflow-x: clip;
+      }
+      button,
+      textarea {
+        font: inherit;
+        color: inherit;
+      }
+      button {
+        cursor: pointer;
+        border: 0;
+        background: none;
+      }
+      h1,
+      h2,
+      p {
+        margin: 0;
+      }
+      :focus-visible {
+        outline: 3px solid var(--hot);
+        outline-offset: 2px;
+      }
+      main {
+        display: grid;
+        grid-template-columns: 268px minmax(0, 680px);
+        gap: 44px;
+        justify-content: center;
+        padding: 0 20px 40px;
+        align-items: start;
+      }
+      .side {
+        position: sticky;
+        top: 0;
+        height: 100dvh;
+        overflow-y: auto;
+        scrollbar-width: none;
+        padding: 26px 0 20px;
+        color: #fff;
+      }
+      .side h1 {
+        font-size: 38px;
+        font-weight: 800;
+        letter-spacing: -0.04em;
+        line-height: 1;
+        margin: 0 0 18px 8px;
+      }
+      .who button {
+        display: flex;
+        align-items: center;
+        gap: 13px;
+        width: 100%;
+        min-height: 54px;
+        padding: 5px 14px 5px 8px;
+        border-radius: 30px;
+        text-align: left;
+        font-weight: 600;
+        color: #fff;
+      }
+      .who button:hover {
+        background: #ffffff1f;
+      }
+      .who [aria-current="true"] {
+        background: var(--pan);
+        color: var(--ink);
+      }
+      .who span {
+        flex: 1;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .who em {
+        font-style: normal;
+        font-weight: 800;
+        min-width: 26px;
+        height: 26px;
+        border-radius: 13px;
+        background: var(--hot);
+        color: #fff;
+        display: grid;
+        place-items: center;
+        font-size: 14px;
+      }
+      .fc {
+        width: 44px;
+        height: 44px;
+        flex: none;
+        position: relative;
+      }
+      .fc svg {
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        display: block;
+      }
+      .grp svg {
+        position: absolute;
+        width: 68%;
+        height: 68%;
+      }
+      .grp svg:first-child {
+        left: 0;
+        top: 0;
+      }
+      .grp svg:nth-child(2) {
+        right: 0;
+        bottom: 0;
+      }
+      .note {
+        font-size: 13px;
+        color: #fff;
+        opacity: 0.85;
+        margin: 20px 12px 0;
+      }
+      .st {
+        padding-top: 26px;
+      }
+      .sec {
+        color: #fff;
+        font-weight: 600;
+        font-size: 17px;
+        margin: 0 0 12px 4px;
+      }
+      .sec ~ .sec {
+        margin-top: 34px;
+      }
+      .cv {
+        background: var(--pan);
+        border-radius: 22px;
+        margin-bottom: 14px;
+        padding: 16px 20px 14px;
+      }
+      .hd {
+        display: flex;
+        gap: 13px;
+        align-items: center;
+      }
+      .hd .fc {
+        width: 52px;
+        height: 52px;
+      }
+      .hd div:nth-child(2) {
+        flex: 1;
+      }
+      .hd h2 {
+        font-size: 20px;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        line-height: 1.2;
+      }
+      .hd p {
+        font-size: 14px;
+        color: var(--dim);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .ic {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        color: var(--mine);
+      }
+      .ic:hover {
+        background: var(--soft);
+      }
+      .ic svg {
+        width: 22px;
+        height: 22px;
+      }
+      .ic {
+        color: light-dark(#2457f0, #9db4ff);
+      }
+      .ms {
+        padding: 6px 0 8px 65px;
+      }
+      .m {
+        position: relative;
+        white-space: pre-line;
+        padding: 5px 0;
+        max-width: 56ch;
+        overflow-wrap: anywhere;
+      }
+      .m .by {
+        font-weight: 600;
+      }
+      .m time,
+      .m .by {
+        font-size: 14px;
+      }
+      .m time,
+      .sm {
+        color: var(--dim);
+      }
+      .m.new p::before {
+        content: "";
+        position: absolute;
+        left: -20px;
+        top: 15px;
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: var(--hot);
+      }
+      .m.me {
+        margin-left: auto;
+        width: fit-content;
+        background: var(--soft);
+        border-radius: 16px;
+        padding: 8px 14px;
+        margin-block: 5px;
+      }
+      .m q {
+        display: block;
+        quotes: none;
+        color: var(--dim);
+        font-size: 15px;
+        border-radius: 10px;
+        background: var(--soft);
+        padding: 5px 10px;
+        margin-bottom: 4px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .me q {
+        background: var(--pan);
+      }
+      .m .ac {
+        position: absolute;
+        right: 0;
+        top: 0;
+        display: none;
+        background: var(--pan);
+        border-radius: 10px;
+        box-shadow: 0 2px 10px #0a133033;
+      }
+      .m:hover .ac,
+      .m:focus-within .ac {
+        display: flex;
+      }
+      .ac button {
+        min-height: 34px;
+        padding: 0 11px;
+        font-size: 14px;
+        font-weight: 600;
+      }
+      .ac button:hover {
+        color: var(--ht);
+      }
+      .day {
+        font-size: 14px;
+        color: var(--dim);
+        padding: 8px 0 2px;
+      }
+      .cl {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 15px;
+        color: var(--dim);
+        padding: 5px 0;
+      }
+      .cl.mi {
+        color: var(--ht);
+        font-weight: 600;
+      }
+      .cl button,
+      .mo {
+        font-weight: 600;
+        color: light-dark(#2457f0, #9db4ff);
+        min-height: 36px;
+        padding: 0;
+        font-size: 15px;
+      }
+      .mo {
+        margin-left: 65px;
+      }
+      .an {
+        display: flex;
+        gap: 8px;
+        align-items: end;
+        margin-left: 65px;
+        flex-wrap: wrap;
+      }
+      .an textarea {
+        flex: 1;
+        border: 0;
+        border-radius: 22px;
+        background: var(--soft);
+        min-height: 44px;
+        height: 44px;
+        padding: 10px 18px;
+        resize: none;
+        font-size: 16px;
+        field-sizing: content;
+        max-height: 160px;
+      }
+      .an textarea::placeholder {
+        color: var(--dim);
+        white-space: nowrap;
+      }
+      .an .go {
+        min-height: 44px;
+        padding: 0 20px;
+        border-radius: 22px;
+        background: var(--mine);
+        color: #fff;
+        font-weight: 600;
+        display: none;
+      }
+      .an:focus-within .go,
+      .an.has .go {
+        display: block;
+      }
+      .an .qt {
+        width: 100%;
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        font-size: 14px;
+        color: var(--dim);
+      }
+      .qt span {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .qt button {
+        min-height: 36px;
+        text-decoration: underline;
+        flex: none;
+      }
+      .ok {
+        min-height: 44px;
+        padding: 0 14px;
+        font-weight: 600;
+        color: var(--dim);
+        font-size: 15px;
+      }
+      .ok:hover {
+        color: var(--ink);
+      }
+      .on {
+        position: fixed;
+        inset: 0;
+        z-index: 9;
+        background: #0a1330;
+        color: #fff;
+        display: grid;
+        place-items: center;
+        overflow: hidden;
+      }
+      .on > .fc {
+        position: absolute;
+        inset: 0;
+        width: auto;
+        height: auto;
+      }
+      .on > .fc svg {
+        border-radius: 0;
+        object-fit: cover;
+      }
+      .on.vo {
+        background: light-dark(#1a43cc, #0a1330);
+      }
+      .on.vo > .fc {
+        display: none;
+      }
+      .big {
+        position: relative;
+        text-align: center;
+      }
+      .big .fc {
+        width: min(48vw, 230px);
+        height: auto;
+        aspect-ratio: 1;
+        margin: 0 auto 22px;
+      }
+      .on.ring .big .fc::after {
+        content: "";
+        position: absolute;
+        inset: -5px;
+        border-radius: 50%;
+        border: 3px solid #fff;
+        animation: rg 1.5s infinite;
+      }
+      @keyframes rg {
+        to {
+          transform: scale(1.4);
+          opacity: 0;
+        }
+      }
+      .big h2 {
+        font-size: clamp(34px, 6vw, 56px);
+        font-weight: 800;
+        letter-spacing: -0.04em;
+        line-height: 1.1;
+      }
+      .big p {
+        font-size: 20px;
+      }
+      .vi .big {
+        position: absolute;
+        left: 28px;
+        top: 24px;
+        text-align: left;
+        text-shadow: 0 1px 14px #0009;
+      }
+      .vi .big .fc {
+        display: none;
+      }
+      .vi .big h2 {
+        font-size: 30px;
+      }
+      .self {
+        position: absolute !important;
+        right: 22px !important;
+        top: 22px !important;
+        left: auto !important;
+        bottom: auto !important;
+        width: 132px !important;
+        height: 176px !important;
+      }
+      .self svg {
+        border-radius: 20px !important;
+      }
+      .bs {
+        position: absolute;
+        bottom: 34px;
+        display: flex;
+        gap: 12px;
+      }
+      .bs button {
+        min-height: 56px;
+        padding: 0 24px;
+        border-radius: 28px;
+        background: #ffffff;
+        color: #0e1a3d;
+        font-weight: 600;
+      }
+      .bs .end {
+        background: #d92d20;
+        color: #fff;
+      }
+      @media (max-width: 900px) {
+        main {
+          grid-template-columns: minmax(0, 680px);
+          gap: 0;
+          padding-inline: 14px;
+        }
+        .side {
+          position: static;
+          height: auto;
+          padding: 18px 0 0;
+          overflow: visible;
+        }
+        .side h1 {
+          margin-left: 4px;
+          font-size: 32px;
+          margin-bottom: 12px;
+        }
+        .who {
+          display: flex;
+          overflow-x: auto;
+          gap: 4px;
+          margin-inline: -14px;
+          padding: 2px 14px 4px;
+          scrollbar-width: none;
+        }
+        .who button {
+          flex: none;
+          width: 80px;
+          flex-direction: column;
+          gap: 5px;
+          padding: 8px 4px;
+          border-radius: 18px;
+          font-size: 14px;
+          text-align: center;
+          position: relative;
+        }
+        .who span {
+          width: 100%;
+          flex: none;
+        }
+        .who em {
+          position: absolute;
+          right: 10px;
+          top: 4px;
+          min-width: 22px;
+          height: 22px;
+          font-size: 13px;
+        }
+        .side .note {
+          display: none;
+        }
+        .who .fc {
+          width: 54px;
+          height: 54px;
+        }
+        .st {
+          padding-top: 16px;
+        }
+      }
+      @media (max-width: 520px) {
+        .cv {
+          padding: 14px 14px 12px;
+          border-radius: 18px;
+        }
+        .ms {
+          padding-left: 20px;
+        }
+        .an,
+        .mo {
+          margin-left: 0;
+        }
+        .bs button {
+          padding: 0 18px;
+        }
+        .self {
+          width: 96px !important;
+          height: 128px !important;
+        }
+      }
+      @media (min-width: 901px) {
+        .foot {
+          display: none;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          animation: none !important;
+        }
+      }
+      [hidden] {
+        display: none !important;
+      }
+      #q {
+        width: calc(100% - 12px);
+        margin: 0 0 12px 4px;
+        min-height: 44px;
+        border: 0;
+        border-radius: 22px;
+        background: #ffffff26;
+        color: #fff;
+        padding: 0 18px;
+        font: inherit;
+        font-size: 16px;
+      }
+      #q::placeholder {
+        color: #fff;
+        opacity: 0.85;
+      }
+      .hit {
+        display: block;
+        width: 100%;
+        text-align: left;
+        padding: 10px 0;
+        font-size: 16px;
+      }
+      .hit + .hit {
+        border-top: 1px solid var(--soft);
+      }
+      .hit:hover b {
+        text-decoration: underline;
+      }
+      #far {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: none;
+      }
+      .on.live #far {
+        display: block;
+      }
+      .on.live > .fc {
+        display: none;
+      }
+      .mic {
+        font-size: 15px !important;
+        opacity: 0.85;
+        margin-top: 6px !important;
+      }
+      .bs .yes {
+        background: #1f9d55;
+        color: #fff;
+      }
+      #toast {
+        position: fixed;
+        left: 50%;
+        bottom: 24px;
+        transform: translateX(-50%);
+        z-index: 12;
+        background: #0e1a3d;
+        color: #fff;
+        border-radius: 22px;
+        padding: 12px 22px;
+        font-weight: 600;
+        max-width: calc(100vw - 28px);
+      }
+      #toast:empty {
+        display: none;
+      }
+
+      #trouble {
+        position: fixed;
+        left: 50%;
+        top: 16px;
+        transform: translateX(-50%);
+        z-index: 99;
+        background: #1a1a1a;
+        color: #fff;
+        border-radius: 10px;
+        padding: 12px 18px;
+        display: flex;
+        gap: 16px;
+        align-items: center;
+        max-width: calc(100vw - 24px);
+        font-size: 16px;
+      }
+      #trouble[hidden] {
+        display: none;
+      }
+      #trouble p {
+        margin: 0;
+      }
+      #trouble button {
+        background: #fff;
+        color: #1a1a1a;
+        border: 0;
+        border-radius: 7px;
+        min-height: 40px;
+        padding: 0 16px;
+        font-weight: 600;
+        flex: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="trouble" role="alert" hidden></div>
+
+    <div id="call" class="on" role="dialog" aria-modal="true" hidden>
+      <div class="fc" id="pic"></div>
+      <video id="far" playsinline></video>
+      <div class="big" id="big"></div>
+      <div class="bs" id="bs"></div>
+    </div>
+    <div id="toast" role="status"></div>
+    <main>
+      <aside class="side">
+        <h1>Pigeon</h1>
+        <input id="q" type="search" placeholder="Search messages" aria-label="Search messages" />
+        <nav class="who" id="who" aria-label="People"></nav>
+      </aside>
+      <section class="st"><div id="st"></div></section>
+    </main>
+
+    <!-- bridge -->
+    <script type="module">
+      const SERVICE = "pigeon";
+      const $ = (id) => document.getElementById(id);
+      const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => "&#" + c.charCodeAt(0) + ";");
+      const M = "January February March April May June July August September October November December".split(
+        " ",
+      );
+      const W = "Sunday Monday Tuesday Wednesday Thursday Friday Saturday".split(" ");
+      const wd = (d) => new Date(d.slice(0, 10)).getUTCDay();
+      const add = (d, n) => new Date(Date.parse(d.slice(0, 10)) + n * 864e5).toISOString().slice(0, 10);
+      const day = (d) =>
+        `${+d.slice(8, 10)} ${M[d.slice(5, 7) - 1].slice(0, 3)}${d.slice(0, 4) === TODAY.slice(0, 4) ? "" : " " + d.slice(0, 4)}`;
+
+      /** A moment as it stands in Berlin: 2027-03-22T09:00. */
+      const berlin = (moment) =>
+        new Intl.DateTimeFormat("sv-SE", {
+          timeZone: "Europe/Berlin",
+          dateStyle: "short",
+          timeStyle: "short",
+        })
+          .format(new Date(moment))
+          .replace(" ", "T");
+
+      /** What the page shows, as the app last said it, and the app's own day. */
+      let D = {};
+      let TODAY = "2027-03-22";
+
+      /** The app said no: its own words, and its code where it has one. */
+      class Refused extends Error {
+        constructor(message, code) {
+          super(message);
+          this.code = code;
+        }
+      }
+      /** The app's own time, as its last answer gave it. */
+      let NOW = new Date(0);
+
+      /** One call of the app's API. The window makes it with Vasishta's rest tool, which adds the sign-in. */
+      async function call(reason, method, endpoint, { path = {}, query = {}, body, headers = {} } = {}) {
+        const answer = await fetch("/api/agent/tools/rest", {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({
+            reason,
+            service: SERVICE,
+            method,
+            endpoint,
+            path_params: path,
+            query_params: query,
+            headers,
+            ...(body ? { body } : {}),
+          }),
+        });
+        const out = await answer.json();
+        if (out.refusal) throw new Refused(out.message, out.refusal);
+        if (!out.status) throw new Refused(out.message ?? "Vasishta did not make the call.");
+        if (out.headers?.date) NOW = new Date(out.headers.date);
+        const error = out.body?.error;
+        if (out.body?.ok === false) throw new Refused(out.body.message, error);
+        if (out.status >= 400)
+          throw new Refused(
+            error?.message ?? `${SERVICE} answered ${out.status}.`,
+            error?.code ?? String(out.status),
+          );
+        return out.body;
+      }
+      /** Refusals that the user's sign-in in Vasishta settles. */
+      const SIGN_IN = [
+        "auth_missing",
+        "credential_missing",
+        "sign_in_required",
+        "credential_expired",
+        "credential_rejected",
+      ];
+      let shown = "";
+      let busy = 0;
+
+      /** Read everything again and draw it when something changed. */
+      async function refresh(force) {
+        const before = busy;
+        try {
+          const next = await load();
+          if (!force && (before !== busy || busy || held())) return;
+          const text = JSON.stringify(next);
+          $("trouble").hidden = true;
+          if (text === shown && !force) return;
+          shown = text;
+          D = next;
+          draw();
+        } catch (error) {
+          const signIn = SIGN_IN.includes(error.code);
+          $("trouble").hidden = false;
+          $("trouble").innerHTML =
+            `<p>${signIn ? "Vasishta is not signed in to this app yet." : `Can't read the app: ${esc(error.message)}`}</p>${signIn ? '<button data-a="signin">Sign in</button>' : ""}`;
+          if (!(error instanceof Refused)) console.error(error);
+        }
+      }
+
+      /** Do a change, then show what the app made of it. What it refuses is said in its own words. */
+      async function change(work, done) {
+        busy += 1;
+        let said = "";
+        try {
+          const result = await work();
+          said = typeof done === "function" ? done(result) : done;
+        } catch (error) {
+          said = error.message;
+          if (!(error instanceof Refused)) console.error(error);
+        }
+        busy -= 1;
+        await refresh(true);
+        if (said) toast(said);
+      }
+
+      /** A click on anything with data-a runs the action of that name with its data-v. */
+      const on = (actions) =>
+        document.addEventListener("click", (event) => {
+          const at = event.target.closest("[data-a]");
+          if (!at) return;
+          if (at.dataset.a === "signin") return window.openOutside?.(`/services/${SERVICE}`);
+          actions[at.dataset.a]?.(at.dataset.v, at, event);
+        });
+
+      /** The app is read again every few seconds, since the agent and the world change it too. */
+      function live() {
+        refresh(true);
+        setInterval(() => document.visibilityState === "visible" && !busy && !held() && refresh(), 4000);
+      }
+      const SIDE = "#who";
+
+      /** A strip that goes sideways takes the wheel too: the agent's only goes up and down, and so do many mice. */
+      document.addEventListener(
+        "wheel",
+        (event) => {
+          const strip = event.target.closest(SIDE);
+          if (!strip || event.deltaX || event.ctrlKey || strip.scrollHeight > strip.clientHeight + 1) return;
+          for (let at = event.target; at !== strip; at = at.parentElement)
+            if (at.scrollHeight > at.clientHeight + 1 && getComputedStyle(at).overflowY === "auto") return;
+          const before = strip.scrollLeft;
+          strip.scrollBy({ left: event.deltaY, behavior: "instant" });
+          if (strip.scrollLeft !== before) event.preventDefault();
+        },
+        { passive: false },
+      );
+      const LONG = ".m,.cl,.day";
+
+      /** What is scrolled away is hidden until it comes near again, so whoever reads the page as words reads what is in view. What has the focus stays. */
+      const sight = new IntersectionObserver(
+        (all) => {
+          for (const { target, isIntersecting } of all) {
+            if (!target.isConnected) sight.unobserve(target);
+            else
+              target.style.visibility =
+                isIntersecting || target.contains(document.activeElement) ? "" : "hidden";
+          }
+        },
+        { root: document, rootMargin: "80px", scrollMargin: "80px" },
+      );
+      const watched = new WeakSet();
+      function sighted() {
+        for (const one of document.querySelectorAll(LONG)) {
+          if (watched.has(one)) continue;
+          watched.add(one);
+          sight.observe(one);
+        }
+      }
+      new MutationObserver(sighted).observe(document.body, { childList: true, subtree: true });
+      sighted();
+      /** Skin, hair, clothes, cut, beard and glasses of the people the app starts with. */
+      const FACES = {
+        "Lukas Lindqvist": ["#f2c9a5", "#c98a3a", "#2f7fbf", 0, 1],
+        "Karin Lindqvist": ["#f5d3b8", "#cfd3da", "#d9587f", 2, 0, 1],
+        "Sofia Brandt": ["#e8b68d", "#4a2a1c", "#3d9a78", 3, 0],
+        "Nadia Haddad": ["#b97a52", "#1e1614", "#f0a53a", 1, 0],
+        "Ben Adler": ["#8a5a3c", "#17110f", "#e0533d", 4, 1],
+        "Clara Hoffmann": ["#f7d8c2", "#a5402a", "#5a55b5", 2, 0, 0],
+        "Murat Yilmaz": ["#d69e74", "#2b1d18", "#5d6f7d", 0, 2],
+      };
+      const GROUND = ["#fff3b8", "#ffd5e4", "#c9f2df", "#d9d4ff", "#ffdcc2", "#cdeeff", "#e8f3c4"];
+      function drawn(name) {
+        const [s, h, c, k, b, g] = FACES[name],
+          bg = GROUND[Object.keys(FACES).indexOf(name)],
+          H = [
+            `<path d="M56 92q-6-54 44-56 52 0 45 56-8-30-30-34-32 12-59 34z" fill="${h}"/>`,
+            `<path d="M50 150q-14-112 50-114 64 2 50 114-12 4-20 0 8-60-14-84-28 18-46 22-4 34 2 62-12 4-22 0z" fill="${h}"/>`,
+            `<path d="M52 108q-18-68 48-74 66 6 48 74-6-32-28-44-24 12-50 12-14 12-18 32z" fill="${h}"/><circle cx="100" cy="30" r="19" fill="${h}"/>`,
+            `<path d="M48 128q-10-92 52-94 62 2 52 94-12 2-18-2 2-38-10-60-36 4-56 0-6 30-4 60-8 4-16 2z" fill="${h}"/>`,
+            `<path d="M58 84q-6-44 42-46 48 2 42 46-8-20-18-22H76q-12 4-18 22z" fill="${h}"/>`,
+          ][k];
+        return `<svg viewBox="0 0 200 200" aria-hidden="true"><rect width="200" height="200" fill="${bg}"/>${k === 1 || k === 3 ? `<path d="M52 150q-12-110 48-112 60 2 48 112z" fill="${h}"/>` : ""}<path d="M24 206q4-50 76-52 72 2 76 52z" fill="${c}"/><path d="M84 138h32v22q-16 14-32 0z" fill="${s}"/><path d="M84 146q16 14 32 0v8q-16 12-32 0z" fill="#0002"/><circle cx="57" cy="100" r="9" fill="${s}"/><circle cx="143" cy="100" r="9" fill="${s}"/><path d="M58 88q0-40 42-40t42 40q0 62-42 64-42-2-42-64z" fill="${s}"/>${b ? `<path d="M60 ${b > 1 ? 104 : 112}q4 ${b > 1 ? 46 : 40} 40 ${b > 1 ? 50 : 42} 36-2 40-${b > 1 ? 50 : 42}-14 10-24 ${b > 1 ? 6 : 8}-16-8-32 0-12 2-24-${b > 1 ? 6 : 8}z" fill="${h}" opacity="${b > 1 ? 1 : 0.8}"/>` : ""}${H}<circle cx="82" cy="98" r="5" fill="#1b1a2b"/><circle cx="118" cy="98" r="5" fill="#1b1a2b"/><path d="M73 86q9-6 17-1M110 85q9-5 17 1" stroke="${h === "#cfd3da" ? "#9aa1ad" : h}" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M100 102q5 9-2 12" stroke="#0004" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M86 124q14 13 28 0z" fill="#fff" stroke="#8d3540" stroke-width="3" stroke-linejoin="round"/><circle cx="72" cy="114" r="8" fill="#ff5d7a" opacity=".25"/><circle cx="128" cy="114" r="8" fill="#ff5d7a" opacity=".25"/>${g === 1 ? '<g fill="none" stroke="#12305e" stroke-width="4"><circle cx="81" cy="98" r="15"/><circle cx="119" cy="98" r="15"/><path d="M96 98h8"/></g>' : ""}</svg>`;
+      }
+      const ICON = {
+        voice:
+          '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11 11 0 0 0 3.6.6 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11 11 0 0 0 .6 3.6 1 1 0 0 1-.25 1z"/></svg>',
+        video:
+          '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 6h10a2 2 0 0 1 2 2v2.5l5-3.5v10l-5-3.5V16a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z"/></svg>',
+      };
+
+      /** A drawn face, or the first letter of somebody the window has no drawing of. */
+      const face = (name) =>
+        FACES[name]
+          ? drawn(name)
+          : `<svg viewBox="0 0 200 200" aria-hidden="true"><rect width="200" height="200" fill="${GROUND[name.length % GROUND.length]}"/><text x="100" y="140" text-anchor="middle" font-size="110" font-weight="800" fill="#0e1a3d">${esc([...name][0] ?? "")}</text></svg>`;
+      const faces = (chat) =>
+        `<div class="fc ${chat.kind === "group" ? "grp" : ""}">${chat.members
+          .slice(0, 2)
+          .map((m) => face(m.name))
+          .join("")}</div>`;
+
+      const HOUR = 3_600_000,
+        FEW = 2,
+        MANY = 14;
+      let pick = null,
+        query = "",
+        extra = {},
+        pagesOf = {},
+        quoted = {},
+        drafts = {},
+        seen = new Set(),
+        socket = null;
+      /** What happens arrives by itself while the WebSocket is open; only without it the window asks again and again. */
+      const held = () => socket?.readyState === WebSocket.OPEN;
+
+      const first = (name) => name.split(" ")[0];
+      const group = (chat) => chat.kind === "group";
+      const chat = (id) => D.chats.find((c) => c.id === id);
+      const calls = (c) => (group(c) ? [] : D.calls.filter((k) => k.chat_id === c.id));
+      const note = (c) => D.contacts.find((p) => p.chat_id === c.id)?.note ?? "";
+
+      async function messages(id) {
+        const found = [];
+        let before = null;
+        for (let page = 0; page < (pagesOf[id] ?? 1) && (page === 0 || before); page += 1) {
+          const got = await call("Show the messages", "GET", "/chats/{id}/messages", {
+            path: { id },
+            query: before ? { before } : {},
+          });
+          found.push(...got.messages);
+          before = got.next_before;
+        }
+        return { list: found.reverse(), more: before !== null };
+      }
+
+      async function everyCall() {
+        const found = [];
+        for (let before = null, more = true; more;) {
+          const got = await call("Show the calls", "GET", "/calls", { query: before ? { before } : {} });
+          found.push(...got.calls);
+          before = got.next_before;
+          more = before !== null;
+        }
+        return found.reverse();
+      }
+
+      async function load() {
+        const q = query;
+        const [{ contacts }, { chats }, all, hits] = await Promise.all([
+          call("Show the people", "GET", "/contacts"),
+          call("Show the chats", "GET", "/chats"),
+          everyCall(),
+          q ? call("Search the messages", "GET", "/messages", { query: { q } }) : null,
+        ]);
+        const read = await Promise.all(chats.map((c) => messages(c.id)));
+        return {
+          contacts,
+          chats,
+          calls: all,
+          q,
+          hits: hits?.messages ?? [],
+          messages: Object.fromEntries(chats.map((c, i) => [c.id, read[i]])),
+        };
+      }
+
+      /** The messages and calls of a chat in their order; calls from before the first message read wait for it. */
+      function line(c) {
+        const { list, more } = D.messages[c.id];
+        return [
+          ...list.map((m) => ({ ...m, at: m.sent_at })),
+          ...calls(c)
+            .filter((k) => !more || k.started_at >= list[0].sent_at)
+            .map((k) => ({ ...k, at: k.started_at, rang: true })),
+        ].sort((a, b) => a.at.localeCompare(b.at));
+      }
+
+      /** Whether somebody waits: something unread, or a missed call the user has not answered since. */
+      function waits(c) {
+        if (c.unread) return true;
+        const last = calls(c).at(-1),
+          wrote = D.messages[c.id].list.findLast((m) => m.from_user)?.sent_at ?? "";
+        return Boolean(last?.missed) && last.started_at > wrote && !seen.has(last.id);
+      }
+
+      function rang(k, time, today) {
+        const what = k.missed
+          ? "Missed call"
+          : k.direction === "incoming"
+            ? `${esc(first(k.contact_name))} called`
+            : "You called";
+        const how =
+          k.state !== "ended"
+            ? ", now"
+            : k.seconds >= 60
+              ? `, ${Math.round(k.seconds / 60)} min`
+              : k.answered_at || k.missed
+                ? ""
+                : ({ declined_by_user: ", you declined", declined_by_contact: ", declined" }[k.ending] ??
+                  ", no answer");
+        return `<div class="cl ${k.missed ? "mi" : ""}">${what}${k.kind === "video" ? " with video" : ""}${how} at ${time}${k.missed && today ? `<button data-a="call" data-v="${k.contact_id}" data-k="${k.kind}" aria-label="Call back ${esc(k.contact_name)}">Call back</button>` : ""}</div>`;
+      }
+
+      function said(m, c, time) {
+        const gone = m.deleted_at !== null,
+          can = m.from_user && !gone && NOW - Date.parse(m.sent_at) <= HOUR;
+        return `<div class="m ${m.from_user ? "me" : ""} ${m.unread ? "new" : ""}">${group(c) && !m.from_user ? `<span class="by">${esc(first(m.from_name))}</span>` : ""}${m.answers ? `<q>${esc(m.answers.text || "Deleted message")}</q>` : ""}<p>${gone ? '<span class="sm">Deleted</span>' : esc(m.text)} <time>${time}${m.from_user && !gone ? `, ${m.tick}` : ""}</time></p>${gone ? "" : `<div class="ac"><button data-a="quote" data-v="${m.id}" aria-label="Quote “${esc(m.text.slice(0, 40))}”" data-c="${c.id}">Quote</button>${can ? `<button data-a="remove" data-v="${m.id}" aria-label="Delete for everyone “${esc(m.text.slice(0, 40))}”">Delete for everyone</button>` : ""}</div>`}</div>`;
+      }
+
+      const named = (date) =>
+        date === TODAY ? "Today" : date === add(TODAY, -1) ? "Yesterday" : `${W[wd(date)]} ${day(date)}`;
+      function one(c) {
+        const all = line(c),
+          unread = all.findIndex((m) => m.unread),
+          count =
+            (pick === c.id ? MANY : Math.max(unread < 0 ? 0 : all.length - unread + 1, FEW)) +
+            (extra[c.id] ?? 0),
+          shown = all.slice(-count);
+        let date = "";
+        const lines = shown.map((m) => {
+          const at = berlin(m.at),
+            fresh = at.slice(0, 10) !== date;
+          date = at.slice(0, 10);
+          return `${fresh ? `<p class="day">${named(date)}</p>` : ""}${m.rang ? rang(m, at.slice(11), date === TODAY) : said(m, c, at.slice(11))}`;
+        });
+        const person = c.members[0],
+          answer = quoted[c.id] && all.find((m) => m.id === quoted[c.id]);
+        return `<article class="cv" data-of="${c.id}"><header class="hd">${faces(c)}<div><h2>${esc(c.name)}</h2><p>${group(c) ? `You, ${c.members.map((m) => esc(first(m.name))).join(" and ")}` : esc(note(c))}</p></div>${group(c) ? "" : ["voice", "video"].map((kind) => `<button class="ic" data-a="call" data-v="${person.id}" data-k="${kind}" aria-label="${kind === "video" ? "Video call with" : "Call"} ${esc(c.name)}">${ICON[kind]}</button>`).join("")}</header>${all.length > shown.length || D.messages[c.id].more ? `<button class="mo" data-a="more" data-v="${c.id}" aria-label="Show earlier, ${esc(c.name)}">Show earlier</button>` : ""}<div class="ms">${lines.join("")}</div> <div class="an ${drafts[c.id] ? "has" : ""}">${answer ? `<div class="qt"><span>Answering “${esc(answer.text)}”</span><button data-a="unquote" data-v="${c.id}">Remove</button></div>` : ""}<textarea rows="1" maxlength="4000" data-t="${c.id}" aria-label="Answer ${esc(c.name)}" placeholder="Answer ${esc(group(c) ? "all" : first(c.name))}">${esc(drafts[c.id] ?? "")}</textarea><button class="go" data-a="send" data-v="${c.id}" aria-label="Send, to ${esc(c.name)}">Send</button>${waits(c) ? `<button class="ok" data-a="read" data-v="${c.id}" aria-label="Mark as read, ${esc(c.name)}">Mark as read</button>` : ""}</div></article>`;
+      }
+
+      function stream() {
+        if (query)
+          return D.q !== query
+            ? ""
+            : `<p class="sec">${D.hits.length ? `Messages with “${esc(query)}”` : "No message has these words"}</p>${D.hits.length ? `<article class="cv">${D.hits.map((m) => `<button class="hit" data-a="pick" data-v="${m.chat_id}"><b>${esc(m.from_user ? "You" : first(m.from_name))}</b> in ${esc(m.chat_name)}, ${named(berlin(m.sent_at).slice(0, 10))}<br>${esc(m.text)}</button>`).join("")}</article>` : ""}`;
+        if (pick) return one(chat(pick));
+        const last = (c) => line(c).at(-1)?.at ?? "",
+          sorted = [...D.chats].sort((a, b) => last(b).localeCompare(last(a))),
+          waiting = sorted.filter(waits),
+          rest = sorted.filter((c) => !waits(c));
+        return (
+          (waiting.length
+            ? `<p class="sec">${waiting.length} wait${waiting.length > 1 ? "" : "s"} for you</p>${waiting.map(one).join("")}`
+            : "") +
+          (rest.length
+            ? `<p class="sec">${waiting.length ? "Answered" : "Nobody waits for you"}</p>${rest.map(one).join("")}`
+            : "")
+        );
+      }
+
+      const box = (id) => document.querySelector(`[data-t="${id}"]`);
+      function draw() {
+        TODAY = berlin(NOW).slice(0, 10);
+        if (!chat(pick)) pick = null;
+        const across = $("who").scrollLeft,
+          writing = document.activeElement.dataset?.t,
+          caret = document.activeElement.selectionStart;
+        $("who").innerHTML =
+          `<button data-a="pick" data-v="" aria-current="${!pick}"><div class="fc grp">${D.contacts
+            .slice(-2)
+            .map((p) => face(p.name))
+            .join(
+              "",
+            )}</div> <span>Everyone</span></button>${D.chats.map((c) => `<button data-a="pick" data-v="${c.id}" aria-label="${esc(c.name)}${c.unread ? `, ${c.unread} new` : ""}" aria-current="${pick === c.id}">${faces(c)}<span>${esc(group(c) || innerWidth > 900 ? c.name : first(c.name))}</span>${c.unread ? `<em aria-label="${c.unread} new">${c.unread}</em>` : ""}</button>`).join("")}`;
+        $("who").scrollLeft = across;
+        $("st").innerHTML = stream();
+        if (!writing || !box(writing)) return;
+        box(writing).focus({ preventScroll: true });
+        box(writing).setSelectionRange(caret, caret);
+      }
+
+      let hide;
+      function toast(text) {
+        $("toast").textContent = text;
+        clearTimeout(hide);
+        hide = setTimeout(() => ($("toast").textContent = ""), 5000);
+      }
+
+      /*
+       * Calls. The window rings, picks up, declines and ends over the WebSocket, and plays what the other
+       * person sends. It has no microphone and no camera: Vasishta's sandbox gives a window neither.
+       */
+      let now = null,
+        since = 0,
+        peer = null,
+        asked = 0;
+      const waiting = new Map();
+
+      function ask(name, fields) {
+        asked += 1;
+        const id = asked;
+        return new Promise((done, failed) => {
+          if (!held())
+            return failed(new Refused("Not connected to Pigeon right now. Try again in a moment."));
+          waiting.set(id, { done, failed });
+          socket.send(JSON.stringify({ id, do: name, ...fields }));
+        });
+      }
+      const act = (name, fields) => ask(name, fields).catch((error) => toast(error.message));
+
+      const length = () => {
+        const seconds = Math.floor((Date.now() - since) / 1000);
+        return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
+      };
+      setInterval(() => now?.state === "connected" && ($("du").textContent = length()), 1000);
+
+      function leave() {
+        peer?.close();
+        peer = null;
+        $("far").srcObject = null;
+        $("call").classList.remove("live");
+      }
+
+      function view() {
+        const at = $("call");
+        at.hidden = !now;
+        if (!now) return leave();
+        const connected = now.state === "connected",
+          incoming = now.direction === "incoming",
+          wide = face(now.contact_name).replace("<svg ", '<svg preserveAspectRatio="xMidYMid slice" ');
+        at.className = `on ${connected && now.kind === "video" ? "vi" : "vo"} ${connected ? "" : "ring"} ${at.classList.contains("live") ? "live" : ""}`;
+        at.setAttribute("aria-label", `Call with ${now.contact_name}`);
+        $("pic").innerHTML = wide;
+        $("big").innerHTML =
+          `<div class="fc">${face(now.contact_name)}</div><h2>${esc(now.contact_name)}</h2><p id="du" role="status">${connected ? length() : incoming ? `${now.kind === "video" ? "Video call" : "Call"} for you` : "Ringing"}</p>${connected ? `<p class="mic">You can hear${now.kind === "video" ? " and see" : ""} them. This window has no microphone or camera.</p>` : ""}`;
+        $("bs").innerHTML =
+          connected || !incoming
+            ? '<button data-a="sound" id="sound" hidden>Turn sound on</button><button class="end" data-a="end">End</button>'
+            : '<button class="end" data-a="decline">Decline</button><button class="yes" data-a="answer">Answer</button>';
+        $("bs").lastElementChild.focus();
+      }
+
+      function ringing(next) {
+        if (next?.id !== now?.id) {
+          leave();
+          toast("");
+        }
+        if (next?.state === "connected" && now?.state !== "connected")
+          since = next.answered_at
+            ? Date.now() - Math.max(0, NOW - Date.parse(next.answered_at))
+            : Date.now();
+        now = next;
+        view();
+        if (next?.state === "connected")
+          ask("take_media", { call_id: next.id }).catch(
+            (error) => error.code !== "media_taken" && toast(error.message),
+          );
+      }
+
+      async function play() {
+        const far = $("far");
+        far.muted = false;
+        try {
+          await far.play();
+        } catch (error) {
+          if (error.name !== "NotAllowedError") return;
+          far.muted = true;
+          $("sound").hidden = false;
+          await far.play();
+        }
+      }
+
+      /** A new round of sound and picture: the window makes the offer and only receives. */
+      async function begin(round) {
+        leave();
+        const made = new RTCPeerConnection();
+        peer = made;
+        const signal = (one) => peer === made && act("signal", { round, signal: one });
+        made.ontrack = () => {
+          $("far").srcObject = new MediaStream(made.getReceivers().map((r) => r.track));
+          play();
+        };
+        made.onicecandidate = ({ candidate }) => candidate && signal({ candidate: candidate.toJSON() });
+        made.onconnectionstatechange = () =>
+          $("call").classList.toggle("live", made.connectionState === "connected" && now?.kind === "video");
+        for (const kind of now.kind === "video" ? ["audio", "video"] : ["audio"])
+          made.addTransceiver(kind, { direction: "recvonly" });
+        await made.setLocalDescription();
+        signal({ description: made.localDescription });
+      }
+
+      const HEAR = {
+        hello: ({ call: going }) => ringing(going),
+        reply({ id, ok, error, ...rest }) {
+          const asker = waiting.get(id);
+          waiting.delete(id);
+          if (ok) asker?.done(rest);
+          else asker?.failed(new Refused(error.message, error.code));
+        },
+        call_ringing: ({ call: going }) => ringing(going),
+        call_answered: ({ call: going }) => ringing(going),
+        call_ended({ call: over }) {
+          if (now?.id !== over.id) return;
+          ringing(null);
+          const why = {
+            declined_by_contact: "is not taking the call",
+            not_answered: "did not answer",
+            ended_by_contact: "hung up",
+          }[over.ending];
+          if (why) toast(`${first(over.contact_name)} ${why}.`);
+        },
+        media_ready: ({ round }) => begin(round),
+        async signal({ signal: { description, candidate } }) {
+          if (description) await peer?.setRemoteDescription(description);
+          else if (candidate) await peer?.addIceCandidate(candidate);
+        },
+        media_gone: leave,
+      };
+
+      let soon;
+      async function connect() {
+        let url;
+        try {
+          ({ url } = await call("Hear what happens", "POST", "/live-ticket"));
+        } catch {
+          return setTimeout(connect, 4000);
+        }
+        let before = Promise.resolve();
+        socket = new WebSocket(url);
+        socket.onopen = () => refresh(true);
+        socket.onmessage = ({ data }) => {
+          const heard = JSON.parse(data);
+          before = before.then(() => HEAR[heard.type]?.(heard)).catch((error) => console.error(error));
+          if (!heard.position || heard.type === "hello") return;
+          clearTimeout(soon);
+          soon = setTimeout(() => refresh(true), 60);
+        };
+        socket.onclose = () => {
+          for (const { failed } of waiting.values())
+            failed(new Refused("The connection to Pigeon was lost."));
+          waiting.clear();
+          ringing(null);
+          refresh(true);
+          setTimeout(connect, 1000);
+        };
+      }
+
+      async function read(id) {
+        const last = calls(chat(id)).at(-1);
+        if (last) seen.add(last.id);
+        if (chat(id).unread)
+          await call("Mark the chat as read", "POST", "/chats/{id}/read", { path: { id } });
+      }
+
+      const actions = {
+        pick(id) {
+          pick = id || null;
+          query = $("q").value = "";
+          draw();
+          scrollTo({ top: 0 });
+        },
+        more(id) {
+          extra[id] = (extra[id] ?? 0) + 10;
+          if (D.messages[id].more && extra[id] + MANY > D.messages[id].list.length)
+            pagesOf[id] = (pagesOf[id] ?? 1) + 1;
+          refresh(true);
+        },
+        send(id) {
+          const text = drafts[id] ?? "";
+          if (!text.trim()) return box(id).focus();
+          change(
+            async () => {
+              await call("Send the message", "POST", "/chats/{id}/messages", {
+                path: { id },
+                body: { text, ...(quoted[id] ? { answers_id: quoted[id] } : {}) },
+              });
+              delete drafts[id];
+              delete quoted[id];
+              await read(id);
+            },
+            `Sent to ${chat(id).name}.`,
+          );
+        },
+        read: (id) => change(() => read(id)),
+        quote(id, button) {
+          const { c } = button.dataset;
+          quoted[c] = id;
+          draw();
+          box(c).focus();
+        },
+        unquote(id) {
+          delete quoted[id];
+          draw();
+          box(id).focus();
+        },
+        remove(id, button) {
+          if (button.dataset.sure)
+            return change(() =>
+              call("Delete the message for everyone", "DELETE", "/messages/{id}", { path: { id } }),
+            );
+          button.dataset.sure = "1";
+          button.textContent = "Really delete?";
+        },
+        call: (id, button) => act("call", { contact_id: id, kind: button.dataset.k }),
+        answer: () => act("answer", { call_id: now.id }),
+        decline: () => act("decline", { call_id: now.id }),
+        end: () => act("end", { call_id: now.id }),
+        sound() {
+          $("sound").hidden = true;
+          play();
+        },
+      };
+      on(actions);
+
+      document.addEventListener("input", ({ target }) => {
+        if (!target.dataset.t) return;
+        drafts[target.dataset.t] = target.value;
+        target.parentNode.classList.toggle("has", target.value !== "");
+      });
+      document.addEventListener("keydown", (event) => {
+        if (!event.target.dataset?.t || event.key !== "Enter" || event.shiftKey || event.isComposing) return;
+        event.preventDefault();
+        actions.send(event.target.dataset.t);
+      });
+      let typing;
+      $("q").oninput = () => {
+        query = $("q").value.trim();
+        clearTimeout(typing);
+        typing = setTimeout(() => (query ? refresh(true) : draw()), 250);
+      };
+      let wide = innerWidth > 900;
+      addEventListener("resize", () => {
+        if (wide === innerWidth > 900) return;
+        wide = innerWidth > 900;
+        if (D.chats) draw();
+      });
+      connect();
+
+      live();
+    </script>
+  </body>
+</html>

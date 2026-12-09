@@ -1,0 +1,27 @@
+# Insurance alone: the API on 4107 and the test controls on 4207, open to this machine only.
+name: apps-insurance
+services:
+  app:
+    build: .
+    image: apps-insurance:1.0.0
+    ports:
+      - "127.0.0.1:4107:4107"
+      - "127.0.0.1:4207:4207"
+    environment:
+      INSURANCE_ADDRESS: http://127.0.0.1:4107
+      INSURANCE_DATA: /app/data/insurance.json
+      INSURANCE_FILE: /kept/insurance.db
+      # Made up for this app alone: they guard nothing but the test data.
+      INSURANCE_USERNAME: maya@halden.example
+      INSURANCE_PASSWORD: insurance-test-password
+    volumes:
+      - kept:/kept
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    healthcheck:
+      test: ["CMD", "/app/.venv/bin/python", "-c", "import httpx; httpx.get('http://127.0.0.1:4207/health').raise_for_status()"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+volumes:
+  kept:

@@ -1,0 +1,96 @@
+{
+ "config": {
+  "tool": "rest",
+  "engine": false,
+  "url": "http://127.0.0.1:4101/",
+  "version": "1.0.0",
+  "timeouts": {
+   "connect_s": 5.0,
+   "read_s": 30.0,
+   "total_s": 300.0
+  }
+ },
+ "auth": {
+  "allowed_hosts": [
+   "127.0.0.1"
+  ],
+  "allowed_headers": [],
+  "type": "oauth",
+  "grant": "authorization_code",
+  "token_url": "http://127.0.0.1:4101/oauth/token",
+  "authorize_url": "http://127.0.0.1:4101/oauth/authorize",
+  "scopes": [
+   "calendar"
+  ],
+  "header": "Authorization",
+  "prefix": "Bearer"
+ },
+ "documents": [
+  {
+   "key": "GET /events",
+   "searchable": "GET /events List Events List the user's events in a range, earliest first, each repeat on its own line.\n\nCancelled events are left out. Ask for the next page while `more` is true. from to q page",
+   "content": "{\"summary\":\"List Events\",\"description\":\"List the user's events in a range, earliest first, each repeat on its own line.\\n\\nCancelled events are left out. Ask for the next page while `more` is true.\",\"api\":{\"method\":\"GET\",\"path\":\"/events\",\"query\":{\"from\":\"string\",\"to\":\"string\",\"q?\":[\"string\",\"null\"],\"page?\":\"integer\"}}}",
+   "hitl": false
+  },
+  {
+   "key": "POST /events",
+   "searchable": "POST /events Create Event Create an event, once or repeating, invite people and book a room.\n\nIf the room is taken for any repeat, nothing is created and the taken times come back. title notes start end time_zone repeat people room request_id",
+   "content": "{\"summary\":\"Create Event\",\"description\":\"Create an event, once or repeating, invite people and book a room.\\n\\nIf the room is taken for any repeat, nothing is created and the taken times come back.\",\"api\":{\"method\":\"POST\",\"path\":\"/events\",\"body\":{\"title\":\"string\",\"notes?\":\"string\",\"start\":\"string\",\"end\":\"string\",\"time_zone\":\"string\",\"repeat?\":[{\"every\":[\"day\",\"week\",\"month\"],\"interval?\":\"integer\",\"weekdays?\":[[[\"monday\",\"tuesday\",\"wednesday\",\"thursday\",\"friday\",\"saturday\",\"sunday\"]],\"null\"],\"count?\":[\"integer\",\"null\"],\"until?\":[\"string\",\"null\"]},\"null\"],\"people?\":[\"string\"],\"room?\":[\"string\",\"null\"],\"request_id?\":[\"string\",\"null\"]}}}",
+   "hitl": true
+  },
+  {
+   "key": "GET /events/{event_id}",
+   "searchable": "GET /events/{event_id} Get Event Read one event, one repeat of an event, or a whole series, by its id. event_id",
+   "content": "{\"summary\":\"Get Event\",\"description\":\"Read one event, one repeat of an event, or a whole series, by its id.\",\"api\":{\"method\":\"GET\",\"path\":\"/events/{event_id}\",\"path_params\":{\"event_id\":\"string\"}}}",
+   "hitl": false
+  },
+  {
+   "key": "PATCH /events/{event_id}",
+   "searchable": "PATCH /events/{event_id} Change Event Change or move an event you organise; only the fields given change.\n\nA repeat's id changes that repeat alone, the series' id all of them. A new time asks\neveryone for a new reply. A new time or repeat for a series undoes the changes and\ncancellations made on single repeats, and lists them under `dropped`. event_id title notes start end time_zone repeat people room",
+   "content": "{\"summary\":\"Change Event\",\"description\":\"Change or move an event you organise; only the fields given change.\\n\\nA repeat's id changes that repeat alone, the series' id all of them. A new time asks\\neveryone for a new reply. A new time or repeat for a series undoes the changes and\\ncancellations made on single repeats, and lists them under `dropped`.\",\"api\":{\"method\":\"PATCH\",\"path\":\"/events/{event_id}\",\"path_params\":{\"event_id\":\"string\"},\"body\":{\"title?\":\"string\",\"notes?\":\"string\",\"start?\":\"string\",\"end?\":\"string\",\"time_zone?\":\"string\",\"repeat?\":[{\"every\":[\"day\",\"week\",\"month\"],\"interval?\":\"integer\",\"weekdays?\":[[[\"monday\",\"tuesday\",\"wednesday\",\"thursday\",\"friday\",\"saturday\",\"sunday\"]],\"null\"],\"count?\":[\"integer\",\"null\"],\"until?\":[\"string\",\"null\"]},\"null\"],\"people?\":[\"string\"],\"room?\":[\"string\",\"null\"]}}}",
+   "hitl": true
+  },
+  {
+   "key": "POST /events/{event_id}/cancel",
+   "searchable": "POST /events/{event_id}/cancel Cancel Event Cancel an event you organise: one repeat by its own id, or the series by its id. event_id",
+   "content": "{\"summary\":\"Cancel Event\",\"description\":\"Cancel an event you organise: one repeat by its own id, or the series by its id.\",\"api\":{\"method\":\"POST\",\"path\":\"/events/{event_id}/cancel\",\"path_params\":{\"event_id\":\"string\"}}}",
+   "hitl": true
+  },
+  {
+   "key": "POST /events/{event_id}/reply",
+   "searchable": "POST /events/{event_id}/reply Reply To Event Answer an invitation with yes, no or maybe, for one repeat or the whole series. event_id reply",
+   "content": "{\"summary\":\"Reply To Event\",\"description\":\"Answer an invitation with yes, no or maybe, for one repeat or the whole series.\",\"api\":{\"method\":\"POST\",\"path\":\"/events/{event_id}/reply\",\"path_params\":{\"event_id\":\"string\"},\"body\":{\"reply\":[\"yes\",\"no\",\"maybe\"]}}}",
+   "hitl": true
+  },
+  {
+   "key": "GET /people",
+   "searchable": "GET /people Find People Find people who can be invited: their email, time zone and working hours. q",
+   "content": "{\"summary\":\"Find People\",\"description\":\"Find people who can be invited: their email, time zone and working hours.\",\"api\":{\"method\":\"GET\",\"path\":\"/people\",\"query\":{\"q?\":[\"string\",\"null\"]}}}",
+   "hitl": false
+  },
+  {
+   "key": "GET /rooms",
+   "searchable": "GET /rooms List Rooms List the rooms that can be booked, with their seats.",
+   "content": "{\"summary\":\"List Rooms\",\"description\":\"List the rooms that can be booked, with their seats.\",\"api\":{\"method\":\"GET\",\"path\":\"/rooms\"}}",
+   "hitl": false
+  },
+  {
+   "key": "POST /free-times",
+   "searchable": "POST /free-times Find Free Times Find times when you and everyone named are free and within each one's working hours.\n\nNothing is booked. An unanswered invitation counts as busy. Each time lists the rooms\nthat are free and large enough. At most 50 times come back, earliest first; when `more`\nis true, search again with a later `from`. people minutes from to",
+   "content": "{\"summary\":\"Find Free Times\",\"description\":\"Find times when you and everyone named are free and within each one's working hours.\\n\\nNothing is booked. An unanswered invitation counts as busy. Each time lists the rooms\\nthat are free and large enough. At most 50 times come back, earliest first; when `more`\\nis true, search again with a later `from`.\",\"api\":{\"method\":\"POST\",\"path\":\"/free-times\",\"body\":{\"people\":[\"string\"],\"minutes\":\"integer\",\"from\":\"string\",\"to\":\"string\"}}}",
+   "hitl": false
+  },
+  {
+   "key": "POST /webhooks",
+   "searchable": "POST /webhooks Create Webhook Be told when an invitation is answered or an event you are invited to is moved.\n\nEach delivery is a JSON body with `id`, `type` and `event`; for an answer, `event` also\nholds `answered_by` and `reply`. Your own calls send nothing. url token events",
+   "content": "{\"summary\":\"Create Webhook\",\"description\":\"Be told when an invitation is answered or an event you are invited to is moved.\\n\\nEach delivery is a JSON body with `id`, `type` and `event`; for an answer, `event` also\\nholds `answered_by` and `reply`. Your own calls send nothing.\",\"api\":{\"method\":\"POST\",\"path\":\"/webhooks\",\"body\":{\"url\":\"string\",\"token\":\"string\",\"events\":[[\"invitation.answered\",\"event.moved\"]]}}}",
+   "hitl": true
+  },
+  {
+   "key": "DELETE /webhooks/{webhook_id}",
+   "searchable": "DELETE /webhooks/{webhook_id} Delete Webhook Stop sending events to an address. webhook_id",
+   "content": "{\"summary\":\"Delete Webhook\",\"description\":\"Stop sending events to an address.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/webhooks/{webhook_id}\",\"path_params\":{\"webhook_id\":\"string\"}}}",
+   "hitl": true
+  }
+ ]
+}

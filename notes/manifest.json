@@ -1,0 +1,12 @@
+{
+  "name": "notes",
+  "version": "1.0.0",
+  "description": "Notes: pages with subpages, links, versions and search, as a service the agent can call and one big desk where every page is a card.",
+  "service": "service/service.json",
+  "app": {
+    "entry": "app/index.html",
+    "opens": [
+      "notes.example"
+    ]
+  }
+}

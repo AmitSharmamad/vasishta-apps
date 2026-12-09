@@ -1,0 +1,27 @@
+# Lantern alone: the API and the films on 4113 and the test controls on 4213, open to this machine only.
+name: apps-lantern
+services:
+  app:
+    build: .
+    image: apps-lantern:1.0.0
+    ports:
+      - "127.0.0.1:4113:4113"
+      - "127.0.0.1:4213:4213"
+    environment:
+      LANTERN_ADDRESS: http://127.0.0.1:4113
+      LANTERN_DATA: /app/data/lantern.json
+      LANTERN_MEDIA: /app/media
+      LANTERN_FILE: /kept/lantern.db
+      # Made up for this app alone: they guard nothing but the test data.
+      LANTERN_CLIENT_ID: lantern-test-client
+      LANTERN_CLIENT_SECRET: lantern-test-secret
+      LANTERN_LINK_KEY: lantern-test-link-key
+    volumes:
+      - kept:/kept
+    healthcheck:
+      test: ["CMD", "/app/.venv/bin/python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:4213/health', timeout=4)"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+volumes:
+  kept:

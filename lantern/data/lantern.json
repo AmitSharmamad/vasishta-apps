@@ -1,0 +1,758 @@
+{
+  "now": {"local": "2027-03-22T09:00:00", "time_zone": "Europe/Berlin"},
+  "user": "maya@halden.example",
+  "series": [
+    {"id": "se_1", "name": "From Hut to Hut"},
+    {"id": "se_2", "name": "Five Minutes of Piano"},
+    {"id": "se_3", "name": "The Year of the Pond"}
+  ],
+  "titles": [
+    {
+      "id": "ti_1",
+      "title": "Bleeding a Radiator",
+      "channel": "Fix It at Home",
+      "kind": "film",
+      "file": "radiator.mp4",
+      "description": "Your radiator is warm at the bottom and cold at the top? Let the air out in a few minutes. Our new version, with the right pressure for flats and houses.",
+      "made_on": "2026-10-05",
+      "language": "en",
+      "seconds": 60,
+      "out_at": "2026-10-09T15:00:00Z",
+      "chapters": [
+        {"start": 0, "name": "Cold at the top"},
+        {"start": 12, "name": "Get ready"},
+        {"start": 28, "name": "Let the air out"},
+        {"start": 41, "name": "Check the pressure"}
+      ],
+      "captions": [
+        {"start": 3, "end": 7, "text": "If the top of a radiator stays cold, there is air in it."},
+        {"start": 7, "end": 11, "text": "Air rises, and the hot water can't get past it."},
+        {"start": 14, "end": 19, "text": "Turn the heating off and wait until the radiator is cool."},
+        {"start": 19, "end": 23, "text": "You need a radiator key, a cloth and a small cup."},
+        {"start": 24, "end": 28, "text": "The valve is the little square pin at the top corner."},
+        {"start": 29, "end": 33, "text": "Turn the key a quarter turn to the left, no more."},
+        {"start": 33, "end": 36, "text": "You hear a hiss: that is the air."},
+        {"start": 37, "end": 41, "text": "When only water comes out, close the valve at once."},
+        {"start": 43, "end": 46, "text": "Now look at the gauge on the boiler."},
+        {"start": 46, "end": 52, "text": "It should show about 1.5 bar. In a rented flat, the caretaker fills it up."},
+        {"start": 53, "end": 57, "text": "Start with the radiator on the lowest floor."}
+      ]
+    },
+    {
+      "id": "ti_2",
+      "title": "Bleeding a Radiator (2019)",
+      "channel": "Fix It at Home",
+      "kind": "film",
+      "file": "radiator-2019.mp4",
+      "description": "The first version of our film about air in the radiator. Some of it is out of date: see the new one.",
+      "made_on": "2019-11-12",
+      "language": "en",
+      "seconds": 37,
+      "out_at": "2019-11-15T15:00:00Z",
+      "leaves_at": "2027-03-31T22:00:00Z",
+      "chapters": [
+        {"start": 0, "name": "The problem"},
+        {"start": 12, "name": "The key"},
+        {"start": 26, "name": "The pressure"}
+      ],
+      "captions": [
+        {"start": 3, "end": 8, "text": "Is your radiator gurgling? Then there is air in the pipes."},
+        {"start": 8, "end": 11, "text": "It costs you heat and money."},
+        {"start": 14, "end": 17, "text": "Leave the heating on while you work."},
+        {"start": 17, "end": 21, "text": "Put the key on the valve and give it half a turn."},
+        {"start": 22, "end": 26, "text": "Hold a cup under it, because the water is hot."},
+        {"start": 27, "end": 30, "text": "After that, fill the system up to 1 bar."},
+        {"start": 30, "end": 33, "text": "Then go on with the next radiator."}
+      ]
+    },
+    {
+      "id": "ti_3",
+      "title": "Heizkörper entlüften",
+      "channel": "Zuhause Repariert",
+      "kind": "film",
+      "file": "heizkoerper.mp4",
+      "description": "So wird der Heizkörper wieder ganz warm: Luft ablassen in drei Schritten, auch für Mieter.",
+      "made_on": "2026-11-02",
+      "language": "de",
+      "seconds": 41,
+      "out_at": "2026-11-06T17:00:00Z",
+      "chapters": [
+        {"start": 0, "name": "Oben kalt, unten warm"},
+        {"start": 11, "name": "Luft ablassen"},
+        {"start": 27, "name": "Wer zahlt das?"}
+      ],
+      "captions": [
+        {"start": 3, "end": 7, "text": "Oben kalt, unten warm: Dann ist Luft im Heizkörper."},
+        {"start": 7, "end": 10, "text": "Das kostet Wärme und Geld."},
+        {"start": 13, "end": 18, "text": "Drehen Sie den Thermostat ganz auf und warten Sie zehn Minuten."},
+        {"start": 18, "end": 22, "text": "Öffnen Sie das Ventil mit einer halben Drehung."},
+        {"start": 23, "end": 27, "text": "Es zischt. Sobald Wasser kommt, schließen Sie es wieder."},
+        {"start": 28, "end": 32, "text": "Den Schlüssel gibt es für zwei Euro im Baumarkt."},
+        {"start": 32, "end": 37, "text": "Wird es danach nicht warm, rufen Sie die Hausverwaltung an."}
+      ]
+    },
+    {
+      "id": "ti_4",
+      "title": "Stop a Dripping Tap",
+      "channel": "Fix It at Home",
+      "kind": "film",
+      "file": "tap.mp4",
+      "description": "A dripping tap nearly always needs one small rubber ring. How to find the right one and change it.",
+      "made_on": "2025-03-18",
+      "language": "en",
+      "seconds": 55,
+      "out_at": "2025-03-21T15:00:00Z",
+      "chapters": [
+        {"start": 0, "name": "Drip, drip"},
+        {"start": 12, "name": "Water off"},
+        {"start": 26, "name": "Change the washer"},
+        {"start": 39, "name": "Try it"}
+      ],
+      "captions": [
+        {"start": 3, "end": 7, "text": "One drop a second is about twenty litres a day."},
+        {"start": 7, "end": 11, "text": "Nearly always, the cause is a worn rubber washer."},
+        {"start": 14, "end": 18, "text": "Close the small valves under the sink, both of them."},
+        {"start": 18, "end": 21, "text": "Open the tap to let the last water out."},
+        {"start": 22, "end": 26, "text": "Put the plug in, so that no screw gets lost."},
+        {"start": 27, "end": 31, "text": "Take the handle off and unscrew the part below it."},
+        {"start": 31, "end": 34, "text": "The washer sits at the very bottom."},
+        {"start": 35, "end": 39, "text": "Take the old one to the shop, so you buy the same size."},
+        {"start": 41, "end": 44, "text": "Put everything back in the same order."},
+        {"start": 44, "end": 48, "text": "Open the valves slowly and wait five minutes."},
+        {"start": 49, "end": 52, "text": "No drop? Then you are done."}
+      ]
+    },
+    {
+      "id": "ti_5",
+      "title": "Water Under the Sink: The First Ten Minutes",
+      "channel": "Fix It at Home",
+      "kind": "film",
+      "file": "sink.mp4",
+      "description": "There is water in the cupboard under the sink. What to do first, what to leave alone, and whom to call.",
+      "made_on": "2026-09-14",
+      "language": "en",
+      "seconds": 61,
+      "out_at": "2026-09-18T15:00:00Z",
+      "chapters": [
+        {"start": 0, "name": "Stop the water"},
+        {"start": 17, "name": "Power and buckets"},
+        {"start": 31, "name": "Find the leak"},
+        {"start": 45, "name": "Whom to call"}
+      ],
+      "captions": [
+        {"start": 3, "end": 7, "text": "Water under the sink? Don't wipe it up yet."},
+        {"start": 7, "end": 12, "text": "First close the stop valve, clockwise, until it is tight."},
+        {"start": 13, "end": 17, "text": "If it is stuck, close the main valve of the flat."},
+        {"start": 19, "end": 23, "text": "Is there a socket in the cupboard? Switch off its fuse."},
+        {"start": 23, "end": 27, "text": "Put a bucket under the pipe and take everything out."},
+        {"start": 28, "end": 31, "text": "Take photos before you dry the floor."},
+        {"start": 32, "end": 37, "text": "Dry the pipes with paper, then look for the first new drop."},
+        {"start": 37, "end": 41, "text": "Often it is the big nut on the trap. Tighten it by hand."},
+        {"start": 42, "end": 45, "text": "Never use a wrench on plastic."},
+        {"start": 47, "end": 51, "text": "If you rent, call the caretaker the same day."},
+        {"start": 51, "end": 54, "text": "Say when you saw it, and send the photos."},
+        {"start": 55, "end": 58, "text": "Tell the people below you too."}
+      ]
+    },
+    {
+      "id": "ti_6",
+      "title": "Water Under the Sink (2018)",
+      "channel": "Fix It at Home",
+      "kind": "film",
+      "file": "sink-2018.mp4",
+      "description": "Our old film about leaks under the sink.",
+      "made_on": "2018-04-10",
+      "language": "en",
+      "seconds": 22,
+      "out_at": "2018-04-13T15:00:00Z",
+      "leaves_at": "2027-02-28T23:00:00Z",
+      "chapters": [
+        {"start": 0, "name": "Wipe it up"},
+        {"start": 10, "name": "Tighten the nut"}
+      ],
+      "captions": [
+        {"start": 3, "end": 6, "text": "First of all, wipe the water up."},
+        {"start": 6, "end": 9, "text": "Then look at the pipes with a torch."},
+        {"start": 12, "end": 15, "text": "Take a wrench and tighten the big nut."},
+        {"start": 15, "end": 18, "text": "Put a bucket under it for the night."}
+      ]
+    },
+    {
+      "id": "ti_7",
+      "title": "Under the Sink: Clearing a Blocked Trap",
+      "channel": "Fix It at Home",
+      "kind": "film",
+      "file": "trap.mp4",
+      "description": "The water runs away slowly? Open the trap, clean it and close it again, without chemicals.",
+      "made_on": "2024-06-03",
+      "language": "en",
+      "seconds": 41,
+      "out_at": "2024-06-07T15:00:00Z",
+      "chapters": [
+        {"start": 0, "name": "Why it blocks"},
+        {"start": 15, "name": "Open it"},
+        {"start": 26, "name": "Clean and close"}
+      ],
+      "captions": [
+        {"start": 3, "end": 7, "text": "The bent pipe under the sink is called a trap."},
+        {"start": 7, "end": 11, "text": "It holds some water, which keeps smells out."},
+        {"start": 12, "end": 15, "text": "Fat and coffee grounds collect in it."},
+        {"start": 17, "end": 21, "text": "Put a bucket below it. This water is dirty, not a leak."},
+        {"start": 21, "end": 25, "text": "Turn both plastic nuts to the left by hand."},
+        {"start": 27, "end": 30, "text": "Clean it with an old bottle brush."},
+        {"start": 30, "end": 33, "text": "Check that the flat ring lies straight."},
+        {"start": 34, "end": 38, "text": "Run hot water for a minute and feel for drops."}
+      ]
+    },
+    {
+      "id": "ti_8",
+      "title": "Lisbon by Tram",
+      "channel": "Slow Miles",
+      "kind": "film",
+      "file": "lisbon-tram.mp4",
+      "description": "Across the old town on the yellow tram 28, with the best stops, the quiet hours and what to watch out for.",
+      "made_on": "2026-05-20",
+      "language": "en",
+      "seconds": 61,
+      "out_at": "2026-06-05T16:00:00Z",
+      "chapters": [
+        {"start": 0, "name": "The yellow tram"},
+        {"start": 13, "name": "When to go"},
+        {"start": 29, "name": "Where to get off"},
+        {"start": 42, "name": "Tickets"}
+      ],
+      "captions": [
+        {"start": 3, "end": 8, "text": "The number 28 has climbed these hills for about a hundred years."},
+        {"start": 8, "end": 12, "text": "It goes from Martim Moniz to Campo de Ourique."},
+        {"start": 15, "end": 20, "text": "Go before eight in the morning, or after eight in the evening."},
+        {"start": 20, "end": 23, "text": "At noon you may wait an hour."},
+        {"start": 24, "end": 29, "text": "Keep your bag in front of you. Pickpockets like this tram."},
+        {"start": 30, "end": 34, "text": "Get off at Graça and walk to the viewpoint."},
+        {"start": 34, "end": 38, "text": "The next good stop is Portas do Sol, above the river."},
+        {"start": 39, "end": 42, "text": "For pastries, stay on until Estrela."},
+        {"start": 44, "end": 49, "text": "A ticket from the driver costs far more than one from the machine."},
+        {"start": 49, "end": 53, "text": "The day ticket also works on the metro and the lifts."},
+        {"start": 54, "end": 58, "text": "Hold it to the reader each time you get on."}
+      ]
+    },
+    {
+      "id": "ti_9",
+      "title": "Lisbon on Foot",
+      "channel": "Slow Miles",
+      "kind": "film",
+      "file": "lisbon-foot.mp4",
+      "description": "Three short walks between stairs, tiles and viewpoints. Good shoes needed.",
+      "made_on": "2023-04-11",
+      "language": "en",
+      "seconds": 42,
+      "out_at": "2023-04-28T16:00:00Z",
+      "leaves_at": "2027-04-06T22:00:00Z",
+      "chapters": [
+        {"start": 0, "name": "Up the stairs"},
+        {"start": 12, "name": "Tiles"},
+        {"start": 27, "name": "The viewpoint"}
+      ],
+      "captions": [
+        {"start": 3, "end": 7, "text": "Lisbon has seven hills, and you feel every one."},
+        {"start": 7, "end": 11, "text": "Start early at the cathedral and walk up through Alfama."},
+        {"start": 14, "end": 17, "text": "The blue tiles are called azulejos."},
+        {"start": 17, "end": 21, "text": "They keep the houses cool and the rain out."},
+        {"start": 22, "end": 27, "text": "Please don't buy old ones at the market. Many are stolen."},
+        {"start": 28, "end": 32, "text": "Miradouro means viewpoint. There is one on every hill."},
+        {"start": 32, "end": 35, "text": "Go to Graça for the sunset."},
+        {"start": 36, "end": 39, "text": "The stones get slippery when it rains."}
+      ]
+    },
+    {
+      "id": "ti_10",
+      "title": "Porto by Tram",
+      "channel": "Slow Miles",
+      "kind": "sound",
+      "file": "porto-tram.m4a",
+      "description": "A ride along the river to the sea, sound only. Close your eyes and listen.",
+      "made_on": "2024-09-02",
+      "language": "en",
+      "seconds": 34,
+      "out_at": "2024-09-20T16:00:00Z",
+      "chapters": [
+        {"start": 0, "name": "Along the river"},
+        {"start": 16, "name": "At the sea"}
+      ],
+      "captions": [
+        {"start": 3, "end": 7, "text": "This is tram number 1, from Infante to the sea."},
+        {"start": 7, "end": 11, "text": "You hear the wooden seats and the old bell."},
+        {"start": 12, "end": 16, "text": "On the left is the Douro, with six bridges behind us."},
+        {"start": 18, "end": 21, "text": "The last stop is called Passeio Alegre."},
+        {"start": 21, "end": 25, "text": "From here it is five minutes to the lighthouse."},
+        {"start": 26, "end": 31, "text": "Take a jacket: the wind from the Atlantic is cold, even in August."}
+      ]
+    },
+    {
+      "id": "ti_11",
+      "title": "From Hut to Hut: Into the Julian Alps",
+      "channel": "High Paths",
+      "series": "se_1",
+      "part": 1,
+      "kind": "film",
+      "file": "hut-1.mp4",
+      "description": "Five days on foot through Slovenia, from one mountain hut to the next. Part 1: the plan, the bags and the first climb.",
+      "made_on": "2026-08-28",
+      "language": "en",
+      "seconds": 57,
+      "out_at": "2027-02-05T17:00:00Z",
+      "chapters": [
+        {"start": 0, "name": "The plan"},
+        {"start": 16, "name": "What we carry"},
+        {"start": 29, "name": "The first climb"},
+        {"start": 44, "name": "The first hut"}
+      ],
+      "captions": [
+        {"start": 3, "end": 6, "text": "Five days, four huts, and not one road."},
+        {"start": 6, "end": 11, "text": "We walk through the Julian Alps in the north-west of Slovenia."},
+        {"start": 12, "end": 16, "text": "We start at Lake Bohinj and end in the Trenta valley."},
+        {"start": 18, "end": 21, "text": "Nobody should carry more than eight kilos."},
+        {"start": 21, "end": 25, "text": "A thin sleeping bag is a must. Blankets are in the huts."},
+        {"start": 26, "end": 29, "text": "Take cash. Most huts have no card reader."},
+        {"start": 30, "end": 34, "text": "The first day is the steepest: a thousand metres up."},
+        {"start": 34, "end": 38, "text": "We start at six, before the sun reaches the wall."},
+        {"start": 39, "end": 44, "text": "There is no water on the way, so fill two bottles at the lake."},
+        {"start": 46, "end": 50, "text": "At two o'clock we sit in front of the hut with soup."},
+        {"start": 50, "end": 53, "text": "Lights out is at ten. Nobody minds."}
+      ]
+    },
+    {
+      "id": "ti_12",
+      "title": "From Hut to Hut: The Seven Lakes",
+      "channel": "High Paths",
+      "series": "se_1",
+      "part": 2,
+      "kind": "film",
+      "file": "hut-2.mp4",
+      "description": "Part 2: a day among the lakes, and how to get a bed in August.",
+      "made_on": "2026-08-29",
+      "language": "en",
+      "seconds": 56,
+      "out_at": "2027-02-19T17:00:00Z",
+      "chapters": [
+        {"start": 0, "name": "Seven lakes"},
+        {"start": 13, "name": "A bed in August"},
+        {"start": 29, "name": "The weather"},
+        {"start": 43, "name": "Evening"}
+      ],
+      "captions": [
+        {"start": 3, "end": 8, "text": "There are seven lakes in this valley, and each has its own colour."},
+        {"start": 8, "end": 12, "text": "Swimming is not allowed. The water is too precious."},
+        {"start": 15, "end": 20, "text": "The huts are open from the end of June to the end of September."},
+        {"start": 20, "end": 24, "text": "August is full. Book your beds by the end of April."},
+        {"start": 25, "end": 29, "text": "A bed costs about thirty euros, and breakfast is extra."},
+        {"start": 30, "end": 34, "text": "In August, thunderstorms come nearly every afternoon."},
+        {"start": 34, "end": 38, "text": "Be at the hut by two o'clock. That is the one rule here."},
+        {"start": 39, "end": 43, "text": "September is calmer, but the nights are cold."},
+        {"start": 45, "end": 48, "text": "Tomorrow we go up to the ridge."},
+        {"start": 48, "end": 52, "text": "We check the forecast with the warden before we sleep."}
+      ]
+    },
+    {
+      "id": "ti_13",
+      "title": "From Hut to Hut: Over the Ridge",
+      "channel": "High Paths",
+      "series": "se_1",
+      "part": 3,
+      "kind": "film",
+      "file": "hut-3.mp4",
+      "description": "Part 3: the hard day. Steel cables, a helmet, and the way around for everyone else.",
+      "made_on": "2026-08-30",
+      "language": "en",
+      "seconds": 51,
+      "out_at": "2027-03-05T17:00:00Z",
+      "chapters": [
+        {"start": 0, "name": "The hard day"},
+        {"start": 13, "name": "The way around"},
+        {"start": 28, "name": "On top"},
+        {"start": 38, "name": "Down again"}
+      ],
+      "captions": [
+        {"start": 3, "end": 8, "text": "Today is the hard day: seven hours, with steel cables on the ridge."},
+        {"start": 8, "end": 12, "text": "You need a helmet, a harness and a head for heights."},
+        {"start": 15, "end": 19, "text": "If you don't like heights, there is a way around."},
+        {"start": 19, "end": 23, "text": "It takes two hours longer, and it is only walking."},
+        {"start": 24, "end": 28, "text": "My brother took it, and he was happier than I was."},
+        {"start": 29, "end": 33, "text": "From up here you see the sea on a clear day."},
+        {"start": 33, "end": 37, "text": "We stay ten minutes. The clouds are coming."},
+        {"start": 40, "end": 44, "text": "Going down is harder on the knees than going up."},
+        {"start": 44, "end": 47, "text": "Walking sticks help a lot."}
+      ]
+    },
+    {
+      "id": "ti_14",
+      "title": "From Hut to Hut: Down to the Soča",
+      "channel": "High Paths",
+      "series": "se_1",
+      "part": 4,
+      "kind": "film",
+      "file": "hut-4.mp4",
+      "description": "Part 4, the last one: down to the green river, the bus home, and what the whole week cost.",
+      "made_on": "2026-08-31",
+      "language": "en",
+      "seconds": 39,
+      "out_at": "2027-03-26T17:00:00Z",
+      "chapters": [
+        {"start": 0, "name": "The green river"},
+        {"start": 11, "name": "The way home"},
+        {"start": 23, "name": "What it cost"}
+      ],
+      "captions": [
+        {"start": 3, "end": 7, "text": "The Soča is as green as glass, and as cold as ice."},
+        {"start": 7, "end": 10, "text": "We put our feet in and count to ten."},
+        {"start": 13, "end": 18, "text": "The bus from Trenta goes over the pass only in July and August."},
+        {"start": 18, "end": 22, "text": "After that you need a taxi, so ask at the last hut."},
+        {"start": 24, "end": 29, "text": "Four nights, food and the bus: about three hundred euros each."},
+        {"start": 29, "end": 32, "text": "The boots were the expensive part."},
+        {"start": 33, "end": 36, "text": "Would we go again? We have already booked."}
+      ]
+    },
+    {
+      "id": "ti_15",
+      "title": "From Hut to Hut in Norway",
+      "channel": "Northern Walks",
+      "kind": "film",
+      "file": "hut-norway.mp4",
+      "description": "Three days between self-service huts in Norway. A different country, and different rules.",
+      "made_on": "2022-07-30",
+      "language": "en",
+      "seconds": 39,
+      "out_at": "2022-10-14T16:00:00Z",
+      "chapters": [
+        {"start": 0, "name": "Follow the T"},
+        {"start": 11, "name": "The huts"},
+        {"start": 27, "name": "Water everywhere"}
+      ],
+      "captions": [
+        {"start": 3, "end": 7, "text": "In Norway you follow the red letter T on the stones."},
+        {"start": 7, "end": 10, "text": "In July it is light until eleven at night."},
+        {"start": 13, "end": 18, "text": "Many huts have no warden. You need a key from the hiking club."},
+        {"start": 18, "end": 22, "text": "You take food from the shelf and pay later."},
+        {"start": 23, "end": 27, "text": "Everyone gets a place, even without booking."},
+        {"start": 28, "end": 31, "text": "You can drink from nearly every stream."},
+        {"start": 31, "end": 35, "text": "Your feet will be wet. Bring three pairs of socks."}
+      ]
+    },
+    {
+      "id": "ti_16",
+      "title": "Pastéis de Nata at Home",
+      "channel": "Small Kitchen",
+      "kind": "film",
+      "file": "pasteis.mp4",
+      "description": "The little custard tarts from Lisbon, in a normal oven. The trick is the heat.",
+      "made_on": "2025-01-20",
+      "language": "en",
+      "seconds": 59,
+      "out_at": "2025-02-07T16:00:00Z",
+      "chapters": [
+        {"start": 0, "name": "The custard"},
+        {"start": 16, "name": "The pastry"},
+        {"start": 31, "name": "Very hot"},
+        {"start": 46, "name": "Eat them warm"}
+      ],
+      "captions": [
+        {"start": 3, "end": 8, "text": "Warm the milk with a stick of cinnamon and some lemon peel."},
+        {"start": 8, "end": 12, "text": "Take it off the heat before you stir in six egg yolks."},
+        {"start": 13, "end": 16, "text": "If it gets lumpy, pour it through a sieve."},
+        {"start": 18, "end": 23, "text": "Roll the puff pastry up tightly and cut it into twelve pieces."},
+        {"start": 23, "end": 27, "text": "Press each piece into the tin with wet thumbs."},
+        {"start": 28, "end": 31, "text": "Leave the bottom thin and the edge thick."},
+        {"start": 32, "end": 36, "text": "Now the oven: 250 degrees, as hot as it goes."},
+        {"start": 36, "end": 41, "text": "Bake them for twelve minutes, until they have dark spots."},
+        {"start": 42, "end": 46, "text": "Dark is right. Don't take them out too early."},
+        {"start": 48, "end": 52, "text": "Wait ten minutes, then add a little cinnamon."},
+        {"start": 52, "end": 55, "text": "They are best on the same day."}
+      ]
+    },
+    {
+      "id": "ti_17",
+      "title": "Caldo Verde in One Pot",
+      "channel": "Small Kitchen",
+      "kind": "film",
+      "file": "caldo-verde.mp4",
+      "description": "Green soup from Portugal with potatoes and cabbage. One pot, half an hour, also without meat.",
+      "made_on": "2026-01-12",
+      "language": "en",
+      "seconds": 40,
+      "out_at": "2026-01-30T16:00:00Z",
+      "chapters": [
+        {"start": 0, "name": "Cut"},
+        {"start": 11, "name": "Cook"},
+        {"start": 23, "name": "The green"}
+      ],
+      "captions": [
+        {"start": 3, "end": 7, "text": "Cut one onion, two cloves of garlic and five potatoes."},
+        {"start": 7, "end": 10, "text": "The cabbage must be cut as thin as grass."},
+        {"start": 13, "end": 18, "text": "Cook the potatoes in a litre of water for twenty minutes."},
+        {"start": 18, "end": 22, "text": "Mash them in the pot. That makes the soup thick."},
+        {"start": 24, "end": 28, "text": "Add the cabbage only for the last three minutes."},
+        {"start": 28, "end": 31, "text": "It should stay bright green."},
+        {"start": 32, "end": 37, "text": "Put smoked sausage on top, or fried mushrooms without meat."}
+      ]
+    },
+    {
+      "id": "ti_18",
+      "title": "Five Minutes of Piano: Scales Without Tension",
+      "channel": "Quiet Keys",
+      "series": "se_2",
+      "part": 1,
+      "kind": "film",
+      "file": "piano-1.mp4",
+      "description": "A short course for people with little time. Part 1: loose hands.",
+      "made_on": "2026-12-01",
+      "language": "en",
+      "seconds": 37,
+      "out_at": "2027-01-11T06:00:00Z",
+      "chapters": [
+        {"start": 0, "name": "Sit well"},
+        {"start": 11, "name": "The thumb"},
+        {"start": 25, "name": "Slowly"}
+      ],
+      "captions": [
+        {"start": 3, "end": 7, "text": "Sit so that your elbows are as high as the keys."},
+        {"start": 7, "end": 10, "text": "Let your shoulders drop. Breathe out."},
+        {"start": 13, "end": 17, "text": "Play C major with the right hand, very slowly."},
+        {"start": 17, "end": 21, "text": "After the third finger, the thumb goes under."},
+        {"start": 22, "end": 25, "text": "Move the arm first, and the thumb follows."},
+        {"start": 26, "end": 29, "text": "Set the metronome to sixty."},
+        {"start": 29, "end": 33, "text": "Go faster only when it is easy three times in a row."}
+      ]
+    },
+    {
+      "id": "ti_19",
+      "title": "Five Minutes of Piano: The Left Hand Alone",
+      "channel": "Quiet Keys",
+      "series": "se_2",
+      "part": 2,
+      "kind": "film",
+      "file": "piano-2.mp4",
+      "description": "Part 2: why the left hand should practise without the right one.",
+      "made_on": "2026-12-02",
+      "language": "en",
+      "seconds": 38,
+      "out_at": "2027-01-25T06:00:00Z",
+      "chapters": [
+        {"start": 0, "name": "Alone"},
+        {"start": 11, "name": "Broken chords"},
+        {"start": 26, "name": "Add the right hand"}
+      ],
+      "captions": [
+        {"start": 3, "end": 7, "text": "Most of us practise the left hand far too little."},
+        {"start": 7, "end": 10, "text": "Today the right hand stays on your knee."},
+        {"start": 13, "end": 17, "text": "Play the three notes of a chord one after the other."},
+        {"start": 17, "end": 21, "text": "Low, middle, high, middle. It should sound like a wave."},
+        {"start": 22, "end": 26, "text": "The little finger is the bass. Give it some weight."},
+        {"start": 27, "end": 31, "text": "Now add one note with the right hand, only one."},
+        {"start": 31, "end": 34, "text": "If the left hand stops, go back one step."}
+      ]
+    },
+    {
+      "id": "ti_20",
+      "title": "Five Minutes of Piano: Reading Ahead",
+      "channel": "Quiet Keys",
+      "series": "se_2",
+      "part": 3,
+      "kind": "film",
+      "file": "piano-3.mp4",
+      "description": "Part 3: how to look one bar ahead while you play.",
+      "made_on": "2026-12-03",
+      "language": "en",
+      "seconds": 32,
+      "out_at": "2027-04-12T05:00:00Z",
+      "chapters": [
+        {"start": 0, "name": "Look ahead"},
+        {"start": 11, "name": "Don't stop"},
+        {"start": 20, "name": "Every day"}
+      ],
+      "captions": [
+        {"start": 3, "end": 7, "text": "Good readers look at the next bar, not at this one."},
+        {"start": 7, "end": 10, "text": "Cover the bar you are playing with a card."},
+        {"start": 13, "end": 16, "text": "If you play a wrong note, go on."},
+        {"start": 16, "end": 19, "text": "The rhythm matters more than the note."},
+        {"start": 21, "end": 25, "text": "Read one new line every day, and never play it twice."},
+        {"start": 25, "end": 28, "text": "After a month you will see the difference."}
+      ]
+    },
+    {
+      "id": "ti_21",
+      "title": "Saying No Kindly",
+      "channel": "Lunch Talks",
+      "kind": "sound",
+      "file": "saying-no.m4a",
+      "description": "A short talk, sound only: three sentences that help when your week is already full.",
+      "made_on": "2026-02-17",
+      "language": "en",
+      "seconds": 37,
+      "out_at": "2026-03-02T11:00:00Z",
+      "chapters": [
+        {"start": 0, "name": "Why it is hard"},
+        {"start": 10, "name": "Three sentences"},
+        {"start": 24, "name": "Then stop"}
+      ],
+      "captions": [
+        {"start": 3, "end": 6, "text": "We say yes because no feels rude."},
+        {"start": 6, "end": 9, "text": "But a late no is worse than an early one."},
+        {"start": 12, "end": 16, "text": "The first sentence: thank you for asking me."},
+        {"start": 16, "end": 20, "text": "The second: I can't do this before the end of the month."},
+        {"start": 21, "end": 24, "text": "The third: here is what I can do instead."},
+        {"start": 25, "end": 30, "text": "After that, stop talking. The silence is not your problem."},
+        {"start": 30, "end": 33, "text": "Don't give five reasons. One is enough."}
+      ]
+    },
+    {
+      "id": "ti_22",
+      "title": "What Cats Hear",
+      "channel": "Lunch Talks",
+      "kind": "sound",
+      "file": "cats-hear.m4a",
+      "description": "A vet explains, sound only, why your cat leaves the room when the washing machine starts.",
+      "made_on": "2025-10-07",
+      "language": "en",
+      "seconds": 31,
+      "out_at": "2025-10-20T11:00:00Z",
+      "chapters": [
+        {"start": 0, "name": "Higher than we can"},
+        {"start": 12, "name": "Noise at home"}
+      ],
+      "captions": [
+        {"start": 3, "end": 7, "text": "A cat hears sounds three times higher than we can."},
+        {"start": 7, "end": 11, "text": "A mouse is loud to a cat. So is a phone charger."},
+        {"start": 14, "end": 18, "text": "The washing machine is the worst noise in the flat."},
+        {"start": 18, "end": 22, "text": "Give your cat a quiet room with a door that stays open."},
+        {"start": 23, "end": 28, "text": "Speak softly when you give medicine, and always use the same words."}
+      ]
+    },
+    {
+      "id": "ti_23",
+      "title": "Eye Drops for a Cat, Without a Fight",
+      "channel": "Paws at Home",
+      "kind": "film",
+      "file": "cat-drops.mp4",
+      "description": "How to give a cat eye drops alone, calmly and on time.",
+      "made_on": "2026-04-22",
+      "language": "en",
+      "seconds": 55,
+      "out_at": "2026-05-08T15:00:00Z",
+      "chapters": [
+        {"start": 0, "name": "Get ready"},
+        {"start": 12, "name": "The drop"},
+        {"start": 26, "name": "On time"},
+        {"start": 42, "name": "The treat"}
+      ],
+      "captions": [
+        {"start": 3, "end": 7, "text": "Warm the bottle in your hand for two minutes."},
+        {"start": 7, "end": 11, "text": "Put a towel on the table and a treat beside it."},
+        {"start": 14, "end": 17, "text": "Stand behind the cat, not in front of it."},
+        {"start": 17, "end": 21, "text": "Lift the chin, and come with the bottle from above."},
+        {"start": 22, "end": 26, "text": "One drop is enough. Don't touch the eye with the bottle."},
+        {"start": 27, "end": 32, "text": "Every eight hours means at night too: say six, two and ten."},
+        {"start": 32, "end": 37, "text": "If you miss one, give it when you notice. Never give two at once."},
+        {"start": 38, "end": 42, "text": "Show your cat sitter how to do it before you travel."},
+        {"start": 44, "end": 47, "text": "The treat comes at once, every time."},
+        {"start": 47, "end": 51, "text": "After three days most cats come by themselves."}
+      ]
+    },
+    {
+      "id": "ti_24",
+      "title": "The Year of the Pond: Spring",
+      "channel": "Still Water",
+      "series": "se_3",
+      "part": 1,
+      "kind": "film",
+      "file": "pond-1.mp4",
+      "description": "One small pond, one year. Part 1: frogs, and the first green.",
+      "made_on": "2025-04-15",
+      "language": "en",
+      "seconds": 37,
+      "out_at": "2026-11-20T18:00:00Z",
+      "chapters": [
+        {"start": 0, "name": "March"},
+        {"start": 11, "name": "Frogs"},
+        {"start": 25, "name": "April"}
+      ],
+      "captions": [
+        {"start": 3, "end": 6, "text": "In March the pond looks empty. It is not."},
+        {"start": 6, "end": 10, "text": "The frogs have slept in the mud all winter."},
+        {"start": 13, "end": 16, "text": "The first warm rain brings them up."},
+        {"start": 16, "end": 21, "text": "One frog lays up to four thousand eggs in a single night."},
+        {"start": 22, "end": 25, "text": "Most of them become food for others."},
+        {"start": 26, "end": 30, "text": "Now the reeds grow three centimetres a day."},
+        {"start": 30, "end": 33, "text": "The ducks have found their place."}
+      ]
+    },
+    {
+      "id": "ti_25",
+      "title": "The Year of the Pond: Summer",
+      "channel": "Still Water",
+      "series": "se_3",
+      "part": 2,
+      "kind": "film",
+      "file": "pond-2.mp4",
+      "description": "Part 2: dragonflies, water lilies and a very dry July.",
+      "made_on": "2025-08-04",
+      "language": "en",
+      "seconds": 35,
+      "out_at": "2026-12-18T18:00:00Z",
+      "chapters": [
+        {"start": 0, "name": "Dragonflies"},
+        {"start": 11, "name": "Dry July"},
+        {"start": 24, "name": "Rain"}
+      ],
+      "captions": [
+        {"start": 3, "end": 7, "text": "A dragonfly lives in the water for two years."},
+        {"start": 7, "end": 10, "text": "Then it flies for only six weeks."},
+        {"start": 13, "end": 16, "text": "This July it did not rain for thirty days."},
+        {"start": 16, "end": 19, "text": "The pond lost half of its water."},
+        {"start": 20, "end": 24, "text": "The frogs moved to the shade under the lilies."},
+        {"start": 25, "end": 28, "text": "On the first of August the rain came back."},
+        {"start": 28, "end": 31, "text": "You could hear the frogs a kilometre away."}
+      ]
+    },
+    {
+      "id": "ti_26",
+      "title": "The Year of the Pond: Autumn",
+      "channel": "Still Water",
+      "series": "se_3",
+      "part": 3,
+      "kind": "film",
+      "file": "pond-3.mp4",
+      "description": "Part 3: the colours go, and the visitors come.",
+      "made_on": "2025-10-30",
+      "language": "en",
+      "seconds": 34,
+      "out_at": "2027-04-02T16:00:00Z",
+      "chapters": [
+        {"start": 0, "name": "Visitors"},
+        {"start": 11, "name": "Leaves"},
+        {"start": 22, "name": "The first ice"}
+      ],
+      "captions": [
+        {"start": 3, "end": 7, "text": "In October the geese rest here on their way south."},
+        {"start": 7, "end": 10, "text": "They stay for one night, rarely for two."},
+        {"start": 13, "end": 17, "text": "Every leaf that falls in feeds the pond for next year."},
+        {"start": 17, "end": 21, "text": "The frogs dig themselves into the mud again."},
+        {"start": 23, "end": 27, "text": "One morning there is ice, as thin as paper."},
+        {"start": 27, "end": 30, "text": "Below it, everything waits."}
+      ]
+    }
+  ],
+  "places": [
+    {"title": "ti_8", "at": 52, "on": "2026-09-06T18:40:00Z"},
+    {"title": "ti_22", "at": 27, "on": "2026-10-11T17:05:00Z"},
+    {"title": "ti_24", "at": 37, "on": "2027-01-03T16:20:00Z"},
+    {"title": "ti_2", "at": 18, "on": "2027-01-16T10:12:00Z"},
+    {"title": "ti_25", "at": 34, "on": "2027-01-17T17:31:00Z"},
+    {"title": "ti_17", "at": 16, "on": "2027-01-30T17:48:00Z"},
+    {"title": "ti_4", "at": 55, "on": "2027-02-06T13:15:00Z"},
+    {"title": "ti_21", "at": 22, "on": "2027-02-23T18:02:00Z"},
+    {"title": "ti_18", "at": 37, "on": "2027-03-07T19:26:00Z"},
+    {"title": "ti_16", "at": 57, "on": "2027-03-13T14:44:00Z"},
+    {"title": "ti_23", "at": 55, "on": "2027-03-20T08:12:00Z"},
+    {"title": "ti_11", "at": 31, "on": "2027-03-20T20:17:00Z"},
+    {"title": "ti_9", "at": 12, "on": "2027-03-21T19:53:00Z"}
+  ]
+}

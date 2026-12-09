@@ -1,0 +1,2340 @@
+{
+ "openapi": "3.1.0",
+ "info": {
+  "title": "Hearth",
+  "version": "1.0.0",
+  "description": "The smart home of one flat: thermostats, lights, the front door lock, water sensors, the electricity meter, the washing machine and a window contact. Use this API to see how the home is, to give commands, to look back, and for the away period and alerts. Every reading, event and alert can also be read as it came in Kafka, described at http://127.0.0.1:4111/asyncapi.json: use Kafka to follow what happens, or to read everything the devices sent since some time, late and repeated readings too. For sums and averages use GET /devices/{id}/history, which counts each reading once. Times are written as Berlin shows them, with their offset."
+ },
+ "servers": [
+  {
+   "url": "http://127.0.0.1:4111"
+  }
+ ],
+ "security": [
+  {
+   "key": []
+  }
+ ],
+ "paths": {
+  "/home": {
+   "get": {
+    "operationId": "get_home",
+    "summary": "Read the home: all devices, the away period, alert rules and webhooks",
+    "description": "Everything at once: the present date and time, the electricity contract with its prices, the away period, every device with its room, what it last reported and whether it can be reached, the alert rules and the webhooks. Start here to find device ids. An offline device shows what it last reported, which may no longer be so.",
+    "responses": {
+     "200": {
+      "description": "The home as it is now",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Home"
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "The request is malformed",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "The key is missing or wrong",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/devices/{id}": {
+   "get": {
+    "operationId": "get_device",
+    "summary": "Read one device",
+    "description": "What it last reported, whether it is online, its battery, what it can be asked to do, and a command that still waits for it.",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "description": "A device's id, like dv_3; GET /home lists them",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "The device",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Device"
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "The request is malformed",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "The key is missing or wrong",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "There is no such thing",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/devices/{id}/commands": {
+   "post": {
+    "operationId": "command_device",
+    "summary": "Ask a device to do something: heating, light, door lock, washing machine",
+    "description": "action says what, and each kind of device can do only its own. thermostat: set_target with target. light: set_light with on, brightness or both. lock: lock or unlock. washing_machine: pause or resume; it can't be started from afar. Give no value that the action does not take. An online device does it at once and the reply has status done. With an offline device the status is waiting: it is done if the device is back within 60 minutes, and otherwise it fails. Look again with GET /commands. A newer command to the same device replaces one that waits. An open door can't be locked.",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "description": "A device's id, like dv_3; GET /home lists them",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/NewCommand"
+       }
+      }
+     }
+    },
+    "responses": {
+     "201": {
+      "description": "The command and what became of it",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Command"
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "The request is malformed",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "The key is missing or wrong",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "There is no such thing",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "409": {
+      "description": "The device's state does not allow it now",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "The device can't do this, or the times make no sense",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "503": {
+      "description": "Kafka can't be reached. The code says whether the change was made: kafka_down no, kafka_behind yes",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/devices/{id}/history": {
+   "get": {
+    "operationId": "get_history",
+    "summary": "Read temperature, humidity or electricity use over a period",
+    "description": "One measure of one device. Thermostats have temperature and humidity, the electricity meter has energy_wh. per=reading gives each half-hourly reading, 7 days at most. per=hour gives each hour, 31 days at most, with from and to on full hours. per=day gives each day, 366 days at most, with from and to at midnight in Berlin. whole sums up the period, so nothing has to be added up by hand. Each reading counts once, at the time it was measured, however late or often it was sent; missing says how many are not there. Readings go back two weeks or more; the meter's days go back further.",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "description": "A device's id, like dv_3; GET /home lists them",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "measure",
+      "in": "query",
+      "required": true,
+      "description": "temperature or humidity for a thermostat, energy_wh for the meter",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "temperature",
+        "humidity",
+        "energy_wh"
+       ]
+      }
+     },
+     {
+      "name": "per",
+      "in": "query",
+      "required": true,
+      "description": "One point for each reading, hour or day",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "reading",
+        "hour",
+        "day"
+       ]
+      }
+     },
+     {
+      "name": "from",
+      "in": "query",
+      "required": true,
+      "description": "Where the period begins, included, with an offset, like 2027-03-01T00:00:00+01:00; in an address, + is written %2B",
+      "schema": {
+       "type": "string",
+       "format": "date-time"
+      }
+     },
+     {
+      "name": "to",
+      "in": "query",
+      "required": true,
+      "description": "Where it ends, not included; it may lie ahead. For the whole of 7 March, give 2027-03-08T00:00:00+01:00",
+      "schema": {
+       "type": "string",
+       "format": "date-time"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "The history",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/History"
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "The request is malformed",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "The key is missing or wrong",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "There is no such thing",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "The device can't do this, or the times make no sense",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/commands": {
+   "get": {
+    "operationId": "list_commands",
+    "summary": "List past and waiting commands",
+    "description": "Newest first, 50 to a page, with what became of each. Those with by away were given by the away period.",
+    "parameters": [
+     {
+      "name": "device_id",
+      "in": "query",
+      "required": false,
+      "description": "Only this device's, like dv_3",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "status",
+      "in": "query",
+      "required": false,
+      "description": "Only those with this status",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "waiting",
+        "done",
+        "failed",
+        "replaced"
+       ]
+      }
+     },
+     {
+      "name": "page",
+      "in": "query",
+      "required": false,
+      "description": "Which page, from 1; the first when left out",
+      "schema": {
+       "type": "integer",
+       "minimum": 1
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "The commands found",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Commands"
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "The request is malformed",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "The key is missing or wrong",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "There is no such thing",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/events": {
+   "get": {
+    "operationId": "list_events",
+    "summary": "List events: door, window, lock, water, washing machine, lights, devices lost and back",
+    "description": "What the devices told of, newest first, 50 to a page: who did it (by), when, and the device's state after it. Leave out what you don't want to narrow.",
+    "parameters": [
+     {
+      "name": "from",
+      "in": "query",
+      "required": false,
+      "description": "Only events at this time or later, with an offset; in an address, + is written %2B",
+      "schema": {
+       "type": "string",
+       "format": "date-time"
+      }
+     },
+     {
+      "name": "to",
+      "in": "query",
+      "required": false,
+      "description": "Only events before this time",
+      "schema": {
+       "type": "string",
+       "format": "date-time"
+      }
+     },
+     {
+      "name": "type",
+      "in": "query",
+      "required": false,
+      "description": "Only this type. opened and closed are the front door or a window",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "opened",
+        "closed",
+        "locked",
+        "unlocked",
+        "target_changed",
+        "light_changed",
+        "water_found",
+        "water_gone",
+        "washing_started",
+        "washing_paused",
+        "washing_resumed",
+        "washing_done",
+        "battery_low",
+        "device_lost",
+        "device_back"
+       ]
+      }
+     },
+     {
+      "name": "device_id",
+      "in": "query",
+      "required": false,
+      "description": "Only this device's, like dv_9",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "page",
+      "in": "query",
+      "required": false,
+      "description": "Which page, from 1; the first when left out",
+      "schema": {
+       "type": "integer",
+       "minimum": 1
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "The events found",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Events"
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "The request is malformed",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "The key is missing or wrong",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "There is no such thing",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "The device can't do this, or the times make no sense",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/away": {
+   "put": {
+    "operationId": "set_away",
+    "summary": "Set or change the away period, when the heating goes down",
+    "description": "At from, every thermostat is set to target, and at until each goes back to what it had at from. There is one away period: setting another before it has begun replaces it. While it runs, send the same from with a new until or target to change it. A thermostat that is offline at that moment gets the command when it is back within 60 minutes, otherwise it misses it. GET /home shows the period.",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/NewAway"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "The away period as it is now",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Away"
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "The request is malformed",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "The key is missing or wrong",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "The device can't do this, or the times make no sense",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "503": {
+      "description": "Kafka can't be reached. The code says whether the change was made: kafka_down no, kafka_behind yes",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   },
+   "delete": {
+    "operationId": "end_away",
+    "summary": "End the away period now, or drop the one planned",
+    "description": "While it runs, the thermostats go back to what they had, at once. Before it begins, it is only dropped.",
+    "responses": {
+     "204": {
+      "description": "There is no away period any more"
+     },
+     "400": {
+      "description": "The request is malformed",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "The key is missing or wrong",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "There is no such thing",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "503": {
+      "description": "Kafka can't be reached. The code says whether the change was made: kafka_down no, kafka_behind yes",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/rules": {
+   "post": {
+    "operationId": "add_alert_rule",
+    "summary": "Add an alert rule",
+    "description": "An alert goes off when a measure is above or below a value for some minutes, or when an event happens. For a measure give measure, minutes, and above or below. For an event give event alone. A rule on a measure goes off once when it becomes true, and again only after it was false; a rule on an event goes off each time. A rule can't be changed: delete it and add another. GET /home lists the rules.",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/NewRule"
+       }
+      }
+     }
+    },
+    "responses": {
+     "201": {
+      "description": "The new rule",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Rule"
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "The request is malformed",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "The key is missing or wrong",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "There is no such thing",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "The device can't do this, or the times make no sense",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "503": {
+      "description": "Kafka can't be reached. The code says whether the change was made: kafka_down no, kafka_behind yes",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/rules/{id}": {
+   "delete": {
+    "operationId": "delete_alert_rule",
+    "summary": "Delete an alert rule",
+    "description": "It sets off nothing any more. Its past alerts stay.",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "description": "A rule's id, like ru_2; GET /home lists them",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "204": {
+      "description": "It is deleted"
+     },
+     "400": {
+      "description": "The request is malformed",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "The key is missing or wrong",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "There is no such thing",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "503": {
+      "description": "Kafka can't be reached. The code says whether the change was made: kafka_down no, kafka_behind yes",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/alerts": {
+   "get": {
+    "operationId": "list_alerts",
+    "summary": "List alerts that went off",
+    "description": "Newest first, 50 to a page, each with its text, its device and when it was marked as seen.",
+    "parameters": [
+     {
+      "name": "seen",
+      "in": "query",
+      "required": false,
+      "description": "true for only those marked as seen, false for only the others",
+      "schema": {
+       "type": "boolean"
+      }
+     },
+     {
+      "name": "page",
+      "in": "query",
+      "required": false,
+      "description": "Which page, from 1; the first when left out",
+      "schema": {
+       "type": "integer",
+       "minimum": 1
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "The alerts found",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Alerts"
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "The request is malformed",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "The key is missing or wrong",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/alerts/{id}/seen": {
+   "post": {
+    "operationId": "mark_alert_seen",
+    "summary": "Mark an alert as seen",
+    "description": "It stays in the list. Marking it again changes nothing.",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "description": "An alert's id, like al_3; GET /alerts lists them",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "The alert",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Alert"
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "The request is malformed",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "The key is missing or wrong",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "There is no such thing",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "503": {
+      "description": "Kafka can't be reached. The code says whether the change was made: kafka_down no, kafka_behind yes",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/webhooks": {
+   "post": {
+    "operationId": "add_webhook",
+    "summary": "Send every alert to a web address",
+    "description": "From now on, each alert that goes off is sent to url as a POST with {id, type: alert.raised, alert}. The header X-Hearth-Signature is t=<seconds since 1970>,v1=<hex>, where v1 is the HMAC-SHA256 under the secret of t, a full stop and the raw body. An address that does not answer with 2xx is tried twice more. GET /home lists the webhooks.",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/NewWebhook"
+       }
+      }
+     }
+    },
+    "responses": {
+     "201": {
+      "description": "The new webhook",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Webhook"
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "The request is malformed",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "The key is missing or wrong",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "503": {
+      "description": "Kafka can't be reached. The code says whether the change was made: kafka_down no, kafka_behind yes",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/webhooks/{id}": {
+   "delete": {
+    "operationId": "delete_webhook",
+    "summary": "Stop sending alerts to an address",
+    "description": "What was still to be sent to it is dropped.",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "description": "A webhook's id, like wh_1; GET /home lists them",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "204": {
+      "description": "It is deleted"
+     },
+     "400": {
+      "description": "The request is malformed",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "The key is missing or wrong",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "There is no such thing",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "503": {
+      "description": "Kafka can't be reached. The code says whether the change was made: kafka_down no, kafka_behind yes",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "components": {
+  "securitySchemes": {
+   "key": {
+    "type": "apiKey",
+    "in": "header",
+    "name": "X-Hearth-Key"
+   }
+  },
+  "schemas": {
+   "ThermostatState": {
+    "type": "object",
+    "properties": {
+     "target": {
+      "type": "number",
+      "description": "What it heats to, in °C"
+     },
+     "temperature": {
+      "type": "number",
+      "description": "The room's temperature in °C at measured_at"
+     },
+     "humidity": {
+      "type": "integer",
+      "description": "Percent at measured_at"
+     },
+     "measured_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When temperature and humidity were measured"
+     }
+    },
+    "required": [
+     "target",
+     "temperature",
+     "humidity",
+     "measured_at"
+    ],
+    "additionalProperties": false
+   },
+   "LightState": {
+    "type": "object",
+    "properties": {
+     "on": {
+      "type": "boolean",
+      "description": "Whether it is on"
+     },
+     "brightness": {
+      "type": "integer",
+      "description": "1 to 100 percent; kept while it is off"
+     }
+    },
+    "required": [
+     "on",
+     "brightness"
+    ],
+    "additionalProperties": false
+   },
+   "LockState": {
+    "type": "object",
+    "properties": {
+     "locked": {
+      "type": "boolean",
+      "description": "Whether the door is locked"
+     },
+     "door_open": {
+      "type": "boolean",
+      "description": "Whether the door stands open"
+     }
+    },
+    "required": [
+     "locked",
+     "door_open"
+    ],
+    "additionalProperties": false
+   },
+   "WaterSensorState": {
+    "type": "object",
+    "properties": {
+     "water": {
+      "type": "boolean",
+      "description": "Whether there is water at the sensor"
+     }
+    },
+    "required": [
+     "water"
+    ],
+    "additionalProperties": false
+   },
+   "WindowContactState": {
+    "type": "object",
+    "properties": {
+     "open": {
+      "type": "boolean",
+      "description": "Whether the window is open"
+     }
+    },
+    "required": [
+     "open"
+    ],
+    "additionalProperties": false
+   },
+   "WashingMachineState": {
+    "type": "object",
+    "properties": {
+     "washing": {
+      "type": "string",
+      "enum": [
+       "idle",
+       "running",
+       "paused"
+      ],
+      "description": "idle when nothing runs"
+     },
+     "started_at": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "format": "date-time",
+      "description": "When the programme was started; null when idle"
+     },
+     "ends_at": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "format": "date-time",
+      "description": "When it will be done; null unless it runs"
+     },
+     "seconds_left": {
+      "type": [
+       "integer",
+       "null"
+      ],
+      "description": "What is left of the programme while paused; otherwise null"
+     }
+    },
+    "required": [
+     "washing",
+     "started_at",
+     "ends_at",
+     "seconds_left"
+    ],
+    "additionalProperties": false
+   },
+   "MeterState": {
+    "type": "object",
+    "properties": {
+     "energy_wh": {
+      "type": "integer",
+      "description": "The meter's count in Wh, all use since it was put in; the use over a period is in GET /devices/{id}/history"
+     },
+     "measured_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When it was measured"
+     }
+    },
+    "required": [
+     "energy_wh",
+     "measured_at"
+    ],
+    "additionalProperties": false
+   },
+   "Device": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "Like dv_3"
+     },
+     "name": {
+      "type": "string"
+     },
+     "room": {
+      "type": "string"
+     },
+     "kind": {
+      "type": "string",
+      "enum": [
+       "light",
+       "lock",
+       "meter",
+       "thermostat",
+       "washing_machine",
+       "water_sensor",
+       "window_contact"
+      ]
+     },
+     "online": {
+      "type": "boolean",
+      "description": "Whether it can be reached now"
+     },
+     "offline_since": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "format": "date-time",
+      "description": "null when it is online"
+     },
+     "battery": {
+      "type": [
+       "integer",
+       "null"
+      ],
+      "description": "Percent as last reported; 15 or less is low; null when it has no battery"
+     },
+     "reported_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When it last sent anything"
+     },
+     "state": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/ThermostatState"
+       },
+       {
+        "$ref": "#/components/schemas/LightState"
+       },
+       {
+        "$ref": "#/components/schemas/LockState"
+       },
+       {
+        "$ref": "#/components/schemas/WaterSensorState"
+       },
+       {
+        "$ref": "#/components/schemas/WindowContactState"
+       },
+       {
+        "$ref": "#/components/schemas/WashingMachineState"
+       },
+       {
+        "$ref": "#/components/schemas/MeterState"
+       }
+      ],
+      "description": "What the device last reported, in the form of its kind. While it is offline this may be out of date"
+     },
+     "commands": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "enum": [
+        "set_target",
+        "set_light",
+        "lock",
+        "unlock",
+        "pause",
+        "resume"
+       ]
+      },
+      "description": "The actions it can do; empty when it only reports"
+     },
+     "waiting_command": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/Command"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "The command that waits for the device to be back, or null"
+     }
+    },
+    "required": [
+     "id",
+     "name",
+     "room",
+     "kind",
+     "online",
+     "offline_since",
+     "battery",
+     "reported_at",
+     "state",
+     "commands",
+     "waiting_command"
+    ],
+    "additionalProperties": false
+   },
+   "NewCommand": {
+    "type": "object",
+    "properties": {
+     "action": {
+      "type": "string",
+      "enum": [
+       "set_target",
+       "set_light",
+       "lock",
+       "unlock",
+       "pause",
+       "resume"
+      ],
+      "description": "What to do. thermostat: set_target. light: set_light. lock: lock, unlock. washing_machine: pause, resume"
+     },
+     "target": {
+      "type": "number",
+      "description": "For set_target: 5 to 30 °C in steps of 0.5",
+      "minimum": 5,
+      "maximum": 30,
+      "multipleOf": 0.5
+     },
+     "on": {
+      "type": "boolean",
+      "description": "For set_light: true switches it on, false off; left out, it stays as it is"
+     },
+     "brightness": {
+      "type": "integer",
+      "description": "For set_light: 1 to 100 percent; it does not switch the light on by itself",
+      "minimum": 1,
+      "maximum": 100
+     }
+    },
+    "required": [
+     "action"
+    ],
+    "additionalProperties": false
+   },
+   "Command": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "Like cm_12"
+     },
+     "device_id": {
+      "type": "string"
+     },
+     "device": {
+      "type": "string",
+      "description": "The device's name"
+     },
+     "action": {
+      "type": "string",
+      "enum": [
+       "set_target",
+       "set_light",
+       "lock",
+       "unlock",
+       "pause",
+       "resume"
+      ]
+     },
+     "target": {
+      "type": [
+       "number",
+       "null"
+      ],
+      "description": "null when the action has none"
+     },
+     "on": {
+      "type": [
+       "boolean",
+       "null"
+      ],
+      "description": "null when not given"
+     },
+     "brightness": {
+      "type": [
+       "integer",
+       "null"
+      ],
+      "description": "null when not given"
+     },
+     "by": {
+      "type": "string",
+      "enum": [
+       "user",
+       "away"
+      ],
+      "description": "user, or away when the away period gave it"
+     },
+     "status": {
+      "type": "string",
+      "enum": [
+       "waiting",
+       "done",
+       "failed",
+       "replaced"
+      ],
+      "description": "waiting: the device is offline. done: carried out and reported. failed: see reason. replaced: a newer command took its place"
+     },
+     "asked_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When it was given"
+     },
+     "waits_until": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "format": "date-time",
+      "description": "When it fails if the device is not back before; null unless waiting"
+     },
+     "ended_at": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "format": "date-time",
+      "description": "When it was done, failed or replaced; null while waiting"
+     },
+     "reason": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "Why it failed, otherwise null"
+     }
+    },
+    "required": [
+     "id",
+     "device_id",
+     "device",
+     "action",
+     "target",
+     "on",
+     "brightness",
+     "by",
+     "status",
+     "asked_at",
+     "waits_until",
+     "ended_at",
+     "reason"
+    ],
+    "additionalProperties": false
+   },
+   "Event": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "Like ev_40"
+     },
+     "type": {
+      "type": "string",
+      "enum": [
+       "opened",
+       "closed",
+       "locked",
+       "unlocked",
+       "target_changed",
+       "light_changed",
+       "water_found",
+       "water_gone",
+       "washing_started",
+       "washing_paused",
+       "washing_resumed",
+       "washing_done",
+       "battery_low",
+       "device_lost",
+       "device_back"
+      ],
+      "description": "What happened. opened and closed are the front door (kind lock) or a window"
+     },
+     "device_id": {
+      "type": "string",
+      "description": "Like dv_3"
+     },
+     "device": {
+      "type": "string",
+      "description": "The device's name"
+     },
+     "room": {
+      "type": "string"
+     },
+     "at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the device told of it. What happened while it was offline has the time it was back"
+     },
+     "by": {
+      "type": "string",
+      "enum": [
+       "command",
+       "hand",
+       "device"
+      ],
+      "description": "command: by this API or the away period. hand: by somebody at the device or with a key. device: by nobody"
+     },
+     "state": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/ThermostatState"
+       },
+       {
+        "$ref": "#/components/schemas/LightState"
+       },
+       {
+        "$ref": "#/components/schemas/LockState"
+       },
+       {
+        "$ref": "#/components/schemas/WaterSensorState"
+       },
+       {
+        "$ref": "#/components/schemas/WindowContactState"
+       },
+       {
+        "$ref": "#/components/schemas/WashingMachineState"
+       },
+       {
+        "$ref": "#/components/schemas/MeterState"
+       }
+      ],
+      "description": "What the device last reported, in the form of its kind"
+     }
+    },
+    "required": [
+     "id",
+     "type",
+     "device_id",
+     "device",
+     "room",
+     "at",
+     "by",
+     "state"
+    ],
+    "additionalProperties": false
+   },
+   "NewAway": {
+    "type": "object",
+    "properties": {
+     "from": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the heating goes down: now or later, with an offset, like 2027-04-07T07:15:00+02:00"
+     },
+     "until": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When every thermostat goes back to what it had; later than from"
+     },
+     "target": {
+      "type": "number",
+      "description": "What all thermostats are set to meanwhile: 5 to 30 °C in steps of 0.5",
+      "minimum": 5,
+      "maximum": 30,
+      "multipleOf": 0.5
+     }
+    },
+    "required": [
+     "from",
+     "until",
+     "target"
+    ],
+    "additionalProperties": false
+   },
+   "Away": {
+    "type": "object",
+    "properties": {
+     "from": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When it begins or began"
+     },
+     "until": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When it ends"
+     },
+     "target": {
+      "type": "number",
+      "description": "°C"
+     },
+     "state": {
+      "type": "string",
+      "enum": [
+       "planned",
+       "running"
+      ],
+      "description": "planned before it begins"
+     },
+     "back_to": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "device_id": {
+         "type": "string"
+        },
+        "device": {
+         "type": "string",
+         "description": "The thermostat's name"
+        },
+        "target": {
+         "type": "number",
+         "description": "°C"
+        }
+       },
+       "required": [
+        "device_id",
+        "device",
+        "target"
+       ],
+       "additionalProperties": false
+      },
+      "description": "While it runs, the target each thermostat goes back to; empty before"
+     }
+    },
+    "required": [
+     "from",
+     "until",
+     "target",
+     "state",
+     "back_to"
+    ],
+    "additionalProperties": false
+   },
+   "NewRule": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100,
+      "description": "A short name, shown with every alert"
+     },
+     "device_id": {
+      "type": "string",
+      "description": "Only this device; leave it out for every device that has the measure or event"
+     },
+     "measure": {
+      "type": "string",
+      "enum": [
+       "temperature",
+       "humidity",
+       "energy_wh"
+      ],
+      "description": "For a rule on a measure: temperature in °C and humidity in percent are measured by thermostats, energy_wh, the count in Wh, by the meter"
+     },
+     "above": {
+      "type": "number",
+      "description": "The alert goes off when the measure is higher than this. Give above or below, not both. -50 to 1000000000, at most one decimal"
+     },
+     "below": {
+      "type": "number",
+      "description": "The alert goes off when the measure is lower than this. Give above or below, not both. -50 to 1000000000, at most one decimal"
+     },
+     "minutes": {
+      "type": "integer",
+      "description": "How many minutes the measure must stay beyond the limit, 0 to 1440; 0 for at once. Devices measure every 30 minutes",
+      "minimum": 0,
+      "maximum": 1440
+     },
+     "event": {
+      "type": "string",
+      "enum": [
+       "opened",
+       "closed",
+       "locked",
+       "unlocked",
+       "target_changed",
+       "light_changed",
+       "water_found",
+       "water_gone",
+       "washing_started",
+       "washing_paused",
+       "washing_resumed",
+       "washing_done",
+       "battery_low",
+       "device_lost",
+       "device_back"
+      ],
+      "description": "For a rule on an event: the type of event. Give it alone, without measure, above, below and minutes"
+     }
+    },
+    "required": [
+     "name"
+    ],
+    "additionalProperties": false
+   },
+   "Rule": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "Like ru_2"
+     },
+     "name": {
+      "type": "string"
+     },
+     "device_id": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "null means every device that has the measure or event"
+     },
+     "measure": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "enum": [
+       "temperature",
+       "humidity",
+       "energy_wh",
+       null
+      ],
+      "description": "For a rule on a measure: temperature in °C and humidity in percent are measured by thermostats, energy_wh, the count in Wh, by the meter"
+     },
+     "above": {
+      "type": [
+       "number",
+       "null"
+      ],
+      "description": "The alert goes off when the measure is higher than this. Give above or below, not both. -50 to 1000000000, at most one decimal"
+     },
+     "below": {
+      "type": [
+       "number",
+       "null"
+      ],
+      "description": "The alert goes off when the measure is lower than this. Give above or below, not both. -50 to 1000000000, at most one decimal"
+     },
+     "minutes": {
+      "type": [
+       "integer",
+       "null"
+      ],
+      "description": "How many minutes the measure must stay beyond the limit, 0 to 1440; 0 for at once. Devices measure every 30 minutes",
+      "minimum": 0,
+      "maximum": 1440
+     },
+     "event": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "enum": [
+       "opened",
+       "closed",
+       "locked",
+       "unlocked",
+       "target_changed",
+       "light_changed",
+       "water_found",
+       "water_gone",
+       "washing_started",
+       "washing_paused",
+       "washing_resumed",
+       "washing_done",
+       "battery_low",
+       "device_lost",
+       "device_back",
+       null
+      ],
+      "description": "For a rule on an event: the type of event. Give it alone, without measure, above, below and minutes"
+     }
+    },
+    "required": [
+     "id",
+     "name",
+     "device_id",
+     "measure",
+     "above",
+     "below",
+     "minutes",
+     "event"
+    ],
+    "additionalProperties": false
+   },
+   "Alert": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "Like al_3"
+     },
+     "rule_id": {
+      "type": "string",
+      "description": "The rule that set it off, like ru_2; the rule may be deleted since"
+     },
+     "rule": {
+      "type": "string",
+      "description": "The rule's name"
+     },
+     "device_id": {
+      "type": "string",
+      "description": "Like dv_3"
+     },
+     "device": {
+      "type": "string",
+      "description": "The device's name"
+     },
+     "room": {
+      "type": "string"
+     },
+     "at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When it went off"
+     },
+     "text": {
+      "type": "string",
+      "description": "What happened, in words"
+     },
+     "cause": {
+      "type": "string",
+      "description": "The reading or event behind it, like rd_912 or ev_40"
+     },
+     "seen_at": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "format": "date-time",
+      "description": "When it was marked as seen; null when it was not"
+     }
+    },
+    "required": [
+     "id",
+     "rule_id",
+     "rule",
+     "device_id",
+     "device",
+     "room",
+     "at",
+     "text",
+     "cause",
+     "seen_at"
+    ],
+    "additionalProperties": false
+   },
+   "NewWebhook": {
+    "type": "object",
+    "properties": {
+     "url": {
+      "type": "string",
+      "maxLength": 2000,
+      "description": "Where to send alerts; starts with http:// or https://"
+     },
+     "secret": {
+      "type": "string",
+      "minLength": 8,
+      "maxLength": 200,
+      "description": "8 to 200 letters, digits or signs with no spaces; deliveries are signed with it, and it is never shown again"
+     }
+    },
+    "required": [
+     "url",
+     "secret"
+    ],
+    "additionalProperties": false
+   },
+   "Webhook": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "Like wh_1"
+     },
+     "url": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "id",
+     "url"
+    ],
+    "additionalProperties": false
+   },
+   "Electricity": {
+    "type": "object",
+    "properties": {
+     "supplier": {
+      "type": "string"
+     },
+     "customer": {
+      "type": "string",
+      "description": "The customer number with the supplier"
+     },
+     "monthly_cents": {
+      "type": "integer",
+      "description": "The fixed price a month in euro cents"
+     },
+     "cents_per_kwh": {
+      "type": "integer",
+      "description": "The price of one kWh, 1000 Wh, in euro cents"
+     }
+    },
+    "required": [
+     "supplier",
+     "customer",
+     "monthly_cents",
+     "cents_per_kwh"
+    ],
+    "additionalProperties": false
+   },
+   "Home": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string"
+     },
+     "now": {
+      "type": "string",
+      "format": "date-time",
+      "description": "The present date and time at home"
+     },
+     "electricity": {
+      "$ref": "#/components/schemas/Electricity"
+     },
+     "away": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/Away"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "The away period, or null when none is planned or running"
+     },
+     "devices": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/Device"
+      }
+     },
+     "rules": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/Rule"
+      },
+      "description": "The alert rules"
+     },
+     "webhooks": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/Webhook"
+      },
+      "description": "The addresses that alerts are sent to"
+     }
+    },
+    "required": [
+     "name",
+     "now",
+     "electricity",
+     "away",
+     "devices",
+     "rules",
+     "webhooks"
+    ],
+    "additionalProperties": false
+   },
+   "Reading": {
+    "type": "object",
+    "properties": {
+     "reading_id": {
+      "type": "string"
+     },
+     "measured_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When it was measured"
+     },
+     "received_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the home got it; later than measured_at when the device was offline"
+     },
+     "value": {
+      "type": "number",
+      "description": "°C, percent, or the meter's count in Wh"
+     }
+    },
+    "required": [
+     "reading_id",
+     "measured_at",
+     "received_at",
+     "value"
+    ],
+    "additionalProperties": false
+   },
+   "Average": {
+    "type": "object",
+    "properties": {
+     "from": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Where it begins"
+     },
+     "to": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Where it ends; now, when the period goes on after now"
+     },
+     "readings": {
+      "type": "integer",
+      "description": "How many readings it rests on"
+     },
+     "missing": {
+      "type": "integer",
+      "description": "How many readings should be there and are not: the device has not sent them yet, or lost them"
+     },
+     "average": {
+      "type": [
+       "number",
+       "null"
+      ],
+      "description": "Over the readings, to one decimal; null with none"
+     },
+     "lowest": {
+      "type": [
+       "number",
+       "null"
+      ],
+      "description": "null with none"
+     },
+     "highest": {
+      "type": [
+       "number",
+       "null"
+      ],
+      "description": "null with none"
+     }
+    },
+    "required": [
+     "from",
+     "to",
+     "readings",
+     "missing",
+     "average",
+     "lowest",
+     "highest"
+    ],
+    "additionalProperties": false
+   },
+   "Use": {
+    "type": "object",
+    "properties": {
+     "from": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Where it begins"
+     },
+     "to": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Where it ends; now, when the period goes on after now"
+     },
+     "readings": {
+      "type": "integer",
+      "description": "How many readings it rests on"
+     },
+     "missing": {
+      "type": "integer",
+      "description": "How many readings should be there and are not: the device has not sent them yet, or lost them"
+     },
+     "used_wh": {
+      "type": "integer",
+      "description": "What was used, in Wh: the count at the end less the count at the beginning. When readings are missing, some use may stand in a later hour or day, but none is lost"
+     }
+    },
+    "required": [
+     "from",
+     "to",
+     "readings",
+     "missing",
+     "used_wh"
+    ],
+    "additionalProperties": false
+   },
+   "History": {
+    "type": "object",
+    "properties": {
+     "device_id": {
+      "type": "string",
+      "description": "Like dv_3"
+     },
+     "device": {
+      "type": "string",
+      "description": "The device's name"
+     },
+     "room": {
+      "type": "string"
+     },
+     "measure": {
+      "type": "string",
+      "enum": [
+       "temperature",
+       "humidity",
+       "energy_wh"
+      ]
+     },
+     "unit": {
+      "type": "string",
+      "enum": [
+       "°C",
+       "%",
+       "Wh"
+      ]
+     },
+     "per": {
+      "type": "string",
+      "enum": [
+       "reading",
+       "hour",
+       "day"
+      ]
+     },
+     "now": {
+      "type": "string",
+      "format": "date-time",
+      "description": "The present date and time at home"
+     },
+     "whole": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/Average"
+       },
+       {
+        "$ref": "#/components/schemas/Use"
+       }
+      ],
+      "description": "The whole period in one: Use for energy_wh, Average for the others"
+     },
+     "points": {
+      "type": "array",
+      "items": {
+       "anyOf": [
+        {
+         "$ref": "#/components/schemas/Reading"
+        },
+        {
+         "$ref": "#/components/schemas/Average"
+        },
+        {
+         "$ref": "#/components/schemas/Use"
+        }
+       ]
+      },
+      "description": "Earliest first: Reading with per=reading, otherwise one for each hour or day, Use for energy_wh and Average for the others"
+     }
+    },
+    "required": [
+     "device_id",
+     "device",
+     "room",
+     "measure",
+     "unit",
+     "per",
+     "now",
+     "whole",
+     "points"
+    ],
+    "additionalProperties": false
+   },
+   "Error": {
+    "type": "object",
+    "properties": {
+     "error": {
+      "type": "object",
+      "properties": {
+       "code": {
+        "type": "string",
+        "description": "What kind of mistake it is"
+       },
+       "message": {
+        "type": "string",
+        "description": "What is wrong and what to give"
+       },
+       "details": {
+        "type": "object"
+       }
+      },
+      "required": [
+       "code",
+       "message",
+       "details"
+      ],
+      "additionalProperties": false
+     }
+    },
+    "required": [
+     "error"
+    ],
+    "additionalProperties": false
+   },
+   "Commands": {
+    "type": "object",
+    "properties": {
+     "now": {
+      "type": "string",
+      "format": "date-time",
+      "description": "The present date and time at home"
+     },
+     "commands": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/Command"
+      },
+      "description": "Newest first, 50 at most"
+     },
+     "page": {
+      "type": "integer",
+      "description": "This page"
+     },
+     "more": {
+      "type": "boolean",
+      "description": "Whether there is another page after this one"
+     }
+    },
+    "required": [
+     "now",
+     "commands",
+     "page",
+     "more"
+    ],
+    "additionalProperties": false
+   },
+   "Events": {
+    "type": "object",
+    "properties": {
+     "now": {
+      "type": "string",
+      "format": "date-time",
+      "description": "The present date and time at home"
+     },
+     "events": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/Event"
+      },
+      "description": "Newest first, 50 at most"
+     },
+     "page": {
+      "type": "integer",
+      "description": "This page"
+     },
+     "more": {
+      "type": "boolean",
+      "description": "Whether there is another page after this one"
+     }
+    },
+    "required": [
+     "now",
+     "events",
+     "page",
+     "more"
+    ],
+    "additionalProperties": false
+   },
+   "Alerts": {
+    "type": "object",
+    "properties": {
+     "now": {
+      "type": "string",
+      "format": "date-time",
+      "description": "The present date and time at home"
+     },
+     "alerts": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/Alert"
+      },
+      "description": "Newest first, 50 at most"
+     },
+     "page": {
+      "type": "integer",
+      "description": "This page"
+     },
+     "more": {
+      "type": "boolean",
+      "description": "Whether there is another page after this one"
+     }
+    },
+    "required": [
+     "now",
+     "alerts",
+     "page",
+     "more"
+    ],
+    "additionalProperties": false
+   }
+  }
+ }
+}

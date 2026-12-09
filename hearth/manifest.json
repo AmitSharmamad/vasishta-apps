@@ -1,0 +1,12 @@
+{
+  "name": "hearth",
+  "version": "1.0.0",
+  "description": "Hearth: your flat's heating, lights, lock, sensors and power, as a service the agent can call and a doll's house you can look into.",
+  "service": "service/service.json",
+  "app": {
+    "entry": "app/index.html",
+    "opens": [
+      "hearth.example"
+    ]
+  }
+}

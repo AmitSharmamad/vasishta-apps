@@ -1,0 +1,1759 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Skylark Travel",
+    "version": "1.0.0",
+    "description": "Search flights and hotels, hold, book, change and cancel them, for one user. Money is in cents of a euro: 23840 is 238.40 euros. Times without an offset are local to the airport or hotel; fields ending in _utc and fields named at are UTC.\n\nEvery request is signed with AWS Signature Version 4 in the Authorization header: service skylark, region eu-1, with an access key id and a secret access key. An OpenAPI file can't describe this kind of sign-in, so no security scheme is given here. Sign host and X-Amz-Date, and the SHA-256 of the body. Any standard AWS signer works. X-Amz-Date must be within five minutes of the real time."
+  },
+  "servers": [
+    {
+      "url": "http://127.0.0.1:4105"
+    }
+  ],
+  "paths": {
+    "/flight-searches": {
+      "post": {
+        "operationId": "findFlights",
+        "summary": "Start a search for flights, one way or return",
+        "description": "from and to are each a city's name, like London, which means all of its airports, or an airport's code, like LHR. day is the local day of the flight out, like 2027-04-07, today or later. return_day is the day of the flight home; leave it out for one way. passengers is 1 to 9. The answer comes at once with the search's id and the status running. Ask GET /searches/{id} for the offers until the status is done, after about two seconds. Only direct flights are found, in three fares: light, standard and flex. A return trip is one offer with both flights. Offers can be used for 30 minutes and keep their price, but not the seats.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FlightSearch"
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "The search has started",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Search"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The request is malformed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The request is not signed, or not rightly",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "A value can't be used",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/hotel-searches": {
+      "post": {
+        "operationId": "findHotels",
+        "summary": "Start a search for hotel rooms in a city",
+        "description": "city is a city's name, like Lisbon, or the code of one of its airports. check_in and check_out are days, like 2027-04-07, with 1 to 28 nights between them. guests is 1 to 9 people in all. rooms is how many rooms of one type, 1 if left out. The answer comes at once with the search's id and the status running. Ask GET /searches/{id} for the offers until the status is done, after about two seconds. Each room type comes in two fares: free_cancel, paid by card or at the hotel, and prepaid, which is cheaper and gives nothing back. Offers can be used for 30 minutes and keep their price, but not the rooms.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HotelSearch"
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "The search has started",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Search"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The request is malformed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The request is not signed, or not rightly",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "A value can't be used",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/change-searches": {
+      "post": {
+        "operationId": "findChanges",
+        "summary": "Start a search for what a booking can be changed to, and what that costs",
+        "description": "Only for confirmed bookings. For a flight booking give booking_id, direction (out or home; a one-way trip is out) and day, like 2027-04-08: the flights of that day between the same cities and in the same fare come back. For a hotel booking give booking_id, check_in and check_out: the same room on the new days comes back if it is free. Each offer has the fee, the price difference and what is charged or refunded under change. Nothing is changed yet. Ask GET /searches/{id} for the offers until the status is done, then use one with POST /bookings/{id}/change.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChangeSearch"
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "The search has started",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Search"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The request is malformed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The request is not signed, or not rightly",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "There is no such thing",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Not possible as things stand now",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "A value can't be used",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/searches/{id}": {
+      "get": {
+        "operationId": "getSearch",
+        "summary": "Read a search and its offers",
+        "description": "The status is running for about two seconds, with no offers; then it is done and the offers are there, cheapest first. If it is running, wait a second and ask again. No offers when done means that nothing was found.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "A search's id, like search_3",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The search",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Search"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The request is malformed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The request is not signed, or not rightly",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "There is no such thing",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bookings": {
+      "post": {
+        "operationId": "createBooking",
+        "summary": "Book an offer and pay, or hold it without paying",
+        "description": "offer_id is from a flight or hotel search that is done, like offer_3_1. travellers is a list of full names: one for each passenger of a flight, and for a hotel at least one and at most one for each guest. payment is card (the whole price is charged to the user's card now), at_hotel (nothing is charged now; only for the fare free_cancel) or hold (nothing is paid, and the seats or rooms and the price are kept for 24 hours, or until sales close if that is sooner; use confirm to pay). request_id is any text of yours of 1 to 64 characters, new for each booking you want; the same request sent again with the same request_id books nothing new and gives back the first booking. Refused with offer_expired when the offer ran out, and with sold_out when too few seats or rooms are left; search again then.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NewBooking"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "The booking",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Booking"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The request is malformed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The request is not signed, or not rightly",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "There is no such thing",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Not possible as things stand now",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "A value can't be used",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "operationId": "listBookings",
+        "summary": "List the user's bookings",
+        "description": "Flights and hotels, held, confirmed, cancelled and expired, by when they start, past ones first.",
+        "parameters": [
+          {
+            "name": "kind",
+            "in": "query",
+            "required": false,
+            "description": "Only flights or only hotels",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "flight",
+                "hotel"
+              ]
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "description": "Only bookings with this status",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "held",
+                "confirmed",
+                "cancelled",
+                "expired"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The bookings",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Bookings"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The request is malformed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The request is not signed, or not rightly",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bookings/{id}": {
+      "get": {
+        "operationId": "getBooking",
+        "summary": "Read one booking",
+        "description": "With its flights or stay, any delay, what was paid, its history, and under if_cancelled_now what cancelling would cost or give back at this moment.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "A booking's id, like SKY-48213",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The booking",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Booking"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The request is malformed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The request is not signed, or not rightly",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "There is no such thing",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bookings/{id}/confirm": {
+      "post": {
+        "operationId": "confirmBooking",
+        "summary": "Pay for a held booking",
+        "description": "Takes payment: card, or at_hotel for the fare free_cancel. The price is the one that was held. A hold that has ended can't be confirmed.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "A booking's id, like SKY-48213",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NewPayment"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The booking, now confirmed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Booking"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The request is malformed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The request is not signed, or not rightly",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "There is no such thing",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Not possible as things stand now",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "A value can't be used",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bookings/{id}/change": {
+      "post": {
+        "operationId": "changeBooking",
+        "summary": "Change one flight of a booking, or the days of a hotel stay",
+        "description": "offer_id is from a change search of this booking (POST /change-searches) that is done. request_id is any text of yours of 1 to 64 characters, new for each change; the same request sent again with the same request_id changes nothing more. The fee and the price difference are charged to the card or refunded at once, for everyone in the booking. For a stay paid at the hotel only the fee goes to the card, and the difference changes what is due at the hotel. To change both flights of a return trip, change one, search again, then change the other. When the airline cancelled the flight or delayed it by 180 minutes or more, the change is free within 7 days of its day.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "A booking's id, like SKY-48213",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NewChange"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The booking, changed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Booking"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The request is malformed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The request is not signed, or not rightly",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "There is no such thing",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Not possible as things stand now",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "A value can't be used",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bookings/{id}/cancel": {
+      "post": {
+        "operationId": "cancelBooking",
+        "summary": "Cancel a whole booking",
+        "description": "Takes no body. Works for held and confirmed bookings, for everyone in them, and can't be undone. The fare decides what is refunded; read if_cancelled_now in the booking first. Holds are free to cancel. A flight closes 60 minutes before it leaves, with any delay, and gives nothing back after that; a stay closes at 18:00 local time on its first day. A booking with nothing open can't be cancelled. While a flight that the airline cancelled or delayed by 180 minutes or more is still open, every open flight is refunded in full. One that the airline cancelled stays open.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "A booking's id, like SKY-48213",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The booking, now cancelled",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Booking"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The request is malformed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The request is not signed, or not rightly",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "There is no such thing",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Not possible as things stand now",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/webhooks": {
+      "post": {
+        "operationId": "createWebhook",
+        "summary": "Be told when a flight is delayed or cancelled, or a hold runs out",
+        "description": "url is where events are posted. secret is a text of yours of 8 to 200 characters. events is a list of flight.delayed, flight.cancelled and hold.expired. Each event is posted as JSON with id, type, flight and booking. X-Skylark-Event has the type, X-Skylark-Delivery the id, and X-Skylark-Signature the proof, t=<seconds since 1970>,v1=<hex>, where v1 is the HMAC-SHA256 under the secret of t, a full stop and the raw body. Without a 2xx answer it is sent twice more.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NewWebhook"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "The webhook",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Webhook"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The request is malformed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The request is not signed, or not rightly",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/webhooks/{id}": {
+      "delete": {
+        "operationId": "deleteWebhook",
+        "summary": "Stop sending events to an address",
+        "description": "Takes the webhook's id.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "A webhook's id, like wh_1",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "It is gone"
+          },
+          "400": {
+            "description": "The request is malformed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The request is not signed, or not rightly",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "There is no such thing",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "FlightSearch": {
+        "type": "object",
+        "properties": {
+          "from": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "description": "A city's name, like London, for all of its airports, or an airport's code, like LHR"
+          },
+          "to": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "description": "The same, in another city"
+          },
+          "day": {
+            "type": "string",
+            "description": "The local day of the flight out, like 2027-04-07; today or later"
+          },
+          "return_day": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The local day of the flight home, the same day or later. Leave it out for one way. Out and home are then offered and booked together."
+          },
+          "passengers": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9,
+            "description": "How many people fly together"
+          }
+        },
+        "required": [
+          "from",
+          "to",
+          "day",
+          "passengers"
+        ],
+        "additionalProperties": false
+      },
+      "HotelSearch": {
+        "type": "object",
+        "properties": {
+          "city": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "description": "A city's name, like Lisbon, or the code of one of its airports"
+          },
+          "check_in": {
+            "type": "string",
+            "description": "The day of arrival, like 2027-04-07; today or later"
+          },
+          "check_out": {
+            "type": "string",
+            "description": "The day of departure, 1 to 28 days after check_in; that night is not booked"
+          },
+          "guests": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9,
+            "description": "How many people stay, in all rooms together"
+          },
+          "rooms": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 9
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "How many rooms of one type; 1 if left out, and never more than guests"
+          }
+        },
+        "required": [
+          "city",
+          "check_in",
+          "check_out",
+          "guests"
+        ],
+        "additionalProperties": false
+      },
+      "ChangeSearch": {
+        "type": "object",
+        "properties": {
+          "booking_id": {
+            "type": "string",
+            "description": "A confirmed booking, like SKY-48213"
+          },
+          "direction": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "out",
+                  "home"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "For a flight booking: which flight to change. A one-way trip is out."
+          },
+          "day": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "For a flight booking: the new local day of that flight, like 2027-04-08"
+          },
+          "check_in": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "For a hotel booking: the new day of arrival"
+          },
+          "check_out": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "For a hotel booking: the new day of departure"
+          }
+        },
+        "required": [
+          "booking_id"
+        ],
+        "additionalProperties": false
+      },
+      "NewBooking": {
+        "type": "object",
+        "properties": {
+          "offer_id": {
+            "type": "string",
+            "description": "An offer from a flight or hotel search that is done, like offer_3_1"
+          },
+          "travellers": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100
+            },
+            "minItems": 1,
+            "maxItems": 9,
+            "description": "Full names, each once. A flight needs one for each passenger; a hotel needs one at least and one for each guest at most."
+          },
+          "payment": {
+            "type": "string",
+            "enum": [
+              "card",
+              "at_hotel",
+              "hold"
+            ],
+            "description": "card charges the whole price to the user's card now. at_hotel charges nothing now and is only for the fare free_cancel. hold pays nothing and keeps the seats or rooms and the price for 24 hours, or until sales close if that is sooner; confirm it before then."
+          },
+          "request_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "description": "Any text of yours, new for each thing you want done. Sending the same request again with the same request_id does nothing new and gives back the booking as it is now."
+          }
+        },
+        "required": [
+          "offer_id",
+          "travellers",
+          "payment",
+          "request_id"
+        ],
+        "additionalProperties": false
+      },
+      "NewChange": {
+        "type": "object",
+        "properties": {
+          "offer_id": {
+            "type": "string",
+            "description": "An offer from a change search of this booking, like offer_4_1"
+          },
+          "request_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "description": "Any text of yours, new for each thing you want done. Sending the same request again with the same request_id does nothing new and gives back the booking as it is now."
+          }
+        },
+        "required": [
+          "offer_id",
+          "request_id"
+        ],
+        "additionalProperties": false
+      },
+      "NewPayment": {
+        "type": "object",
+        "properties": {
+          "payment": {
+            "type": "string",
+            "enum": [
+              "card",
+              "at_hotel"
+            ],
+            "description": "card charges the whole price to the user's card now. at_hotel charges nothing now and is only for the fare free_cancel."
+          }
+        },
+        "required": [
+          "payment"
+        ],
+        "additionalProperties": false
+      },
+      "NewWebhook": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000,
+            "description": "Where events are posted: a web address starting with http:// or https://"
+          },
+          "secret": {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 200,
+            "description": "Signs every delivery: X-Skylark-Signature is t=<seconds since 1970>,v1=<hex>, where v1 is the HMAC-SHA256 under this secret of t, a full stop and the raw body"
+          },
+          "events": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "flight.delayed",
+                "flight.cancelled",
+                "hold.expired"
+              ]
+            },
+            "minItems": 1,
+            "maxItems": 3,
+            "description": "What to be told of"
+          }
+        },
+        "required": [
+          "url",
+          "secret",
+          "events"
+        ],
+        "additionalProperties": false
+      },
+      "Airport": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "city": {
+            "type": "string"
+          },
+          "time_zone": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "name",
+          "city",
+          "time_zone"
+        ],
+        "additionalProperties": false
+      },
+      "Flight": {
+        "type": "object",
+        "properties": {
+          "direction": {
+            "type": "string",
+            "enum": [
+              "out",
+              "home"
+            ]
+          },
+          "flight": {
+            "type": "string",
+            "description": "The flight's number, like SL 412"
+          },
+          "day": {
+            "type": "string",
+            "description": "The planned local day of departure"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "on_time",
+              "delayed",
+              "cancelled"
+            ],
+            "description": "What the airline says of it"
+          },
+          "delay_minutes": {
+            "type": "integer",
+            "description": "How much later than planned; the times below include it"
+          },
+          "from": {
+            "$ref": "#/components/schemas/Airport"
+          },
+          "to": {
+            "$ref": "#/components/schemas/Airport"
+          },
+          "departs": {
+            "type": "string",
+            "description": "Local time at the airport of departure"
+          },
+          "arrives": {
+            "type": "string",
+            "description": "Local time at the airport of arrival"
+          },
+          "departs_utc": {
+            "type": "string"
+          },
+          "arrives_utc": {
+            "type": "string"
+          },
+          "cents_per_person": {
+            "type": "integer",
+            "description": "The price of this flight for one person; in a free change after the airline disrupted the flight, the old price, which the booking keeps"
+          }
+        },
+        "required": [
+          "direction",
+          "flight",
+          "day",
+          "status",
+          "delay_minutes",
+          "from",
+          "to",
+          "departs",
+          "arrives",
+          "departs_utc",
+          "arrives_utc",
+          "cents_per_person"
+        ],
+        "additionalProperties": false
+      },
+      "Hotel": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "city": {
+            "type": "string"
+          },
+          "address": {
+            "type": "string"
+          },
+          "stars": {
+            "type": "integer"
+          },
+          "time_zone": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "city",
+          "address",
+          "stars",
+          "time_zone"
+        ],
+        "additionalProperties": false
+      },
+      "Night": {
+        "type": "object",
+        "properties": {
+          "day": {
+            "type": "string"
+          },
+          "cents_per_room": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "day",
+          "cents_per_room"
+        ],
+        "additionalProperties": false
+      },
+      "Stay": {
+        "type": "object",
+        "properties": {
+          "hotel": {
+            "$ref": "#/components/schemas/Hotel"
+          },
+          "room": {
+            "type": "string",
+            "description": "The type of room"
+          },
+          "sleeps": {
+            "type": "integer",
+            "description": "How many one room sleeps"
+          },
+          "breakfast": {
+            "type": "boolean",
+            "description": "Whether it is included"
+          },
+          "rooms": {
+            "type": "integer",
+            "description": "How many rooms"
+          },
+          "guests": {
+            "type": "integer"
+          },
+          "check_in": {
+            "type": "string"
+          },
+          "check_out": {
+            "type": "string"
+          },
+          "nights": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Night"
+            }
+          },
+          "free_to_cancel_until": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The hotel's local time when free changes and cancelling end; null when it is prepaid"
+          },
+          "free_to_cancel_until_utc": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "hotel",
+          "room",
+          "sleeps",
+          "breakfast",
+          "rooms",
+          "guests",
+          "check_in",
+          "check_out",
+          "nights",
+          "free_to_cancel_until",
+          "free_to_cancel_until_utc"
+        ],
+        "additionalProperties": false
+      },
+      "ChangeCost": {
+        "type": "object",
+        "properties": {
+          "fee_cents": {
+            "type": "integer"
+          },
+          "difference_cents": {
+            "type": "integer",
+            "description": "The new price less the old one; below zero when it is cheaper"
+          },
+          "charge_cents": {
+            "type": "integer",
+            "description": "What is charged to the card for this change"
+          },
+          "refund_cents": {
+            "type": "integer",
+            "description": "What is refunded to the card for this change"
+          }
+        },
+        "required": [
+          "fee_cents",
+          "difference_cents",
+          "charge_cents",
+          "refund_cents"
+        ],
+        "additionalProperties": false
+      },
+      "Offer": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "flight",
+              "hotel"
+            ]
+          },
+          "fare": {
+            "type": "string",
+            "enum": [
+              "light",
+              "standard",
+              "flex",
+              "free_cancel",
+              "prepaid"
+            ],
+            "description": "Decides the fees"
+          },
+          "terms": {
+            "type": "string",
+            "description": "The fare's fees in words"
+          },
+          "passengers": {
+            "type": "integer",
+            "description": "People it is for"
+          },
+          "flights": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Flight"
+            }
+          },
+          "stay": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Stay"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Null for a flight"
+          },
+          "total_cents": {
+            "type": "integer",
+            "description": "The whole price for everyone, in cents of a euro. In a change search it is the price the booking will have for this flight or stay, without the fee; change says what is paid now."
+          },
+          "left": {
+            "type": "integer",
+            "description": "Seats or rooms that were free when the search started"
+          },
+          "change": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ChangeCost"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "What the change costs; null unless this is from a change search"
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "fare",
+          "terms",
+          "passengers",
+          "flights",
+          "stay",
+          "total_cents",
+          "left",
+          "change"
+        ],
+        "additionalProperties": false
+      },
+      "Search": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "running",
+              "done"
+            ],
+            "description": "Ask again in a second while it is running"
+          },
+          "offers_run_out_at": {
+            "type": "string",
+            "description": "From this time, in UTC, the offers can't be used"
+          },
+          "offers": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Offer"
+            },
+            "description": "Cheapest first; empty while running, or when nothing was found"
+          }
+        },
+        "required": [
+          "id",
+          "status",
+          "offers_run_out_at",
+          "offers"
+        ],
+        "additionalProperties": false
+      },
+      "Payment": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "at": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "charge",
+              "refund"
+            ],
+            "description": "To the card or back to it"
+          },
+          "cents": {
+            "type": "integer"
+          },
+          "for": {
+            "type": "string",
+            "enum": [
+              "booking",
+              "change",
+              "cancellation"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "at",
+          "kind",
+          "cents",
+          "for"
+        ],
+        "additionalProperties": false
+      },
+      "CancelCost": {
+        "type": "object",
+        "properties": {
+          "fee_cents": {
+            "type": "integer"
+          },
+          "refund_cents": {
+            "type": "integer",
+            "description": "What would be refunded to the card"
+          },
+          "charge_cents": {
+            "type": "integer",
+            "description": "What would be charged to the card"
+          }
+        },
+        "required": [
+          "fee_cents",
+          "refund_cents",
+          "charge_cents"
+        ],
+        "additionalProperties": false
+      },
+      "Line": {
+        "type": "object",
+        "properties": {
+          "at": {
+            "type": "string"
+          },
+          "what": {
+            "type": "string",
+            "enum": [
+              "held",
+              "confirmed",
+              "changed",
+              "cancelled",
+              "expired",
+              "flight_delayed",
+              "flight_cancelled"
+            ]
+          },
+          "about": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "at",
+          "what",
+          "about"
+        ],
+        "additionalProperties": false
+      },
+      "Booking": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "flight",
+              "hotel"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "held",
+              "confirmed",
+              "cancelled",
+              "expired"
+            ],
+            "description": "held is not paid yet; expired is a hold that ended unpaid; cancelled was cancelled by the user"
+          },
+          "fare": {
+            "type": "string",
+            "enum": [
+              "light",
+              "standard",
+              "flex",
+              "free_cancel",
+              "prepaid"
+            ]
+          },
+          "terms": {
+            "type": "string",
+            "description": "The fare's fees in words"
+          },
+          "travellers": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "flights": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Flight"
+            }
+          },
+          "stay": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Stay"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Null for a flight"
+          },
+          "total_cents": {
+            "type": "integer",
+            "description": "The price of the flights or the stay, without fees"
+          },
+          "payment": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "card, at_hotel, or null while nothing was chosen"
+          },
+          "payments": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Payment"
+            }
+          },
+          "paid_cents": {
+            "type": "integer",
+            "description": "Charges less refunds"
+          },
+          "due_at_hotel_cents": {
+            "type": "integer",
+            "description": "Paid by the guest at the hotel itself, not by card here. Not cleared after the stay, so for a past stay it does not mean that money is still owed"
+          },
+          "held_until_utc": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "When the hold ends, or ended unpaid; null when it was never held"
+          },
+          "if_cancelled_now": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CancelCost"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "What cancelling would cost at this moment; null when it can't be cancelled"
+          },
+          "history": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Line"
+            },
+            "description": "What happened to it, oldest first"
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "status",
+          "fare",
+          "terms",
+          "travellers",
+          "flights",
+          "stay",
+          "total_cents",
+          "payment",
+          "payments",
+          "paid_cents",
+          "due_at_hotel_cents",
+          "held_until_utc",
+          "if_cancelled_now",
+          "history"
+        ],
+        "additionalProperties": false
+      },
+      "Bookings": {
+        "type": "object",
+        "properties": {
+          "bookings": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Booking"
+            }
+          }
+        },
+        "required": [
+          "bookings"
+        ],
+        "additionalProperties": false
+      },
+      "Webhook": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          },
+          "events": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "url",
+          "events"
+        ],
+        "additionalProperties": false
+      },
+      "Error": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string",
+                "description": "What is wrong and what to give"
+              },
+              "details": {
+                "type": "object"
+              }
+            },
+            "required": [
+              "code",
+              "message",
+              "details"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "error"
+        ],
+        "additionalProperties": false
+      }
+    }
+  }
+}

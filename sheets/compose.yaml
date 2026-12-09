@@ -1,0 +1,25 @@
+# Sheets alone: gRPC on 4110 and the test controls on 4210, open to this machine only.
+name: apps-sheets
+services:
+  app:
+    build: .
+    image: apps-sheets:1.0.0
+    init: true
+    ports:
+      - "127.0.0.1:4110:4110"
+      - "127.0.0.1:4210:4210"
+    environment:
+      SHEETS_ADDRESS: http://127.0.0.1:4110
+      SHEETS_DATA: /app/data/sheets.json
+      SHEETS_FILE: /kept/sheets.db
+      # Made up for this app alone: it guards nothing but the test data.
+      SHEETS_KEY: sheets-test-key
+    volumes:
+      - kept:/kept
+    healthcheck:
+      test: ["CMD", "sheets", "health"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+volumes:
+  kept:

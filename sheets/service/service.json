@@ -1,0 +1,89 @@
+{
+ "config": {
+  "tool": "grpc",
+  "url": "http://127.0.0.1:4110/",
+  "version": "1.0.0",
+  "timeouts": {
+   "connect_s": 5.0,
+   "read_s": 30.0,
+   "total_s": 300.0
+  }
+ },
+ "auth": {
+  "allowed_hosts": [
+   "127.0.0.1"
+  ],
+  "allowed_headers": [],
+  "type": "key",
+  "place": "header",
+  "name": "x-api-key"
+ },
+ "documents": [
+  {
+   "key": "gridline.sheets.v1.Sheets/ListWorkbooks",
+   "searchable": "gridline.sheets.v1.Sheets/ListWorkbooks List the workbooks, with the sheets in each. 'contains' keeps the workbooks whose name holds that text; leave it out for all. Each sheet has the 'id' that the other calls take, and 'used', the range that has something in it. 'version' counts the changes made to the workbook. contains",
+   "content": "{\"summary\":\"List the workbooks, with the sheets in each.\",\"description\":\"List the workbooks, with the sheets in each. 'contains' keeps the workbooks whose name holds that text; leave it out for all. Each sheet has the 'id' that the other calls take, and 'used', the range that has something in it. 'version' counts the changes made to the workbook.\",\"api\":{\"tool\":\"grpc\",\"method\":\"gridline.sheets.v1.Sheets/ListWorkbooks\",\"message\":{\"contains?\":\"string\"}}}",
+   "hitl": false
+  },
+  {
+   "key": "gridline.sheets.v1.Sheets/ReadRows",
+   "searchable": "gridline.sheets.v1.Sheets/ReadRows Read the rows of a sheet, or only the rows that fit a filter. 'sheet_id' is as ListWorkbooks gives it. 'range' is such as A2:F40; leave it out for the whole sheet. Each of the 'filters' has a 'column' such as C and a 'criterion' such as 'Travel', '>=100', '<>paid' or '=' for empty; a row must fit all of them. Days are texts such as 2027-04-07, so '>=2027-04-01' works on them. Numbers and texts never match each other. Each cell has its value as 'number', 'text', 'truth' or 'error', and its 'formula' if it has one. Empty rows and cells are left out. 'version' is the workbook's, to give as 'if_version' when writing. Filtering only reads; it changes nothing. sheet_id range filters",
+   "content": "{\"summary\":\"Read the rows of a sheet, or only the rows that fit a filter.\",\"description\":\"Read the rows of a sheet, or only the rows that fit a filter. 'sheet_id' is as ListWorkbooks gives it. 'range' is such as A2:F40; leave it out for the whole sheet. Each of the 'filters' has a 'column' such as C and a 'criterion' such as 'Travel', '>=100', '<>paid' or '=' for empty; a row must fit all of them. Days are texts such as 2027-04-07, so '>=2027-04-01' works on them. Numbers and texts never match each other. Each cell has its value as 'number', 'text', 'truth' or 'error', and its 'formula' if it has one. Empty rows and cells are left out. 'version' is the workbook's, to give as 'if_version' when writing. Filtering only reads; it changes nothing.\",\"api\":{\"tool\":\"grpc\",\"method\":\"gridline.sheets.v1.Sheets/ReadRows\",\"message\":{\"sheet_id?\":\"string\",\"range?\":\"string\",\"filters?\":[\"gridline.sheets.v1.Filter\"]},\"types\":{\"gridline.sheets.v1.Filter\":{\"column?\":\"string\",\"criterion?\":\"string\"}},\"replies\":\"many\"}}",
+   "hitl": false
+  },
+  {
+   "key": "gridline.sheets.v1.Sheets/WriteCells",
+   "searchable": "gridline.sheets.v1.Sheets/WriteCells Write values and formulas into cells, up to 1000 at once, all or none. Each of the 'cells' has a 'cell' such as B3 and an 'input', always given as text: '238.40' is a number, 'true' is true, '2027-04-07' is a day, anything else is a text, '' empties the cell. Numbers have a decimal point and no thousands mark or currency sign. A leading apostrophe keeps a text: \"'0123\". A leading = makes a formula: \"=SUM(B2:B9)*Rates!$B$2\". Formulas have + - * / & = <> < <= > >=, brackets, references such as A1, $A$1, A1:B9 and 'Other sheet'!A1, and the functions SUM, AVERAGE, COUNT, MIN, MAX, IF and SUMIF, with commas between arguments. The reply shows each cell as it now is. Give the version you read as 'if_version', and the write is refused if anybody changed the workbook since; leave it out to write in any case. 'request_id' is any text of 64 characters at most: sending the same request again with the same one does nothing twice. sheet_id cells if_version request_id",
+   "content": "{\"summary\":\"Write values and formulas into cells, up to 1000 at once, all or none.\",\"description\":\"Write values and formulas into cells, up to 1000 at once, all or none. Each of the 'cells' has a 'cell' such as B3 and an 'input', always given as text: '238.40' is a number, 'true' is true, '2027-04-07' is a day, anything else is a text, '' empties the cell. Numbers have a decimal point and no thousands mark or currency sign. A leading apostrophe keeps a text: \\\"'0123\\\". A leading = makes a formula: \\\"=SUM(B2:B9)*Rates!$B$2\\\". Formulas have + - * / & = <> < <= > >=, brackets, references such as A1, $A$1, A1:B9 and 'Other sheet'!A1, and the functions SUM, AVERAGE, COUNT, MIN, MAX, IF and SUMIF, with commas between arguments. The reply shows each cell as it now is. Give the version you read as 'if_version', and the write is refused if anybody changed the workbook since; leave it out to write in any case. 'request_id' is any text of 64 characters at most: sending the same request again with the same one does nothing twice.\",\"api\":{\"tool\":\"grpc\",\"method\":\"gridline.sheets.v1.Sheets/WriteCells\",\"message\":{\"sheet_id?\":\"string\",\"cells?\":[\"gridline.sheets.v1.CellInput\"],\"if_version?\":\"integer\",\"request_id?\":\"string\"},\"types\":{\"gridline.sheets.v1.CellInput\":{\"cell?\":\"string\",\"input?\":\"string\"}}}}",
+   "hitl": true
+  },
+  {
+   "key": "gridline.sheets.v1.Sheets/Insert",
+   "searchable": "gridline.sheets.v1.Sheets/Insert Insert empty rows or columns into a sheet. 'lines' names the new ones: '5:7' puts in three rows that become rows 5 to 7, and 'C' puts in one column that becomes C. What was there moves down or right, and formulas on all sheets follow. A range in a formula grows only when the new rows come between its first and its last row: those put in at its first row or right after its last one stay outside it. 'if_version' refuses the change if the workbook is no longer at that version. 'request_id', any text of 64 characters at most, makes it safe to send again. sheet_id lines if_version request_id",
+   "content": "{\"summary\":\"Insert empty rows or columns into a sheet.\",\"description\":\"Insert empty rows or columns into a sheet. 'lines' names the new ones: '5:7' puts in three rows that become rows 5 to 7, and 'C' puts in one column that becomes C. What was there moves down or right, and formulas on all sheets follow. A range in a formula grows only when the new rows come between its first and its last row: those put in at its first row or right after its last one stay outside it. 'if_version' refuses the change if the workbook is no longer at that version. 'request_id', any text of 64 characters at most, makes it safe to send again.\",\"api\":{\"tool\":\"grpc\",\"method\":\"gridline.sheets.v1.Sheets/Insert\",\"message\":{\"sheet_id?\":\"string\",\"lines?\":\"string\",\"if_version?\":\"integer\",\"request_id?\":\"string\"}}}",
+   "hitl": true
+  },
+  {
+   "key": "gridline.sheets.v1.Sheets/Delete",
+   "searchable": "gridline.sheets.v1.Sheets/Delete Delete rows or columns from a sheet, with all that is in them. 'lines' names them: '5:7' is rows 5 to 7, 'C' is column C. What is below or to the right moves up or left, and formulas on all sheets follow. A formula that names a deleted cell shows #REF!. To empty cells and keep the rows, use WriteCells with an empty 'input'. 'if_version' refuses the change if the workbook is no longer at that version. 'request_id', any text of 64 characters at most, makes it safe to send again. sheet_id lines if_version request_id",
+   "content": "{\"summary\":\"Delete rows or columns from a sheet, with all that is in them.\",\"description\":\"Delete rows or columns from a sheet, with all that is in them. 'lines' names them: '5:7' is rows 5 to 7, 'C' is column C. What is below or to the right moves up or left, and formulas on all sheets follow. A formula that names a deleted cell shows #REF!. To empty cells and keep the rows, use WriteCells with an empty 'input'. 'if_version' refuses the change if the workbook is no longer at that version. 'request_id', any text of 64 characters at most, makes it safe to send again.\",\"api\":{\"tool\":\"grpc\",\"method\":\"gridline.sheets.v1.Sheets/Delete\",\"message\":{\"sheet_id?\":\"string\",\"lines?\":\"string\",\"if_version?\":\"integer\",\"request_id?\":\"string\"}}}",
+   "hitl": true
+  },
+  {
+   "key": "gridline.sheets.v1.Sheets/SortRows",
+   "searchable": "gridline.sheets.v1.Sheets/SortRows Sort the rows of a range by one or more columns. 'range' is such as A2:F40: leave out the headings and any total row, and take in every column that belongs to the rows, since only cells inside it move. Each entry of 'by' has a 'column' such as C, and 'descending' for the largest first; later ones decide ties. Empty cells come last. A formula that moves is changed as if copied: rows without $ in its references move with it, so a reference to one fixed cell needs $ before its row, as in Rates!$B$2. 'if_version' refuses the change if the workbook is no longer at that version. 'request_id', any text of 64 characters at most, makes it safe to send again. sheet_id range by if_version request_id",
+   "content": "{\"summary\":\"Sort the rows of a range by one or more columns.\",\"description\":\"Sort the rows of a range by one or more columns. 'range' is such as A2:F40: leave out the headings and any total row, and take in every column that belongs to the rows, since only cells inside it move. Each entry of 'by' has a 'column' such as C, and 'descending' for the largest first; later ones decide ties. Empty cells come last. A formula that moves is changed as if copied: rows without $ in its references move with it, so a reference to one fixed cell needs $ before its row, as in Rates!$B$2. 'if_version' refuses the change if the workbook is no longer at that version. 'request_id', any text of 64 characters at most, makes it safe to send again.\",\"api\":{\"tool\":\"grpc\",\"method\":\"gridline.sheets.v1.Sheets/SortRows\",\"message\":{\"sheet_id?\":\"string\",\"range?\":\"string\",\"by?\":[\"gridline.sheets.v1.SortColumn\"],\"if_version?\":\"integer\",\"request_id?\":\"string\"},\"types\":{\"gridline.sheets.v1.SortColumn\":{\"column?\":\"string\",\"descending?\":\"boolean\"}}}}",
+   "hitl": true
+  },
+  {
+   "key": "gridline.sheets.v1.Sheets/ImportCsv",
+   "searchable": "gridline.sheets.v1.Sheets/ImportCsv Import a CSV text into a sheet. 'at' is the cell for the first field, A1 if left out; what is already in the range is written over. 'separator' is COMMA, SEMICOLON or TAB, and a comma if left out. Set 'decimal_comma' when the numbers are written as 1.234,50. 'text' is the whole CSV, 1000000 characters at most, with the same number of fields on each line. Fields become numbers, true or false, or texts, never formulas. The reply gives the 'range' that was written. Use AddSheet first to import into a new sheet. 'if_version' refuses the change if the workbook is no longer at that version. 'request_id', any text of 64 characters at most, makes it safe to send again. sheet_id at separator decimal_comma text if_version request_id",
+   "content": "{\"summary\":\"Import a CSV text into a sheet.\",\"description\":\"Import a CSV text into a sheet. 'at' is the cell for the first field, A1 if left out; what is already in the range is written over. 'separator' is COMMA, SEMICOLON or TAB, and a comma if left out. Set 'decimal_comma' when the numbers are written as 1.234,50. 'text' is the whole CSV, 1000000 characters at most, with the same number of fields on each line. Fields become numbers, true or false, or texts, never formulas. The reply gives the 'range' that was written. Use AddSheet first to import into a new sheet. 'if_version' refuses the change if the workbook is no longer at that version. 'request_id', any text of 64 characters at most, makes it safe to send again.\",\"api\":{\"tool\":\"grpc\",\"method\":\"gridline.sheets.v1.Sheets/ImportCsv\",\"message\":{\"sheet_id?\":\"string\",\"at?\":\"string\",\"separator?\":[\"SEPARATOR_UNSPECIFIED\",\"COMMA\",\"SEMICOLON\",\"TAB\"],\"decimal_comma?\":\"boolean\",\"text?\":\"string\",\"if_version?\":\"integer\",\"request_id?\":\"string\"}}}",
+   "hitl": true
+  },
+  {
+   "key": "gridline.sheets.v1.Sheets/CreateWorkbook",
+   "searchable": "gridline.sheets.v1.Sheets/CreateWorkbook Create a workbook. 'name' is one that no other workbook has. 'sheets' are the names of its sheets in order; leave them out for a single one, Sheet1. 'request_id', any text of 64 characters at most, makes it safe to send again. name sheets request_id",
+   "content": "{\"summary\":\"Create a workbook.\",\"description\":\"Create a workbook. 'name' is one that no other workbook has. 'sheets' are the names of its sheets in order; leave them out for a single one, Sheet1. 'request_id', any text of 64 characters at most, makes it safe to send again.\",\"api\":{\"tool\":\"grpc\",\"method\":\"gridline.sheets.v1.Sheets/CreateWorkbook\",\"message\":{\"name?\":\"string\",\"sheets?\":[\"string\"],\"request_id?\":\"string\"}}}",
+   "hitl": true
+  },
+  {
+   "key": "gridline.sheets.v1.Sheets/AddSheet",
+   "searchable": "gridline.sheets.v1.Sheets/AddSheet Add an empty sheet to a workbook, after its other sheets. 'name' is one that no other sheet of the workbook has. The reply is the whole workbook, with the new sheet's id. 'if_version' refuses the change if the workbook is no longer at that version. 'request_id', any text of 64 characters at most, makes it safe to send again. workbook_id name if_version request_id",
+   "content": "{\"summary\":\"Add an empty sheet to a workbook, after its other sheets.\",\"description\":\"Add an empty sheet to a workbook, after its other sheets. 'name' is one that no other sheet of the workbook has. The reply is the whole workbook, with the new sheet's id. 'if_version' refuses the change if the workbook is no longer at that version. 'request_id', any text of 64 characters at most, makes it safe to send again.\",\"api\":{\"tool\":\"grpc\",\"method\":\"gridline.sheets.v1.Sheets/AddSheet\",\"message\":{\"workbook_id?\":\"string\",\"name?\":\"string\",\"if_version?\":\"integer\",\"request_id?\":\"string\"}}}",
+   "hitl": true
+  },
+  {
+   "key": "gridline.sheets.v1.Sheets/RenameSheet",
+   "searchable": "gridline.sheets.v1.Sheets/RenameSheet Rename a sheet; formulas that name it follow. 'name' is the new name. The sheet keeps its id. 'if_version' refuses the change if the workbook is no longer at that version. 'request_id', any text of 64 characters at most, makes it safe to send again. sheet_id name if_version request_id",
+   "content": "{\"summary\":\"Rename a sheet; formulas that name it follow.\",\"description\":\"Rename a sheet; formulas that name it follow. 'name' is the new name. The sheet keeps its id. 'if_version' refuses the change if the workbook is no longer at that version. 'request_id', any text of 64 characters at most, makes it safe to send again.\",\"api\":{\"tool\":\"grpc\",\"method\":\"gridline.sheets.v1.Sheets/RenameSheet\",\"message\":{\"sheet_id?\":\"string\",\"name?\":\"string\",\"if_version?\":\"integer\",\"request_id?\":\"string\"}}}",
+   "hitl": true
+  },
+  {
+   "key": "gridline.sheets.v1.Sheets/DeleteSheet",
+   "searchable": "gridline.sheets.v1.Sheets/DeleteSheet Delete a sheet with everything in it. This can't be undone. Formulas on other sheets that name it show #REF!. The last sheet of a workbook can't be deleted. 'if_version' refuses the change if the workbook is no longer at that version. 'request_id', any text of 64 characters at most, makes it safe to send again. sheet_id if_version request_id",
+   "content": "{\"summary\":\"Delete a sheet with everything in it.\",\"description\":\"Delete a sheet with everything in it. This can't be undone. Formulas on other sheets that name it show #REF!. The last sheet of a workbook can't be deleted. 'if_version' refuses the change if the workbook is no longer at that version. 'request_id', any text of 64 characters at most, makes it safe to send again.\",\"api\":{\"tool\":\"grpc\",\"method\":\"gridline.sheets.v1.Sheets/DeleteSheet\",\"message\":{\"sheet_id?\":\"string\",\"if_version?\":\"integer\",\"request_id?\":\"string\"}}}",
+   "hitl": true
+  }
+ ]
+}

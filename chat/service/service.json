@@ -1,0 +1,115 @@
+{
+ "config": {
+  "tool": "rest",
+  "engine": false,
+  "url": "http://127.0.0.1:4102/",
+  "version": "1.0.0",
+  "timeouts": {
+   "connect_s": 5.0,
+   "read_s": 30.0,
+   "total_s": 300.0
+  }
+ },
+ "auth": {
+  "allowed_hosts": [
+   "127.0.0.1"
+  ],
+  "allowed_headers": [],
+  "type": "key",
+  "place": "header",
+  "name": "Authorization",
+  "prefix": "Bearer"
+ },
+ "documents": [
+  {
+   "key": "GET /people",
+   "searchable": "GET /people List the people of the team Everyone in the team, you included, with their full name, email, role, time zone and working hours in that time zone.\n\nQuery fields:\n- cursor: The next_cursor of the page before, to get the next one cursor",
+   "content": "{\"summary\":\"List the people of the team\",\"description\":\"Everyone in the team, you included, with their full name, email, role, time zone and working hours in that time zone.\\n\\nQuery fields:\\n- cursor: The next_cursor of the page before, to get the next one\",\"api\":{\"method\":\"GET\",\"path\":\"/people\",\"query\":{\"cursor?\":\"string\"}}}",
+   "hitl": false
+  },
+  {
+   "key": "GET /conversations",
+   "searchable": "GET /conversations List the channels and your direct conversations Every channel, also those you are not in, and then your direct conversations with one person each. Use it to find a channel's id by its name. `member` says whether you are in it.\n\nQuery fields:\n- kind: Only channels, or only direct conversations\n- cursor: The next_cursor of the page before, to get the next one kind cursor",
+   "content": "{\"summary\":\"List the channels and your direct conversations\",\"description\":\"Every channel, also those you are not in, and then your direct conversations with one person each. Use it to find a channel's id by its name. `member` says whether you are in it.\\n\\nQuery fields:\\n- kind: Only channels, or only direct conversations\\n- cursor: The next_cursor of the page before, to get the next one\",\"api\":{\"method\":\"GET\",\"path\":\"/conversations\",\"query\":{\"kind?\":[\"channel\",\"direct\"],\"cursor?\":\"string\"}}}",
+   "hitl": false
+  },
+  {
+   "key": "GET /conversations/{id}/messages",
+   "searchable": "GET /conversations/{id}/messages Read the messages of a channel or a direct conversation The messages of one conversation, newest first. Replies in threads are left out unless they were also sent to the conversation; a message with `replies` above 0 has a thread, to be read with GET /messages/{id}/thread. Works for every channel, also one you are not in.\n\nQuery fields:\n- cursor: The next_cursor of the page before, to get the next one id cursor",
+   "content": "{\"summary\":\"Read the messages of a channel or a direct conversation\",\"description\":\"The messages of one conversation, newest first. Replies in threads are left out unless they were also sent to the conversation; a message with `replies` above 0 has a thread, to be read with GET /messages/{id}/thread. Works for every channel, also one you are not in.\\n\\nQuery fields:\\n- cursor: The next_cursor of the page before, to get the next one\",\"api\":{\"method\":\"GET\",\"path\":\"/conversations/{id}/messages\",\"path_params\":{\"id\":\"string\"},\"query\":{\"cursor?\":\"string\"}}}",
+   "hitl": false
+  },
+  {
+   "key": "GET /messages/{id}/thread",
+   "searchable": "GET /messages/{id}/thread Read a thread, or a single message The thread that a message belongs to: its first message under `first`, then the replies, oldest first. The id may be that of the first message or of any reply. A message with no thread comes back alone.\n\nQuery fields:\n- cursor: The next_cursor of the page before, to get the next one id cursor",
+   "content": "{\"summary\":\"Read a thread, or a single message\",\"description\":\"The thread that a message belongs to: its first message under `first`, then the replies, oldest first. The id may be that of the first message or of any reply. A message with no thread comes back alone.\\n\\nQuery fields:\\n- cursor: The next_cursor of the page before, to get the next one\",\"api\":{\"method\":\"GET\",\"path\":\"/messages/{id}/thread\",\"path_params\":{\"id\":\"string\"},\"query\":{\"cursor?\":\"string\"}}}",
+   "hitl": false
+  },
+  {
+   "key": "GET /search",
+   "searchable": "GET /search Search messages and replies Messages and replies that hold every word of `q`, in any order, newest first, from every channel and all your direct conversations. A word is also found inside a longer one. Capital letters and accents make no difference, and no sign has a special meaning. Search for @maya to find where Maya is mentioned.\n\nQuery fields:\n- q: The words to look for, 200 characters at most\n- author: Only messages by the person with this email\n- conversation_id: Only this conversation, like ch_2 or dm_1\n- cursor: The next_cursor of the page before, to get the next one q author conversation_id cursor",
+   "content": "{\"summary\":\"Search messages and replies\",\"description\":\"Messages and replies that hold every word of `q`, in any order, newest first, from every channel and all your direct conversations. A word is also found inside a longer one. Capital letters and accents make no difference, and no sign has a special meaning. Search for @maya to find where Maya is mentioned.\\n\\nQuery fields:\\n- q: The words to look for, 200 characters at most\\n- author: Only messages by the person with this email\\n- conversation_id: Only this conversation, like ch_2 or dm_1\\n- cursor: The next_cursor of the page before, to get the next one\",\"api\":{\"method\":\"GET\",\"path\":\"/search\",\"query\":{\"q\":\"string\",\"author?\":\"string\",\"conversation_id?\":\"string\",\"cursor?\":\"string\"}}}",
+   "hitl": false
+  },
+  {
+   "key": "GET /scheduled",
+   "searchable": "GET /scheduled List your scheduled messages Your scheduled messages of every status, the earliest `send_at` first: waiting, sent, cancelled, or failed, with the reason under `failure`.\n\nQuery fields:\n- status: Only those with this status\n- cursor: The next_cursor of the page before, to get the next one status cursor",
+   "content": "{\"summary\":\"List your scheduled messages\",\"description\":\"Your scheduled messages of every status, the earliest `send_at` first: waiting, sent, cancelled, or failed, with the reason under `failure`.\\n\\nQuery fields:\\n- status: Only those with this status\\n- cursor: The next_cursor of the page before, to get the next one\",\"api\":{\"method\":\"GET\",\"path\":\"/scheduled\",\"query\":{\"status?\":[\"waiting\",\"sent\",\"cancelled\",\"failed\"],\"cursor?\":\"string\"}}}",
+   "hitl": false
+  },
+  {
+   "key": "POST /scheduled",
+   "searchable": "POST /scheduled Schedule a message or a reply for later Sends it as you at `send_at`, unless you cancel it before. Give `to` for a new message or `thread` for a reply, never both. A scheduled message can't be changed: cancel it and schedule another.\n\nSend the body as application/x-www-form-urlencoded, with the fields:\n- to: For a new message: a conversation's id, like ch_2 or dm_1, or the email of a person for a direct message. Leave it out for a reply\n- thread: For a reply: the id of any message in the thread. Leave it out for a new message\n- text: Plain text, 1 to 4000 characters; @maya mentions Maya\n- also_in_conversation: Only for a reply: true also shows it in the conversation itself\n- send_at: When to send it, with Z or an offset, like 2027-03-23T09:00:00+01:00; later than now and at most 120 days ahead to thread text also_in_conversation send_at",
+   "content": "{\"summary\":\"Schedule a message or a reply for later\",\"description\":\"Sends it as you at `send_at`, unless you cancel it before. Give `to` for a new message or `thread` for a reply, never both. A scheduled message can't be changed: cancel it and schedule another.\\n\\nSend the body as application/x-www-form-urlencoded, with the fields:\\n- to: For a new message: a conversation's id, like ch_2 or dm_1, or the email of a person for a direct message. Leave it out for a reply\\n- thread: For a reply: the id of any message in the thread. Leave it out for a new message\\n- text: Plain text, 1 to 4000 characters; @maya mentions Maya\\n- also_in_conversation: Only for a reply: true also shows it in the conversation itself\\n- send_at: When to send it, with Z or an offset, like 2027-03-23T09:00:00+01:00; later than now and at most 120 days ahead\",\"api\":{\"method\":\"POST\",\"path\":\"/scheduled\",\"body\":{\"to?\":\"string\",\"thread?\":\"string\",\"text\":\"string\",\"also_in_conversation?\":[\"true\",\"false\"],\"send_at\":\"string\"}}}",
+   "hitl": true
+  },
+  {
+   "key": "POST /messages",
+   "searchable": "POST /messages Send a message or a reply now Sends at once, as you. Give `to` for a new message in a channel or to a person, or `thread` for a reply in a thread, never both. You must be in the channel. An email in `to` opens the direct conversation if there is none yet.\n\nSend the body as application/x-www-form-urlencoded, with the fields:\n- to: For a new message: a conversation's id, like ch_2 or dm_1, or the email of a person for a direct message. Leave it out for a reply\n- thread: For a reply: the id of any message in the thread. Leave it out for a new message\n- text: Plain text, 1 to 4000 characters; @maya mentions Maya\n- also_in_conversation: Only for a reply: true also shows it in the conversation itself to thread text also_in_conversation",
+   "content": "{\"summary\":\"Send a message or a reply now\",\"description\":\"Sends at once, as you. Give `to` for a new message in a channel or to a person, or `thread` for a reply in a thread, never both. You must be in the channel. An email in `to` opens the direct conversation if there is none yet.\\n\\nSend the body as application/x-www-form-urlencoded, with the fields:\\n- to: For a new message: a conversation's id, like ch_2 or dm_1, or the email of a person for a direct message. Leave it out for a reply\\n- thread: For a reply: the id of any message in the thread. Leave it out for a new message\\n- text: Plain text, 1 to 4000 characters; @maya mentions Maya\\n- also_in_conversation: Only for a reply: true also shows it in the conversation itself\",\"api\":{\"method\":\"POST\",\"path\":\"/messages\",\"body\":{\"to?\":\"string\",\"thread?\":\"string\",\"text\":\"string\",\"also_in_conversation?\":[\"true\",\"false\"]}}}",
+   "hitl": true
+  },
+  {
+   "key": "DELETE /messages/{id}",
+   "searchable": "DELETE /messages/{id} Delete your own message Deletes a message or reply that you wrote, for everyone and for good. If it is the first of a thread with replies, the replies stay and an empty place marked `deleted` is left. id",
+   "content": "{\"summary\":\"Delete your own message\",\"description\":\"Deletes a message or reply that you wrote, for everyone and for good. If it is the first of a thread with replies, the replies stay and an empty place marked `deleted` is left.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/messages/{id}\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": true
+  },
+  {
+   "key": "PATCH /messages/{id}",
+   "searchable": "PATCH /messages/{id} Change the text of your own message Replaces the whole text of a message or reply that you wrote, and marks it as edited. Others' messages can't be changed.\n\nSend the body as application/x-www-form-urlencoded, with the fields:\n- text: Plain text, 1 to 4000 characters; @maya mentions Maya id text",
+   "content": "{\"summary\":\"Change the text of your own message\",\"description\":\"Replaces the whole text of a message or reply that you wrote, and marks it as edited. Others' messages can't be changed.\\n\\nSend the body as application/x-www-form-urlencoded, with the fields:\\n- text: Plain text, 1 to 4000 characters; @maya mentions Maya\",\"api\":{\"method\":\"PATCH\",\"path\":\"/messages/{id}\",\"path_params\":{\"id\":\"string\"},\"body\":{\"text\":\"string\"}}}",
+   "hitl": true
+  },
+  {
+   "key": "POST /messages/{id}/reactions",
+   "searchable": "POST /messages/{id}/reactions Add or take back your reaction to a message With `reacted` true you have this emoji on the message, with false you don't. Asking for what is already so changes nothing. Your other reactions stay.\n\nSend the body as application/x-www-form-urlencoded, with the fields:\n- emoji: The emoji, by its name\n- reacted: true adds the reaction, false takes it back id emoji reacted",
+   "content": "{\"summary\":\"Add or take back your reaction to a message\",\"description\":\"With `reacted` true you have this emoji on the message, with false you don't. Asking for what is already so changes nothing. Your other reactions stay.\\n\\nSend the body as application/x-www-form-urlencoded, with the fields:\\n- emoji: The emoji, by its name\\n- reacted: true adds the reaction, false takes it back\",\"api\":{\"method\":\"POST\",\"path\":\"/messages/{id}/reactions\",\"path_params\":{\"id\":\"string\"},\"body\":{\"emoji\":[\"thumbs_up\",\"thumbs_down\",\"heart\",\"tada\",\"eyes\",\"check\",\"laugh\",\"thinking\",\"thanks\",\"rocket\"],\"reacted\":[\"true\",\"false\"]}}}",
+   "hitl": true
+  },
+  {
+   "key": "POST /conversations/{id}/membership",
+   "searchable": "POST /conversations/{id}/membership Join or leave a channel With `member` true you are in the channel, with false you are not. You can write, edit, delete and react only in channels you are in; every channel can be read without joining. A message you scheduled for a channel fails if you are not in it at that time.\n\nSend the body as application/x-www-form-urlencoded, with the fields:\n- member: true joins the channel, false leaves it id member",
+   "content": "{\"summary\":\"Join or leave a channel\",\"description\":\"With `member` true you are in the channel, with false you are not. You can write, edit, delete and react only in channels you are in; every channel can be read without joining. A message you scheduled for a channel fails if you are not in it at that time.\\n\\nSend the body as application/x-www-form-urlencoded, with the fields:\\n- member: true joins the channel, false leaves it\",\"api\":{\"method\":\"POST\",\"path\":\"/conversations/{id}/membership\",\"path_params\":{\"id\":\"string\"},\"body\":{\"member\":[\"true\",\"false\"]}}}",
+   "hitl": true
+  },
+  {
+   "key": "POST /scheduled/{id}/cancel",
+   "searchable": "POST /scheduled/{id}/cancel Cancel a scheduled message The message will not be sent. Only one that is still waiting can be cancelled; to take back one that was sent, delete the message itself. id",
+   "content": "{\"summary\":\"Cancel a scheduled message\",\"description\":\"The message will not be sent. Only one that is still waiting can be cancelled; to take back one that was sent, delete the message itself.\",\"api\":{\"method\":\"POST\",\"path\":\"/scheduled/{id}/cancel\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": true
+  },
+  {
+   "key": "POST /webhooks",
+   "searchable": "POST /webhooks Be told at a web address when others write, edit, delete or react Events of other people, from the conversations you are in, are posted to `url` as JSON. The address is tested during this call: it gets {\"type\": \"challenge\", \"challenge\": \"<text>\"} and must answer within 10 seconds with the JSON {\"challenge\": \"<the same text>\"}. Every post is signed: X-Chat-Signature is \"v1=\" and the hex HMAC-SHA256, with `secret` as the key, of \"v1:\", the value of X-Chat-Time, \":\" and the raw body. X-Chat-Event is the type and X-Chat-Delivery the id, which stays the same when a delivery is sent again.\n\nSend the body as application/x-www-form-urlencoded, with the fields:\n- url: Where events are posted, starting with http:// or https://\n- secret: 8 to 200 characters of your own, for signing\n- events: The events wanted, the field repeated for each; reaction.added is only for reactions to your own messages url secret events",
+   "content": "{\"summary\":\"Be told at a web address when others write, edit, delete or react\",\"description\":\"Events of other people, from the conversations you are in, are posted to `url` as JSON. The address is tested during this call: it gets {\\\"type\\\": \\\"challenge\\\", \\\"challenge\\\": \\\"<text>\\\"} and must answer within 10 seconds with the JSON {\\\"challenge\\\": \\\"<the same text>\\\"}. Every post is signed: X-Chat-Signature is \\\"v1=\\\" and the hex HMAC-SHA256, with `secret` as the key, of \\\"v1:\\\", the value of X-Chat-Time, \\\":\\\" and the raw body. X-Chat-Event is the type and X-Chat-Delivery the id, which stays the same when a delivery is sent again.\\n\\nSend the body as application/x-www-form-urlencoded, with the fields:\\n- url: Where events are posted, starting with http:// or https://\\n- secret: 8 to 200 characters of your own, for signing\\n- events: The events wanted, the field repeated for each; reaction.added is only for reactions to your own messages\",\"api\":{\"method\":\"POST\",\"path\":\"/webhooks\",\"body\":{\"url\":\"string\",\"secret\":\"string\",\"events\":[[\"message.added\",\"message.edited\",\"message.deleted\",\"reaction.added\"]]}}}",
+   "hitl": true
+  },
+  {
+   "key": "DELETE /webhooks/{id}",
+   "searchable": "DELETE /webhooks/{id} Stop sending events to an address Deletes a webhook by its id, like wh_1. Nothing more is sent to its address. id",
+   "content": "{\"summary\":\"Stop sending events to an address\",\"description\":\"Deletes a webhook by its id, like wh_1. Nothing more is sent to its address.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/webhooks/{id}\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": true
+  }
+ ]
+}

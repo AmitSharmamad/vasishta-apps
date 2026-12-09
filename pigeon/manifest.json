@@ -1,0 +1,12 @@
+{
+  "name": "pigeon",
+  "version": "1.0.0",
+  "description": "Pigeon: private messages and calls with family and friends, as a service the agent can call and a window where whoever waits for you comes first, and where calls ring.",
+  "service": "service/service.json",
+  "app": {
+    "entry": "app/index.html",
+    "opens": [
+      "pigeon.example"
+    ]
+  }
+}

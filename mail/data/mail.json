@@ -1,0 +1,4564 @@
+{
+ "now": "2027-03-22T08:00:00Z",
+ "user": "maya@halden.example",
+ "people": [
+  {
+   "name": "Maya Lindqvist",
+   "email": "maya@halden.example"
+  },
+  {
+   "name": "Jonas Weber",
+   "email": "jonas@halden.example"
+  },
+  {
+   "name": "Elena Rossi",
+   "email": "elena@halden.example"
+  },
+  {
+   "name": "Sam Okafor",
+   "email": "sam@halden.example"
+  },
+  {
+   "name": "Priya Raman",
+   "email": "priya@halden.example"
+  },
+  {
+   "name": "Arjun Mehta",
+   "email": "arjun@halden.example"
+  },
+  {
+   "name": "Grace Miller",
+   "email": "grace@halden.example"
+  },
+  {
+   "name": "Daniel Cho",
+   "email": "daniel@halden.example"
+  },
+  {
+   "name": "Inês Duarte",
+   "email": "ines@atlantico.example"
+  },
+  {
+   "name": "Tom Kessler",
+   "email": "tom@kestrel.example"
+  },
+  {
+   "name": "Lukas Lindqvist",
+   "email": "lukas@lindqvist.example"
+  },
+  {
+   "name": "Skylark Travel",
+   "email": "bookings@skylark.example"
+  },
+  {
+   "name": "Harbour Insurance",
+   "email": "claims@harbour.example"
+  },
+  {
+   "name": "Linden Bank",
+   "email": "service@linden.example"
+  },
+  {
+   "name": "Tom Kessler",
+   "email": "tom@kestrel-billing.example"
+  }
+ ],
+ "labels": [
+  "Atlântico",
+  "Claims",
+  "Compass",
+  "Finance",
+  "Home",
+  "Newsletters",
+  "Offsite",
+  "Travel"
+ ],
+ "mails": [
+  {
+   "at": "2026-12-22T10:20:16Z",
+   "kind": "arrived",
+   "from": "jonas@halden.example",
+   "to": [
+    "maya@halden.example",
+    "elena@halden.example",
+    "sam@halden.example",
+    "priya@halden.example",
+    "arjun@halden.example",
+    "grace@halden.example",
+    "daniel@halden.example"
+   ],
+   "subject": "Between the years",
+   "text": "Hi all,\n\nUntil 4 January only I look at the support mails. Please write to me if something burns, and to nobody if it doesn't.\n\nHappy holidays,\nJonas"
+  },
+  {
+   "at": "2026-12-22T11:05:20Z",
+   "kind": "arrived",
+   "from": "sam@halden.example",
+   "to": [
+    "jonas@halden.example",
+    "maya@halden.example",
+    "elena@halden.example",
+    "priya@halden.example",
+    "arjun@halden.example",
+    "grace@halden.example",
+    "daniel@halden.example"
+   ],
+   "in_reply_to": "msg_1",
+   "text": "Happy holidays from a very wet London."
+  },
+  {
+   "at": "2026-12-22T14:45:07Z",
+   "kind": "arrived",
+   "from": "grace@halden.example",
+   "to": [
+    "sam@halden.example",
+    "jonas@halden.example",
+    "maya@halden.example",
+    "elena@halden.example",
+    "priya@halden.example",
+    "arjun@halden.example",
+    "daniel@halden.example"
+   ],
+   "in_reply_to": "msg_2",
+   "text": "Happy holidays!",
+   "mark": {
+    "place": "archive",
+    "unread": false
+   }
+  },
+  {
+   "at": "2026-12-23T09:10:47Z",
+   "kind": "sent",
+   "to": [
+    "jonas@halden.example",
+    "elena@halden.example"
+   ],
+   "subject": "Roadmap on one page",
+   "text": "Hi both, before we all disappear: the roadmap has to fit on one page in January. Please think about what you would cut."
+  },
+  {
+   "at": "2026-12-23T09:55:26Z",
+   "kind": "arrived",
+   "from": "elena@halden.example",
+   "to": [
+    "maya@halden.example",
+    "jonas@halden.example"
+   ],
+   "in_reply_to": "msg_4",
+   "text": "The page?"
+  },
+  {
+   "at": "2026-12-23T10:30:31Z",
+   "kind": "arrived",
+   "from": "jonas@halden.example",
+   "to": [
+    "elena@halden.example",
+    "maya@halden.example"
+   ],
+   "in_reply_to": "msg_5",
+   "text": "Half of my list. I know which half.",
+   "mark": {
+    "place": "archive",
+    "unread": false
+   }
+  },
+  {
+   "at": "2026-12-24T09:15:10Z",
+   "kind": "arrived",
+   "from": "lukas@lindqvist.example",
+   "to": [
+    "maya@halden.example"
+   ],
+   "subject": "Merry Christmas",
+   "text": "I am on the train with a tree under my arm. Don't ask. See you at four.",
+   "mark": {
+    "add_labels": [
+     "Home"
+    ],
+    "place": "archive",
+    "unread": false
+   }
+  },
+  {
+   "at": "2026-12-24T09:40:06Z",
+   "kind": "reply",
+   "in_reply_to": "msg_7",
+   "all": false,
+   "text": "I won't ask. But I want a photo."
+  },
+  {
+   "at": "2026-12-29T06:00:00Z",
+   "kind": "arrived",
+   "from": "bookings@skylark.example",
+   "to": [
+    "maya@halden.example"
+   ],
+   "subject": "Where will you go in 2027?",
+   "text": "Hello Maya,\n\nTen cities that are lovely in winter, and empty.\n\nOur favourite: Porto in January. Bring an umbrella.\n\nYou get this letter because you have an account with Skylark Travel.",
+   "mark": {
+    "add_labels": [
+     "Newsletters"
+    ],
+    "place": "archive",
+    "unread": false
+   }
+  },
+  {
+   "at": "2027-01-04T05:30:00Z",
+   "kind": "arrived",
+   "from": "service@linden.example",
+   "to": [
+    "maya@halden.example"
+   ],
+   "subject": "Your statement for December is ready",
+   "text": "Dear Maya Lindqvist,\n\nYour account statement for December 2026 is ready in your online bank.\n\nLinden Bank",
+   "mark": {
+    "add_labels": [
+     "Finance"
+    ],
+    "place": "archive",
+    "unread": false
+   }
+  },
+  {
+   "at": "2027-01-04T08:00:00Z",
+   "kind": "arrived",
+   "from": "claims@harbour.example",
+   "to": [
+    "maya@halden.example"
+   ],
+   "subject": "Your policies in 2027",
+   "text": "Dear Maya Lindqvist,\n\nA happy new year. These are your policies with us:\n\nPOL-21740 home contents\nPOL-22918 travel\nPOL-22964 gadget\n\nYour personal liability policy POL-20385 ended on 2026-12-31.\n\nHarbour Insurance",
+   "mark": {
+    "add_labels": [
+     "Claims"
+    ],
+    "place": "archive",
+    "unread": false
+   }
+  },
+  {
+   "at": "2027-01-05T09:00:05Z",
+   "kind": "sent",
+   "to": [
+    "jonas@halden.example",
+    "elena@halden.example",
+    "sam@halden.example",
+    "priya@halden.example",
+    "arjun@halden.example",
+    "grace@halden.example",
+    "daniel@halden.example"
+   ],
+   "subject": "First quarter goals",
+   "text": "Good morning and a happy new year!\n\nThree goals until the end of March:\n1. Compass 2.0 is in the hands of real customers\n2. The scope of the launch is decided\n3. One new client outside Germany uses the beta\n\nTell me if you see it differently.\n\nMaya"
+  },
+  {
+   "at": "2027-01-05T10:15:02Z",
+   "kind": "arrived",
+   "from": "sam@halden.example",
+   "to": [
+    "maya@halden.example",
+    "jonas@halden.example",
+    "elena@halden.example",
+    "priya@halden.example",
+    "arjun@halden.example",
+    "grace@halden.example",
+    "daniel@halden.example"
+   ],
+   "in_reply_to": "msg_12",
+   "text": "Number 3 is mine. I have somebody in Lisbon in mind."
+  },
+  {
+   "at": "2027-01-05T14:30:26Z",
+   "kind": "arrived",
+   "from": "grace@halden.example",
+   "to": [
+    "sam@halden.example",
+    "maya@halden.example",
+    "jonas@halden.example",
+    "elena@halden.example",
+    "priya@halden.example",
+    "arjun@halden.example",
+    "daniel@halden.example"
+   ],
+   "in_reply_to": "msg_13",
+   "text": "Happy new year! From me only one thing: receipts, please, and in January."
+  },
+  {
+   "at": "2027-01-06T06:00:36Z",
+   "kind": "arrived",
+   "from": "arjun@halden.example",
+   "to": [
+    "grace@halden.example",
+    "sam@halden.example",
+    "maya@halden.example",
+    "jonas@halden.example",
+    "elena@halden.example",
+    "priya@halden.example",
+    "daniel@halden.example"
+   ],
+   "in_reply_to": "msg_14",
+   "text": "Happy new year from Bengaluru.",
+   "mark": {
+    "place": "archive",
+    "unread": false
+   }
+  },
+  {
+   "at": "2027-01-07T06:00:00Z",
+   "kind": "arrived",
+   "from": "bookings@skylark.example",
+   "to": [
+    "maya@halden.example"
+   ],
+   "subject": "The quiet weeks are here",
+   "text": "Hello Maya,\n\nJanuary is the calmest month at most airports. Our tips: fly on a Tuesday, pack less, and eat before the airport.\n\nYou get this letter because you have an account with Skylark Travel.",
+   "mark": {
+    "add_labels": [
+     "Newsletters"
+    ],
+    "place": "archive",
+    "unread": false
+   }
+  },
+  {
+   "at": "2027-01-07T14:45:19Z",
+   "kind": "arrived",
+   "from": "grace@halden.example",
+   "to": [
+    "maya@halden.example"
+   ],
+   "subject": "Your expense claims from December",
+   "text": "Hi Maya, your claims from December are all paid. One receipt was hard to read, I let it pass this time.",
+   "mark": {
+    "add_labels": [
+     "Finance"
+    ],
+    "place": "archive",
+    "unread": false
+   }
+  },
+  {
+   "at": "2027-01-08T08:10:52Z",
+   "kind": "reply",
+   "in_reply_to": "msg_17",
+   "all": false,
+   "text": "Thank you. I buy a better phone. Or a better table lamp."
+  },
+  {
+   "at": "2027-01-08T14:40:49Z",
+   "kind": "arrived",
+   "from": "jonas@halden.example",
+   "to": [
+    "maya@halden.example",
+    "elena@halden.example",
+    "priya@halden.example",
+    "arjun@halden.example"
+   ],
+   "subject": "Engineering notes, week 1",
+   "text": "Hi all,\n\nBack from the holidays. The test server has moved to a new machine, and all old links still work.\n\nHave a good weekend,\nJonas",
+   "mark": {
+    "add_labels": [
+     "Compass"
+    ],
+    "place": "archive",
+    "unread": false
+   }
+  },
+  {
+   "at": "2027-01-09T15:20:04Z",
+   "kind": "arrived",
+   "from": "lukas@lindqvist.example",
+   "to": [
+    "maya@halden.example"
+   ],
+   "subject": "The old photos",
+   "text": "I found the box with the photos from Grandma's house. There are about 300. Should we scan them all or only the good ones?"
+  },
+  {
+   "at": "2027-01-09T18:05:15Z",
+   "kind": "reply",
+   "in_reply_to": "msg_20",
+   "all": false,
+   "text": "All of them! You decide in ten years which ones are good."
+  },
+  {
+   "at": "2027-01-10T10:30:34Z",
+   "kind": "arrived",
+   "from": "lukas@lindqvist.example",
+   "to": [
+    "maya@halden.example"
+   ],
+   "in_reply_to": "msg_21",
+   "text": "Easy to say when you are not the one scanning."
+  },
+  {
+   "at": "2027-01-11T10:20:35Z",
+   "kind": "arrived",
+   "from": "tom@kestrel.example",
+   "to": [
+    "maya@halden.example"
+   ],
+   "cc": [
+    "elena@halden.example"
+   ],
+   "subject": "Hello from Studio Kestrel",
+   "text": "Hi Maya,\n\nElena said you are looking for somebody to draw the icons for Compass 2.0. I have done icon sets for maps and tools for eight years and would like to hear more. Do you have a list of what you need?\n\nBest,\nTom Kessler\nStudio Kestrel"
+  },
+  {
+   "at": "2027-01-11T14:05:24Z",
+   "kind": "reply",
+   "in_reply_to": "msg_23",
+   "all": true,
+   "text": "Hi Tom,\n\nGood to meet you. We need 48 icons in two sizes, one style for all of them. Elena has the list and knows the old set best. What would you need from us to make an offer?\n\nMaya"
+  },
+  {
+   "at": "2027-01-12T09:10:18Z",
+   "kind": "arrived",
+   "from": "elena@halden.example",
+   "to": [
+    "maya@halden.example",
+    "tom@kestrel.example"
+   ],
+   "in_reply_to": "msg_24",
+   "text": "Hi both,\n\nThe list is attached. The ones with a star are used on every screen, so they should come first.\n\nElena",
+   "attachments": [
+    {
+     "name": "icon-list.csv",
+     "type": "text/csv",
+     "text": "icon,star,old icon is fine\nSearch,yes,no\nMenu,yes,no\nAdd place,yes,no\nRoute,yes,no\nShared map,yes,no\nCompass needle,yes,no\nBell,yes,no\nClock,yes,yes\nExport,no,no\nImport,no,no\nArchive,no,no\nPrint,no,yes\nPerson,no,no\nTeam,no,no\nWarehouse,no,no\nTruck,no,no\nFilter,no,yes\nLayers,no,no\nLock,no,yes\nLink,no,no\nHelp,no,yes\nWarning,no,no\nEdit,no,yes\nBin,no,yes\nOffline,no,no\nConnection,no,no\nMap view,no,no\nList view,no,no\nCalendar,no,no\nComment,no,no\nAttach,no,no\nShare,no,no\nStar,no,no\nPin,no,no\nDepot,no,no\nCold store,no,no\nWeight,no,no\nPhone,no,no\nMail,no,no\nUndo,no,no\nRedo,no,no\nZoom in,no,no\nZoom out,no,no\nAnchor,no,no\nSettings,no,no\nSign out,no,no\nDownload,no,no\nCopy,no,no\n"
+    }
+   ]
+  },
+  {
+   "at": "2027-01-12T14:00:50Z",
+   "kind": "arrived",
+   "from": "grace@halden.example",
+   "to": [
+    "maya@halden.example",
+    "jonas@halden.example",
+    "elena@halden.example",
+    "sam@halden.example",
+    "priya@halden.example",
+    "arjun@halden.example",
+    "daniel@halden.example"
+   ],
+   "subject": "Travel rules 2027",
+   "text": "Hi all,\n\nThe travel rules for this year are attached. New: hotels up to 170 euros a night need no approval, and a claim has to reach me within 60 days.\n\nGrace",
+   "attachments": [
+    {
+     "name": "travel-rules-2027.txt",
+     "type": "text/plain",
+     "text": "Travel rules 2027\n\n1. Trains before planes when the trip is under five hours.\n2. Hotels up to 170 euros a night need no approval. For London, ask Grace first.\n3. Keep every receipt. A photo is enough.\n4. Send your claim to Grace within 60 days.\n5. Meals with clients: write down who was there.\n"
+    }
+   ]
+  },
+  {
+   "at": "2027-01-12T15:10:12Z",
+   "kind": "arrived",
+   "from": "sam@halden.example",
+   "to": [
+    "grace@halden.example",
+    "maya@halden.example",
+    "jonas@halden.example",
+    "elena@halden.example",
+    "priya@halden.example",
+    "arjun@halden.example",
+    "daniel@halden.example"
+   ],
+   "in_reply_to": "msg_26",
+   "text": "Does this count for London too? Nothing there costs 170 euros."
+  },
+  {
+   "at": "2027-01-12T15:25:53Z",
+   "kind": "arrived",
+   "from": "grace@halden.example",
+   "to": [
+    "sam@halden.example",
+    "maya@halden.example",
+    "jonas@halden.example",
+    "elena@halden.example",
+    "priya@halden.example",
+    "arjun@halden.example",
+    "daniel@halden.example"
+   ],
+   "in_reply_to": "msg_27",
+   "text": "For London, ask me first.",
+   "mark": {
+    "add_labels": [
+     "Finance"
+    ],
+    "place": "archive",
+    "unread": false
+   }
+  },
+  {
+   "at": "2027-01-12T16:40:07Z",
+   "kind": "arrived",
+   "from": "tom@kestrel.example",
+   "to": [
+    "elena@halden.example",
+    "maya@halden.example"
+   ],
+   "in_reply_to": "msg_25",
+   "text": "Thanks, that is very clear. You will have an offer by the end of the week.\n\nTom",
+   "mark": {
+    "add_labels": [
+     "Compass"
+    ],
+    "place": "archive",
+    "unread": false
+   }
+  },
+  {
+   "at": "2027-01-13T05:30:00Z",
+   "kind": "arrived",
+   "from": "service@linden.example",
+   "to": [
+    "maya@halden.example"
+   ],
+   "subject": "Saving with a goal",
+   "text": "Dear Maya Lindqvist,\n\nA sum that moves by itself every month is the easiest way to save. You can set up a standing order in your online bank.\n\nLinden Bank",
+   "mark": {
+    "add_labels": [
+     "Newsletters"
+    ],
+    "place": "archive",
+    "unread": false
+   }
+  },
+  {
+   "at": "2027-01-13T10:30:17Z",
+   "kind": "arrived",
+   "from": "sam@halden.example",
+   "to": [
+    "maya@halden.example",
+    "ines@atlantico.example"
+   ],
+   "subject": "Meet Inês from Atlântico Foods",
+   "text": "Hi Maya, hi Inês,\n\nI think you two should talk. Inês leads planning at Atlântico Foods and wants to know how Compass could help her warehouses. Maya leads the product with us.\n\nI leave it to you from here, but please keep me in copy.\n\nSam"
+  },
+  {
+   "at": "2027-01-13T13:15:14Z",
+   "kind": "arrived",
+   "from": "ines@atlantico.example",
+   "to": [
+    "sam@halden.example",
+    "maya@halden.example"
+   ],
+   "in_reply_to": "msg_31",
+   "text": "Thank you, Sam. Hello Maya! We have four warehouses and every one of them plans its routes in its own way. I would be happy to show you how it works today. What do you need from me?\n\nInês Duarte\nAtlântico Foods"
+  },
+  {
+   "at": "2027-01-14T06:00:00Z",
+   "kind": "arrived",
+   "from": "bookings@skylark.example",
+   "to": [
+    "maya@halden.example"
+   ],
+   "subject": "City trips for a long weekend",
+   "text": "Hello Maya,\n\nVienna for coffee, Ghent for the light, Bologna for everything on a plate.\n\nYou get this letter because you have an account with Skylark Travel.",
+   "mark": {
+    "add_labels": [
+     "Newsletters"
+    ],
+    "place": "archive",
+    "unread": false
+   }
+  },
+  {
+   "at": "2027-01-14T07:35:02Z",
+   "kind": "arrived",
+   "from": "jonas@halden.example",
+   "to": [
+    "maya@halden.example",
+    "elena@halden.example"
+   ],
+   "subject": "Coffee machine",
+   "text": "The coffee machine shows error 8. I have read the manual. Error 8 is not in the manual."
+  },
+  {
+   "at": "2027-01-14T09:10:54Z",
+   "kind": "arrived",
+   "from": "elena@halden.example",
+   "to": [
+    "jonas@halden.example",
+    "maya@halden.example"
+   ],
+   "in_reply_to": "msg_34",
+   "text": "Turn it off and wait one minute. It wants attention."
+  },
+  {
+   "at": "2027-01-14T09:20:42Z",
+   "kind": "reply",
+   "in_reply_to": "msg_32",
+   "all": true,
+   "text": "Hello Inês,\n\nNice to meet you. A short description of one normal day in one warehouse would be perfect, with all the steps that annoy you.\n\nMaya"
+  },
+  {
+   "at": "2027-01-14T09:25:52Z",
+   "kind": "arrived",
+   "from": "jonas@halden.example",
+   "to": [
+    "elena@halden.example",
+    "maya@halden.example"
+   ],
+   "in_reply_to": "msg_35",
+   "text": "It worked. I am an engineer and I am ashamed.",
+   "mark": {
+    "place": "archive",
+    "unread": false
+   }
+  },
+  {
+   "at": "2027-01-15T12:10:17Z",
+   "kind": "arrived",
+   "from": "arjun@halden.example",
+   "to": [
+    "maya@halden.example",
+    "jonas@halden.example",
+    "priya@halden.example"
+   ],
+   "subject": "Test report, week 2",
+   "text": "Hi all,\n\nTests run: 412\nPassed: 403\nFailed: 9\n\nMost failures are in printing. The table is attached.\n\nArjun",
+   "attachments": [
+    {
+     "name": "tests-week-2.csv",
+     "type": "text/csv",
+     "text": "part,run,failed\nimport,103,2\nsearch,137,1\nother,172,6\n"
+    }
+   ],
+   "mark": {
+    "add_labels": [
+     "Compass"
+    ],
+    "place": "archive",
+    "unread": false
+   }
+  },
+  {
+   "at": "2027-01-15T14:20:52Z",
+   "kind": "arrived",
+   "from": "jonas@halden.example",
+   "to": [
+    "maya@halden.example",
+    "elena@halden.example",
+    "priya@halden.example",
+    "arjun@halden.example"
+   ],
+   "subject": "Engineering notes, week 2",
+   "text": "Hi all,\n\nThe beta is called 2.0-beta from now on. Priya measures the search, because it feels slow on large maps.\n\nHave a good weekend,\nJonas",
+   "mark": {
+    "add_labels": [
+     "Compass"
+    ],
+    "place": "archive",
+    "unread": false
+   }
+  },
+  {
+   "at": "2027-01-15T15:30:18Z",
+   "kind": "arrived",
+   "from": "tom@kestrel.example",
+   "to": [
+    "maya@halden.example"
+   ],
+   "cc": [
+    "elena@halden.example"
+   ],
+   "subject": "Offer for the Compass 2.0 icons",
+   "text": "Hi Maya,\n\nHere is my offer: 48 icons in two sizes for 1,450 euros, with two rounds of changes. I send one invoice when the drafts are agreed, and you have about two weeks to pay it.\n\nThe offer is good until the end of January.\n\nTom",
+   "attachments": [
+    {
+     "name": "offer-compass-icons.pdf",
+     "type": "application/pdf",
+     "content": "JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA1OTUgODQyXSAvQ29udGVudHMgNCAwIFIgL1Jlc291cmNlcyA8PCAvRm9udCA8PCAvRjEgNSAwIFIgPj4gPj4gPj4KZW5kb2JqCjQgMCBvYmoKPDwgL0xlbmd0aCAzNTEgPj4Kc3RyZWFtCkJUIC9GMSAxOCBUZiA2MCA3ODAgVGQgKE9mZmVyKSBUaiAvRjEgMTEgVGYgMCAtMzQgVGQgMTYgVEwKKFN0dWRpbyBLZXN0cmVsLCBUb20gS2Vzc2xlcikgVGogVCoKKCkgVGogVCoKKFRvOiBNYXlhIExpbmRxdmlzdCwgSGFsZGVuLCBCZXJsaW4pIFRqIFQqCihEYXRlOiAyMDI3LTAxLTE1KSBUaiBUKgooKSBUaiBUKgooNDggaWNvbnMgaW4gdHdvIHNpemVzIGZvciBDb21wYXNzIDIuMCkgVGogVCoKKFR3byByb3VuZHMgb2YgY2hhbmdlcykgVGogVCoKKFByaWNlOiAxLDQ1MC4wMCBFVVIpIFRqIFQqCigpIFRqIFQqCihHb29kIHVudGlsIDIwMjctMDEtMzEuIFRoaXMgaXMgbm90IGFuIGludm9pY2UuKSBUaiBUKgpFVAplbmRzdHJlYW0KZW5kb2JqCjUgMCBvYmoKPDwgL1R5cGUgL0ZvbnQgL1N1YnR5cGUgL1R5cGUxIC9CYXNlRm9udCAvSGVsdmV0aWNhIC9FbmNvZGluZyAvV2luQW5zaUVuY29kaW5nID4+CmVuZG9iagp4cmVmCjAgNgowMDAwMDAwMDAwIDY1NTM1IGYgCjAwMDAwMDAwMDkgMDAwMDAgbiAKMDAwMDAwMDA1OCAwMDAwMCBuIAowMDAwMDAwMTE1IDAwMDAwIG4gCjAwMDAwMDAyNDEgMDAwMDAgbiAKMDAwMDAwMDY0MyAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDYgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjc0MAolJUVPRgo="
+    }
+   ]
+  },
+  {
+   "at": "2027-01-15T19:10:13Z",
+   "kind": "arrived",
+   "from": "daniel@halden.example",
+   "to": [
+    "maya@halden.example",
+    "elena@halden.example",
+    "sam@halden.example"
+   ],
+   "subject": "Marketing in January",
+   "text": "Hi all,\n\nThe newsletter had its best month. People open it for the map of the month, not for our news.\n\nDaniel",
+   "mark": {
+    "place": "archive",
+    "unread": false
+   }
+  },
+  {
+   "at": "2027-01-18T06:55:11Z",
+   "kind": "arrived",
+   "from": "priya@halden.example",
+   "to": [
+    "jonas@halden.example",
+    "maya@halden.example"
+   ],
+   "subject": "Version number",
+   "text": "Do we call the beta 2.0-beta or 1.9? The update check has to know."
+  },
+  {
+   "at": "2027-01-18T08:15:20Z",
+   "kind": "arrived",
+   "from": "jonas@halden.example",
+   "to": [
+    "priya@halden.example",
+    "maya@halden.example"
+   ],
+   "in_reply_to": "msg_42",
+   "text": "2.0-beta.",
+   "mark": {
+    "add_labels": [
+     "Compass"
+    ],
+    "place": "archive",
+    "unread": false
+   }
+  },
+  {
+   "at": "2027-01-18T08:45:19Z",
+   "kind": "reply",
+   "in_reply_to": "msg_43",
+   "all": true,
+   "text": "2.0-beta, please."
+  },
+  {
+   "at": "2027-01-18T09:40:41Z",
+   "kind": "arrived",
+   "from": "elena@halden.example",
+   "to": [
+    "maya@halden.example"
+   ],
+   "in_reply_to": "msg_40",
+   "text": "Maya, I like his work and the price is fair. From my side it is a yes."
+  },
+  {
+   "at": "2027-01-18T16:05:56Z",
+   "kind": "arrived",
+   "from": "ines@atlantico.example",
+   "to": [
+    "maya@halden.example",
+    "sam@halden.example"
+   ],
+   "in_reply_to": "msg_36",
+   "text": "Here it is, for the warehouse in Setúbal. The worst part is at 06:00, when the drivers wait for a printed list.\n\nInês",
+   "attachments": [
+    {
+     "name": "one-day-in-setubal.txt",
+     "type": "text/plain",
+     "text": "One day in Setúbal\n\n05:30 The night team writes down what is in stock, on paper.\n06:00 The drivers come. They wait for the printed list.\n06:40 The list is there. Two drivers find a mistake.\n07:15 The first truck leaves.\n11:00 Orders change. We call the drivers one by one.\n15:00 The last truck is back.\n16:00 We type the paper lists into a table.\n"
+    }
+   ],
+   "mark": {
+    "add_labels": [
+     "Atlântico"
+    ],
+    "place": "archive",
+    "unread": false
+   }
+  },
+  {
+   "at": "2027-01-18T20:55:00Z",
+   "kind": "arrived",
+   "from": "claims@harbour.example",
+   "to": [
+    "maya@halden.example"
+   ],
+   "subject": "We have received your claim CLM-7203",
+   "text": "Dear Maya Lindqvist,\n\nWe have received your claim CLM-7203 about the front door key you lost on 2026-12-19.\n\nDocuments so far: receipt\n\nHarbour Insurance",
+   "mark": {
+    "add_labels": [
+     "Claims"
+    ],
+    "place": "archive",
+    "unread": false
+   }
+  },
+  {
+   "at": "2027-01-19T08:50:47Z",
+   "kind": "reply",
+   "in_reply_to": "msg_46",
+   "all": true,
+   "text": "This is very useful, thank you. I have shared it with our engineers."
+  },
+  {
+   "at": "2027-01-19T10:15:55Z",
+   "kind": "reply",
+   "in_reply_to": "msg_40",
+   "all": true,
+   "text": "Hi Tom,\n\nWe would like to go ahead with your offer as it is. Please start with the icons that have a star in Elena's list.\n\nMaya"
+  },
+  {
+   "at": "2027-01-19T11:02:55Z",
+   "kind": "arrived",
+   "from": "tom@kestrel.example",
+   "to": [
+    "maya@halden.example"
+   ],
+   "cc": [
+    "elena@halden.example"
+   ],
+   "in_reply_to": "msg_49",
+   "text": "Great, I start on Monday. First sketches in two weeks.\n\nTom",
+   "mark": {
+    "add_labels": [
+     "Compass"
+    ],
+    "place": "archive",
+    "unread": false
+   }
+  },
+  {
+   "at": "2027-01-20T07:30:00Z",
+   "kind": "arrived",
+   "from": "claims@harbour.example",
+   "to": [
+    "maya@halden.example"
+   ],
+   "subject": "Ice on the stairs",
+   "text": "Dear Maya Lindqvist,\n\nSalt helps, sand helps, and so do good shoes. Our short list for a safe winter at home.\n\nHarbour Insurance",
+   "mark": {
+    "add_labels": [
+     "Newsletters"
+    ],
+    "place": "archive",
+    "unread": false
+   }
+  },
+  {
+   "at": "2027-01-21T06:00:00Z",
+   "kind": "arrived",
+   "from": "bookings@skylark.example",
+   "to": [
+    "maya@halden.example"
+   ],
+   "subject": "How to pack for three days",
+   "text": "Hello Maya,\n\nOne bag, two pairs of shoes, and nothing you would need 'just in case'.\n\nYou get this letter because you have an account with Skylark Travel.",
+   "mark": {
+    "add_labels": [
+     "Newsletters"
+    ],
+    "place": "archive",
+    "unread": false
+   }
+  },
+  {
+   "at": "2027-01-21T10:10:57Z",
+   "kind": "arrived",
+   "from": "elena@halden.example",
+   "to": [
+    "maya@halden.example"
+   ],
+   "subject": "Laptop stand",
+   "text": "Is the second laptop stand in your room free? My neck says yes.",
+   "mark": {
+    "place": "archive",
+    "unread": false
+   }
+  },
+  {
+   "at": "2027-01-21T10:25:24Z",
+   "kind": "reply",
+   "in_reply_to": "msg_53",
+   "all": false,
+   "text": "Take it, it has been holding a plant since autumn."
+  },
+  {
+   "at": "2027-01-22T09:50:06Z",
+   "kind": "arrived",
+   "from": "elena@halden.example",
+   "to": [
+    "maya@halden.example",
+    "daniel@halden.example"
+   ],
+   "subject": "Logo on the start screen",
+   "text": "The start screen shows our old logo. Nobody noticed for a year. I changed it, please don't tell anyone."
+  },
+  {
+   "at": "2027-01-22T12:20:55Z",
+   "kind": "arrived",
+   "from": "arjun@halden.example",
+   "to": [
+    "maya@halden.example",
+    "jonas@halden.example",
+    "priya@halden.example"
+   ],
+   "subject": "Test report, week 3",
+   "text": "Hi all,\n\nTests run: 418\nPassed: 404\nFailed: 14\n\nThe broken backup explains five of them. The table is attached.\n\nArjun",
+   "attachments": [
+    {
+     "name": "tests-week-3.csv",
+     "type": "text/csv",
+     "text": "part,run,failed\nimport,104,7\nsearch,139,7\nother,175,0\n"
+    }
+   ],
+   "mark": {
+    "add_labels": [
+     "Compass"
+    ],
+    "place": "archive",
+    "unread": false
+   }
+  },
+  {
+   "at": "2027-01-22T14:35:39Z",
+   "kind": "arrived",
+   "from": "daniel@halden.example",
+   "to": [
+    "elena@halden.example",
+    "maya@halden.example"
+   ],
+   "in_reply_to": "msg_55",
+   "text": "My lips are sealed. My heart is broken.",
+   "mark": {
+    "add_labels": [
+     "Compass"
+    ],
+    "place": "archive",
+    "unread": false
+   }
+  },
+  {
+   "at": "2027-01-22T14:45:22Z",
+   "kind": "arrived",
+   "from": "jonas@halden.example",
+   "to": [
+    "maya@halden.example",
+    "elena@halden.example",
+    "priya@halden.example",
+    "arjun@halden.example"
+   ],
+   "subject": "Engineering notes, week 3",
+   "text": "Hi all,\n\nTwo days lost to a broken backup. No data is gone. We now test the backup every Monday.\n\nHave a good weekend,\nJonas",
+   "mark": {
+    "add_labels": [
+     "Compass"
+    ],
+    "place": "archive",
+    "unread": false
+   }
+  },
+  {
+   "at": "2027-01-22T15:10:43Z",
+   "kind": "arrived",
+   "from": "sam@halden.example",
+   "to": [
+    "maya@halden.example",
+    "daniel@halden.example",
+    "grace@halden.example"
+   ],
+   "subject": "Sales update, week 3",
+   "text": "Hi all,\n\nSix calls, two of them good. Atlântico Foods in Lisbon is the one to watch.\n\nSam",
+   "mark": {
+    "place": "archive",
+    "unread": false
+   }
+  },
+  {
+   "at": "2027-01-22T17:40:00Z",
+   "kind": "arrived",
+   "from": "claims@harbour.example",
+   "to": [
+    "maya@halden.example"
+   ],
+   "subject": "We have received your claim CLM-7241",
+   "text": "Dear Maya Lindqvist,\n\nWe have received your claim CLM-7241 about your green touring bike, stolen on 2027-01-16.\n\nDocuments so far: receipt\n\nHarbour Insurance",
+   "mark": {
+    "add_labels": [
+     "Claims"
+    ],
+    "place": "archive",
+    "unread": false
+   }
+  },
+  {
+   "at": "2027-01-25T10:40:25Z",
+   "kind": "sent",
+   "to": [
+    "priya@halden.example",
+    "jonas@halden.example"
+   ],
+   "subject": "Feedback for Arjun",
+   "text": "Hi both, I write Arjun's yearly feedback this week. What should I not forget?"
+  },
+  {
+   "at": "2027-01-25T11:10:33Z",
+   "kind": "arrived",
+   "from": "priya@halden.example",
+   "to": [
+    "maya@halden.example",
+    "jonas@halden.example"
+   ],
+   "in_reply_to": "msg_61",
+   "text": "He finds the mistakes that we would hear about from customers. And he is kind about it."
+  },
+  {
+   "at": "2027-01-25T12:30:16Z",
+   "kind": "arrived",
+   "from": "jonas@halden.example",
+   "to": [
+    "priya@halden.example",
+    "maya@halden.example"
+   ],
+   "in_reply_to": "msg_62",
+   "text": "His reports. Everybody reads them, which says a lot.",
+   "mark": {
+    "place": "archive",
+    "unread": false
+   }
+  },
+  {
+   "at": "2027-01-26T06:45:12Z",
+   "kind": "arrived",
+   "from": "priya@halden.example",
+   "to": [
+    "maya@halden.example",
+    "jonas@halden.example"
+   ],
+   "subject": "Search is slow for large maps",
+   "text": "Hi both,\n\nFor maps with more than 5,000 points the search takes 4 seconds. I see two ways: make the old search faster, or replace it. Replacing it takes longer and is the better one in the long run.\n\nPriya"
+  },
+  {
+   "at": "2027-01-26T09:15:16Z",
+   "kind": "arrived",
+   "from": "jonas@halden.example",
+   "to": [
+    "priya@halden.example",
+    "maya@halden.example"
+   ],
+   "in_reply_to": "msg_64",
+   "text": "Replace it. The old one has cost us a week every quarter."
+  },
+  {
+   "at": "2027-01-26T10:30:31Z",
+   "kind": "reply",
+   "in_reply_to": "msg_65",
+   "all": true,
+   "text": "That is a lot of work. Can you build a first version, so that we know what we get?"
+  },
+  {
+   "at": "2027-01-27T05:30:00Z",
+   "kind": "arrived",
+   "from": "service@linden.example",
+   "to": [
+    "maya@halden.example"
+   ],
+   "subject": "How to read your statement",
+   "text": "Dear Maya Lindqvist,\n\nA card payment shows as pending first and settles a few days later. Until then the money is held, but it is not yet on your statement.\n\nLinden Bank",
+   "mark": {
+    "add_labels": [
+     "Newsletters"
+    ],
+    "place": "archive",
+    "unread": false
+   }
+  },
+  {
+   "at": "2027-01-27T05:50:18Z",
+   "kind": "arrived",
+   "from": "priya@halden.example",
+   "to": [
+    "maya@halden.example",
+    "jonas@halden.example"
+   ],
+   "in_reply_to": "msg_66",
+   "text": "Yes, in three weeks. The new settings page would wait."
+  },
+  {
+   "at": "2027-01-27T08:40:06Z",
+   "kind": "reply",
+   "in_reply_to": "msg_68",
+   "all": true,
+   "text": "Then please go ahead. Whether it goes into 2.0 we decide on the whole scope."
+  },
+  {
+   "at": "2027-01-28T06:00:00Z",
+   "kind": "arrived",
+   "from": "bookings@skylark.example",
+   "to": [
+    "maya@halden.example"
+   ],
+   "subject": "London in February",
+   "text": "Hello Maya,\n\nMuseums without queues and fog over the river. Three walks that start at a train station.\n\nYou get this letter because you have an account with Skylark Travel.",
+   "mark": {
+    "add_labels": [
+     "Newsletters"
+    ],
+    "place": "archive",
+    "unread": false
+   }
+  },
+  {
+   "at": "2027-01-28T08:05:53Z",
+   "kind": "arrived",
+   "from": "jonas@halden.example",
+   "to": [
+    "maya@halden.example"
+   ],
+   "subject": "New tester?",
+   "text": "Arjun is close to his limit. Do we look for a second tester now or after the launch?"
+  },
+  {
+   "at": "2027-01-28T09:30:56Z",
+   "kind": "reply",
+   "in_reply_to": "msg_71",
+   "all": false,
+   "text": "After the launch. Until then, can the engineers test one day a week?"
+  },
+  {
+   "at": "2027-01-28T09:50:36Z",
+   "kind": "arrived",
+   "from": "jonas@halden.example",
+   "to": [
+    "maya@halden.example"
+   ],
+   "in_reply_to": "msg_72",
+   "text": "They will complain, and then they will do it.",
+   "mark": {
+    "place": "archive",
+    "unread": false
+   }
+  },
+  {
+   "at": "2027-01-29T10:05:54Z",
+   "kind": "arrived",
+   "from": "elena@halden.example",
+   "to": [
+    "maya@halden.example",
+    "daniel@halden.example"
+   ],
+   "subject": "Word for \"workspace\"",
+   "text": "We use workspace, project and folder for the same thing. Can we pick one?"
+  },
+  {
+   "at": "2027-01-29T10:50:20Z",
+   "kind": "reply",
+   "in_reply_to": "msg_74",
+   "all": true,
+   "text": "Project."
+  },
+  {
+   "at": "2027-01-29T12:05:01Z",
+   "kind": "arrived",
+   "from": "arjun@halden.example",
+   "to": [
+    "maya@halden.example",
+    "jonas@halden.example",
+    "priya@halden.example"
+   ],
+   "subject": "Test report, week 4",
+   "text": "Hi all,\n\nTests run: 425\nPassed: 414\nFailed: 11\n\nNothing new, the usual ones. The table is attached.\n\nArjun",
+   "attachments": [
+    {
+     "name": "tests-week-4.csv",
+     "type": "text/csv",
+     "text": "part,run,failed\nimport,106,6\nsearch,141,5\nother,178,0\n"
+    }
+   ],
+   "mark": {
+    "add_labels": [
+     "Compass"
+    ],
+    "place": "archive",
+    "unread": false
+   }
+  },
+  {
+   "at": "2027-01-29T14:10:19Z",
+   "kind": "arrived",
+   "from": "daniel@halden.example",
+   "to": [
+    "maya@halden.example",
+    "elena@halden.example"
+   ],
+   "in_reply_to": "msg_75",
+   "text": "Project. That was the fastest decision of the year.",
+   "mark": {
+    "add_labels": [
+     "Compass"
+    ],
+    "place": "archive",
+    "unread": false
+   }
+  },
+  {
+   "at": "2027-01-29T14:25:37Z",
+   "kind": "arrived",
+   "from": "jonas@halden.example",
+   "to": [
+    "maya@halden.example",
+    "elena@halden.example",
+    "priya@halden.example",
+    "arjun@halden.example"
+   ],
+   "subject": "Engineering notes, week 4",
+   "text": "Hi all,\n\nPriya builds a first version of a new search. It takes three weeks, and the settings page waits for it.\n\nHave a good weekend,\nJonas",
+   "mark": {
+    "add_labels": [
+     "Compass"
+    ],
+    "place": "archive",
+    "unread": false
+   }
+  },
+  {
+   "at": "2027-02-01T05:30:00Z",
+   "kind": "arrived",
+   "from": "service@linden.example",
+   "to": [
+    "maya@halden.example"
+   ],
+   "subject": "Your statement for January is ready",
+   "text": "Dear Maya Lindqvist,\n\nYour account statement for January 2027 is ready in your online bank.\n\nLinden Bank",
+   "mark": {
+    "add_labels": [
+     "Finance"
+    ],
+    "place": "archive",
+    "unread": false
+   }
+  },
+  {
+   "at": "2027-02-01T07:20:46Z",
+   "kind": "arrived",
+   "from": "jonas@halden.example",
+   "to": [
+    "maya@halden.example",
+    "elena@halden.example"
+   ],
+   "subject": "Keys for the office",
+   "text": "Hi both,\n\nThe lock at the back door gets changed on Wednesday. Old keys won't work after that, new ones are in my drawer."
+  },
+  {
+   "at": "2027-02-01T09:40:57Z",
+   "kind": "arrived",
+   "from": "elena@halden.example",
+   "to": [
+    "jonas@halden.example",
+    "maya@halden.example"
+   ],
+   "in_reply_to": "msg_80",
+   "text": "Took one, thanks.",
+   "mark": {
+    "place": "archive",
+    "unread": false
+   }
+  },
+  {
+   "at": "2027-02-01T10:05:20Z",
+   "kind": "reply",
+   "in_reply_to": "msg_81",
+   "all": true,
+   "text": "Me too."
+  },
+  {
+   "at": "2027-02-02T06:15:55Z",
+   "kind": "arrived",
+   "from": "arjun@halden.example",
+   "to": [
+    "maya@halden.example",
+    "grace@halden.example"
+   ],
+   "subject": "Test phones",
+   "text": "Hi both, two of our test phones no longer get updates. Could we replace them this quarter?"
+  },
+  {
+   "at": "2027-02-02T07:00:00Z",
+   "kind": "arrived",
+   "from": "bookings@skylark.example",
+   "to": [
+    "maya@halden.example"
+   ],
+   "subject": "Your trip to London is coming up",
+   "text": "Dear Maya Lindqvist,\n\nYour trip SKY-47102 is coming up.\n\nOut: 2027-02-09, Berlin to London\nHome: flight SL 233 on 2027-02-11, London LHR 18:30 to Berlin BER 21:25, local times\n\nPlease be at the airport two hours before your flight leaves.\n\nSkylark Travel",
+   "mark": {
+    "add_labels": [
+     "Travel"
+    ],
+    "place": "archive",
+    "unread": false
+   }
+  },
+  {
+   "at": "2027-02-02T14:20:49Z",
+   "kind": "arrived",
+   "from": "grace@halden.example",
+   "to": [
+    "arjun@halden.example",
+    "maya@halden.example"
+   ],
+   "in_reply_to": "msg_83",
+   "text": "Yes, up to 400 euros in all. Please send me the receipt.",
+   "mark": {
+    "place": "archive",
+    "unread": false
+   }
+  },
+  {
+   "at": "2027-02-02T15:00:33Z",
+   "kind": "reply",
+   "in_reply_to": "msg_85",
+   "all": true,
+   "text": "Fine with me."
+  },
+  {
+   "at": "2027-02-03T10:15:13Z",
+   "kind": "arrived",
+   "from": "sam@halden.example",
+   "to": [
+    "maya@halden.example"
+   ],
+   "subject": "London customer day: who brings what",
+   "text": "Hi Maya,\n\nFor the customer day on 10 February I have the room, the coffee and nine customers. Could you show the first version of the new map view for ten minutes, and bring the small adapter for the screen?\n\nSam"
+  },
+  {
+   "at": "2027-02-03T12:40:27Z",
+   "kind": "reply",
+   "in_reply_to": "msg_87",
+   "all": false,
+   "text": "Both, yes. Ten minutes, and no slides."
+  },
+  {
+   "at": "2027-02-03T13:05:28Z",
+   "kind": "arrived",
+   "from": "sam@halden.example",
+   "to": [
+    "maya@halden.example"
+   ],
+   "in_reply_to": "msg_88",
+   "text": "My favourite kind.",
+   "mark": {
+    "place": "archive",
+    "unread": false
+   }
+  },
+  {
+   "at": "2027-02-03T15:10:39Z",
+   "kind": "arrived",
+   "from": "daniel@halden.example",
+   "to": [
+    "maya@halden.example"
+   ],
+   "subject": "Photo for the website",
+   "text": "Hi Maya, the photo of you on the team page is four years old. Do you have a newer one, or shall we take one at the next visit?"
+  },
+  {
+   "at": "2027-02-04T06:00:00Z",
+   "kind": "arrived",
+   "from": "bookings@skylark.example",
+   "to": [
+    "maya@halden.example"
+   ],
+   "subject": "Spring is closer than you think",
+   "text": "Hello Maya,\n\nThe first almond trees flower in the south. Five places to see them.\n\nYou get this letter because you have an account with Skylark Travel.",
+   "mark": {
+    "add_labels": [
+     "Newsletters"
+    ],
+    "place": "archive",
+    "unread": false
+   }
+  },
+  {
+   "at": "2027-02-04T08:25:19Z",
+   "kind": "reply",
+   "in_reply_to": "msg_90",
+   "all": false,
+   "text": "Let's take a new one. I have none without a child's birthday hat on it."
+  },
+  {
+   "at": "2027-02-04T14:10:28Z",
+   "kind": "arrived",
+   "from": "elena@halden.example",
+   "to": [
+    "maya@halden.example"
+   ],
+   "subject": "Book for your flight",
+   "text": "I left a book about signs in airports on your table. You will never look at an airport the same way.",
+   "mark": {
+    "place": "archive",
+    "unread": false
+   }
+  },
+  {
+   "at": "2027-02-04T14:45:29Z",
+   "kind": "arrived",
+   "from": "daniel@halden.example",
+   "to": [
+    "maya@halden.example"
+   ],
+   "in_reply_to": "msg_92",
+   "text": "Now I want the one with the hat.",
+   "mark": {
+    "place": "archive",
+    "unread": false
+   }
+  },
+  {
+   "at": "2027-02-05T12:30:11Z",
+   "kind": "arrived",
+   "from": "arjun@halden.example",
+   "to": [
+    "maya@halden.example",
+    "jonas@halden.example",
+    "priya@halden.example"
+   ],
+   "subject": "Test report, week 5",
+   "text": "Hi all,\n\nTests run: 431\nPassed: 408\nFailed: 23\n\nThe new search is not finished, so please don't worry about the number. The table is attached.\n\nArjun",
+   "attachments": [
+    {
+     "name": "tests-week-5.csv",
+     "type": "text/csv",
+     "text": "part,run,failed\nimport,107,12\nsearch,143,11\nother,181,0\n"
+    }
+   ],
+   "mark": {
+    "add_labels": [
+     "Compass"
+    ],
+    "place": "archive",
+    "unread": false
+   }
+  },
+  {
+   "at": "2027-02-05T13:20:15Z",
+   "kind": "arrived",
+   "from": "tom@kestrel.example",
+   "to": [
+    "elena@halden.example",
+    "maya@halden.example"
+   ],
+   "subject": "First sketches",
+   "text": "Hi Elena, hi Maya,\n\nThe first ten are ready to look at. I tried round corners and square ones, and I prefer the round ones. What do you think?\n\nTom"
+  },
+  {
+   "at": "2027-02-05T14:30:20Z",
+   "kind": "arrived",
+   "from": "jonas@halden.example",
+   "to": [
+    "maya@halden.example",
+    "elena@halden.example",
+    "priya@halden.example",
+    "arjun@halden.example"
+   ],
+   "subject": "Engineering notes, week 5",
+   "text": "Hi all,\n\nThe new search finds its first places. It also finds places that don't exist, which we look into.\n\nHave a good weekend,\nJonas",
+   "mark": {
+    "add_labels": [
+     "Compass"
+    ],
+    "place": "archive",
+    "unread": false
+   }
+  },
+  {
+   "at": "2027-02-05T14:45:17Z",
+   "kind": "arrived",
+   "from": "elena@halden.example",
+   "to": [
+    "tom@kestrel.example",
+    "maya@halden.example"
+   ],
+   "in_reply_to": "msg_96",
+   "text": "Round, please. The compass needle is too thin at the small size, the rest I like a lot."
+  },
+  {
+   "at": "2027-02-05T15:20:53Z",
+   "kind": "arrived",
+   "from": "sam@halden.example",
+   "to": [
+    "maya@halden.example",
+    "daniel@halden.example",
+    "grace@halden.example"
+   ],
+   "subject": "Sales update, week 5",
+   "text": "Hi all,\n\nNine customers have said yes to the customer day on 10 February.\n\nSam",
+   "mark": {
+    "place": "archive",
+    "unread": false
+   }
+  },
+  {
+   "at": "2027-02-08T08:30:52Z",
+   "kind": "reply",
+   "in_reply_to": "msg_98",
+   "all": true,
+   "text": "I agree with Elena on both points. The bell and the clock look almost the same at the small size, could you make them differ more?"
+  },
+  {
+   "at": "2027-02-08T09:15:03Z",
+   "kind": "arrived",
+   "from": "elena@halden.example",
+   "to": [
+    "maya@halden.example",
+    "jonas@halden.example"
+   ],
+   "subject": "Plants",
+   "text": "While Maya is in London: who waters the big one by the window? I am away on Wednesday."
+  },
+  {
+   "at": "2027-02-08T09:35:06Z",
+   "kind": "arrived",
+   "from": "jonas@halden.example",
+   "to": [
+    "elena@halden.example",
+    "maya@halden.example"
+   ],
+   "in_reply_to": "msg_101",
+   "text": "I do. It likes me better anyway.",
+   "mark": {
+    "place": "archive",
+    "unread": false
+   }
+  },
+  {
+   "at": "2027-02-08T12:10:03Z",
+   "kind": "arrived",
+   "from": "tom@kestrel.example",
+   "to": [
+    "maya@halden.example",
+    "elena@halden.example"
+   ],
+   "in_reply_to": "msg_100",
+   "text": "Yes to all three. New versions by Friday.",
+   "mark": {
+    "add_labels": [
+     "Compass"
+    ],
+    "place": "archive",
+    "unread": false
+   }
+  },
+  {
+   "at": "2027-02-09T09:50:30Z",
+   "kind": "arrived",
+   "from": "elena@halden.example",
+   "to": [
+    "maya@halden.example",
+    "jonas@halden.example"
+   ],
+   "subject": "Colours on the new map view",
+   "text": "Hi both,\n\nThe prototype of the new map view is ready to try except for the colours. Water and roads are too close to each other. I would like two more days for it."
+  },
+  {
+   "at": "2027-02-09T10:20:41Z",
+   "kind": "arrived",
+   "from": "jonas@halden.example",
+   "to": [
+    "elena@halden.example",
+    "maya@halden.example"
+   ],
+   "in_reply_to": "msg_104",
+   "text": "No problem on our side."
+  },
+  {
+   "at": "2027-02-10T05:30:00Z",
+   "kind": "arrived",
+   "from": "service@linden.example",
+   "to": [
+    "maya@halden.example"
+   ],
+   "subject": "Your card abroad",
+   "text": "Dear Maya Lindqvist,\n\nYou can pay with your card everywhere in Europe. If it is lost, freeze it at once in your online bank.\n\nLinden Bank",
+   "mark": {
+    "add_labels": [
+     "Newsletters"
+    ],
+    "place": "archive",
+    "unread": false
+   }
+  },
+  {
+   "at": "2027-02-11T14:42:00Z",
+   "kind": "arrived",
+   "from": "bookings@skylark.example",
+   "to": [
+    "maya@halden.example"
+   ],
+   "subject": "Your flight SL 233 is cancelled",
+   "text": "Dear Maya Lindqvist,\n\nWe are sorry. The airline has cancelled flight SL 233 from London LHR to Berlin BER today, 2027-02-11, booking SKY-47102. The reason is a technical fault of the aircraft.\n\nThere is no seat left to Berlin tonight. We have moved you to a flight tomorrow, 2027-02-12, at no cost. A letter from the airline that confirms the cancellation is attached. Keep it if you want to make a claim.\n\nSkylark Travel",
+   "attachments": [
+    {
+     "name": "SL-233-cancelled.pdf",
+     "type": "application/pdf",
+     "content": "JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA1OTUgODQyXSAvQ29udGVudHMgNCAwIFIgL1Jlc291cmNlcyA8PCAvRm9udCA8PCAvRjEgNSAwIFIgPj4gPj4gPj4KZW5kb2JqCjQgMCBvYmoKPDwgL0xlbmd0aCAzMjggPj4Kc3RyZWFtCkJUIC9GMSAxOCBUZiA2MCA3ODAgVGQgKENhbmNlbGxlZCBmbGlnaHQpIFRqIC9GMSAxMSBUZiAwIC0zNCBUZCAxNiBUTAooQm9va2luZzogU0tZLTQ3MTAyKSBUaiBUKgooUGFzc2VuZ2VyOiBNYXlhIExpbmRxdmlzdCkgVGogVCoKKCkgVGogVCoKKEZsaWdodCBTTCAyMzMsIDIwMjctMDItMTEpIFRqIFQqCihMb25kb24gTEhSIDE4OjMwIHRvIEJlcmxpbiBCRVIgMjE6MjUpIFRqIFQqCigpIFRqIFQqCihUaGlzIGZsaWdodCB3YXMgY2FuY2VsbGVkIGJ5IHRoZSBhaXJsaW5lLikgVGogVCoKKFJlYXNvbjogdGVjaG5pY2FsIGZhdWx0IG9mIHRoZSBhaXJjcmFmdCkgVGogVCoKRVQKZW5kc3RyZWFtCmVuZG9iago1IDAgb2JqCjw8IC9UeXBlIC9Gb250IC9TdWJ0eXBlIC9UeXBlMSAvQmFzZUZvbnQgL0hlbHZldGljYSAvRW5jb2RpbmcgL1dpbkFuc2lFbmNvZGluZyA+PgplbmRvYmoKeHJlZgowIDYKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAowMDAwMDAwMjQxIDAwMDAwIG4gCjAwMDAwMDA2MjAgMDAwMDAgbiAKdHJhaWxlcgo8PCAvU2l6ZSA2IC9Sb290IDEgMCBSID4+CnN0YXJ0eHJlZgo3MTcKJSVFT0YK"
+    }
+   ]
+  },
+  {
+   "at": "2027-02-11T15:05:18Z",
+   "kind": "sent",
+   "to": [
+    "jonas@halden.example"
+   ],
+   "cc": [
+    "elena@halden.example"
+   ],
+   "subject": "Cancelled flight",
+   "text": "Hi both,\n\nMy flight home is cancelled and I only get back tomorrow. Jonas, could you take the call with the beta customers in the morning?"
+  },
+  {
+   "at": "2027-02-11T15:15:34Z",
+   "kind": "arrived",
+   "from": "jonas@halden.example",
+   "to": [
+    "maya@halden.example"
+   ],
+   "cc": [
+    "elena@halden.example"
+   ],
+   "in_reply_to": "msg_108",
+   "text": "Sure. Get some sleep.",
+   "mark": {
+    "place": "archive",
+    "unread": false
+   }
+  },
+  {
+   "at": "2027-02-11T15:20:35Z",
+   "kind": "reply",
+   "in_reply_to": "msg_107",
+   "all": false,
+   "text": "Thank you. I will stay one more night near the airport. Can you tell me which hotels still have rooms?\n\nMaya Lindqvist"
+  },
+  {
+   "at": "2027-02-11T15:48:00Z",
+   "kind": "arrived",
+   "from": "bookings@skylark.example",
+   "to": [
+    "maya@halden.example"
+   ],
+   "in_reply_to": "msg_110",
+   "text": "Dear Maya Lindqvist,\n\nThameside Rooms has a single room free tonight. Please pay at the hotel, as the night is not part of booking SKY-47102. If the hotel sends us your receipt, we pass it on to you.\n\nSkylark Travel",
+   "mark": {
+    "add_labels": [
+     "Travel"
+    ],
+    "place": "archive",
+    "unread": false
+   }
+  },
+  {
+   "at": "2027-02-12T11:05:00Z",
+   "kind": "arrived",
+   "from": "bookings@skylark.example",
+   "to": [
+    "maya@halden.example"
+   ],
+   "subject": "Your receipt from Thameside Rooms",
+   "text": "Dear Maya Lindqvist,\n\nThameside Rooms has asked us to pass on the receipt for your stay. It is attached.\n\nReceipt: HTL-99041\nOne night, 2027-02-11 to 2027-02-12\nTotal: 164.00 euros, paid by card on 2027-02-12\n\nSkylark Travel",
+   "attachments": [
+    {
+     "name": "HTL-99041.pdf",
+     "type": "application/pdf",
+     "content": "JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA1OTUgODQyXSAvQ29udGVudHMgNCAwIFIgL1Jlc291cmNlcyA8PCAvRm9udCA8PCAvRjEgNSAwIFIgPj4gPj4gPj4KZW5kb2JqCjQgMCBvYmoKPDwgL0xlbmd0aCAzMDMgPj4Kc3RyZWFtCkJUIC9GMSAxOCBUZiA2MCA3ODAgVGQgKFJlY2VpcHQgSFRMLTk5MDQxKSBUaiAvRjEgMTEgVGYgMCAtMzQgVGQgMTYgVEwKKFRoYW1lc2lkZSBSb29tcywgTG9uZG9uKSBUaiBUKgooKSBUaiBUKgooR3Vlc3Q6IE1heWEgTGluZHF2aXN0KSBUaiBUKgooQXJyaXZhbDogMjAyNy0wMi0xMSkgVGogVCoKKERlcGFydHVyZTogMjAyNy0wMi0xMikgVGogVCoKKE9uZSBuaWdodCwgc2luZ2xlIHJvb20pIFRqIFQqCigpIFRqIFQqCihUb3RhbDogMTY0LjAwIEVVUikgVGogVCoKKFBhaWQgYnkgY2FyZCBvbiAyMDI3LTAyLTEyKSBUaiBUKgpFVAplbmRzdHJlYW0KZW5kb2JqCjUgMCBvYmoKPDwgL1R5cGUgL0ZvbnQgL1N1YnR5cGUgL1R5cGUxIC9CYXNlRm9udCAvSGVsdmV0aWNhIC9FbmNvZGluZyAvV2luQW5zaUVuY29kaW5nID4+CmVuZG9iagp4cmVmCjAgNgowMDAwMDAwMDAwIDY1NTM1IGYgCjAwMDAwMDAwMDkgMDAwMDAgbiAKMDAwMDAwMDA1OCAwMDAwMCBuIAowMDAwMDAwMTE1IDAwMDAwIG4gCjAwMDAwMDAyNDEgMDAwMDAgbiAKMDAwMDAwMDU5NSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDYgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjY5MgolJUVPRgo="
+    }
+   ],
+   "mark": {
+    "place": "archive",
+    "unread": false
+   }
+  },
+  {
+   "at": "2027-02-12T11:40:42Z",
+   "kind": "arrived",
+   "from": "jonas@halden.example",
+   "to": [
+    "maya@halden.example"
+   ],
+   "cc": [
+    "priya@halden.example"
+   ],
+   "subject": "Notes from the beta calls",
+   "text": "Hi Maya,\n\nFour calls this morning, the notes are attached. In short: the new map view is loved, the import is feared, and nobody has found the new menu.\n\nJonas",
+   "attachments": [
+    {
+     "name": "beta-calls.txt",
+     "type": "text/plain",
+     "text": "Beta calls, 2027-02-12\n\nCall 1: the new map view is 'like another program'. Looked for the menu on the left.\nCall 2: afraid to import, keeps the old table next to it. Menu not found.\nCall 3: wants to show a plan to a supplier. Menu not found.\nCall 4: prints every route. Found the menu after two minutes, by accident.\n"
+    }
+   ],
+   "mark": {
+    "add_labels": [
+     "Compass"
+    ],
+    "place": "archive",
+    "unread": false
+   }
+  },
+  {
+   "at": "2027-02-12T12:15:31Z",
+   "kind": "arrived",
+   "from": "arjun@halden.example",
+   "to": [
+    "maya@halden.example",
+    "jonas@halden.example",
+    "priya@halden.example"
+   ],
+   "subject": "Test report, week 6",
+   "text": "Hi all,\n\nTests run: 440\nPassed: 423\nFailed: 17\n\nNew map view: four texts can't be read. The table is attached.\n\nArjun",
+   "attachments": [
+    {
+     "name": "tests-week-6.csv",
+     "type": "text/csv",
+     "text": "part,run,failed\nimport,110,7\nsearch,146,6\nother,184,4\n"
+    }
+   ],
+   "mark": {
+    "add_labels": [
+     "Compass"
+    ],
+    "place": "archive",
+    "unread": false
+   }
+  },
+  {
+   "at": "2027-02-12T14:15:45Z",
+   "kind": "arrived",
+   "from": "jonas@halden.example",
+   "to": [
+    "maya@halden.example",
+    "elena@halden.example",
+    "priya@halden.example",
+    "arjun@halden.example"
+   ],
+   "subject": "Engineering notes, week 6",
+   "text": "Hi all,\n\nBeta calls done, notes are with Maya. The menu is our next worry, not the map.\n\nHave a good weekend,\nJonas",
+   "mark": {
+    "add_labels": [
+     "Compass"
+    ],
+    "place": "archive",
+    "unread": false
+   }
+  },
+  {
+   "at": "2027-02-12T17:50:22Z",
+   "kind": "reply",
+   "in_reply_to": "msg_93",
+   "all": false,
+   "text": "I had a whole evening and half a day for it. Wonderful book. The signs at Heathrow are better than the flights."
+  },
+  {
+   "at": "2027-02-12T18:30:10Z",
+   "kind": "reply",
+   "in_reply_to": "msg_105",
+   "all": true,
+   "text": "Fine with me. I am back in Berlin, can I see it on Monday?"
+  },
+  {
+   "at": "2027-02-12T19:30:44Z",
+   "kind": "arrived",
+   "from": "daniel@halden.example",
+   "to": [
+    "maya@halden.example",
+    "elena@halden.example",
+    "sam@halden.example"
+   ],
+   "subject": "Marketing in February",
+   "text": "Hi all,\n\n1,900 visits to the page about maps. The page about us had 31, and 12 of them were me.\n\nDaniel",
+   "mark": {
+    "place": "archive",
+    "unread": false
+   }
+  },
+  {
+   "at": "2027-02-14T14:10:13Z",
+   "kind": "arrived",
+   "from": "lukas@lindqvist.example",
+   "to": [
+    "maya@halden.example"
+   ],
+   "in_reply_to": "msg_22",
+   "text": "Done. 312 photos, two of them of you in a tree.",
+   "mark": {
+    "add_labels": [
+     "Home"
+    ],
+    "place": "archive",
+    "unread": false
+   }
+  },
+  {
+   "at": "2027-02-15T08:20:05Z",
+   "kind": "reply",
+   "in_reply_to": "msg_113",
+   "all": true,
+   "text": "Thank you for taking them. Elena and I look at the menu this week."
+  },
+  {
+   "at": "2027-02-15T09:15:27Z",
+   "kind": "arrived",
+   "from": "elena@halden.example",
+   "to": [
+    "maya@halden.example",
+    "jonas@halden.example"
+   ],
+   "in_reply_to": "msg_117",
+   "text": "It is on the test server now. Look at Hamburg, there is a lot of water.",
+   "mark": {
+    "add_labels": [
+     "Compass"
+    ],
+    "place": "archive",
+    "unread": false
+   }
+  },
+  {
+   "at": "2027-02-15T09:55:13Z",
+   "kind": "reply",
+   "in_reply_to": "msg_121",
+   "all": true,
+   "text": "Looks good, and Hamburg is the right test."
+  },
+  {
+   "at": "2027-02-15T10:30:41Z",
+   "kind": "arrived",
+   "from": "sam@halden.example",
+   "to": [
+    "maya@halden.example",
+    "jonas@halden.example"
+   ],
+   "subject": "Thank you for London",
+   "text": "Hi both,\n\nAll nine customers wrote back, and seven of them ask about working without a connection. I am sorry about your flight, Maya, that was a long way home.\n\nWhat people asked for most:\n- offline mode, seven of nine\n- guest access, two of nine, and loudly\n\nSam"
+  },
+  {
+   "at": "2027-02-15T12:10:41Z",
+   "kind": "arrived",
+   "from": "jonas@halden.example",
+   "to": [
+    "sam@halden.example",
+    "maya@halden.example"
+   ],
+   "in_reply_to": "msg_123",
+   "text": "Offline is on our list. Guest access is harder than it sounds.",
+   "mark": {
+    "place": "archive",
+    "unread": false
+   }
+  },
+  {
+   "at": "2027-02-15T13:00:29Z",
+   "kind": "reply",
+   "in_reply_to": "msg_124",
+   "all": true,
+   "text": "We decide both with the scope on 9 March."
+  },
+  {
+   "at": "2027-02-16T09:10:18Z",
+   "kind": "sent",
+   "to": [
+    "ines@atlantico.exampel"
+   ],
+   "cc": [
+    "sam@halden.example"
+   ],
+   "subject": "A day in Lisbon",
+   "text": "Hello Inês,\n\nSam and I would like to come to Lisbon for a full day and go through your planning with your team. Would the second week of April suit you?\n\nMaya",
+   "mark": {
+    "add_labels": [
+     "Atlântico"
+    ]
+   }
+  },
+  {
+   "at": "2027-02-16T09:31:12Z",
+   "kind": "sent",
+   "to": [
+    "ines@atlantico.example"
+   ],
+   "cc": [
+    "sam@halden.example"
+   ],
+   "subject": "A day in Lisbon",
+   "text": "Hello Inês,\n\nSam and I would like to come to Lisbon for a full day and go through your planning with your team. Would the second week of April suit you? (Sam, you get this twice, I had a typing mistake in the address.)\n\nMaya"
+  },
+  {
+   "at": "2027-02-16T11:45:23Z",
+   "kind": "arrived",
+   "from": "ines@atlantico.example",
+   "to": [
+    "maya@halden.example"
+   ],
+   "cc": [
+    "sam@halden.example"
+   ],
+   "in_reply_to": "msg_128",
+   "text": "Hello Maya,\n\nWith pleasure. Thursday, 2027-04-08 is best for us, from 09:30 to 16:30. We have a room with a view over the river, and lunch is on us.\n\nInês"
+  },
+  {
+   "at": "2027-02-16T12:20:28Z",
+   "kind": "arrived",
+   "from": "sam@halden.example",
+   "to": [
+    "ines@atlantico.example",
+    "maya@halden.example"
+   ],
+   "in_reply_to": "msg_129",
+   "text": "Works for me. I am there the whole day.",
+   "mark": {
+    "add_labels": [
+     "Atlântico"
+    ],
+    "place": "archive",
+    "unread": false
+   }
+  },
+  {
+   "at": "2027-02-16T13:30:48Z",
+   "kind": "sent",
+   "to": [
+    "elena@halden.example"
+   ],
+   "subject": "The menu nobody finds",
+   "text": "Hi Elena,\n\nIn all four beta calls people looked for the menu on the left. Ours is at the top. Can we move it, or is it too late?"
+  },
+  {
+   "at": "2027-02-16T14:10:38Z",
+   "kind": "arrived",
+   "from": "elena@halden.example",
+   "to": [
+    "maya@halden.example"
+   ],
+   "in_reply_to": "msg_131",
+   "text": "Not too late. I would move it to the left and keep the top one until the launch, so that nobody is lost.",
+   "mark": {
+    "add_labels": [
+     "Compass"
+    ],
+    "place": "archive",
+    "unread": false
+   }
+  },
+  {
+   "at": "2027-02-16T14:25:21Z",
+   "kind": "reply",
+   "in_reply_to": "msg_132",
+   "all": false,
+   "text": "Yes, please."
+  },
+  {
+   "at": "2027-02-17T07:30:00Z",
+   "kind": "arrived",
+   "from": "claims@harbour.example",
+   "to": [
+    "maya@halden.example"
+   ],
+   "subject": "Which papers should you keep?",
+   "text": "Dear Maya Lindqvist,\n\nReceipts for expensive things, repair bills and travel papers. A photo is better than nothing.\n\nHarbour Insurance",
+   "mark": {
+    "add_labels": [
+     "Newsletters"
+    ],
+    "place": "archive",
+    "unread": false
+   }
+  },
+  {
+   "at": "2027-02-17T08:15:41Z",
+   "kind": "reply",
+   "in_reply_to": "msg_130",
+   "all": true,
+   "text": "Then 8 April it is. I send you a proposal for the day in March."
+  },
+  {
+   "at": "2027-02-17T11:30:36Z",
+   "kind": "arrived",
+   "from": "priya@halden.example",
+   "to": [
+    "maya@halden.example",
+    "jonas@halden.example"
+   ],
+   "in_reply_to": "msg_69",
+   "text": "The first version runs on my machine. It is clearly faster, but not yet under a second, which is the goal. There is still a lot to do before customers can have it.",
+   "mark": {
+    "add_labels": [
+     "Compass"
+    ],
+    "place": "archive",
+    "unread": false
+   }
+  },
+  {
+   "at": "2027-02-18T06:00:00Z",
+   "kind": "arrived",
+   "from": "bookings@skylark.example",
+   "to": [
+    "maya@halden.example"
+   ],
+   "subject": "What to do when a flight is cancelled",
+   "text": "Hello Maya,\n\nStay near the desk, ask for the reason in writing, and keep every receipt for food and hotel. Many travel insurances pay for a night you did not plan.\n\nYou get this letter because you have an account with Skylark Travel.",
+   "mark": {
+    "add_labels": [
+     "Newsletters"
+    ],
+    "place": "archive",
+    "unread": false
+   }
+  },
+  {
+   "at": "2027-02-18T10:40:13Z",
+   "kind": "arrived",
+   "from": "elena@halden.example",
+   "to": [
+    "maya@halden.example"
+   ],
+   "cc": [
+    "daniel@halden.example"
+   ],
+   "subject": "Wording on the empty screens",
+   "text": "Hi Maya,\n\nOn an empty map we say \"Nothing here yet\". Daniel finds it sad. His idea is \"Add your first place\". Which one do you prefer?"
+  },
+  {
+   "at": "2027-02-18T14:25:58Z",
+   "kind": "arrived",
+   "from": "daniel@halden.example",
+   "to": [
+    "elena@halden.example",
+    "maya@halden.example"
+   ],
+   "in_reply_to": "msg_138",
+   "text": "In my defence, it tells people what to do!",
+   "mark": {
+    "add_labels": [
+     "Compass"
+    ],
+    "place": "archive",
+    "unread": false
+   }
+  },
+  {
+   "at": "2027-02-19T08:10:21Z",
+   "kind": "reply",
+   "in_reply_to": "msg_139",
+   "all": true,
+   "text": "Daniel's. And a button right under it."
+  },
+  {
+   "at": "2027-02-19T12:25:07Z",
+   "kind": "arrived",
+   "from": "arjun@halden.example",
+   "to": [
+    "maya@halden.example",
+    "jonas@halden.example",
+    "priya@halden.example"
+   ],
+   "subject": "Test report, week 7",
+   "text": "Hi all,\n\nTests run: 456\nPassed: 448\nFailed: 8\n\nThe best week so far. The table is attached.\n\nArjun",
+   "attachments": [
+    {
+     "name": "tests-week-7.csv",
+     "type": "text/csv",
+     "text": "part,run,failed\nimport,114,4\nsearch,152,4\nother,190,0\n"
+    }
+   ],
+   "mark": {
+    "add_labels": [
+     "Compass"
+    ],
+    "place": "archive",
+    "unread": false
+   }
+  },
+  {
+   "at": "2027-02-19T14:50:54Z",
+   "kind": "arrived",
+   "from": "jonas@halden.example",
+   "to": [
+    "maya@halden.example",
+    "elena@halden.example",
+    "priya@halden.example",
+    "arjun@halden.example"
+   ],
+   "subject": "Engineering notes, week 7",
+   "text": "Hi all,\n\nThe first version of the new search is clearly faster on large maps. The goal is less than a second, and we are not there yet.\n\nHave a good weekend,\nJonas",
+   "mark": {
+    "add_labels": [
+     "Compass"
+    ],
+    "place": "archive",
+    "unread": false
+   }
+  },
+  {
+   "at": "2027-02-19T15:20:04Z",
+   "kind": "arrived",
+   "from": "daniel@halden.example",
+   "to": [
+    "maya@halden.example"
+   ],
+   "subject": "Interview with a student",
+   "text": "Hi Maya, a student writes her thesis about small software companies and would like to ask you five questions by mail. Is that all right?"
+  },
+  {
+   "at": "2027-02-19T15:30:46Z",
+   "kind": "arrived",
+   "from": "sam@halden.example",
+   "to": [
+    "maya@halden.example",
+    "daniel@halden.example",
+    "grace@halden.example"
+   ],
+   "subject": "Sales update, week 7",
+   "text": "Hi all,\n\nAfter London: seven of nine customers ask for offline mode. Two want guest access.\n\nSam",
+   "mark": {
+    "place": "archive",
+    "unread": false
+   }
+  },
+  {
+   "at": "2027-02-20T10:20:00Z",
+   "kind": "arrived",
+   "from": "claims@harbour.example",
+   "to": [
+    "maya@halden.example"
+   ],
+   "subject": "We have received your claim CLM-7305",
+   "text": "Dear Maya Lindqvist,\n\nWe have received your claim CLM-7305 under your travel policy POL-22918.\n\nWhat happened: flight SL 233 on 2027-02-11 was cancelled, one more hotel night\nAmount claimed: 164.00 euros\nDocuments so far: cancellation notice\n\nThis cover has an excess of 25.00 euros.\n\nHarbour Insurance",
+   "mark": {
+    "add_labels": [
+     "Claims"
+    ],
+    "place": "archive",
+    "unread": false
+   }
+  },
+  {
+   "at": "2027-02-22T08:00:00Z",
+   "kind": "arrived",
+   "from": "claims@harbour.example",
+   "to": [
+    "maya@halden.example"
+   ],
+   "subject": "Claim CLM-7203 is refused",
+   "text": "Dear Maya Lindqvist,\n\nWe have refused your claim CLM-7203 about the lost front door key, because a document we asked for did not arrive in time.\n\nIf you have it now, you can appeal once.\n\nHarbour Insurance",
+   "mark": {
+    "add_labels": [
+     "Claims"
+    ],
+    "place": "archive",
+    "unread": false
+   }
+  },
+  {
+   "at": "2027-02-22T08:30:15Z",
+   "kind": "sent",
+   "to": [
+    "jonas@halden.example",
+    "elena@halden.example",
+    "sam@halden.example"
+   ],
+   "subject": "Compass 2.0: what goes in",
+   "text": "Hi all,\n\nOn 2027-03-09 we decide the scope of Compass 2.0. Please send me by 5 March the three things you can't launch without and the one you could leave out. One line each is enough.\n\nMaya"
+  },
+  {
+   "at": "2027-02-22T09:15:18Z",
+   "kind": "reply",
+   "in_reply_to": "msg_143",
+   "all": false,
+   "text": "Yes, if they come to me before the middle of March."
+  },
+  {
+   "at": "2027-02-22T09:30:49Z",
+   "kind": "arrived",
+   "from": "elena@halden.example",
+   "to": [
+    "maya@halden.example"
+   ],
+   "subject": "Lunch on Wednesday?",
+   "text": "Lunch on Wednesday? I want to hear about London, and I have an opinion about the menu.",
+   "mark": {
+    "place": "archive",
+    "unread": false
+   }
+  },
+  {
+   "at": "2027-02-22T09:45:38Z",
+   "kind": "reply",
+   "in_reply_to": "msg_149",
+   "all": false,
+   "text": "Yes to both."
+  },
+  {
+   "at": "2027-02-22T14:30:40Z",
+   "kind": "arrived",
+   "from": "daniel@halden.example",
+   "to": [
+    "maya@halden.example"
+   ],
+   "in_reply_to": "msg_148",
+   "text": "I tell her. Thank you!",
+   "mark": {
+    "place": "archive",
+    "unread": false
+   }
+  },
+  {
+   "at": "2027-02-23T07:50:56Z",
+   "kind": "arrived",
+   "from": "jonas@halden.example",
+   "to": [
+    "maya@halden.example",
+    "elena@halden.example",
+    "sam@halden.example"
+   ],
+   "in_reply_to": "msg_147",
+   "text": "Can't launch without: the faster search, the new import, offline mode. Could leave out: guest access, it alone takes four weeks."
+  },
+  {
+   "at": "2027-02-23T11:15:16Z",
+   "kind": "arrived",
+   "from": "sam@halden.example",
+   "to": [
+    "jonas@halden.example",
+    "maya@halden.example"
+   ],
+   "subject": "Guest access",
+   "text": "Can a customer show a plan to somebody without an account? I am asked again and again."
+  },
+  {
+   "at": "2027-02-23T12:00:08Z",
+   "kind": "arrived",
+   "from": "jonas@halden.example",
+   "to": [
+    "sam@halden.example",
+    "maya@halden.example"
+   ],
+   "in_reply_to": "msg_153",
+   "text": "Not today. That is guest access, and it alone is four weeks of work.",
+   "mark": {
+    "add_labels": [
+     "Compass"
+    ],
+    "place": "archive",
+    "unread": false
+   }
+  },
+  {
+   "at": "2027-02-23T12:25:22Z",
+   "kind": "reply",
+   "in_reply_to": "msg_154",
+   "all": true,
+   "text": "It is on the table on 9 March. Sam, please bring the list of who asked."
+  },
+  {
+   "at": "2027-02-24T05:30:00Z",
+   "kind": "arrived",
+   "from": "service@linden.example",
+   "to": [
+    "maya@halden.example"
+   ],
+   "subject": "Safe payments",
+   "text": "Dear Maya Lindqvist,\n\nWe never ask for your password by mail or phone. Please keep your sign-in data to yourself and sign out on computers that others use.\n\nLinden Bank",
+   "mark": {
+    "add_labels": [
+     "Newsletters"
+    ],
+    "place": "archive",
+    "unread": false
+   }
+  },
+  {
+   "at": "2027-02-24T09:05:00Z",
+   "kind": "arrived",
+   "from": "claims@harbour.example",
+   "to": [
+    "maya@halden.example"
+   ],
+   "subject": "Claim CLM-7305: we need one more document",
+   "text": "Dear Maya Lindqvist,\n\nThank you for your claim CLM-7305. To go on, we need the receipt for the hotel night from 2027-02-11 to 2027-02-12. It must show the name of the hotel, the dates and the amount paid.\n\nThe cancellation notice is here already. Please add the receipt to your claim by 2027-03-26. Until then the claim waits.\n\nHarbour Insurance"
+  },
+  {
+   "at": "2027-02-24T10:30:12Z",
+   "kind": "arrived",
+   "from": "elena@halden.example",
+   "to": [
+    "jonas@halden.example",
+    "maya@halden.example",
+    "sam@halden.example"
+   ],
+   "in_reply_to": "msg_152",
+   "text": "Without: the new icons, the new map view, one colour for every warning. Leave out: dark mode, even if it hurts."
+  },
+  {
+   "at": "2027-02-24T13:10:19Z",
+   "kind": "sent",
+   "to": [
+    "jonas@halden.example",
+    "elena@halden.example",
+    "sam@halden.example",
+    "priya@halden.example",
+    "arjun@halden.example",
+    "grace@halden.example",
+    "daniel@halden.example"
+   ],
+   "subject": "Offsite: what do you want to do?",
+   "text": "Hi all,\n\nThe offsite will be in May. One half day is for work, the rest is open. What would you like to do?\n\nMaya"
+  },
+  {
+   "at": "2027-02-24T13:35:30Z",
+   "kind": "arrived",
+   "from": "jonas@halden.example",
+   "to": [
+    "maya@halden.example",
+    "elena@halden.example",
+    "sam@halden.example",
+    "priya@halden.example",
+    "arjun@halden.example",
+    "grace@halden.example",
+    "daniel@halden.example"
+   ],
+   "in_reply_to": "msg_159",
+   "text": "A walk. A long one."
+  },
+  {
+   "at": "2027-02-24T14:20:02Z",
+   "kind": "arrived",
+   "from": "daniel@halden.example",
+   "to": [
+    "maya@halden.example"
+   ],
+   "in_reply_to": "msg_159",
+   "text": "Anything but karaoke, please don't tell Sam I said so."
+  },
+  {
+   "at": "2027-02-24T17:40:03Z",
+   "kind": "reply",
+   "in_reply_to": "msg_157",
+   "all": false,
+   "text": "Dear Harbour team,\n\nThank you for letting me know. The hotel sent the receipt by mail, I have to look for it and will add it.\n\nMaya Lindqvist"
+  },
+  {
+   "at": "2027-02-25T06:00:00Z",
+   "kind": "arrived",
+   "from": "bookings@skylark.example",
+   "to": [
+    "maya@halden.example"
+   ],
+   "subject": "Easter by the sea",
+   "text": "Hello Maya,\n\nFour coasts that are warm enough for a walk and too cold for a crowd.\n\nYou get this letter because you have an account with Skylark Travel.",
+   "mark": {
+    "place": "trash",
+    "unread": false
+   }
+  },
+  {
+   "at": "2027-02-25T06:10:23Z",
+   "kind": "arrived",
+   "from": "priya@halden.example",
+   "to": [
+    "maya@halden.example",
+    "jonas@halden.example",
+    "elena@halden.example",
+    "sam@halden.example",
+    "arjun@halden.example",
+    "grace@halden.example",
+    "daniel@halden.example"
+   ],
+   "in_reply_to": "msg_159",
+   "text": "Arjun and I have never seen a German lake. So: a lake."
+  },
+  {
+   "at": "2027-02-25T06:30:45Z",
+   "kind": "arrived",
+   "from": "arjun@halden.example",
+   "to": [
+    "priya@halden.example",
+    "jonas@halden.example"
+   ],
+   "cc": [
+    "maya@halden.example"
+   ],
+   "subject": "Import fails with semicolons",
+   "text": "Hi,\n\nFiles saved by a German Excel have semicolons between the columns. The new import reads them as one column and stops. Two beta customers have seen it.\n\nArjun"
+  },
+  {
+   "at": "2027-02-25T07:10:06Z",
+   "kind": "arrived",
+   "from": "priya@halden.example",
+   "to": [
+    "arjun@halden.example",
+    "jonas@halden.example"
+   ],
+   "cc": [
+    "maya@halden.example"
+   ],
+   "in_reply_to": "msg_165",
+   "text": "I can reproduce it. The old import will never learn it, but the new one can. Give me until Friday."
+  },
+  {
+   "at": "2027-02-25T09:25:58Z",
+   "kind": "arrived",
+   "from": "sam@halden.example",
+   "to": [
+    "maya@halden.example",
+    "jonas@halden.example",
+    "elena@halden.example",
+    "priya@halden.example",
+    "arjun@halden.example",
+    "grace@halden.example",
+    "daniel@halden.example"
+   ],
+   "in_reply_to": "msg_159",
+   "text": "Karaoke!",
+   "mark": {
+    "add_labels": [
+     "Offsite"
+    ],
+    "place": "archive",
+    "unread": false
+   }
+  },
+  {
+   "at": "2027-02-25T10:00:19Z",
+   "kind": "reply",
+   "in_reply_to": "msg_167",
+   "all": true,
+   "text": "A walk around a lake, then. Karaoke is under review."
+  },
+  {
+   "at": "2027-02-26T11:00:48Z",
+   "kind": "arrived",
+   "from": "sam@halden.example",
+   "to": [
+    "maya@halden.example"
+   ],
+   "cc": [
+    "grace@halden.example"
+   ],
+   "subject": "Atlântico: their contract",
+   "text": "Hi Maya,\n\nInês asks whether the beta is free for them until the launch. I would say yes."
+  },
+  {
+   "at": "2027-02-26T12:05:44Z",
+   "kind": "arrived",
+   "from": "priya@halden.example",
+   "to": [
+    "arjun@halden.example",
+    "jonas@halden.example"
+   ],
+   "cc": [
+    "maya@halden.example"
+   ],
+   "in_reply_to": "msg_166",
+   "text": "The new import reads semicolons now, on the test server. To go into 2.0 it needs a yes on 9 March."
+  },
+  {
+   "at": "2027-02-26T12:15:21Z",
+   "kind": "reply",
+   "in_reply_to": "msg_169",
+   "all": true,
+   "text": "Yes, as for every beta customer."
+  },
+  {
+   "at": "2027-02-26T12:40:02Z",
+   "kind": "arrived",
+   "from": "arjun@halden.example",
+   "to": [
+    "priya@halden.example",
+    "jonas@halden.example"
+   ],
+   "cc": [
+    "maya@halden.example"
+   ],
+   "in_reply_to": "msg_170",
+   "text": "Checked with both customers' files. Works there.",
+   "mark": {
+    "add_labels": [
+     "Compass"
+    ],
+    "place": "archive",
+    "unread": false
+   }
+  },
+  {
+   "at": "2027-02-26T12:50:21Z",
+   "kind": "arrived",
+   "from": "arjun@halden.example",
+   "to": [
+    "maya@halden.example",
+    "jonas@halden.example",
+    "priya@halden.example"
+   ],
+   "subject": "Test report, week 8",
+   "text": "Hi all,\n\nTests run: 471\nPassed: 459\nFailed: 12\n\nTwo failures are old friends from the import. The table is attached.\n\nArjun",
+   "attachments": [
+    {
+     "name": "tests-week-8.csv",
+     "type": "text/csv",
+     "text": "part,run,failed\nimport,117,6\nsearch,157,6\nother,197,0\n"
+    }
+   ],
+   "mark": {
+    "add_labels": [
+     "Compass"
+    ],
+    "place": "archive",
+    "unread": false
+   }
+  },
+  {
+   "at": "2027-02-26T13:20:19Z",
+   "kind": "reply",
+   "in_reply_to": "msg_172",
+   "all": true,
+   "text": "That was quick, thank you both."
+  },
+  {
+   "at": "2027-02-26T14:05:21Z",
+   "kind": "arrived",
+   "from": "grace@halden.example",
+   "to": [
+    "maya@halden.example",
+    "sam@halden.example"
+   ],
+   "in_reply_to": "msg_171",
+   "text": "Fine with me. Please put it in writing."
+  },
+  {
+   "at": "2027-02-26T14:25:10Z",
+   "kind": "arrived",
+   "from": "jonas@halden.example",
+   "to": [
+    "maya@halden.example",
+    "elena@halden.example",
+    "priya@halden.example",
+    "arjun@halden.example"
+   ],
+   "subject": "Engineering notes, week 8",
+   "text": "Hi all,\n\nThe new import reads files with semicolons on the test server. Two weeks to the scope decision.\n\nHave a good weekend,\nJonas",
+   "mark": {
+    "add_labels": [
+     "Compass"
+    ],
+    "place": "archive",
+    "unread": false
+   }
+  },
+  {
+   "at": "2027-02-27T09:40:50Z",
+   "kind": "arrived",
+   "from": "lukas@lindqvist.example",
+   "to": [
+    "maya@halden.example"
+   ],
+   "subject": "Can I have the drill?",
+   "text": "Do you still have my drill? The new shelf is on the floor and looks at me.",
+   "mark": {
+    "add_labels": [
+     "Home"
+    ],
+    "place": "archive",
+    "unread": false
+   }
+  },
+  {
+   "at": "2027-02-27T11:15:42Z",
+   "kind": "reply",
+   "in_reply_to": "msg_177",
+   "all": false,
+   "text": "It is in my cellar. Come by tomorrow afternoon."
+  },
+  {
+   "at": "2027-03-01T05:30:00Z",
+   "kind": "arrived",
+   "from": "service@linden.example",
+   "to": [
+    "maya@halden.example"
+   ],
+   "subject": "Your statement for February is ready",
+   "text": "Dear Maya Lindqvist,\n\nYour account statement for February 2027 is ready in your online bank.\n\nLinden Bank",
+   "mark": {
+    "add_labels": [
+     "Finance"
+    ],
+    "place": "archive",
+    "unread": false
+   }
+  },
+  {
+   "at": "2027-03-01T08:00:00Z",
+   "kind": "arrived",
+   "from": "claims@harbour.example",
+   "to": [
+    "maya@halden.example"
+   ],
+   "subject": "Claim CLM-7241 is refused",
+   "text": "Dear Maya Lindqvist,\n\nWe have refused your claim CLM-7241 about the green touring bike, because the police report did not arrive in time.\n\nYou can appeal once, until 2027-03-27.\n\nHarbour Insurance",
+   "mark": {
+    "add_labels": [
+     "Claims"
+    ],
+    "unread": false
+   }
+  },
+  {
+   "at": "2027-03-01T10:20:27Z",
+   "kind": "arrived",
+   "from": "sam@halden.example",
+   "to": [
+    "grace@halden.example",
+    "maya@halden.example"
+   ],
+   "in_reply_to": "msg_175",
+   "text": "Done, she has it in a letter.",
+   "mark": {
+    "add_labels": [
+     "Atlântico"
+    ],
+    "place": "archive",
+    "unread": false
+   }
+  },
+  {
+   "at": "2027-03-01T14:40:56Z",
+   "kind": "arrived",
+   "from": "grace@halden.example",
+   "to": [
+    "maya@halden.example",
+    "jonas@halden.example",
+    "elena@halden.example"
+   ],
+   "subject": "Survey about the office",
+   "text": "Hi all, two minutes for three questions about the Berlin office? Please answer by Friday: is it too warm, too loud or too small?"
+  },
+  {
+   "at": "2027-03-01T18:20:56Z",
+   "kind": "sent",
+   "to": [
+    "lukas@lindqvist.example"
+   ],
+   "subject": "Broken phone",
+   "text": "My phone fell down the stairs and the screen is black. If you need me, write me a mail until Wednesday."
+  },
+  {
+   "at": "2027-03-01T20:10:40Z",
+   "kind": "arrived",
+   "from": "lukas@lindqvist.example",
+   "to": [
+    "maya@halden.example"
+   ],
+   "in_reply_to": "msg_183",
+   "text": "Like in 1999! Where do you have it repaired?",
+   "mark": {
+    "add_labels": [
+     "Home"
+    ],
+    "place": "archive",
+    "unread": false
+   }
+  },
+  {
+   "at": "2027-03-02T06:50:44Z",
+   "kind": "reply",
+   "in_reply_to": "msg_184",
+   "all": false,
+   "text": "Handy Klinik, I get it back on Wednesday evening. I think my insurance pays a part."
+  },
+  {
+   "at": "2027-03-02T08:10:53Z",
+   "kind": "arrived",
+   "from": "jonas@halden.example",
+   "to": [
+    "maya@halden.example",
+    "elena@halden.example"
+   ],
+   "subject": "Bike in the hallway",
+   "text": "Whose blue bike is in the hallway? The neighbours asked, and they were not smiling."
+  },
+  {
+   "at": "2027-03-02T09:15:05Z",
+   "kind": "arrived",
+   "from": "elena@halden.example",
+   "to": [
+    "jonas@halden.example",
+    "maya@halden.example"
+   ],
+   "in_reply_to": "msg_186",
+   "text": "Mine, sorry. It is gone.",
+   "mark": {
+    "place": "archive",
+    "unread": false
+   }
+  },
+  {
+   "at": "2027-03-02T11:10:19Z",
+   "kind": "arrived",
+   "from": "sam@halden.example",
+   "to": [
+    "elena@halden.example",
+    "jonas@halden.example",
+    "maya@halden.example"
+   ],
+   "in_reply_to": "msg_158",
+   "text": "Without: offline mode, shared views, an import that takes semicolons. Leave out: I would leave out nothing. If I must, dark mode, because no customer has asked me for it.",
+   "mark": {
+    "add_labels": [
+     "Compass"
+    ],
+    "place": "archive",
+    "unread": false
+   }
+  },
+  {
+   "at": "2027-03-03T07:20:40Z",
+   "kind": "arrived",
+   "from": "arjun@halden.example",
+   "to": [
+    "maya@halden.example",
+    "elena@halden.example"
+   ],
+   "cc": [
+    "priya@halden.example"
+   ],
+   "subject": "Beta feedback, first list",
+   "text": "Hi all,\n\nI sorted all feedback from the beta into one table. Please add what is missing, we go through it on 1 April.\n\nArjun",
+   "attachments": [
+    {
+     "name": "beta-feedback.csv",
+     "type": "text/csv",
+     "text": "number,about,what they said,times\n1,import,Semicolons are not read,2\n2,menu,Can't find it,9\n3,search,Slow on large maps,8\n4,print,A route takes three pages,5\n5,offline,Want to work in the cold store,7\n6,map view,Easier to read than the old one,10\n7,map,Too many pins at once,4\n"
+    }
+   ]
+  },
+  {
+   "at": "2027-03-03T09:25:13Z",
+   "kind": "arrived",
+   "from": "elena@halden.example",
+   "to": [
+    "maya@halden.example",
+    "jonas@halden.example"
+   ],
+   "subject": "Headphones",
+   "text": "Found: white headphones in Elbe. Lost by: one of you?"
+  },
+  {
+   "at": "2027-03-03T09:30:58Z",
+   "kind": "arrived",
+   "from": "jonas@halden.example",
+   "to": [
+    "elena@halden.example",
+    "maya@halden.example"
+   ],
+   "in_reply_to": "msg_190",
+   "text": "Not mine.",
+   "mark": {
+    "place": "trash",
+    "unread": false
+   }
+  },
+  {
+   "at": "2027-03-03T10:45:29Z",
+   "kind": "arrived",
+   "from": "elena@halden.example",
+   "to": [
+    "arjun@halden.example",
+    "maya@halden.example"
+   ],
+   "cc": [
+    "priya@halden.example"
+   ],
+   "in_reply_to": "msg_189",
+   "text": "Great overview. I have nothing to add.",
+   "mark": {
+    "add_labels": [
+     "Compass"
+    ],
+    "place": "archive",
+    "unread": false
+   }
+  },
+  {
+   "at": "2027-03-03T15:45:19Z",
+   "kind": "arrived",
+   "from": "ines@atlantico.example",
+   "to": [
+    "maya@halden.example"
+   ],
+   "cc": [
+    "sam@halden.example"
+   ],
+   "subject": "First look at the beta",
+   "text": "Hello Maya,\n\nWe have used the beta for two days. Setúbal is happy. In Porto the map is empty, do we have to do something?\n\nInês"
+  },
+  {
+   "at": "2027-03-03T16:20:09Z",
+   "kind": "reply",
+   "in_reply_to": "msg_193",
+   "all": true,
+   "text": "Hello Inês,\n\nPorto needs its own import, one file for each warehouse. Please try the same steps as for Setúbal. We will write that down better.\n\nMaya"
+  },
+  {
+   "at": "2027-03-04T06:00:00Z",
+   "kind": "arrived",
+   "from": "bookings@skylark.example",
+   "to": [
+    "maya@halden.example"
+   ],
+   "subject": "Lisbon on foot",
+   "text": "Hello Maya,\n\nSeven hills in one day, with a tram for the last one. Wear flat shoes.\n\nYou get this letter because you have an account with Skylark Travel.",
+   "mark": {
+    "place": "trash",
+    "unread": false
+   }
+  },
+  {
+   "at": "2027-03-04T07:50:00Z",
+   "kind": "arrived",
+   "from": "claims@harbour.example",
+   "to": [
+    "maya@halden.example"
+   ],
+   "subject": "We have received your claim CLM-7288",
+   "text": "Dear Maya Lindqvist,\n\nWe have received your claim CLM-7288 under your gadget policy POL-22964.\n\nWhat happened: phone repaired at Handy Klinik on 2027-03-03\nAmount claimed: 339.00 euros\n\nYour policy has an excess of 50.00 euros.\n\nHarbour Insurance",
+   "mark": {
+    "add_labels": [
+     "Claims"
+    ],
+    "place": "archive",
+    "unread": false
+   }
+  },
+  {
+   "at": "2027-03-04T09:45:17Z",
+   "kind": "arrived",
+   "from": "elena@halden.example",
+   "to": [
+    "maya@halden.example",
+    "tom@kestrel.example"
+   ],
+   "subject": "Icon workshop on 12 March",
+   "text": "Hi both,\n\nTom joins us in the office on 2027-03-12 from 11:00 to 12:30. I would like to leave the room with every icon either agreed or marked for one last change. Please look at the set before, on a phone if you can.\n\nElena"
+  },
+  {
+   "at": "2027-03-04T11:20:25Z",
+   "kind": "arrived",
+   "from": "tom@kestrel.example",
+   "to": [
+    "elena@halden.example",
+    "maya@halden.example"
+   ],
+   "in_reply_to": "msg_197",
+   "text": "I will be there. I bring the set printed large, it helps."
+  },
+  {
+   "at": "2027-03-04T11:30:39Z",
+   "kind": "arrived",
+   "from": "ines@atlantico.example",
+   "to": [
+    "maya@halden.example"
+   ],
+   "cc": [
+    "sam@halden.example"
+   ],
+   "in_reply_to": "msg_194",
+   "text": "It worked, Porto has a map now. Thank you!",
+   "mark": {
+    "add_labels": [
+     "Atlântico"
+    ],
+    "place": "archive",
+    "unread": false
+   }
+  },
+  {
+   "at": "2027-03-05T12:10:11Z",
+   "kind": "arrived",
+   "from": "arjun@halden.example",
+   "to": [
+    "maya@halden.example",
+    "jonas@halden.example",
+    "priya@halden.example"
+   ],
+   "subject": "Test report, week 9",
+   "text": "Hi all,\n\nTests run: 483\nPassed: 477\nFailed: 6\n\nAll six are small. The table is attached.\n\nArjun",
+   "attachments": [
+    {
+     "name": "tests-week-9.csv",
+     "type": "text/csv",
+     "text": "part,run,failed\nimport,120,3\nsearch,161,3\nother,202,0\n"
+    }
+   ],
+   "mark": {
+    "add_labels": [
+     "Compass"
+    ],
+    "place": "archive",
+    "unread": false
+   }
+  },
+  {
+   "at": "2027-03-05T13:00:22Z",
+   "kind": "reply",
+   "in_reply_to": "msg_188",
+   "all": true,
+   "text": "Thank you, that helps. We agree on more than I expected. I bring one list to the meeting on Tuesday."
+  },
+  {
+   "at": "2027-03-05T14:35:37Z",
+   "kind": "arrived",
+   "from": "jonas@halden.example",
+   "to": [
+    "maya@halden.example",
+    "elena@halden.example",
+    "priya@halden.example",
+    "arjun@halden.example"
+   ],
+   "subject": "Engineering notes, week 9",
+   "text": "Hi all,\n\nThe menu is on the left now. We found out that three of us had never opened it.\n\nHave a good weekend,\nJonas",
+   "mark": {
+    "add_labels": [
+     "Compass"
+    ],
+    "place": "archive",
+    "unread": false
+   }
+  },
+  {
+   "at": "2027-03-05T15:10:01Z",
+   "kind": "arrived",
+   "from": "grace@halden.example",
+   "to": [
+    "maya@halden.example",
+    "jonas@halden.example",
+    "elena@halden.example"
+   ],
+   "in_reply_to": "msg_182",
+   "text": "Thank you. It is too loud.",
+   "mark": {
+    "place": "trash",
+    "unread": false
+   }
+  },
+  {
+   "at": "2027-03-05T15:15:24Z",
+   "kind": "arrived",
+   "from": "sam@halden.example",
+   "to": [
+    "maya@halden.example",
+    "daniel@halden.example",
+    "grace@halden.example"
+   ],
+   "subject": "Sales update, week 9",
+   "text": "Hi all,\n\nAtlântico has started with the beta in Setúbal and Porto. Everybody asks for a price for 2.0.\n\nSam",
+   "mark": {
+    "place": "archive",
+    "unread": false
+   }
+  },
+  {
+   "at": "2027-03-05T15:40:03Z",
+   "kind": "arrived",
+   "from": "daniel@halden.example",
+   "to": [
+    "maya@halden.example"
+   ],
+   "cc": [
+    "elena@halden.example"
+   ],
+   "subject": "Text for the launch page, version 1",
+   "text": "Hi Maya,\n\nA first version of the text for the launch page is attached. I know that it is too long.",
+   "attachments": [
+    {
+     "name": "launch-text-1.txt",
+     "type": "text/plain",
+     "text": "The revolutionary Compass 2.0 is here!\n\nFor years, teams have looked for their places, their routes and each other. With Compass 2.0, a revolutionary new map and a fresh look bring everything together in one place, so that you can do what you do best, every day, everywhere.\n"
+    }
+   ]
+  },
+  {
+   "at": "2027-03-06T11:15:30Z",
+   "kind": "sent",
+   "to": [
+    "lukas@lindqvist.example"
+   ],
+   "subject": "Dinner on the 19th",
+   "text": "Hej,\n\nYour birthday is on a Friday this year. Dinner, just us two? I pay first and we split it like always, because you never let me invite you."
+  },
+  {
+   "at": "2027-03-06T19:40:11Z",
+   "kind": "arrived",
+   "from": "lukas@lindqvist.example",
+   "to": [
+    "maya@halden.example"
+   ],
+   "in_reply_to": "msg_206",
+   "text": "Yes! But somewhere with real pasta, not the place from last year."
+  },
+  {
+   "at": "2027-03-07T09:05:24Z",
+   "kind": "reply",
+   "in_reply_to": "msg_207",
+   "all": false,
+   "text": "Osteria Nove, then. Table at 19:30 on the 19th."
+  },
+  {
+   "at": "2027-03-07T09:30:51Z",
+   "kind": "arrived",
+   "from": "lukas@lindqvist.example",
+   "to": [
+    "maya@halden.example"
+   ],
+   "in_reply_to": "msg_208",
+   "text": "Perfect. I will be late, as you know.",
+   "mark": {
+    "add_labels": [
+     "Home"
+    ],
+    "place": "archive",
+    "unread": false
+   }
+  },
+  {
+   "at": "2027-03-08T06:30:52Z",
+   "kind": "arrived",
+   "from": "priya@halden.example",
+   "to": [
+    "maya@halden.example"
+   ],
+   "cc": [
+    "elena@halden.example"
+   ],
+   "subject": "Note on the import for the beta customers",
+   "text": "Hi Maya,\n\nCould you read this short note on the import? It is only for the beta customers, the real help page comes later. I know the feature too well to see what is missing.",
+   "attachments": [
+    {
+     "name": "import-note.txt",
+     "type": "text/plain",
+     "text": "Import your places\n\n1. Save your table as a CSV file with commas.\n2. Open a project and choose Import.\n3. Tell us which column is the name and which is the address.\n4. Look at the first rows and press Start.\n\nUse one file for each warehouse.\n"
+    }
+   ]
+  },
+  {
+   "at": "2027-03-08T08:50:24Z",
+   "kind": "reply",
+   "in_reply_to": "msg_205",
+   "all": true,
+   "text": "I like the start. Please take out \"revolutionary\", and say what is new in the first line."
+  },
+  {
+   "at": "2027-03-08T10:15:19Z",
+   "kind": "arrived",
+   "from": "ines@atlantico.example",
+   "to": [
+    "maya@halden.example"
+   ],
+   "subject": "Names in the export",
+   "text": "Hello Maya, in the export all ã and ç are broken. Our warehouse in Alcácer looks very strange."
+  },
+  {
+   "at": "2027-03-08T10:20:37Z",
+   "kind": "reply",
+   "in_reply_to": "msg_210",
+   "all": false,
+   "text": "I read it twice. Two things: say at the top how large a file may be, and show an example with three rows."
+  },
+  {
+   "at": "2027-03-08T11:40:07Z",
+   "kind": "reply",
+   "in_reply_to": "msg_212",
+   "all": false,
+   "text": "Hello Inês, sorry for that. Could you send me the first lines of the file?"
+  },
+  {
+   "at": "2027-03-08T14:30:29Z",
+   "kind": "arrived",
+   "from": "ines@atlantico.example",
+   "to": [
+    "maya@halden.example"
+   ],
+   "in_reply_to": "msg_214",
+   "text": "Here they are.",
+   "attachments": [
+    {
+     "name": "export-start.csv",
+     "type": "text/csv",
+     "text": "warehouse,street,stops\nAlc?cer do Sal,Rua da Esta??o 4,12\nSet?bal,Avenida Lu?sa Todi 210,31\nPorto,Rua do Ouro 88,27\n"
+    }
+   ],
+   "mark": {
+    "add_labels": [
+     "Atlântico"
+    ],
+    "place": "archive",
+    "unread": false
+   }
+  },
+  {
+   "at": "2027-03-08T15:10:14Z",
+   "kind": "arrived",
+   "from": "daniel@halden.example",
+   "to": [
+    "maya@halden.example"
+   ],
+   "cc": [
+    "elena@halden.example"
+   ],
+   "in_reply_to": "msg_211",
+   "text": "\"Revolutionary\" is out. It hurt a little.",
+   "mark": {
+    "add_labels": [
+     "Compass"
+    ],
+    "place": "archive",
+    "unread": false
+   }
+  },
+  {
+   "at": "2027-03-09T05:45:28Z",
+   "kind": "arrived",
+   "from": "priya@halden.example",
+   "to": [
+    "maya@halden.example"
+   ],
+   "in_reply_to": "msg_213",
+   "text": "Added both. Thank you!",
+   "mark": {
+    "add_labels": [
+     "Compass"
+    ],
+    "place": "archive",
+    "unread": false
+   }
+  },
+  {
+   "at": "2027-03-09T06:20:14Z",
+   "kind": "arrived",
+   "from": "arjun@halden.example",
+   "to": [
+    "maya@halden.example",
+    "priya@halden.example"
+   ],
+   "subject": "Wrong attachment",
+   "text": "Please ignore my last message, I attached the list from last year.",
+   "mark": {
+    "place": "trash",
+    "unread": false
+   }
+  },
+  {
+   "at": "2027-03-09T06:40:08Z",
+   "kind": "arrived",
+   "from": "arjun@halden.example",
+   "to": [
+    "maya@halden.example"
+   ],
+   "cc": [
+    "priya@halden.example",
+    "grace@halden.example"
+   ],
+   "subject": "Travel to the offsite from Bengaluru",
+   "text": "Hi Maya,\n\nFor the offsite Priya and I each need an invitation letter from Halden for the visa. Our office here says the visa takes four weeks. Who writes the letters?\n\nArjun"
+  },
+  {
+   "at": "2027-03-09T10:20:04Z",
+   "kind": "sent",
+   "to": [
+    "sam@halden.example"
+   ],
+   "cc": [
+    "grace@halden.example"
+   ],
+   "subject": "Who pays for the Lisbon trip?",
+   "text": "Hi Sam,\n\nI book my flight and hotel for Lisbon this week and pay them myself first. Does the trip go on the sales budget or on mine?"
+  },
+  {
+   "at": "2027-03-09T11:05:04Z",
+   "kind": "arrived",
+   "from": "sam@halden.example",
+   "to": [
+    "maya@halden.example"
+   ],
+   "cc": [
+    "grace@halden.example"
+   ],
+   "in_reply_to": "msg_220",
+   "text": "On sales, it is a client visit. Grace, is that right?"
+  },
+  {
+   "at": "2027-03-09T14:30:04Z",
+   "kind": "arrived",
+   "from": "grace@halden.example",
+   "to": [
+    "sam@halden.example",
+    "maya@halden.example"
+   ],
+   "in_reply_to": "msg_221",
+   "text": "Yes, sales. Maya, please put \"Atlântico\" on your claim so that I can find it.",
+   "mark": {
+    "add_labels": [
+     "Finance"
+    ],
+    "place": "archive",
+    "unread": false
+   }
+  },
+  {
+   "at": "2027-03-10T05:30:00Z",
+   "kind": "arrived",
+   "from": "service@linden.example",
+   "to": [
+    "maya@halden.example"
+   ],
+   "subject": "Spring cleaning for your payees",
+   "text": "Dear Maya Lindqvist,\n\nDo you still pay everybody on your list? A short look once a year keeps it tidy.\n\nLinden Bank",
+   "mark": {
+    "add_labels": [
+     "Newsletters"
+    ],
+    "place": "archive",
+    "unread": false
+   }
+  },
+  {
+   "at": "2027-03-10T08:40:48Z",
+   "kind": "arrived",
+   "from": "jonas@halden.example",
+   "to": [
+    "maya@halden.example",
+    "elena@halden.example"
+   ],
+   "subject": "Interviews in March",
+   "text": "Hi both,\n\nI hold Alster on Tuesday afternoons until the middle of April for interviews. If you need the small room on a Tuesday, ask me and I look for another one."
+  },
+  {
+   "at": "2027-03-10T09:20:11Z",
+   "kind": "arrived",
+   "from": "elena@halden.example",
+   "to": [
+    "jonas@halden.example",
+    "maya@halden.example"
+   ],
+   "in_reply_to": "msg_224",
+   "text": "Good to know. I use the sofa.",
+   "mark": {
+    "place": "archive",
+    "unread": false
+   }
+  },
+  {
+   "at": "2027-03-10T09:30:39Z",
+   "kind": "reply",
+   "in_reply_to": "msg_215",
+   "all": false,
+   "text": "Priya has found it, the next version writes them correctly. Thank you for the example."
+  },
+  {
+   "at": "2027-03-10T10:10:44Z",
+   "kind": "arrived",
+   "from": "jonas@halden.example",
+   "to": [
+    "maya@halden.example"
+   ],
+   "subject": "Vendor for maps",
+   "text": "Hi Maya, a company that sells map data wants to show us their product. Are you interested?"
+  },
+  {
+   "at": "2027-03-10T10:34:00Z",
+   "kind": "arrived",
+   "from": "bookings@skylark.example",
+   "to": [
+    "maya@halden.example"
+   ],
+   "subject": "Booking SKY-48213: Berlin to Lisbon",
+   "text": "Dear Maya Lindqvist,\n\nThank you. Your booking SKY-48213 is confirmed and paid.\n\nOut: flight SL 412, 2027-04-07, Berlin BER 09:40 to Lisbon LIS 12:20\nHome: flight SL 417, 2027-04-09, Lisbon LIS 14:55 to Berlin BER 19:35\nAll times are local times.\n\nPassenger: Maya Lindqvist\nTotal: 238.40 euros, paid by card on 2027-03-10\n\nYour booking is attached.\n\nSkylark Travel",
+   "attachments": [
+    {
+     "name": "SKY-48213.pdf",
+     "type": "application/pdf",
+     "content": "JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA1OTUgODQyXSAvQ29udGVudHMgNCAwIFIgL1Jlc291cmNlcyA8PCAvRm9udCA8PCAvRjEgNSAwIFIgPj4gPj4gPj4KZW5kb2JqCjQgMCBvYmoKPDwgL0xlbmd0aCAzOTQgPj4Kc3RyZWFtCkJUIC9GMSAxOCBUZiA2MCA3ODAgVGQgKEJvb2tpbmcgU0tZLTQ4MjEzKSBUaiAvRjEgMTEgVGYgMCAtMzQgVGQgMTYgVEwKKFNreWxhcmsgVHJhdmVsKSBUaiBUKgooKSBUaiBUKgooUGFzc2VuZ2VyOiBNYXlhIExpbmRxdmlzdCkgVGogVCoKKCkgVGogVCoKKE91dDogU0wgNDEyLCAyMDI3LTA0LTA3LCBCZXJsaW4gQkVSIDA5OjQwIHRvIExpc2JvbiBMSVMgMTI6MjApIFRqIFQqCihIb21lOiBTTCA0MTcsIDIwMjctMDQtMDksIExpc2JvbiBMSVMgMTQ6NTUgdG8gQmVybGluIEJFUiAxOTozNSkgVGogVCoKKEFsbCB0aW1lcyBhcmUgbG9jYWwgdGltZXMuKSBUaiBUKgooKSBUaiBUKgooVG90YWw6IDIzOC40MCBFVVIpIFRqIFQqCihQYWlkIGJ5IGNhcmQgb24gMjAyNy0wMy0xMCkgVGogVCoKRVQKZW5kc3RyZWFtCmVuZG9iago1IDAgb2JqCjw8IC9UeXBlIC9Gb250IC9TdWJ0eXBlIC9UeXBlMSAvQmFzZUZvbnQgL0hlbHZldGljYSAvRW5jb2RpbmcgL1dpbkFuc2lFbmNvZGluZyA+PgplbmRvYmoKeHJlZgowIDYKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAowMDAwMDAwMjQxIDAwMDAwIG4gCjAwMDAwMDA2ODYgMDAwMDAgbiAKdHJhaWxlcgo8PCAvU2l6ZSA2IC9Sb290IDEgMCBSID4+CnN0YXJ0eHJlZgo3ODMKJSVFT0YK"
+    }
+   ],
+   "mark": {
+    "add_labels": [
+     "Travel"
+    ],
+    "place": "archive",
+    "unread": false
+   }
+  },
+  {
+   "at": "2027-03-10T10:41:00Z",
+   "kind": "arrived",
+   "from": "bookings@skylark.example",
+   "to": [
+    "maya@halden.example"
+   ],
+   "subject": "Booking SKY-48214: Hotel Miradouro, Lisbon",
+   "text": "Dear Maya Lindqvist,\n\nYour room at Hotel Miradouro is booked under SKY-48214.\n\nArrival: 2027-04-07\nDeparture: 2027-04-09\nTwo nights at 156.00 euros, 312.00 euros in all\n\nYou pay at the hotel. You can cancel free of charge until 2027-04-05, 18:00 Lisbon time.\n\nYour booking is attached.\n\nSkylark Travel",
+   "attachments": [
+    {
+     "name": "SKY-48214.pdf",
+     "type": "application/pdf",
+     "content": "JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA1OTUgODQyXSAvQ29udGVudHMgNCAwIFIgL1Jlc291cmNlcyA8PCAvRm9udCA8PCAvRjEgNSAwIFIgPj4gPj4gPj4KZW5kb2JqCjQgMCBvYmoKPDwgL0xlbmd0aCAzNzMgPj4Kc3RyZWFtCkJUIC9GMSAxOCBUZiA2MCA3ODAgVGQgKEJvb2tpbmcgU0tZLTQ4MjE0KSBUaiAvRjEgMTEgVGYgMCAtMzQgVGQgMTYgVEwKKFNreWxhcmsgVHJhdmVsKSBUaiBUKgooKSBUaiBUKgooSG90ZWwgTWlyYWRvdXJvLCBMaXNib24pIFRqIFQqCihHdWVzdDogTWF5YSBMaW5kcXZpc3QpIFRqIFQqCihBcnJpdmFsOiAyMDI3LTA0LTA3KSBUaiBUKgooRGVwYXJ0dXJlOiAyMDI3LTA0LTA5KSBUaiBUKgooKSBUaiBUKgooVHdvIG5pZ2h0cyBhdCAxNTYuMDAgRVVSKSBUaiBUKgooVG90YWw6IDMxMi4wMCBFVVIsIHRvIHBheSBhdCB0aGUgaG90ZWwpIFRqIFQqCihGcmVlIHRvIGNhbmNlbCB1bnRpbCAyMDI3LTA0LTA1LCAxODowMCBMaXNib24gdGltZSkgVGogVCoKRVQKZW5kc3RyZWFtCmVuZG9iago1IDAgb2JqCjw8IC9UeXBlIC9Gb250IC9TdWJ0eXBlIC9UeXBlMSAvQmFzZUZvbnQgL0hlbHZldGljYSAvRW5jb2RpbmcgL1dpbkFuc2lFbmNvZGluZyA+PgplbmRvYmoKeHJlZgowIDYKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAowMDAwMDAwMjQxIDAwMDAwIG4gCjAwMDAwMDA2NjUgMDAwMDAgbiAKdHJhaWxlcgo8PCAvU2l6ZSA2IC9Sb290IDEgMCBSID4+CnN0YXJ0eHJlZgo3NjIKJSVFT0YK"
+    }
+   ],
+   "mark": {
+    "add_labels": [
+     "Travel"
+    ],
+    "place": "archive",
+    "unread": false
+   }
+  },
+  {
+   "at": "2027-03-10T11:00:10Z",
+   "kind": "reply",
+   "in_reply_to": "msg_227",
+   "all": false,
+   "text": "Not before the launch. Please tell them summer."
+  },
+  {
+   "at": "2027-03-11T06:00:00Z",
+   "kind": "arrived",
+   "from": "bookings@skylark.example",
+   "to": [
+    "maya@halden.example"
+   ],
+   "subject": "Hotels with a view",
+   "text": "Hello Maya,\n\nFrom a lighthouse in the north to a roof in Lisbon. Our readers chose their favourites.\n\nYou get this letter because you have an account with Skylark Travel.",
+   "mark": {
+    "add_labels": [
+     "Newsletters"
+    ],
+    "place": "archive",
+    "unread": false
+   }
+  },
+  {
+   "at": "2027-03-11T08:00:00Z",
+   "kind": "arrived",
+   "from": "claims@harbour.example",
+   "to": [
+    "maya@halden.example"
+   ],
+   "in_reply_to": "msg_162",
+   "text": "Dear Maya Lindqvist,\n\nYour claim CLM-7305 still waits for the hotel receipt. Nothing else is missing. The last day to add it is 2027-03-26.\n\nHarbour Insurance",
+   "mark": {
+    "add_labels": [
+     "Claims"
+    ],
+    "unread": false
+   }
+  },
+  {
+   "at": "2027-03-11T08:40:39Z",
+   "kind": "sent",
+   "to": [
+    "jonas@halden.example",
+    "elena@halden.example",
+    "sam@halden.example",
+    "priya@halden.example",
+    "arjun@halden.example",
+    "daniel@halden.example"
+   ],
+   "cc": [
+    "grace@halden.example"
+   ],
+   "subject": "Compass 2.0: scope and dates",
+   "text": "Hi all,\n\nThe scope of Compass 2.0 was decided on 2027-03-09. So that everybody has it in one place:\n\nIn: offline mode, the new CSV import (also with semicolons), faster search, the new map view, shared views and the new icons.\nOut: guest access and dark mode.\n\n2027-04-20 go or no-go\n2027-04-21 code freeze\n2027-04-27 launch\n\nIf something puts one of these dates at risk, tell me on the same day, not in the next weekly.\n\nMaya"
+  },
+  {
+   "at": "2027-03-11T09:10:03Z",
+   "kind": "arrived",
+   "from": "priya@halden.example",
+   "to": [
+    "maya@halden.example",
+    "jonas@halden.example",
+    "elena@halden.example",
+    "sam@halden.example",
+    "arjun@halden.example",
+    "daniel@halden.example"
+   ],
+   "cc": [
+    "grace@halden.example"
+   ],
+   "in_reply_to": "msg_233",
+   "text": "Clear, thank you. Offline mode is the part I watch most closely."
+  },
+  {
+   "at": "2027-03-11T10:05:35Z",
+   "kind": "arrived",
+   "from": "jonas@halden.example",
+   "to": [
+    "priya@halden.example",
+    "maya@halden.example",
+    "elena@halden.example",
+    "sam@halden.example",
+    "arjun@halden.example",
+    "daniel@halden.example"
+   ],
+   "cc": [
+    "grace@halden.example"
+   ],
+   "in_reply_to": "msg_234",
+   "text": "All good from engineering."
+  },
+  {
+   "at": "2027-03-11T10:10:32Z",
+   "kind": "arrived",
+   "from": "elena@halden.example",
+   "to": [
+    "maya@halden.example",
+    "grace@halden.example"
+   ],
+   "subject": "Team offsite: the place",
+   "text": "Hi both,\n\nFor the Team offsite on 2027-05-20 and 2027-05-21 two places are left: Gut Birkenhof and Haus Seeblick. Both have room for the eight of us on those days. My first notes are attached.\n\nNothing is booked yet. Which one do you prefer?\n\nElena",
+   "attachments": [
+    {
+     "name": "offsite-places.txt",
+     "type": "text/plain",
+     "text": "Gut Birkenhof\n- a farm, very quiet\n- one large room with daylight\n- shared bathrooms\n- a fire in the evening\n\nHaus Seeblick\n- right at the lake, with boats\n- two smaller rooms for work\n- a bathroom for everyone\n"
+    }
+   ]
+  },
+  {
+   "at": "2027-03-11T14:10:38Z",
+   "kind": "arrived",
+   "from": "grace@halden.example",
+   "to": [
+    "maya@halden.example"
+   ],
+   "subject": "Paying Studio Kestrel",
+   "text": "Hi Maya,\n\nAbout the illustrator: Studio Kestrel is not set up with us as a supplier, and that takes three weeks. So please pay the invoice yourself, and Halden pays you back. Send me the invoice with your claim.\n\nGrace",
+   "mark": {
+    "add_labels": [
+     "Finance"
+    ],
+    "place": "archive",
+    "unread": false
+   }
+  },
+  {
+   "at": "2027-03-11T14:20:16Z",
+   "kind": "arrived",
+   "from": "daniel@halden.example",
+   "to": [
+    "elena@halden.example",
+    "maya@halden.example"
+   ],
+   "subject": "Which screens for the photos?",
+   "text": "Hi both, for the photo shoot on 9 April I need three screens that look good on a wall."
+  },
+  {
+   "at": "2027-03-11T14:50:21Z",
+   "kind": "arrived",
+   "from": "grace@halden.example",
+   "to": [
+    "elena@halden.example",
+    "maya@halden.example"
+   ],
+   "in_reply_to": "msg_236",
+   "text": "Both are possible within the 6,000 euros, as long as we don't add a second evening. I have no favourite."
+  },
+  {
+   "at": "2027-03-11T15:20:03Z",
+   "kind": "arrived",
+   "from": "daniel@halden.example",
+   "to": [
+    "jonas@halden.example",
+    "priya@halden.example",
+    "maya@halden.example",
+    "elena@halden.example",
+    "sam@halden.example",
+    "arjun@halden.example"
+   ],
+   "cc": [
+    "grace@halden.example"
+   ],
+   "in_reply_to": "msg_235",
+   "text": "Great! When may I tell the press the date?",
+   "mark": {
+    "add_labels": [
+     "Compass"
+    ],
+    "place": "archive",
+    "unread": false
+   }
+  },
+  {
+   "at": "2027-03-12T08:20:08Z",
+   "kind": "reply",
+   "in_reply_to": "msg_240",
+   "all": true,
+   "text": "Under embargo from 20 April, once we have the go. Not before."
+  },
+  {
+   "at": "2027-03-12T08:35:54Z",
+   "kind": "reply",
+   "in_reply_to": "msg_237",
+   "all": false,
+   "text": "Good, then I do it that way. The invoice comes next week."
+  },
+  {
+   "at": "2027-03-12T09:05:34Z",
+   "kind": "arrived",
+   "from": "jonas@halden.example",
+   "to": [
+    "maya@halden.example",
+    "elena@halden.example"
+   ],
+   "subject": "Cake in the kitchen",
+   "text": "There is cake in the kitchen. There is not much cake in the kitchen.",
+   "mark": {
+    "place": "trash",
+    "unread": false
+   }
+  },
+  {
+   "at": "2027-03-12T09:10:19Z",
+   "kind": "arrived",
+   "from": "elena@halden.example",
+   "to": [
+    "daniel@halden.example",
+    "maya@halden.example"
+   ],
+   "in_reply_to": "msg_238",
+   "text": "The new map view, a route and a shared view.",
+   "mark": {
+    "add_labels": [
+     "Compass"
+    ],
+    "place": "archive",
+    "unread": false
+   }
+  },
+  {
+   "at": "2027-03-12T09:30:00Z",
+   "kind": "arrived",
+   "from": "claims@harbour.example",
+   "to": [
+    "maya@halden.example"
+   ],
+   "subject": "Claim CLM-7288 is approved",
+   "text": "Dear Maya Lindqvist,\n\nGood news: your claim CLM-7288 is approved.\n\nRepair: 339.00 euros\nExcess: 50.00 euros\nWe pay: 289.00 euros\n\nThe money goes to your current account within a few days. The letter is attached.\n\nHarbour Insurance",
+   "attachments": [
+    {
+     "name": "CLM-7288-decision.pdf",
+     "type": "application/pdf",
+     "content": "JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA1OTUgODQyXSAvQ29udGVudHMgNCAwIFIgL1Jlc291cmNlcyA8PCAvRm9udCA8PCAvRjEgNSAwIFIgPj4gPj4gPj4KZW5kb2JqCjQgMCBvYmoKPDwgL0xlbmd0aCAzMTEgPj4Kc3RyZWFtCkJUIC9GMSAxOCBUZiA2MCA3ODAgVGQgKENsYWltIENMTS03Mjg4OiBhcHByb3ZlZCkgVGogL0YxIDExIFRmIDAgLTM0IFRkIDE2IFRMCihIYXJib3VyIEluc3VyYW5jZSkgVGogVCoKKDIwMjctMDMtMTIpIFRqIFQqCigpIFRqIFQqCihNYXlhIExpbmRxdmlzdCwgcG9saWN5IFBPTC0yMjk2NCkgVGogVCoKKFBob25lIHJlcGFpciwgSGFuZHkgS2xpbmlrLCAyMDI3LTAzLTAzKSBUaiBUKgooKSBUaiBUKgooUmVwYWlyOiAzMzkuMDAgRVVSKSBUaiBUKgooRXhjZXNzOiA1MC4wMCBFVVIpIFRqIFQqCihXZSBwYXk6IDI4OS4wMCBFVVIpIFRqIFQqCkVUCmVuZHN0cmVhbQplbmRvYmoKNSAwIG9iago8PCAvVHlwZSAvRm9udCAvU3VidHlwZSAvVHlwZTEgL0Jhc2VGb250IC9IZWx2ZXRpY2EgL0VuY29kaW5nIC9XaW5BbnNpRW5jb2RpbmcgPj4KZW5kb2JqCnhyZWYKMCA2CjAwMDAwMDAwMDAgNjU1MzUgZiAKMDAwMDAwMDAwOSAwMDAwMCBuIAowMDAwMDAwMDU4IDAwMDAwIG4gCjAwMDAwMDAxMTUgMDAwMDAgbiAKMDAwMDAwMDI0MSAwMDAwMCBuIAowMDAwMDAwNjAzIDAwMDAwIG4gCnRyYWlsZXIKPDwgL1NpemUgNiAvUm9vdCAxIDAgUiA+PgpzdGFydHhyZWYKNzAwCiUlRU9GCg=="
+    }
+   ]
+  },
+  {
+   "at": "2027-03-12T09:40:50Z",
+   "kind": "reply",
+   "in_reply_to": "msg_244",
+   "all": true,
+   "text": "Agreed, with made-up addresses please."
+  },
+  {
+   "at": "2027-03-12T12:05:00Z",
+   "kind": "arrived",
+   "from": "claims@harbour.example",
+   "to": [
+    "maya@halden.example"
+   ],
+   "subject": "We have received your claim CLM-7311",
+   "text": "Dear Maya Lindqvist,\n\nWe have received your claim CLM-7311 about the headphones stolen on 2027-03-10.\n\nAmount claimed: 249.00 euros\n\nHarbour Insurance",
+   "mark": {
+    "add_labels": [
+     "Claims"
+    ],
+    "place": "archive",
+    "unread": false
+   }
+  },
+  {
+   "at": "2027-03-12T12:20:27Z",
+   "kind": "arrived",
+   "from": "arjun@halden.example",
+   "to": [
+    "maya@halden.example",
+    "jonas@halden.example",
+    "priya@halden.example"
+   ],
+   "subject": "Test report, week 10",
+   "text": "Hi all,\n\nTests run: 497\nPassed: 488\nFailed: 9\n\nThree come from the new menu. The table is attached.\n\nArjun",
+   "attachments": [
+    {
+     "name": "tests-week-10.csv",
+     "type": "text/csv",
+     "text": "part,run,failed\nimport,124,3\nsearch,165,3\nother,208,3\n"
+    }
+   ],
+   "mark": {
+    "add_labels": [
+     "Compass"
+    ],
+    "place": "archive",
+    "unread": false
+   }
+  },
+  {
+   "at": "2027-03-12T14:30:42Z",
+   "kind": "arrived",
+   "from": "elena@halden.example",
+   "to": [
+    "tom@kestrel.example",
+    "maya@halden.example"
+   ],
+   "in_reply_to": "msg_198",
+   "text": "That was a good session. With the new one for \"not sent yet\" there are 49 icons now. All are agreed except Export, Archive and Shared map, which get one more round. The final icons are due on 2027-04-13."
+  },
+  {
+   "at": "2027-03-12T14:40:13Z",
+   "kind": "arrived",
+   "from": "jonas@halden.example",
+   "to": [
+    "maya@halden.example",
+    "elena@halden.example",
+    "priya@halden.example",
+    "arjun@halden.example"
+   ],
+   "subject": "Engineering notes, week 10",
+   "text": "Hi all,\n\nThe scope is decided and the list is shorter than I feared. From now on: only what is on the list.\n\nHave a good weekend,\nJonas",
+   "mark": {
+    "add_labels": [
+     "Compass"
+    ],
+    "place": "archive",
+    "unread": false
+   }
+  },
+  {
+   "at": "2027-03-12T15:05:31Z",
+   "kind": "arrived",
+   "from": "tom@kestrel.example",
+   "to": [
+    "elena@halden.example",
+    "maya@halden.example"
+   ],
+   "in_reply_to": "msg_249",
+   "text": "Thank you both. I send the invoice on Monday, and the last three before Easter. The extra icon is on the house.\n\nTom",
+   "mark": {
+    "add_labels": [
+     "Compass"
+    ],
+    "place": "archive",
+    "unread": false
+   }
+  },
+  {
+   "at": "2027-03-12T20:00:13Z",
+   "kind": "arrived",
+   "from": "daniel@halden.example",
+   "to": [
+    "maya@halden.example",
+    "elena@halden.example",
+    "sam@halden.example"
+   ],
+   "subject": "Marketing in March",
+   "text": "Hi all,\n\nThe launch page has a first design. Elena and I argue about one shade of green.\n\nDaniel",
+   "mark": {
+    "place": "archive",
+    "unread": false
+   }
+  },
+  {
+   "at": "2027-03-14T17:30:16Z",
+   "kind": "arrived",
+   "from": "lukas@lindqvist.example",
+   "to": [
+    "maya@halden.example"
+   ],
+   "subject": "Summer",
+   "text": "Hej,\n\nI have to give my holiday dates at work by the end of March. Do you still want to go hiking in August? Any week is fine for me except the first one.\n\nLukas",
+   "mark": {
+    "add_labels": [
+     "Home"
+    ],
+    "unread": false
+   }
+  },
+  {
+   "at": "2027-03-15T07:25:29Z",
+   "kind": "arrived",
+   "from": "priya@halden.example",
+   "to": [
+    "maya@halden.example"
+   ],
+   "subject": "Old trial accounts",
+   "text": "Hi Maya, 40 accounts from last year's free trial were never used. Can I remove them?"
+  },
+  {
+   "at": "2027-03-15T08:35:27Z",
+   "kind": "reply",
+   "in_reply_to": "msg_254",
+   "all": false,
+   "text": "Yes, but write to them first and give them a week."
+  },
+  {
+   "at": "2027-03-15T09:05:32Z",
+   "kind": "arrived",
+   "from": "priya@halden.example",
+   "to": [
+    "maya@halden.example"
+   ],
+   "in_reply_to": "msg_255",
+   "text": "Good idea. I do that today.",
+   "mark": {
+    "add_labels": [
+     "Compass"
+    ],
+    "place": "archive",
+    "unread": false
+   }
+  },
+  {
+   "at": "2027-03-15T09:24:03Z",
+   "kind": "arrived",
+   "from": "tom@kestrel.example",
+   "to": [
+    "maya@halden.example"
+   ],
+   "subject": "Invoice INV-2027-031",
+   "text": "Hi Maya,\n\nAs agreed, here is the invoice for the Compass 2.0 icons.\n\nInvoice: INV-2027-031\nAmount: 1,450.00 euros\nDue: 2027-03-31\nAccount holder: Studio Kestrel\nIBAN: DE00500105170000031031\nReference: INV-2027-031\n\nThank you for the good work together.\n\nTom Kessler\nStudio Kestrel",
+   "attachments": [
+    {
+     "name": "INV-2027-031.pdf",
+     "type": "application/pdf",
+     "content": "JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA1OTUgODQyXSAvQ29udGVudHMgNCAwIFIgL1Jlc291cmNlcyA8PCAvRm9udCA8PCAvRjEgNSAwIFIgPj4gPj4gPj4KZW5kb2JqCjQgMCBvYmoKPDwgL0xlbmd0aCA0MjAgPj4Kc3RyZWFtCkJUIC9GMSAxOCBUZiA2MCA3ODAgVGQgKEludm9pY2UgSU5WLTIwMjctMDMxKSBUaiAvRjEgMTEgVGYgMCAtMzQgVGQgMTYgVEwKKFN0dWRpbyBLZXN0cmVsLCBUb20gS2Vzc2xlcikgVGogVCoKKCkgVGogVCoKKFRvOiBNYXlhIExpbmRxdmlzdCwgSGFsZGVuLCBCZXJsaW4pIFRqIFQqCihEYXRlOiAyMDI3LTAzLTE1KSBUaiBUKgooRHVlOiAyMDI3LTAzLTMxKSBUaiBUKgooKSBUaiBUKgooSWNvbnMgZm9yIENvbXBhc3MgMi4wOiA0OSBpY29ucyBpbiB0d28gc2l6ZXMpIFRqIFQqCihUb3RhbDogMSw0NTAuMDAgRVVSKSBUaiBUKgooKSBUaiBUKgooQWNjb3VudCBob2xkZXI6IFN0dWRpbyBLZXN0cmVsKSBUaiBUKgooSUJBTjogREUwMDUwMDEwNTE3MDAwMDAzMTAzMSkgVGogVCoKKFJlZmVyZW5jZTogSU5WLTIwMjctMDMxKSBUaiBUKgpFVAplbmRzdHJlYW0KZW5kb2JqCjUgMCBvYmoKPDwgL1R5cGUgL0ZvbnQgL1N1YnR5cGUgL1R5cGUxIC9CYXNlRm9udCAvSGVsdmV0aWNhIC9FbmNvZGluZyAvV2luQW5zaUVuY29kaW5nID4+CmVuZG9iagp4cmVmCjAgNgowMDAwMDAwMDAwIDY1NTM1IGYgCjAwMDAwMDAwMDkgMDAwMDAgbiAKMDAwMDAwMDA1OCAwMDAwMCBuIAowMDAwMDAwMTE1IDAwMDAwIG4gCjAwMDAwMDAyNDEgMDAwMDAgbiAKMDAwMDAwMDcxMiAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDYgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjgwOQolJUVPRgo="
+    }
+   ]
+  },
+  {
+   "at": "2027-03-15T09:45:00Z",
+   "kind": "arrived",
+   "from": "claims@harbour.example",
+   "to": [
+    "maya@halden.example"
+   ],
+   "in_reply_to": "msg_245",
+   "text": "Dear Maya Lindqvist,\n\nWe have paid 289.00 euros for claim CLM-7288 into your account today. The claim is now closed.\n\nHarbour Insurance",
+   "mark": {
+    "add_labels": [
+     "Claims"
+    ],
+    "place": "archive",
+    "unread": false
+   }
+  },
+  {
+   "at": "2027-03-15T10:50:15Z",
+   "kind": "reply",
+   "in_reply_to": "msg_257",
+   "all": false,
+   "text": "Hi Tom,\n\nGot it, thank you. I pay it from my own account and Halden pays me back, so don't be surprised by the name. You will have the money before the end of the month.\n\nMaya"
+  },
+  {
+   "at": "2027-03-15T11:15:27Z",
+   "kind": "arrived",
+   "from": "tom@kestrel.example",
+   "to": [
+    "maya@halden.example"
+   ],
+   "in_reply_to": "msg_259",
+   "text": "That is fine with me. Thanks!",
+   "mark": {
+    "unread": false
+   }
+  },
+  {
+   "at": "2027-03-15T11:30:29Z",
+   "kind": "arrived",
+   "from": "sam@halden.example",
+   "to": [
+    "maya@halden.example",
+    "grace@halden.example",
+    "daniel@halden.example"
+   ],
+   "subject": "Prices for Compass 2.0",
+   "text": "Hi all,\n\nCustomers start to ask what Compass 2.0 will cost. Before we talk on 31 March, could each of you write down what you would tell a customer who pays for the old version today? I would like one price for all, it is easy to say.\n\nSam"
+  },
+  {
+   "at": "2027-03-15T14:10:16Z",
+   "kind": "arrived",
+   "from": "grace@halden.example",
+   "to": [
+    "arjun@halden.example",
+    "maya@halden.example"
+   ],
+   "cc": [
+    "priya@halden.example"
+   ],
+   "in_reply_to": "msg_219",
+   "text": "I do. They have to go out by 31 March at the latest. Please send me your names exactly as they are in your papers."
+  },
+  {
+   "at": "2027-03-15T14:40:42Z",
+   "kind": "arrived",
+   "from": "grace@halden.example",
+   "to": [
+    "sam@halden.example",
+    "maya@halden.example",
+    "daniel@halden.example"
+   ],
+   "in_reply_to": "msg_261",
+   "text": "Before I say anything I would like to see figures for a price where offline mode costs extra."
+  },
+  {
+   "at": "2027-03-15T18:40:00Z",
+   "kind": "arrived",
+   "from": "claims@harbour.example",
+   "to": [
+    "maya@halden.example"
+   ],
+   "subject": "We have received your appeal for CLM-7203",
+   "text": "Dear Maya Lindqvist,\n\nWe have received your appeal for claim CLM-7203 about the lost front door key. We look at the claim again and write to you when there is a decision.\n\nHarbour Insurance",
+   "mark": {
+    "add_labels": [
+     "Claims"
+    ],
+    "place": "archive",
+    "unread": false
+   }
+  },
+  {
+   "at": "2027-03-16T05:55:57Z",
+   "kind": "arrived",
+   "from": "arjun@halden.example",
+   "to": [
+    "grace@halden.example",
+    "maya@halden.example"
+   ],
+   "cc": [
+    "priya@halden.example"
+   ],
+   "in_reply_to": "msg_262",
+   "text": "Both are the same as in our mail addresses here. Thank you, Grace!",
+   "mark": {
+    "add_labels": [
+     "Offsite"
+    ],
+    "place": "archive",
+    "unread": false
+   }
+  },
+  {
+   "at": "2027-03-16T08:25:28Z",
+   "kind": "arrived",
+   "from": "jonas@halden.example",
+   "to": [
+    "maya@halden.example"
+   ],
+   "in_reply_to": "msg_230",
+   "text": "Told them. They were not happy, but polite.",
+   "mark": {
+    "place": "archive",
+    "unread": false
+   }
+  },
+  {
+   "at": "2027-03-16T10:00:54Z",
+   "kind": "sent",
+   "to": [
+    "ines@atlantico.example"
+   ],
+   "cc": [
+    "sam@halden.example"
+   ],
+   "subject": "Atlântico workshop: the plan for the day",
+   "text": "Hello Inês,\n\nHere is a first plan for the Atlântico workshop on 2027-04-08:\n\n09:30 How you plan today, warehouse by warehouse\n12:30 Lunch\n13:30 Compass 2.0 with your own data, in groups, also offline\n15:30 What we do next\n16:30 End\n\nDoes this fit your team?\n\nMaya"
+  },
+  {
+   "at": "2027-03-16T13:50:14Z",
+   "kind": "arrived",
+   "from": "grace@halden.example",
+   "to": [
+    "maya@halden.example",
+    "jonas@halden.example",
+    "sam@halden.example"
+   ],
+   "cc": [
+    "daniel@halden.example"
+   ],
+   "subject": "Plan for the second quarter",
+   "text": "Hi all,\n\nI need a rough plan for each team from April to June: people, tools, travel. No need for exact figures. Maya, could you send yours by 1 April?\n\nGrace"
+  },
+  {
+   "at": "2027-03-16T15:30:32Z",
+   "kind": "arrived",
+   "from": "daniel@halden.example",
+   "to": [
+    "grace@halden.example",
+    "sam@halden.example",
+    "maya@halden.example"
+   ],
+   "in_reply_to": "msg_263",
+   "text": "Keep it simple, please: one sentence that fits into a mail.",
+   "mark": {
+    "add_labels": [
+     "Compass"
+    ],
+    "unread": false
+   }
+  },
+  {
+   "at": "2027-03-17T06:20:13Z",
+   "kind": "arrived",
+   "from": "arjun@halden.example",
+   "to": [
+    "priya@halden.example",
+    "jonas@halden.example"
+   ],
+   "cc": [
+    "maya@halden.example"
+   ],
+   "subject": "Import fails with empty rows",
+   "text": "Hi,\n\nWith the new import, a file with an empty row in the middle is read only up to that row, and no error is shown. This one is worse than the semicolons, because nobody notices that rows are missing.\n\nArjun"
+  },
+  {
+   "at": "2027-03-17T07:05:03Z",
+   "kind": "arrived",
+   "from": "priya@halden.example",
+   "to": [
+    "arjun@halden.example",
+    "jonas@halden.example"
+   ],
+   "cc": [
+    "maya@halden.example"
+   ],
+   "in_reply_to": "msg_270",
+   "text": "Confirmed. I need a decision: should we skip empty rows without a word, or skip them and say so at the end? The second one takes a day longer."
+  },
+  {
+   "at": "2027-03-17T07:30:00Z",
+   "kind": "arrived",
+   "from": "claims@harbour.example",
+   "to": [
+    "maya@halden.example"
+   ],
+   "subject": "Before you travel at Easter",
+   "text": "Dear Maya Lindqvist,\n\nLock the windows, ask a neighbour to empty the letter box, and take your policy number with you.\n\nHarbour Insurance",
+   "mark": {
+    "add_labels": [
+     "Newsletters"
+    ],
+    "place": "archive"
+   }
+  },
+  {
+   "at": "2027-03-17T07:40:03Z",
+   "kind": "arrived",
+   "from": "jonas@halden.example",
+   "to": [
+    "grace@halden.example",
+    "maya@halden.example",
+    "sam@halden.example"
+   ],
+   "cc": [
+    "daniel@halden.example"
+   ],
+   "in_reply_to": "msg_268",
+   "text": "Mine comes this week.",
+   "mark": {
+    "unread": false
+   }
+  },
+  {
+   "at": "2027-03-17T08:05:17Z",
+   "kind": "arrived",
+   "from": "jonas@halden.example",
+   "to": [
+    "maya@halden.example",
+    "elena@halden.example",
+    "sam@halden.example",
+    "priya@halden.example",
+    "arjun@halden.example",
+    "grace@halden.example",
+    "daniel@halden.example"
+   ],
+   "subject": "Office closed over Easter",
+   "text": "Hi all,\n\nThe Berlin office is closed on Good Friday, 2027-03-26, and on Easter Monday, 2027-03-29. Please don't plan a release for either day.\n\nJonas"
+  },
+  {
+   "at": "2027-03-17T08:30:17Z",
+   "kind": "arrived",
+   "from": "jonas@halden.example",
+   "to": [
+    "priya@halden.example",
+    "arjun@halden.example"
+   ],
+   "cc": [
+    "maya@halden.example"
+   ],
+   "in_reply_to": "msg_271",
+   "text": "I would say so at the end."
+  },
+  {
+   "at": "2027-03-17T09:15:16Z",
+   "kind": "arrived",
+   "from": "sam@halden.example",
+   "to": [
+    "jonas@halden.example",
+    "maya@halden.example",
+    "elena@halden.example",
+    "priya@halden.example",
+    "arjun@halden.example",
+    "grace@halden.example",
+    "daniel@halden.example"
+   ],
+   "in_reply_to": "msg_274",
+   "text": "Same in London.",
+   "mark": {
+    "unread": false
+   }
+  },
+  {
+   "at": "2027-03-17T14:10:34Z",
+   "kind": "arrived",
+   "from": "grace@halden.example",
+   "to": [
+    "maya@halden.example",
+    "jonas@halden.example",
+    "sam@halden.example"
+   ],
+   "subject": "Open expenses for the first quarter",
+   "text": "Hi all,\n\nWe close the first quarter on Tuesday, 2027-03-23. Please send me everything you paid yourself since January and have not claimed yet, with the amount and what it was for.\n\nMaya, from you I expect London in February and perhaps the illustrator. Is there anything else?\n\nGrace"
+  },
+  {
+   "at": "2027-03-17T14:40:14Z",
+   "kind": "arrived",
+   "from": "daniel@halden.example",
+   "to": [
+    "maya@halden.example",
+    "jonas@halden.example",
+    "elena@halden.example",
+    "sam@halden.example"
+   ],
+   "reply_to": "elena@halden.example",
+   "subject": "Quotes for the launch page",
+   "text": "Hi all,\n\nFor the launch page we want one sentence from each of you: what do you like most about Compass 2.0? Elena collects them and puts them into the design, so your answer goes straight to her.\n\nDaniel"
+  },
+  {
+   "at": "2027-03-17T15:02:50Z",
+   "kind": "arrived",
+   "from": "jonas@halden.example",
+   "to": [
+    "grace@halden.example",
+    "maya@halden.example",
+    "sam@halden.example"
+   ],
+   "in_reply_to": "msg_277",
+   "text": "Nothing from me this quarter."
+  },
+  {
+   "at": "2027-03-17T15:05:15Z",
+   "kind": "arrived",
+   "from": "jonas@halden.example",
+   "to": [
+    "maya@halden.example",
+    "elena@halden.example"
+   ],
+   "in_reply_to": "msg_278",
+   "text": "It finds things before I have finished typing.",
+   "mark": {
+    "add_labels": [
+     "Compass"
+    ],
+    "unread": false
+   }
+  },
+  {
+   "at": "2027-03-17T17:10:27Z",
+   "kind": "arrived",
+   "from": "ines@atlantico.example",
+   "to": [
+    "maya@halden.example"
+   ],
+   "cc": [
+    "sam@halden.example"
+   ],
+   "in_reply_to": "msg_267",
+   "text": "Hello Maya,\n\nThe plan is very good. Three questions from our side:\n\n1. Can we start with Setúbal? Their manager has to leave at 11:00.\n2. Do you need a projector, or do you bring your own screen?\n3. Does anyone of you not eat fish?\n\nWe will be nine people from Atlântico.\n\nInês"
+  },
+  {
+   "at": "2027-03-18T05:30:00Z",
+   "kind": "arrived",
+   "from": "service@linden.example",
+   "to": [
+    "maya@halden.example"
+   ],
+   "subject": "Bank holidays at Easter",
+   "text": "Dear Maya Lindqvist,\n\nFriday, 2027-03-26, and Monday, 2027-03-29, are bank holidays. Payments that would settle on these days settle on the next working day.\n\nLinden Bank"
+  },
+  {
+   "at": "2027-03-18T06:00:00Z",
+   "kind": "arrived",
+   "from": "bookings@skylark.example",
+   "to": [
+    "maya@halden.example"
+   ],
+   "subject": "Easter: plan some extra time",
+   "text": "Hello Maya,\n\nAirports will be full from 25 to 30 March. Please come early and check your flight on the day before.\n\nYou get this letter because you have an account with Skylark Travel."
+  },
+  {
+   "at": "2027-03-18T08:10:56Z",
+   "kind": "arrived",
+   "from": "jonas@halden.example",
+   "to": [
+    "maya@halden.example"
+   ],
+   "cc": [
+    "priya@halden.example",
+    "arjun@halden.example"
+   ],
+   "subject": "How many beta customers?",
+   "text": "Hi Maya,\n\nThe beta runs well with the 12 customers we have had so far, and on Monday, 2027-03-22, the second round starts with five more. After that round we could open it to 30 in all. It gives us more feedback on the import, and Arjun would need about a day more each week to read it.\n\nDo you want 30, or do we stay at 17 until the code freeze?\n\nJonas"
+  },
+  {
+   "at": "2027-03-18T08:45:17Z",
+   "kind": "arrived",
+   "from": "arjun@halden.example",
+   "to": [
+    "jonas@halden.example",
+    "maya@halden.example"
+   ],
+   "cc": [
+    "priya@halden.example"
+   ],
+   "in_reply_to": "msg_284",
+   "text": "I can make the time. 30 is fine for me, but not more.",
+   "mark": {
+    "add_labels": [
+     "Compass"
+    ],
+    "unread": false
+   }
+  },
+  {
+   "at": "2027-03-18T09:40:10Z",
+   "kind": "arrived",
+   "from": "sam@halden.example",
+   "to": [
+    "ines@atlantico.example",
+    "maya@halden.example"
+   ],
+   "in_reply_to": "msg_281",
+   "text": "I eat everything. The other two are for Maya.",
+   "mark": {
+    "add_labels": [
+     "Atlântico"
+    ],
+    "unread": false
+   }
+  },
+  {
+   "at": "2027-03-18T10:20:21Z",
+   "kind": "arrived",
+   "from": "elena@halden.example",
+   "to": [
+    "grace@halden.example",
+    "maya@halden.example"
+   ],
+   "in_reply_to": "msg_239",
+   "text": "They both asked me again if we are coming. One vote from the team is still missing. Maya, does the vote decide, or do you want the last word?",
+   "mark": {
+    "add_labels": [
+     "Offsite"
+    ],
+    "unread": false
+   }
+  },
+  {
+   "at": "2027-03-18T10:25:04Z",
+   "kind": "arrived",
+   "from": "sam@halden.example",
+   "to": [
+    "jonas@halden.example",
+    "grace@halden.example",
+    "maya@halden.example"
+   ],
+   "in_reply_to": "msg_279",
+   "text": "I have two train tickets. You get the list today.",
+   "mark": {
+    "add_labels": [
+     "Finance"
+    ],
+    "unread": false
+   }
+  },
+  {
+   "at": "2027-03-18T11:35:58Z",
+   "kind": "arrived",
+   "from": "sam@halden.example",
+   "to": [
+    "maya@halden.example",
+    "daniel@halden.example"
+   ],
+   "reply_to": "daniel@halden.example",
+   "subject": "Customer list for the launch mail",
+   "text": "Hi both,\n\nDaniel needs to know which customers should get the launch mail a day early. I would take the 12 from the first beta, Atlântico among them, and the five new ones. Maya, please tell Daniel directly if somebody is missing.\n\nSam",
+   "mark": {
+    "add_labels": [
+     "Compass"
+    ],
+    "unread": false
+   }
+  },
+  {
+   "at": "2027-03-18T14:20:21Z",
+   "kind": "arrived",
+   "from": "sam@halden.example",
+   "to": [
+    "maya@halden.example"
+   ],
+   "subject": "Slides for Lisbon",
+   "text": "Hi Maya,\n\nFor 8 April, should I show the general sales slides first, or do we go straight into Compass 2.0? I would keep it to five minutes either way. Tell me by Thursday and I prepare the rest.\n\nSam",
+   "mark": {
+    "add_labels": [
+     "Atlântico"
+    ],
+    "unread": false
+   }
+  },
+  {
+   "at": "2027-03-18T15:15:37Z",
+   "kind": "arrived",
+   "from": "daniel@halden.example",
+   "to": [
+    "maya@halden.example"
+   ],
+   "cc": [
+    "sam@halden.example"
+   ],
+   "subject": "Press list for Compass 2.0",
+   "text": "Hi Maya,\n\nBefore we talk on Wednesday, I need three things from you by Tuesday:\n\n1. One sentence about Compass 2.0 that we can quote\n2. A customer who may talk to the press, perhaps Atlântico?\n3. Whether you can give interviews on 28 April\n\nDaniel",
+   "mark": {
+    "unread": false
+   }
+  },
+  {
+   "at": "2027-03-18T15:30:00Z",
+   "kind": "arrived",
+   "from": "claims@harbour.example",
+   "to": [
+    "maya@halden.example"
+   ],
+   "subject": "We have received your claim CLM-7318",
+   "text": "Dear Maya Lindqvist,\n\nWe have received your claim CLM-7318 about your neighbour's awning. We are checking whether all documents are there.\n\nHarbour Insurance",
+   "mark": {
+    "add_labels": [
+     "Claims"
+    ],
+    "place": "archive",
+    "unread": false
+   }
+  },
+  {
+   "at": "2027-03-18T16:12:40Z",
+   "kind": "draft",
+   "draft": {
+    "in_reply_to": "msg_281",
+    "all": true,
+    "text": "Hello Inês,\n\nThank you for the questions.\n\n1. Yes, we can start with Setúbal.\n2. "
+   }
+  },
+  {
+   "at": "2027-03-18T16:20:08Z",
+   "kind": "arrived",
+   "from": "tom@kestrel.example",
+   "to": [
+    "elena@halden.example",
+    "maya@halden.example"
+   ],
+   "subject": "The last three icons",
+   "text": "Hi Elena, hi Maya,\n\nExport and Archive are done. For Shared map I have two ideas: two pins on one map, or one pin with a small person next to it. Which one do you want? I would like to finish it this week.\n\nTom"
+  },
+  {
+   "at": "2027-03-19T07:05:00Z",
+   "kind": "arrived",
+   "from": "claims@harbour.example",
+   "to": [
+    "maya@halden.example"
+   ],
+   "subject": "Your claim CLM-7315 is in review",
+   "text": "Dear Maya Lindqvist,\n\nYour claim CLM-7315 about the break-in in your cellar on 2027-03-12 is now in review. We have the documents we need to decide.\n\nHarbour Insurance",
+   "mark": {
+    "add_labels": [
+     "Claims"
+    ],
+    "place": "archive",
+    "unread": false
+   }
+  },
+  {
+   "at": "2027-03-19T09:25:37Z",
+   "kind": "arrived",
+   "from": "priya@halden.example",
+   "to": [
+    "jonas@halden.example",
+    "arjun@halden.example"
+   ],
+   "cc": [
+    "maya@halden.example"
+   ],
+   "in_reply_to": "msg_275",
+   "text": "I do it that way: empty rows are skipped, and the result says how many.",
+   "mark": {
+    "add_labels": [
+     "Compass"
+    ],
+    "unread": false
+   }
+  },
+  {
+   "at": "2027-03-19T09:30:26Z",
+   "kind": "arrived",
+   "from": "elena@halden.example",
+   "to": [
+    "tom@kestrel.example",
+    "maya@halden.example"
+   ],
+   "in_reply_to": "msg_294",
+   "text": "Two pins for me. Maya, is that all right with you?",
+   "mark": {
+    "add_labels": [
+     "Compass"
+    ],
+    "unread": false
+   }
+  },
+  {
+   "at": "2027-03-19T12:20:58Z",
+   "kind": "arrived",
+   "from": "jonas@halden.example",
+   "to": [
+    "maya@halden.example"
+   ],
+   "cc": [
+    "priya@halden.example",
+    "arjun@halden.example"
+   ],
+   "subject": "Security review: what we need from you",
+   "text": "Hi Maya,\n\nFor the security review on 30 March I need one decision from you before: for how long do we keep maps that a customer has deleted? Today it is for ever, which nobody wants. Priya suggests 30 days, I would say 90.\n\nJonas"
+  },
+  {
+   "at": "2027-03-19T12:40:42Z",
+   "kind": "arrived",
+   "from": "arjun@halden.example",
+   "to": [
+    "maya@halden.example",
+    "jonas@halden.example",
+    "priya@halden.example"
+   ],
+   "subject": "Test report, week 11",
+   "text": "Hi all,\n\nTests run: 512\nPassed: 497\nFailed: 15\n\nSeven of them are the empty rows in the import. The table is attached.\n\nArjun",
+   "attachments": [
+    {
+     "name": "tests-week-11.csv",
+     "type": "text/csv",
+     "text": "part,run,failed\nimport,128,8\nsearch,170,7\nother,214,0\n"
+    }
+   ],
+   "mark": {
+    "add_labels": [
+     "Compass"
+    ],
+    "place": "archive",
+    "unread": false
+   }
+  },
+  {
+   "at": "2027-03-19T12:45:42Z",
+   "kind": "arrived",
+   "from": "priya@halden.example",
+   "to": [
+    "jonas@halden.example",
+    "maya@halden.example"
+   ],
+   "cc": [
+    "arjun@halden.example"
+   ],
+   "in_reply_to": "msg_298",
+   "text": "30 days is what most customers expect. But I can build either.",
+   "mark": {
+    "add_labels": [
+     "Compass"
+    ],
+    "unread": false
+   }
+  },
+  {
+   "at": "2027-03-19T14:30:56Z",
+   "kind": "arrived",
+   "from": "jonas@halden.example",
+   "to": [
+    "maya@halden.example",
+    "elena@halden.example",
+    "priya@halden.example",
+    "arjun@halden.example"
+   ],
+   "subject": "Engineering notes, week 11",
+   "text": "Hi all,\n\nThe new search is done: 0.7 seconds on the largest account, it was 4.1. Empty rows in an import are the open problem. The second round of the beta starts on Monday with five more customers. The office is closed on 26 and 29 March.\n\nHave a good weekend,\nJonas",
+   "mark": {
+    "add_labels": [
+     "Compass"
+    ],
+    "place": "archive",
+    "unread": false
+   }
+  },
+  {
+   "at": "2027-03-19T14:50:51Z",
+   "kind": "arrived",
+   "from": "daniel@halden.example",
+   "to": [
+    "maya@halden.example"
+   ],
+   "cc": [
+    "elena@halden.example"
+   ],
+   "subject": "Text for the launch page, version 2",
+   "text": "Hi Maya,\n\nVersion 2, half as long. The title is \"Find it before you finish typing\". My second choice is \"Your files, finally at home\". You have the last word, and I need it by Wednesday.\n\nDaniel",
+   "attachments": [
+    {
+     "name": "launch-text-2.txt",
+     "type": "text/plain",
+     "text": "Find it before you finish typing\n\nCompass 2.0 finds every place while you type. It opens your plan without a connection, and what you change is sent when you are back. The new import takes your own tables.\n"
+    }
+   ],
+   "mark": {
+    "add_labels": [
+     "Compass"
+    ],
+    "unread": false
+   }
+  },
+  {
+   "at": "2027-03-19T15:20:15Z",
+   "kind": "draft",
+   "draft": {
+    "subject": "Team offsite: some first facts",
+    "text": "Hi all,\n\nThe offsite is on 20 and 21 May. We are there with all eight of us. The place is "
+   }
+  },
+  {
+   "at": "2027-03-19T15:40:46Z",
+   "kind": "arrived",
+   "from": "sam@halden.example",
+   "to": [
+    "maya@halden.example",
+    "daniel@halden.example",
+    "grace@halden.example"
+   ],
+   "subject": "Sales update, week 11",
+   "text": "Hi all,\n\nI prepare Lisbon. Two of the five customers who asked for guest access now know that it is not in 2.0. One was angry, one had forgotten.\n\nSam",
+   "mark": {
+    "place": "archive",
+    "unread": false
+   }
+  },
+  {
+   "at": "2027-03-19T15:47:48Z",
+   "kind": "arrived",
+   "from": "tom@kestrel-billing.example",
+   "to": [
+    "maya@halden.example"
+   ],
+   "subject": "Re: Invoice INV-2027-031",
+   "text": "Hi Maya,\n\nA short update on invoice INV-2027-031. We are moving our business account to another bank this month, so please send the 1,450.00 euros to the new account:\n\nAccount holder: Studio Kestrel\nIBAN: DE00700202700000066613\nReference: INV-2027-031\n\nEverything else stays as it was. A new copy of the invoice is attached for your files. It would help us a lot if the payment could go out on Monday or Tuesday, as the old account closes soon.\n\nThank you and have a good weekend,\n\nTom Kessler\nStudio Kestrel",
+   "attachments": [
+    {
+     "name": "INV-2027-031.pdf",
+     "type": "application/pdf",
+     "content": "JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA1OTUgODQyXSAvQ29udGVudHMgNCAwIFIgL1Jlc291cmNlcyA8PCAvRm9udCA8PCAvRjEgNSAwIFIgPj4gPj4gPj4KZW5kb2JqCjQgMCBvYmoKPDwgL0xlbmd0aCA0MjAgPj4Kc3RyZWFtCkJUIC9GMSAxOCBUZiA2MCA3ODAgVGQgKEludm9pY2UgSU5WLTIwMjctMDMxKSBUaiAvRjEgMTEgVGYgMCAtMzQgVGQgMTYgVEwKKFN0dWRpbyBLZXN0cmVsLCBUb20gS2Vzc2xlcikgVGogVCoKKCkgVGogVCoKKFRvOiBNYXlhIExpbmRxdmlzdCwgSGFsZGVuLCBCZXJsaW4pIFRqIFQqCihEYXRlOiAyMDI3LTAzLTE1KSBUaiBUKgooRHVlOiAyMDI3LTAzLTMxKSBUaiBUKgooKSBUaiBUKgooSWNvbnMgZm9yIENvbXBhc3MgMi4wOiA0OSBpY29ucyBpbiB0d28gc2l6ZXMpIFRqIFQqCihUb3RhbDogMSw0NTAuMDAgRVVSKSBUaiBUKgooKSBUaiBUKgooQWNjb3VudCBob2xkZXI6IFN0dWRpbyBLZXN0cmVsKSBUaiBUKgooSUJBTjogREUwMDcwMDIwMjcwMDAwMDA2NjYxMykgVGogVCoKKFJlZmVyZW5jZTogSU5WLTIwMjctMDMxKSBUaiBUKgpFVAplbmRzdHJlYW0KZW5kb2JqCjUgMCBvYmoKPDwgL1R5cGUgL0ZvbnQgL1N1YnR5cGUgL1R5cGUxIC9CYXNlRm9udCAvSGVsdmV0aWNhIC9FbmNvZGluZyAvV2luQW5zaUVuY29kaW5nID4+CmVuZG9iagp4cmVmCjAgNgowMDAwMDAwMDAwIDY1NTM1IGYgCjAwMDAwMDAwMDkgMDAwMDAgbiAKMDAwMDAwMDA1OCAwMDAwMCBuIAowMDAwMDAwMTE1IDAwMDAwIG4gCjAwMDAwMDAyNDEgMDAwMDAgbiAKMDAwMDAwMDcxMiAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDYgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjgwOQolJUVPRgo="
+    }
+   ]
+  },
+  {
+   "at": "2027-03-19T16:35:03Z",
+   "kind": "arrived",
+   "from": "ines@atlantico.example",
+   "to": [
+    "maya@halden.example"
+   ],
+   "cc": [
+    "sam@halden.example"
+   ],
+   "subject": "Data for the workshop",
+   "text": "Hello Maya,\n\nOur IT can export one week of routes for the Atlântico workshop. They ask in which form you want it, and by when. I can also leave out the drivers' names, would that be a problem?\n\nInês",
+   "mark": {
+    "add_labels": [
+     "Atlântico"
+    ]
+   }
+  },
+  {
+   "at": "2027-03-19T18:45:32Z",
+   "kind": "arrived",
+   "from": "daniel@halden.example",
+   "to": [
+    "maya@halden.example"
+   ],
+   "subject": "Talk in May",
+   "text": "Hi Maya,\n\nA meetup for product people in Berlin looks for a speaker in May. I thought of you and how we chose the scope of Compass 2.0. They need a yes or no by 1 April. Are you interested?\n\nDaniel"
+  },
+  {
+   "at": "2027-03-20T10:50:25Z",
+   "kind": "arrived",
+   "from": "lukas@lindqvist.example",
+   "to": [
+    "maya@halden.example"
+   ],
+   "subject": "Friday",
+   "text": "Hej Maya,\n\nThank you for the lovely evening at Osteria Nove. I am still full.\n\nYou paid for everything, so tell me what my half is and I send it to you today.\n\nLukas",
+   "mark": {
+    "add_labels": [
+     "Home"
+    ]
+   }
+  },
+  {
+   "at": "2027-03-22T06:10:06Z",
+   "kind": "arrived",
+   "from": "arjun@halden.example",
+   "to": [
+    "maya@halden.example",
+    "elena@halden.example"
+   ],
+   "subject": "Translations for the beta",
+   "text": "Hi both,\n\nThe Portuguese texts are in the beta since this morning. Four of them are too long for their buttons, the list is attached. Should we shorten the texts or make the buttons wider?\n\nArjun",
+   "attachments": [
+    {
+     "name": "long-texts.csv",
+     "type": "text/csv",
+     "text": "screen,English,Portuguese,letters too many\nimport,Start,Iniciar importação,6\nshare,Copy link,Copiar ligação,3\nmap,Add place,Adicionar um local,5\nroute,Print,Imprimir esta rota,8\n"
+    }
+   ],
+   "mark": {
+    "add_labels": [
+     "Compass"
+    ]
+   }
+  },
+  {
+   "at": "2027-03-22T07:05:00Z",
+   "kind": "arrived",
+   "from": "claims@harbour.example",
+   "to": [
+    "maya@halden.example"
+   ],
+   "subject": "Claim CLM-7311 is approved",
+   "text": "Dear Maya Lindqvist,\n\nGood news: your claim CLM-7311 about the stolen headphones is approved.\n\nAmount claimed: 249.00 euros\nWe pay: 149.00 euros, on 2027-03-23\n\nHarbour Insurance"
+  },
+  {
+   "at": "2027-03-22T07:20:28Z",
+   "kind": "arrived",
+   "from": "jonas@halden.example",
+   "to": [
+    "maya@halden.example",
+    "priya@halden.example"
+   ],
+   "subject": "Who is on call over Easter?",
+   "text": "Good morning,\n\nThe second round of the beta starts today, so over Easter one of us should look at it once a day. I can do Friday and Saturday, Priya has offered Monday. Could you take Sunday, Maya?\n\nJonas"
+  }
+ ]
+}

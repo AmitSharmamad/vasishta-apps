@@ -1,0 +1,1115 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Clock</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&display=swap"
+    />
+    <style>
+      :root {
+        color-scheme: light dark;
+      }
+      :root[data-mode="light"] {
+        color-scheme: light;
+      }
+      :root[data-mode="dark"] {
+        color-scheme: dark;
+      }
+      * {
+        box-sizing: border-box;
+        min-width: 0;
+      }
+      body {
+        margin: 0;
+        overflow-x: clip;
+      }
+      button,
+      input,
+      textarea {
+        font: inherit;
+        color: inherit;
+      }
+      button {
+        cursor: pointer;
+      }
+      h1,
+      h2,
+      h3,
+      p,
+      ul,
+      ol,
+      dl,
+      dd {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+      .f {
+        display: grid;
+        gap: 5px;
+        margin-top: 14px;
+      }
+      .f input,
+      .f .pick,
+      .f textarea {
+        width: 100%;
+        min-height: 46px;
+        font-size: 16px;
+        padding: 8px 12px;
+      }
+      .f textarea {
+        min-height: 96px;
+        resize: vertical;
+      }
+      .pair {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+      .end {
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+        margin-top: 20px;
+        flex-wrap: wrap;
+      }
+      .err:empty,
+      .toast:empty {
+        display: none;
+      }
+      .err {
+        margin-top: 12px;
+      }
+      dialog {
+        width: min(520px, calc(100vw - 24px));
+        max-height: calc(100dvh - 24px);
+        overflow: auto;
+        padding: 24px;
+      }
+      .toast {
+        position: fixed;
+        left: 50%;
+        bottom: 22px;
+        transform: translateX(-50%);
+        width: max-content;
+        max-width: calc(100vw - 24px);
+        z-index: 9;
+        padding: 12px 20px;
+      }
+      .vh {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          animation: none !important;
+          transition: none !important;
+        }
+      }
+      :root {
+        --bg: light-dark(#ff6b1a, #2b1004);
+        --ink: light-dark(#1c0a02, #ffe9db);
+        --face: light-dark(#fff, #fff3ea);
+        --fi: #1c0a02;
+        --soft: light-dark(#ff8a47, #45200e);
+        --line: light-dark(#1c0a0244, #ffe9db3d);
+        --w: light-dark(#1c0a02, #ff6b1a);
+      }
+      body {
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          16px/1.45 Rubik,
+          system-ui,
+          sans-serif;
+      }
+      :focus-visible {
+        outline: 3px solid var(--ink);
+        outline-offset: 3px;
+      }
+      .in {
+        max-width: 1200px;
+        margin: auto;
+        padding: 22px max(4vw, 16px) 40px;
+      }
+      .hero {
+        display: grid;
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+        gap: 24px 64px;
+        align-items: start;
+        min-height: min(720px, calc(100vh - 60px));
+      }
+      .dial {
+        position: relative;
+        max-width: 600px;
+        width: 100%;
+        margin: auto;
+        touch-action: none;
+        cursor: grab;
+      }
+      .dial:active {
+        cursor: grabbing;
+      }
+      .dial svg {
+        display: block;
+        width: 100%;
+        filter: drop-shadow(0 22px 24px #5a1d0038);
+      }
+      .dial text {
+        font:
+          600 21px Rubik,
+          sans-serif;
+        fill: var(--fi);
+        text-anchor: middle;
+        dominant-baseline: central;
+      }
+      .mins {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 600;
+      }
+      .mins input {
+        width: 64px;
+        min-height: 44px;
+        border: 2px solid currentColor;
+        border-radius: 22px;
+        background: none;
+        text-align: center;
+        font-size: 16px;
+      }
+      .under {
+        display: flex;
+        gap: 10px;
+        justify-content: center;
+        flex-wrap: wrap;
+        margin-top: 16px;
+      }
+      .btn {
+        min-height: 46px;
+        padding: 0 20px;
+        border: 0;
+        border-radius: 23px;
+        background: var(--soft);
+        font-weight: 600;
+        color: var(--ink);
+      }
+      .btn:hover {
+        filter: brightness(1.07);
+      }
+      .btn.go {
+        background: light-dark(#1c0a02, #ff6b1a);
+        color: light-dark(#fff, #1c0a02);
+      }
+      h1 {
+        font-size: clamp(44px, 7vw, 92px);
+        line-height: 0.95;
+        font-weight: 700;
+        letter-spacing: -0.04em;
+        font-variant-numeric: tabular-nums;
+      }
+      .sub {
+        font-size: 19px;
+        margin-top: 8px;
+      }
+      h2 {
+        font-size: 22px;
+        font-weight: 700;
+        margin: 0 0 8px;
+      }
+      .next {
+        margin-top: 28px;
+      }
+      .next li {
+        display: grid;
+        grid-template-columns: 72px minmax(0, 1fr) auto;
+        gap: 14px;
+        align-items: center;
+        min-height: 56px;
+        border-top: 2px solid var(--line);
+        padding: 6px 0;
+      }
+      .next time {
+        font-weight: 700;
+        font-size: 20px;
+        font-variant-numeric: tabular-nums;
+      }
+      .next small,
+      .al small {
+        display: block;
+        font-size: 14px;
+      }
+      .next .btn {
+        min-height: 40px;
+        padding: 0 14px;
+        font-size: 15px;
+      }
+      .acts {
+        display: flex;
+        gap: 6px;
+      }
+      .tabs {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin: 4px 0 18px;
+      }
+      .tabs button {
+        border: 0;
+        background: none;
+        min-height: 44px;
+        padding: 0 16px;
+        border-radius: 22px;
+        font-weight: 600;
+        text-align: left;
+      }
+      .tabs [aria-current="true"] {
+        background: var(--face);
+        color: var(--fi);
+      }
+      .tabs b {
+        font-variant-numeric: tabular-nums;
+        margin-left: 6px;
+        font-weight: 500;
+      }
+      .head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        margin-top: 22px;
+      }
+      .als {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(min(330px, 100%), 1fr));
+        gap: 0 48px;
+      }
+      .al {
+        display: grid;
+        grid-template-columns: 82px minmax(0, 1fr) 58px;
+        gap: 12px;
+        align-items: center;
+        min-height: 74px;
+        border-top: 2px solid var(--line);
+      }
+      .al time {
+        font-size: 25px;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        font-variant-numeric: tabular-nums;
+      }
+      .al b {
+        font-weight: 600;
+        line-height: 1.2;
+        display: block;
+      }
+      .al.no time,
+      .al.no b {
+        font-weight: 400;
+      }
+      .sw {
+        width: 58px;
+        height: 34px;
+        border-radius: 17px;
+        border: 2px solid var(--ink);
+        background: none;
+        padding: 0;
+        position: relative;
+      }
+      .sw::after {
+        content: "";
+        position: absolute;
+        width: 22px;
+        height: 22px;
+        border-radius: 50%;
+        left: 4px;
+        top: 4px;
+        background: var(--ink);
+        transition: left 0.15s;
+      }
+      .sw[aria-checked="true"] {
+        background: light-dark(#1c0a02, #ff6b1a);
+      }
+      .sw[aria-checked="true"]::after {
+        left: 28px;
+        background: light-dark(#fff, #1c0a02);
+      }
+      .now {
+        font-weight: 500;
+        margin-bottom: 10px;
+      }
+      .nm {
+        border: 0;
+        background: none;
+        padding: 8px 0;
+        text-align: left;
+        min-height: 48px;
+      }
+      .nm:hover b {
+        text-decoration: underline;
+      }
+      .next .ringing {
+        background: var(--face);
+        color: var(--fi);
+        border-radius: 16px;
+        padding-inline: 14px;
+      }
+      .next .ringing .btn:not(.go) {
+        background: #ffd9c2;
+        color: #1c0a02;
+      }
+      dialog {
+        border: 0;
+        border-radius: 28px;
+        background: var(--face);
+        color: var(--fi);
+      }
+      dialog::backdrop {
+        background: #1c0a02aa;
+      }
+      .f label {
+        font-weight: 600;
+      }
+      .f input,
+      .f .pick {
+        border: 2px solid #1c0a02;
+        border-radius: 14px;
+        background: #fff;
+        color: #1c0a02;
+        color-scheme: light;
+      }
+      dialog .btn {
+        background: #ffd9c2;
+        color: #1c0a02;
+      }
+      dialog .go {
+        background: #1c0a02;
+        color: #fff;
+      }
+      .err {
+        color: #b3230a;
+        font-weight: 600;
+      }
+      .toast {
+        background: #1c0a02;
+        color: #fff;
+        border-radius: 24px;
+        font-weight: 600;
+      }
+      @media (max-width: 860px) {
+        .hero {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .dial {
+          max-width: 440px;
+        }
+        h1 {
+          font-size: 72px;
+        }
+      }
+      @media (max-width: 460px) {
+        .next li {
+          grid-template-columns: 62px minmax(0, 1fr) auto;
+        }
+        .next .acts {
+          grid-column: 2;
+          padding-bottom: 6px;
+        }
+      }
+      .pick {
+        display: flex !important;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        text-align: left;
+        font-weight: inherit;
+        overflow: hidden;
+        white-space: nowrap;
+      }
+      .pick::after {
+        content: "";
+        flex: none;
+        width: 8px;
+        height: 8px;
+        border: solid currentColor;
+        border-width: 0 2px 2px 0;
+        transform: translateY(-2px) rotate(45deg);
+      }
+      .list {
+        position: fixed;
+        inset: auto;
+        margin: 0;
+        padding: 6px;
+        overflow: auto;
+        border: 1px solid color-mix(in srgb, currentColor 35%, transparent);
+        border-radius: 8px;
+        box-shadow: 0 14px 40px #0005;
+        max-width: calc(100vw - 16px);
+        font-size: 16px;
+        font-weight: 500;
+        letter-spacing: normal;
+        text-transform: none;
+      }
+      .list b {
+        display: block;
+        padding: 10px 12px 4px;
+        font-size: 14px;
+      }
+      .list [role="option"] {
+        min-height: 40px;
+        padding: 8px 12px;
+        border-radius: 5px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+      }
+      .list [role="option"]:hover {
+        background: color-mix(in srgb, currentColor 10%, transparent);
+      }
+      .list [aria-selected="true"] {
+        background: color-mix(in srgb, currentColor 18%, transparent) !important;
+      }
+
+      #trouble {
+        position: fixed;
+        left: 50%;
+        top: 16px;
+        transform: translateX(-50%);
+        z-index: 99;
+        background: #1a1a1a;
+        color: #fff;
+        border-radius: 10px;
+        padding: 12px 18px;
+        display: flex;
+        gap: 16px;
+        align-items: center;
+        max-width: calc(100vw - 24px);
+        font-size: 16px;
+      }
+      #trouble[hidden] {
+        display: none;
+      }
+      #trouble p {
+        margin: 0;
+      }
+      #trouble button {
+        background: #fff;
+        color: #1a1a1a;
+        border: 0;
+        border-radius: 7px;
+        min-height: 40px;
+        padding: 0 16px;
+        font-weight: 600;
+        flex: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="trouble" role="alert" hidden></div>
+    <dialog id="dlg" aria-labelledby="dt"></dialog>
+    <div class="toast" id="toast" role="status"></div>
+    <main class="in" id="app"></main>
+
+    <!-- bridge -->
+    <script type="module">
+      const SERVICE = "clock";
+      const $ = (id) => document.getElementById(id);
+      const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => "&#" + c.charCodeAt(0) + ";");
+      const M = "January February March April May June July August September October November December".split(
+        " ",
+      );
+      const W = "Sunday Monday Tuesday Wednesday Thursday Friday Saturday".split(" ");
+      const wd = (d) => new Date(d.slice(0, 10)).getUTCDay();
+      const add = (d, n) => new Date(Date.parse(d.slice(0, 10)) + n * 864e5).toISOString().slice(0, 10);
+      const day = (d) =>
+        `${+d.slice(8, 10)} ${M[d.slice(5, 7) - 1].slice(0, 3)}${d.slice(0, 4) === TODAY.slice(0, 4) ? "" : " " + d.slice(0, 4)}`;
+
+      /** A moment as it stands in Berlin: 2027-03-22T09:00. */
+      const berlin = (moment) =>
+        new Intl.DateTimeFormat("sv-SE", {
+          timeZone: "Europe/Berlin",
+          dateStyle: "short",
+          timeStyle: "short",
+        })
+          .format(new Date(moment))
+          .replace(" ", "T");
+
+      /** What the page shows, as the app last said it, and the app's own day. */
+      let D = {};
+      let TODAY = "2027-03-22";
+
+      /** The app said no: its own words, and its code where it has one. */
+      class Refused extends Error {
+        constructor(message, code) {
+          super(message);
+          this.code = code;
+        }
+      }
+      /** The app's own time, as its last answer gave it. */
+      let NOW = new Date(0);
+
+      /** One call of the app's API. The window makes it with Vasishta's rest tool, which adds the sign-in. */
+      async function call(reason, method, endpoint, { path = {}, query = {}, body, headers = {} } = {}) {
+        const answer = await fetch("/api/agent/tools/rest", {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({
+            reason,
+            service: SERVICE,
+            method,
+            endpoint,
+            path_params: path,
+            query_params: query,
+            headers,
+            ...(body ? { body } : {}),
+          }),
+        });
+        const out = await answer.json();
+        if (out.refusal) throw new Refused(out.message, out.refusal);
+        if (!out.status) throw new Refused(out.message ?? "Vasishta did not make the call.");
+        if (out.headers?.date) NOW = new Date(out.headers.date);
+        const error = out.body?.error;
+        if (out.body?.ok === false) throw new Refused(out.body.message, error);
+        if (out.status >= 400)
+          throw new Refused(
+            error?.message ?? `${SERVICE} answered ${out.status}.`,
+            error?.code ?? String(out.status),
+          );
+        return out.body;
+      }
+      let hide;
+      const toast = (text) => {
+        $("toast").textContent = text;
+        clearTimeout(hide);
+        hide = setTimeout(() => ($("toast").textContent = ""), 5000);
+      };
+
+      /** A dialog, without a form, which the window's sandbox would block; `work` gives a fault in words, or nothing and the dialog closes. */
+      function ask(title, body, go, work) {
+        const at = $("dlg");
+        at.innerHTML = `<div class="form"><h2 id="dt">${title}</h2>${body}<p class="err" id="err" role="alert"></p><div class="end"><button type="button" class="btn" data-x>Close</button>${go ? `<button type="button" class="btn go">${go}</button>` : ""}</div></div>`;
+        at.showModal();
+        at.querySelector("[data-x]").onclick = () => at.close();
+        const button = at.querySelector(".end .go");
+        at.onkeydown = (event) => {
+          if (!button || event.key !== "Enter" || event.target.tagName !== "INPUT") return;
+          event.preventDefault();
+          button.click();
+        };
+        if (!button) return;
+        button.onclick = async () => {
+          button.disabled = true;
+          busy += 1;
+          let fault;
+          try {
+            fault = await work();
+          } catch (error) {
+            fault = error.message;
+          }
+          busy -= 1;
+          button.disabled = false;
+          if (fault) return ($("err").textContent = fault);
+          at.close();
+          refresh(true);
+        };
+      }
+      /** Escape closes it wherever the focus is: the browser does that only for a person's own key. */
+      document.addEventListener(
+        "keydown",
+        (event) => event.key === "Escape" && $("dlg").open && $("dlg").close(),
+      );
+      /** Refusals that the user's sign-in in Vasishta settles. */
+      const SIGN_IN = [
+        "auth_missing",
+        "credential_missing",
+        "sign_in_required",
+        "credential_expired",
+        "credential_rejected",
+      ];
+      let shown = "";
+      let busy = 0;
+
+      /** Read everything again and draw it when something changed. */
+      async function refresh(force) {
+        const before = busy;
+        try {
+          const next = await load();
+          if (!force && (before !== busy || busy || held())) return;
+          const text = JSON.stringify(next);
+          $("trouble").hidden = true;
+          if (text === shown && !force) return;
+          shown = text;
+          D = next;
+          draw();
+        } catch (error) {
+          const signIn = SIGN_IN.includes(error.code);
+          $("trouble").hidden = false;
+          $("trouble").innerHTML =
+            `<p>${signIn ? "Vasishta is not signed in to this app yet." : `Can't read the app: ${esc(error.message)}`}</p>${signIn ? '<button data-a="signin">Sign in</button>' : ""}`;
+          if (!(error instanceof Refused)) console.error(error);
+        }
+      }
+
+      /** Do a change, then show what the app made of it. What it refuses is said in its own words. */
+      async function change(work, done) {
+        busy += 1;
+        let said = "";
+        try {
+          const result = await work();
+          said = typeof done === "function" ? done(result) : done;
+        } catch (error) {
+          said = error.message;
+          if (!(error instanceof Refused)) console.error(error);
+        }
+        busy -= 1;
+        await refresh(true);
+        if (said) toast(said);
+      }
+
+      /** A click on anything with data-a runs the action of that name with its data-v. */
+      const on = (actions) =>
+        document.addEventListener("click", (event) => {
+          const at = event.target.closest("[data-a]");
+          if (!at) return;
+          if (at.dataset.a === "signin") return window.openOutside?.(`/services/${SERVICE}`);
+          actions[at.dataset.a]?.(at.dataset.v, at, event);
+        });
+
+      /** The app is read again every few seconds, since the agent and the world change it too. */
+      function live() {
+        refresh(true);
+        setInterval(() => document.visibilityState === "visible" && !busy && !held() && refresh(), 4000);
+      }
+
+      /** The open list of a dropdown, with its button and its select. */
+      let picking = null;
+      const chosenName = (select, button) =>
+        (button.textContent = select.selectedOptions[0]?.text.trim() ?? "");
+
+      /** Close the open list. An option given is the new choice. */
+      function shut(option) {
+        if (!picking) return;
+        const { list, button, select } = picking;
+        picking = null;
+        list.remove();
+        button.setAttribute("aria-expanded", "false");
+        if (!option) return;
+        button.focus({ preventScroll: true });
+        if (select.value === option.dataset.o) return;
+        select.value = option.dataset.o;
+        for (const type of ["input", "change"]) select.dispatchEvent(new Event(type, { bubbles: true }));
+        chosenName(select, button);
+      }
+
+      function unfold(select, button) {
+        shut();
+        const list = document.createElement("div"),
+          option = (o) =>
+            `<div role="option" data-o="${esc(o.value)}" aria-selected="${o.selected}">${esc(o.text.trim())}</div>`;
+        list.className = "list";
+        list.popover = "manual";
+        list.setAttribute("role", "listbox");
+        list.setAttribute("aria-label", button.getAttribute("aria-label"));
+        list.innerHTML = [...select.children]
+          .map((one) =>
+            one.label && one.matches("optgroup")
+              ? `<div role="group" aria-label="${esc(one.label)}"><b>${esc(one.label)}</b>${[...one.children].map(option).join("")}</div>`
+              : option(one),
+          )
+          .join("");
+        button.after(list);
+        let ground = button;
+        while (ground.parentElement && getComputedStyle(ground).backgroundColor === "rgba(0, 0, 0, 0)")
+          ground = ground.parentElement;
+        const box = button.getBoundingClientRect(),
+          below = innerHeight - box.bottom - 12,
+          above = box.top - 12,
+          up = below < 220 && above > below;
+        Object.assign(list.style, {
+          background: getComputedStyle(ground).backgroundColor,
+          color: getComputedStyle(button).color,
+          left: `${box.left}px`,
+          minWidth: `${box.width}px`,
+          maxHeight: `${Math.min(340, up ? above : below)}px`,
+          ...(up ? { bottom: `${innerHeight - box.top + 4}px` } : { top: `${box.bottom + 4}px` }),
+        });
+        list.showPopover();
+        list.style.left = `${Math.max(8, Math.min(box.left, innerWidth - list.offsetWidth - 8))}px`;
+        button.setAttribute("aria-expanded", "true");
+        picking = { list, button, select };
+        list.querySelector("[aria-selected=true]")?.scrollIntoView({ block: "nearest" });
+        list.onclick = (event) => {
+          event.stopPropagation();
+          const at = event.target.closest("[role=option]");
+          if (at) shut(at);
+        };
+      }
+
+      /** Arrows walk the open list, a letter goes to the next name that starts with it, Enter takes it. */
+      function walk(event, select, button) {
+        if (!picking) {
+          if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
+          event.preventDefault();
+          return unfold(select, button);
+        }
+        const all = [...picking.list.querySelectorAll("[role=option]")],
+          i = all.findIndex((one) => one.getAttribute("aria-selected") === "true");
+        if (["Enter", " ", "Escape", "Tab"].includes(event.key)) {
+          if (event.key !== "Tab") event.preventDefault();
+          event.stopPropagation();
+          return shut(event.key === "Escape" ? null : all[i]);
+        }
+        const letter = event.key.length === 1 && event.key.toLowerCase();
+        const to = letter
+          ? [...all.slice(i + 1), ...all].find((one) => one.textContent.toLowerCase().startsWith(letter))
+          : all[i + ({ ArrowDown: 1, ArrowUp: -1 }[event.key] ?? 0)];
+        if (!to) return;
+        event.preventDefault();
+        all[i]?.setAttribute("aria-selected", "false");
+        to.setAttribute("aria-selected", "true");
+        to.scrollIntoView({ block: "nearest" });
+      }
+
+      /** Every select gets a button and a list that are part of the page: no script, and so no agent, can open the browser's own. The select stays behind them and keeps the value. */
+      function dropdowns() {
+        for (const select of document.querySelectorAll("select:not([hidden])")) {
+          const button = document.createElement("button"),
+            label = select.labels[0];
+          button.type = "button";
+          button.className = "pick";
+          button.id = `${select.id}-pick`;
+          const name = select.getAttribute("aria-label") ?? label?.firstChild.textContent.trim() ?? "";
+          for (const [key, value] of Object.entries({
+            role: "combobox",
+            "aria-haspopup": "listbox",
+            "aria-expanded": "false",
+            "aria-label": name,
+          }))
+            button.setAttribute(key, value);
+          if (label?.htmlFor) label.htmlFor = button.id;
+          const focused = document.activeElement === select;
+          select.before(button);
+          if (focused) button.focus({ preventScroll: true });
+          select.hidden = true;
+          chosenName(select, button);
+          new MutationObserver(() => chosenName(select, button)).observe(select, { childList: true });
+          button.onclick = () => (picking?.button === button ? shut() : unfold(select, button));
+          button.onkeydown = (event) => walk(event, select, button);
+        }
+        if (picking && !picking.button.isConnected) picking = null;
+      }
+      new MutationObserver(dropdowns).observe(document.body, { childList: true, subtree: true });
+      document.addEventListener(
+        "pointerdown",
+        (event) => picking && !event.target.closest(".list,.pick") && shut(),
+        true,
+      );
+      dropdowns();
+      const at = (moment) => moment.slice(11, 16);
+      let pick = null;
+      let set = 0;
+
+      async function load() {
+        const [alarms, timers] = await Promise.all([
+          call("Show the alarms", "GET", "/alarms"),
+          call("Show the timers", "GET", "/timers"),
+        ]);
+        const offset = alarms.now.slice(19);
+        const rings = await call("Show what rings", "GET", "/rings", {
+          query: {
+            from: `${add(alarms.now, -1)}T00:00:00${offset}`,
+            to: `${add(alarms.now, 8)}T00:00:00${offset}`,
+          },
+        });
+        TODAY = alarms.now.slice(0, 10);
+        const open = rings.rings.filter((r) => ["ringing", "snoozed", "waiting"].includes(r.state));
+        return {
+          now: alarms.now,
+          zone: alarms.time_zone,
+          alarms: alarms.alarms,
+          timers: timers.timers,
+          rings: open,
+        };
+      }
+
+      const mmss = (s) =>
+        `${s >= 3600 ? Math.floor(s / 3600) + ":" : ""}${String(Math.floor((s % 3600) / 60)).padStart(s >= 3600 ? 2 : 1, "0")}:${String(s % 60).padStart(2, "0")}`;
+      const current = () =>
+        D.timers.find((t) => t.id === pick) ?? D.timers.find((t) => t.state === "running") ?? D.timers[0];
+      const alarm = (id) => D.alarms.find((a) => a.id === id);
+      const point = (a, r) => [300 + r * Math.sin(a), 300 - r * Math.cos(a)];
+
+      function dial(s) {
+        const f = Math.min(s, 3600),
+          a = (f / 3600) * 2 * Math.PI,
+          [x, y] = point(a, 206);
+        let marks = "";
+        for (let i = 0; i < 60; i++) {
+          const q = (i / 60) * 2 * Math.PI,
+            [a1, b1] = point(q, 216),
+            [a2, b2] = point(q, i % 5 ? 226 : 236);
+          marks += `<path d="M${a1} ${b1}L${a2} ${b2}" stroke="#1c0a02" stroke-width="${i % 5 ? 2 : 5}" stroke-linecap="round"/>`;
+          if (i % 5 === 0) {
+            const [tx, ty] = point(q, 258);
+            marks += `<text x="${tx}" y="${ty}">${i}</text>`;
+          }
+        }
+        const wedge =
+          f >= 3600
+            ? '<circle cx="300" cy="300" r="206" fill="#ff4d00"/>'
+            : a
+              ? `<path d="M300 300V94A206 206 0 ${a > Math.PI ? 1 : 0} 1 ${x} ${y}Z" fill="#ff4d00"/>`
+              : "";
+        return `<svg viewBox="0 0 600 600" aria-hidden="true"><circle cx="300" cy="300" r="290" fill="var(--face)"/><circle cx="300" cy="300" r="284" fill="none" stroke="#1c0a021a" stroke-width="4"/>${marks}${wedge}<g transform="rotate(${(a * 180) / Math.PI} 300 300)"><circle cx="300" cy="300" r="104" fill="#1c0a02"/><path d="M276 204h48l-10-84q-14-12-28 0z" fill="#1c0a02"/><path d="M300 134v58" stroke="#fff" stroke-width="7" stroke-linecap="round"/></g><circle cx="300" cy="300" r="82" fill="#33190c"/></svg>`;
+      }
+
+      function repeats(a) {
+        const r = a.repeat;
+        if (!r) return `Once, ${day(a.date)}`;
+        const end = r.until ? ` until ${day(r.until)}` : "";
+        if (r.every === "day") return (r.interval > 1 ? `Every ${r.interval} days` : "Every day") + end;
+        if (r.every === "month") return (r.interval > 1 ? `Every ${r.interval} months` : "Every month") + end;
+        const days = r.weekdays ?? [];
+        const work = days.length === 5 && !days.includes("saturday") && !days.includes("sunday");
+        return (
+          (r.interval > 1 ? `Every ${r.interval} weeks, ` : "") +
+          (work ? "Monday to Friday" : days.map((x) => x[0].toUpperCase() + x.slice(1, 3)).join(", ")) +
+          end
+        );
+      }
+
+      const when = (moment) =>
+        moment.startsWith(TODAY) ? "" : moment.startsWith(add(TODAY, 1)) ? "Tomorrow" : day(moment);
+
+      /** What rings now, then what rings next, soonest first; of a repeating alarm only its next ring. */
+      function nexts() {
+        const seen = new Set();
+        return D.rings
+          .map((r) => ({
+            ...r,
+            at: r.state === "snoozed" ? r.again_at : r.state === "ringing" ? r.rang_at : r.due,
+          }))
+          .sort(
+            (a, b) =>
+              (b.state === "ringing") - (a.state === "ringing") || Date.parse(a.at) - Date.parse(b.at),
+          )
+          .filter((r) => r.state !== "waiting" || (!seen.has(r.source_id) && seen.add(r.source_id)))
+          .slice(0, 5);
+      }
+
+      function ringing(r) {
+        const buttons =
+          r.state === "waiting"
+            ? alarm(r.source_id)?.repeat && !alarm(r.source_id).skipped
+              ? `<button class="btn" data-a="skip" data-v="${r.source_id}" aria-label="Skip ${esc(r.label)}">Skip</button>`
+              : ""
+            : `<div class="acts"><button class="btn go" data-a="dismiss" data-v="${r.id}" aria-label="${esc(r.label)}, done">Done</button><button class="btn" data-a="snooze" data-v="${r.id}" aria-label="Snooze ${esc(r.label)} for 10 minutes">10 min</button></div>`;
+        const state = {
+          ringing: "Ringing now",
+          snoozed: "Snoozed",
+          waiting: r.kind === "timer" ? "Timer" : "",
+        }[r.state];
+        return `<li class="${r.state}"><time>${at(r.at)}</time> <div>${esc(r.label)} <small>${[when(r.at), state, r.notes].filter(Boolean).map(esc).join(". ")}</small></div>${buttons}</li>`;
+      }
+
+      function draw() {
+        const t = current(),
+          s = set || (t ? t.seconds_left : 0);
+        const tabs = D.timers
+          .map(
+            (x) =>
+              `<button data-a="pick" data-v="${x.id}" aria-current="${x === t && !set}">${esc(x.label)} <b>${x.state === "done" ? "done" : mmss(x.seconds_left)}</b></button>`,
+          )
+          .join("");
+        const under = set
+          ? `<button class="btn go" data-a="start">Start ${set / 60} minutes</button><button class="btn" data-a="unset">Cancel</button>`
+          : t
+            ? `${t.state === "running" ? '<button class="btn go" data-a="state" data-v="paused">Pause</button>' : t.state === "paused" ? '<button class="btn go" data-a="state" data-v="running">Resume</button>' : ""}<button class="btn" data-a="drop">Delete timer</button>`
+            : "";
+        const line = set
+          ? "New timer. Turn the dial, then press Start."
+          : t
+            ? `${esc(t.label)}, ${t.state === "running" ? `rings at ${at(t.ends_at)}` : t.state}. Turn the dial for a new timer.`
+            : "Turn the dial to set a timer.";
+        const alarms = [...D.alarms].sort((a, b) => b.on - a.on || (a.time < b.time ? -1 : 1));
+        $("app").innerHTML =
+          `<section class="hero"><div><div class="tabs" role="group" aria-label="Timers">${tabs}</div> <div class="dial" id="dial" tabindex="0" role="slider" aria-label="Turn to set a new timer" aria-valuemin="0" aria-valuemax="60" aria-valuenow="${Math.round(s / 60)}" aria-valuetext="${mmss(s)}">${dial(s)}</div> <div class="under"><label class="mins">Minutes<input id="mins" inputmode="numeric" maxlength="2" value="${set ? set / 60 : ""}"></label>${under}</div></div>
+<div><p class="now">${W[wd(TODAY)]} ${day(TODAY)}, ${at(D.now)} in ${esc(D.zone.split("/").pop().replaceAll("_", " "))}</p><h1 id="big">${mmss(s)}</h1><p class="sub">${line}</p><div class="next"><h2>Rings next</h2><ul>${nexts().map(ringing).join("") || "<li>Nothing in the next week.</li>"}</ul></div></div></section>
+<section><div class="head"><h2>Alarms and reminders</h2><button class="btn go" data-a="add">Add</button></div> <div class="als">${alarms.map((a) => `<div class="al ${a.on ? "" : "no"}"><time>${a.time}</time><button class="nm" data-a="edit" data-v="${a.id}"><b>${esc(a.label)}</b> <small>${repeats(a)}${a.skipped ? `, skips ${day(a.skipped)}` : ""}</small></button><button class="sw" role="switch" aria-checked="${a.on}" aria-label="${esc(a.label)}" data-a="switch" data-v="${a.id}"></button></div>`).join("")}</div></section>`;
+        $("mins").oninput = () => {
+          const minutes = Math.min(60, Number($("mins").value) || 0);
+          set = minutes > 0 ? Math.round(minutes) * 60 : 0;
+          draw();
+          $("mins").focus();
+          $("mins").setSelectionRange(2, 2);
+        };
+        $("mins").onkeydown = (event) =>
+          event.key === "Enter" && set && document.querySelector("[data-a=start]").click();
+        const el = $("dial");
+        const turn = (event) => {
+          const r = el.getBoundingClientRect(),
+            a = Math.atan2(event.clientX - r.x - r.width / 2, r.y + r.height / 2 - event.clientY);
+          const minutes = Math.round(((a < 0 ? a + 2 * Math.PI : a) / (2 * Math.PI)) * 60) || 60;
+          if (set === minutes * 60) return;
+          set = minutes * 60;
+          el.innerHTML = dial(set);
+          $("big").textContent = mmss(set);
+        };
+        el.onpointerdown = (event) => {
+          try {
+            el.setPointerCapture(event.pointerId);
+          } catch {
+            /* the agent's pointer can't be captured */
+          }
+          turn(event);
+          el.onpointermove = turn;
+        };
+        el.onpointerup = () => {
+          el.onpointermove = null;
+          draw();
+        };
+        el.onkeydown = (event) => {
+          const step = { ArrowUp: 1, ArrowRight: 1, ArrowDown: -1, ArrowLeft: -1 }[event.key];
+          if (!step) return;
+          event.preventDefault();
+          set = Math.max(60, Math.min(3600, set + step * 60));
+          draw();
+          $("dial").focus();
+        };
+      }
+
+      const held = () => $("dlg").open || set > 0;
+      const WORKDAYS = ["monday", "tuesday", "wednesday", "thursday", "friday"];
+
+      /** The fields of an alarm. A repeat this form can't write is kept unless another is picked. */
+      function form(a) {
+        const same = a.id ? `<option value="same" selected>${repeats(a)}</option>` : "";
+        return `${a.id ? "" : '<div class="f"><label for="k">Kind</label><select id="k"><option value="alarm">Alarm, rings 10 minutes</option><option value="reminder">Reminder, rings an hour</option></select></div>'}<div class="f"><label for="l">Label</label><input id="l" maxlength="100" value="${esc(a.label)}"></div> <div class="f"><label for="n">Notes</label><input id="n" maxlength="1000" value="${esc(a.notes)}"></div> <div class="pair"><div class="f"><label for="t">Time</label><input id="t" type="time" value="${a.time}"></div> <div class="f"><label for="d">${a.repeat ? "First day" : "Day"}</label><input id="d" type="date" value="${a.date}"></div></div> <div class="f"><label for="r">Repeat</label><select id="r">${same}<option value="once">Once</option><option value="day">Every day</option><option value="work">Monday to Friday</option><option value="week">Every week on that day</option><option value="month">Every month on that date</option></select></div>${a.id ? `<button type="button" class="btn" style="margin-top:16px" data-a="remove" data-v="${a.id}">Delete</button>` : ""}`;
+      }
+
+      function fields() {
+        const date = $("d").value,
+          kind = $("r").value;
+        const repeat = {
+          once: null,
+          day: { every: "day" },
+          work: { every: "week", weekdays: WORKDAYS },
+          week: { every: "week" },
+          month: { every: "month" },
+        }[kind];
+        return {
+          label: $("l").value.trim(),
+          notes: $("n").value,
+          time: $("t").value,
+          date,
+          ...(kind === "same" ? {} : { repeat }),
+        };
+      }
+
+      on({
+        pick(id) {
+          pick = id;
+          set = 0;
+          draw();
+        },
+        unset() {
+          set = 0;
+          draw();
+        },
+        start() {
+          const seconds = set;
+          set = 0;
+          change(
+            async () =>
+              (pick = (
+                await call("Start a timer", "POST", "/timers", {
+                  body: { label: `${seconds / 60} minutes`, seconds },
+                })
+              ).id),
+          );
+        },
+        state(state) {
+          change(() =>
+            call("Pause or resume the timer", "PATCH", "/timers/{id}", {
+              path: { id: current().id },
+              body: { state },
+            }),
+          );
+        },
+        drop() {
+          const t = current();
+          change(
+            () => call("Delete the timer", "DELETE", "/timers/{id}", { path: { id: t.id } }),
+            `${t.label} deleted.`,
+          );
+        },
+        dismiss(id) {
+          change(() => call("End this ring", "POST", "/rings/{id}/dismiss", { path: { id } }), "Done.");
+        },
+        snooze(id) {
+          change(
+            () =>
+              call("Snooze this ring", "POST", "/rings/{id}/snooze", { path: { id }, body: { minutes: 10 } }),
+            (r) => `Rings again at ${at(r.again_at)}.`,
+          );
+        },
+        skip(id) {
+          change(
+            () =>
+              call("Skip the next ring", "PATCH", "/alarms/{id}", {
+                path: { id },
+                body: { skip_next: true },
+              }),
+            (a) => `${a.label} skips ${day(a.skipped)}${a.next_ring ? `, next on ${day(a.next_ring)}` : ""}.`,
+          );
+        },
+        switch(id) {
+          const a = alarm(id);
+          change(
+            () => call("Switch the alarm", "PATCH", "/alarms/{id}", { path: { id }, body: { on: !a.on } }),
+            `${a.label} is ${a.on ? "off" : "on"}.`,
+          );
+        },
+        remove(id) {
+          const a = alarm(id);
+          $("dlg").close();
+          change(
+            () => call("Delete the alarm", "DELETE", "/alarms/{id}", { path: { id } }),
+            `${a.label} deleted.`,
+          );
+        },
+        edit(id) {
+          ask("Change it", form(alarm(id)), "Save", async () => {
+            const body = fields();
+            if (!body.label) return "Give it a label.";
+            await call("Change the alarm", "PATCH", "/alarms/{id}", { path: { id }, body });
+            toast("Saved.");
+          });
+        },
+        add() {
+          ask(
+            "Add an alarm or reminder",
+            form({ label: "", notes: "", time: "07:30", date: add(TODAY, 1) }),
+            "Add",
+            async () => {
+              const body = { kind: $("k").value, ...fields() };
+              if (!body.label) return "Give it a label.";
+              const made = await call("Add an alarm", "POST", "/alarms", { body });
+              toast(
+                `${made.label} rings ${when(made.next_ring).toLowerCase() || "today"} at ${at(made.next_ring)}.`,
+              );
+            },
+          );
+        },
+      });
+
+      live();
+    </script>
+  </body>
+</html>

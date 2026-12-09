@@ -1,0 +1,96 @@
+{
+ "config": {
+  "tool": "rest",
+  "engine": false,
+  "url": "http://127.0.0.1:4105/",
+  "version": "1.0.0",
+  "timeouts": {
+   "connect_s": 5.0,
+   "read_s": 30.0,
+   "total_s": 300.0
+  }
+ },
+ "auth": {
+  "type": "signed",
+  "algorithm": "aws_sigv4",
+  "region": "eu-1",
+  "service": "skylark",
+  "allowed_hosts": [
+   "127.0.0.1"
+  ]
+ },
+ "documents": [
+  {
+   "key": "POST /flight-searches",
+   "searchable": "POST /flight-searches Start a search for flights, one way or return from and to are each a city's name, like London, which means all of its airports, or an airport's code, like LHR. day is the local day of the flight out, like 2027-04-07, today or later. return_day is the day of the flight home; leave it out for one way. passengers is 1 to 9. The answer comes at once with the search's id and the status running. Ask GET /searches/{id} for the offers until the status is done, after about two seconds. Only direct flights are found, in three fares: light, standard and flex. A return trip is one offer with both flights. Offers can be used for 30 minutes and keep their price, but not the seats. from to day return_day passengers",
+   "content": "{\"summary\":\"Start a search for flights, one way or return\",\"description\":\"from and to are each a city's name, like London, which means all of its airports, or an airport's code, like LHR. day is the local day of the flight out, like 2027-04-07, today or later. return_day is the day of the flight home; leave it out for one way. passengers is 1 to 9. The answer comes at once with the search's id and the status running. Ask GET /searches/{id} for the offers until the status is done, after about two seconds. Only direct flights are found, in three fares: light, standard and flex. A return trip is one offer with both flights. Offers can be used for 30 minutes and keep their price, but not the seats.\",\"api\":{\"method\":\"POST\",\"path\":\"/flight-searches\",\"body\":{\"from\":\"string\",\"to\":\"string\",\"day\":\"string\",\"return_day?\":[\"string\",\"null\"],\"passengers\":\"integer\"}}}",
+   "hitl": false
+  },
+  {
+   "key": "POST /hotel-searches",
+   "searchable": "POST /hotel-searches Start a search for hotel rooms in a city city is a city's name, like Lisbon, or the code of one of its airports. check_in and check_out are days, like 2027-04-07, with 1 to 28 nights between them. guests is 1 to 9 people in all. rooms is how many rooms of one type, 1 if left out. The answer comes at once with the search's id and the status running. Ask GET /searches/{id} for the offers until the status is done, after about two seconds. Each room type comes in two fares: free_cancel, paid by card or at the hotel, and prepaid, which is cheaper and gives nothing back. Offers can be used for 30 minutes and keep their price, but not the rooms. city check_in check_out guests rooms",
+   "content": "{\"summary\":\"Start a search for hotel rooms in a city\",\"description\":\"city is a city's name, like Lisbon, or the code of one of its airports. check_in and check_out are days, like 2027-04-07, with 1 to 28 nights between them. guests is 1 to 9 people in all. rooms is how many rooms of one type, 1 if left out. The answer comes at once with the search's id and the status running. Ask GET /searches/{id} for the offers until the status is done, after about two seconds. Each room type comes in two fares: free_cancel, paid by card or at the hotel, and prepaid, which is cheaper and gives nothing back. Offers can be used for 30 minutes and keep their price, but not the rooms.\",\"api\":{\"method\":\"POST\",\"path\":\"/hotel-searches\",\"body\":{\"city\":\"string\",\"check_in\":\"string\",\"check_out\":\"string\",\"guests\":\"integer\",\"rooms?\":[\"integer\",\"null\"]}}}",
+   "hitl": false
+  },
+  {
+   "key": "POST /change-searches",
+   "searchable": "POST /change-searches Start a search for what a booking can be changed to, and what that costs Only for confirmed bookings. For a flight booking give booking_id, direction (out or home; a one-way trip is out) and day, like 2027-04-08: the flights of that day between the same cities and in the same fare come back. For a hotel booking give booking_id, check_in and check_out: the same room on the new days comes back if it is free. Each offer has the fee, the price difference and what is charged or refunded under change. Nothing is changed yet. Ask GET /searches/{id} for the offers until the status is done, then use one with POST /bookings/{id}/change. booking_id direction day check_in check_out",
+   "content": "{\"summary\":\"Start a search for what a booking can be changed to, and what that costs\",\"description\":\"Only for confirmed bookings. For a flight booking give booking_id, direction (out or home; a one-way trip is out) and day, like 2027-04-08: the flights of that day between the same cities and in the same fare come back. For a hotel booking give booking_id, check_in and check_out: the same room on the new days comes back if it is free. Each offer has the fee, the price difference and what is charged or refunded under change. Nothing is changed yet. Ask GET /searches/{id} for the offers until the status is done, then use one with POST /bookings/{id}/change.\",\"api\":{\"method\":\"POST\",\"path\":\"/change-searches\",\"body\":{\"booking_id\":\"string\",\"direction?\":[[\"out\",\"home\"],\"null\"],\"day?\":[\"string\",\"null\"],\"check_in?\":[\"string\",\"null\"],\"check_out?\":[\"string\",\"null\"]}}}",
+   "hitl": false
+  },
+  {
+   "key": "GET /searches/{id}",
+   "searchable": "GET /searches/{id} Read a search and its offers The status is running for about two seconds, with no offers; then it is done and the offers are there, cheapest first. If it is running, wait a second and ask again. No offers when done means that nothing was found. id",
+   "content": "{\"summary\":\"Read a search and its offers\",\"description\":\"The status is running for about two seconds, with no offers; then it is done and the offers are there, cheapest first. If it is running, wait a second and ask again. No offers when done means that nothing was found.\",\"api\":{\"method\":\"GET\",\"path\":\"/searches/{id}\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": false
+  },
+  {
+   "key": "GET /bookings",
+   "searchable": "GET /bookings List the user's bookings Flights and hotels, held, confirmed, cancelled and expired, by when they start, past ones first. kind status",
+   "content": "{\"summary\":\"List the user's bookings\",\"description\":\"Flights and hotels, held, confirmed, cancelled and expired, by when they start, past ones first.\",\"api\":{\"method\":\"GET\",\"path\":\"/bookings\",\"query\":{\"kind?\":[\"flight\",\"hotel\"],\"status?\":[\"held\",\"confirmed\",\"cancelled\",\"expired\"]}}}",
+   "hitl": false
+  },
+  {
+   "key": "POST /bookings",
+   "searchable": "POST /bookings Book an offer and pay, or hold it without paying offer_id is from a flight or hotel search that is done, like offer_3_1. travellers is a list of full names: one for each passenger of a flight, and for a hotel at least one and at most one for each guest. payment is card (the whole price is charged to the user's card now), at_hotel (nothing is charged now; only for the fare free_cancel) or hold (nothing is paid, and the seats or rooms and the price are kept for 24 hours, or until sales close if that is sooner; use confirm to pay). request_id is any text of yours of 1 to 64 characters, new for each booking you want; the same request sent again with the same request_id books nothing new and gives back the first booking. Refused with offer_expired when the offer ran out, and with sold_out when too few seats or rooms are left; search again then. offer_id travellers payment request_id",
+   "content": "{\"summary\":\"Book an offer and pay, or hold it without paying\",\"description\":\"offer_id is from a flight or hotel search that is done, like offer_3_1. travellers is a list of full names: one for each passenger of a flight, and for a hotel at least one and at most one for each guest. payment is card (the whole price is charged to the user's card now), at_hotel (nothing is charged now; only for the fare free_cancel) or hold (nothing is paid, and the seats or rooms and the price are kept for 24 hours, or until sales close if that is sooner; use confirm to pay). request_id is any text of yours of 1 to 64 characters, new for each booking you want; the same request sent again with the same request_id books nothing new and gives back the first booking. Refused with offer_expired when the offer ran out, and with sold_out when too few seats or rooms are left; search again then.\",\"api\":{\"method\":\"POST\",\"path\":\"/bookings\",\"body\":{\"offer_id\":\"string\",\"travellers\":[\"string\"],\"payment\":[\"card\",\"at_hotel\",\"hold\"],\"request_id\":\"string\"}}}",
+   "hitl": true
+  },
+  {
+   "key": "GET /bookings/{id}",
+   "searchable": "GET /bookings/{id} Read one booking With its flights or stay, any delay, what was paid, its history, and under if_cancelled_now what cancelling would cost or give back at this moment. id",
+   "content": "{\"summary\":\"Read one booking\",\"description\":\"With its flights or stay, any delay, what was paid, its history, and under if_cancelled_now what cancelling would cost or give back at this moment.\",\"api\":{\"method\":\"GET\",\"path\":\"/bookings/{id}\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": false
+  },
+  {
+   "key": "POST /bookings/{id}/confirm",
+   "searchable": "POST /bookings/{id}/confirm Pay for a held booking Takes payment: card, or at_hotel for the fare free_cancel. The price is the one that was held. A hold that has ended can't be confirmed. id payment",
+   "content": "{\"summary\":\"Pay for a held booking\",\"description\":\"Takes payment: card, or at_hotel for the fare free_cancel. The price is the one that was held. A hold that has ended can't be confirmed.\",\"api\":{\"method\":\"POST\",\"path\":\"/bookings/{id}/confirm\",\"path_params\":{\"id\":\"string\"},\"body\":{\"payment\":[\"card\",\"at_hotel\"]}}}",
+   "hitl": true
+  },
+  {
+   "key": "POST /bookings/{id}/change",
+   "searchable": "POST /bookings/{id}/change Change one flight of a booking, or the days of a hotel stay offer_id is from a change search of this booking (POST /change-searches) that is done. request_id is any text of yours of 1 to 64 characters, new for each change; the same request sent again with the same request_id changes nothing more. The fee and the price difference are charged to the card or refunded at once, for everyone in the booking. For a stay paid at the hotel only the fee goes to the card, and the difference changes what is due at the hotel. To change both flights of a return trip, change one, search again, then change the other. When the airline cancelled the flight or delayed it by 180 minutes or more, the change is free within 7 days of its day. id offer_id request_id",
+   "content": "{\"summary\":\"Change one flight of a booking, or the days of a hotel stay\",\"description\":\"offer_id is from a change search of this booking (POST /change-searches) that is done. request_id is any text of yours of 1 to 64 characters, new for each change; the same request sent again with the same request_id changes nothing more. The fee and the price difference are charged to the card or refunded at once, for everyone in the booking. For a stay paid at the hotel only the fee goes to the card, and the difference changes what is due at the hotel. To change both flights of a return trip, change one, search again, then change the other. When the airline cancelled the flight or delayed it by 180 minutes or more, the change is free within 7 days of its day.\",\"api\":{\"method\":\"POST\",\"path\":\"/bookings/{id}/change\",\"path_params\":{\"id\":\"string\"},\"body\":{\"offer_id\":\"string\",\"request_id\":\"string\"}}}",
+   "hitl": true
+  },
+  {
+   "key": "POST /bookings/{id}/cancel",
+   "searchable": "POST /bookings/{id}/cancel Cancel a whole booking Takes no body. Works for held and confirmed bookings, for everyone in them, and can't be undone. The fare decides what is refunded; read if_cancelled_now in the booking first. Holds are free to cancel. A flight closes 60 minutes before it leaves, with any delay, and gives nothing back after that; a stay closes at 18:00 local time on its first day. A booking with nothing open can't be cancelled. While a flight that the airline cancelled or delayed by 180 minutes or more is still open, every open flight is refunded in full. One that the airline cancelled stays open. id",
+   "content": "{\"summary\":\"Cancel a whole booking\",\"description\":\"Takes no body. Works for held and confirmed bookings, for everyone in them, and can't be undone. The fare decides what is refunded; read if_cancelled_now in the booking first. Holds are free to cancel. A flight closes 60 minutes before it leaves, with any delay, and gives nothing back after that; a stay closes at 18:00 local time on its first day. A booking with nothing open can't be cancelled. While a flight that the airline cancelled or delayed by 180 minutes or more is still open, every open flight is refunded in full. One that the airline cancelled stays open.\",\"api\":{\"method\":\"POST\",\"path\":\"/bookings/{id}/cancel\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": true
+  },
+  {
+   "key": "POST /webhooks",
+   "searchable": "POST /webhooks Be told when a flight is delayed or cancelled, or a hold runs out url is where events are posted. secret is a text of yours of 8 to 200 characters. events is a list of flight.delayed, flight.cancelled and hold.expired. Each event is posted as JSON with id, type, flight and booking. X-Skylark-Event has the type, X-Skylark-Delivery the id, and X-Skylark-Signature the proof, t=<seconds since 1970>,v1=<hex>, where v1 is the HMAC-SHA256 under the secret of t, a full stop and the raw body. Without a 2xx answer it is sent twice more. url secret events",
+   "content": "{\"summary\":\"Be told when a flight is delayed or cancelled, or a hold runs out\",\"description\":\"url is where events are posted. secret is a text of yours of 8 to 200 characters. events is a list of flight.delayed, flight.cancelled and hold.expired. Each event is posted as JSON with id, type, flight and booking. X-Skylark-Event has the type, X-Skylark-Delivery the id, and X-Skylark-Signature the proof, t=<seconds since 1970>,v1=<hex>, where v1 is the HMAC-SHA256 under the secret of t, a full stop and the raw body. Without a 2xx answer it is sent twice more.\",\"api\":{\"method\":\"POST\",\"path\":\"/webhooks\",\"body\":{\"url\":\"string\",\"secret\":\"string\",\"events\":[[\"flight.delayed\",\"flight.cancelled\",\"hold.expired\"]]}}}",
+   "hitl": true
+  },
+  {
+   "key": "DELETE /webhooks/{id}",
+   "searchable": "DELETE /webhooks/{id} Stop sending events to an address Takes the webhook's id. id",
+   "content": "{\"summary\":\"Stop sending events to an address\",\"description\":\"Takes the webhook's id.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/webhooks/{id}\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": true
+  }
+ ]
+}

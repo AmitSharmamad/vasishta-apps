@@ -1,0 +1,1247 @@
+{
+ "now": "2027-03-22T08:00:00Z",
+ "history": [
+  {
+   "at": "2026-09-05T08:12:00Z",
+   "do": {
+    "name": "create_page",
+    "title": "Start here",
+    "text": "One place for everything, work and the rest. If it is not here I will forget it.\n\n- Work first, then home, travel, recipes, reading\n- New page before new app",
+    "parent_id": null
+   }
+  },
+  {
+   "at": "2026-09-05T08:20:00Z",
+   "do": {
+    "name": "create_page",
+    "title": "Work",
+    "text": "Halden, product lead. Our product is Compass.\n\nEverything about the next release is under Compass 2.0. Notes from meetings go under Meeting notes, one page for each meeting that decided something.",
+    "parent_id": null
+   }
+  },
+  {
+   "at": "2026-09-05T08:24:00Z",
+   "do": {
+    "name": "create_page",
+    "title": "Home",
+    "text": "The flat, papers, family and the things I keep putting off.",
+    "parent_id": null
+   }
+  },
+  {
+   "at": "2026-09-05T08:25:00Z",
+   "do": {
+    "name": "create_page",
+    "title": "Travel",
+    "text": "Trips, done and planned. Bookings themselves are with Skylark, I only keep what I need on the way.",
+    "parent_id": null
+   }
+  },
+  {
+   "at": "2026-09-05T08:26:00Z",
+   "do": {
+    "name": "create_page",
+    "title": "Recipes",
+    "text": "Only things I have cooked at least twice.",
+    "parent_id": null
+   }
+  },
+  {
+   "at": "2026-09-05T08:27:00Z",
+   "do": {
+    "name": "create_page",
+    "title": "Reading",
+    "text": "What I read and what I want to read.",
+    "parent_id": null
+   }
+  },
+  {
+   "at": "2026-09-07T07:30:00Z",
+   "do": {
+    "name": "create_page",
+    "title": "People",
+    "text": "Who is who, and the small things worth remembering. Nothing here that I would not say to their face.",
+    "parent_id": "pg_2"
+   }
+  },
+  {
+   "at": "2026-09-07T07:34:00Z",
+   "do": {
+    "name": "create_page",
+    "title": "Jonas Weber",
+    "text": "Engineering lead. jonas@halden.example\n\n- Berlin, 08:00 to 16:30. Gone after that, so ask before lunch.\n- Wants a written question, not a call.\n- Vegetarian.",
+    "parent_id": "pg_7"
+   }
+  },
+  {
+   "at": "2026-09-07T07:37:00Z",
+   "do": {
+    "name": "create_page",
+    "title": "Elena Rossi",
+    "text": "Designer. elena@halden.example\n\n- Berlin, 10:00 to 18:00. Never book her before 10.\n- Draws first, talks later. Give her a day with a new idea.\n- Allergic to nuts. Really allergic.",
+    "parent_id": "pg_7"
+   }
+  },
+  {
+   "at": "2026-09-07T07:41:00Z",
+   "do": {
+    "name": "create_page",
+    "title": "Sam Okafor",
+    "text": "Sales. sam@halden.example\n\n- London, 09:00 to 17:00, one hour behind us.\n- Knows every customer by first name.\n- Promises dates when he is happy. Check them.",
+    "parent_id": "pg_7"
+   }
+  },
+  {
+   "at": "2026-09-07T07:44:00Z",
+   "do": {
+    "name": "create_page",
+    "title": "Priya Raman",
+    "text": "Engineer. priya@halden.example\n\n- Bengaluru, 11:00 to 19:30 her time.\n- Owns sync. Nobody else really understands it.",
+    "parent_id": "pg_7"
+   }
+  },
+  {
+   "at": "2026-09-07T07:46:00Z",
+   "do": {
+    "name": "create_page",
+    "title": "Arjun Mehta",
+    "text": "Tester. arjun@halden.example\n\n- Bengaluru, 10:00 to 18:30 his time.\n- If Arjun says it is broken, it is broken.\n- Does not eat meat or eggs.",
+    "parent_id": "pg_7"
+   }
+  },
+  {
+   "at": "2026-09-07T07:50:00Z",
+   "do": {
+    "name": "create_page",
+    "title": "Grace Miller",
+    "text": "Finance. grace@halden.example\n\n- New York, 08:30 to 17:00.\n- Wants the receipt the same week. She is right.",
+    "parent_id": "pg_7"
+   }
+  },
+  {
+   "at": "2026-09-07T07:52:00Z",
+   "do": {
+    "name": "create_page",
+    "title": "Daniel Cho",
+    "text": "Marketing. daniel@halden.example\n\n- New York, 09:00 to 17:30.\n- Writes better than all of us. Let him cut my texts.",
+    "parent_id": "pg_7"
+   }
+  },
+  {
+   "at": "2026-09-08T07:15:00Z",
+   "do": {
+    "name": "create_page",
+    "title": "Time zones",
+    "text": "How far the others are from Berlin:\n\n- London: 1 hour behind\n- New York: 6 hours behind\n- Bengaluru: 4.5 hours ahead in winter, 3.5 in summer\n\nGood hours for everybody: hardly any. 14:30 to 15:00 in Berlin works for New York and is still just polite for Bengaluru.\n\nWorking hours are on each person's own page, see [[pg_7]].",
+    "parent_id": "pg_2"
+   }
+  },
+  {
+   "at": "2026-09-13T18:30:00Z",
+   "do": {
+    "name": "create_page",
+    "title": "Books to read",
+    "text": "- [ ] The Salt Road, from Lukas\n- [x] Small Harbours\n- [ ] A Short History of Maps\n- [ ] The Patient Gardener",
+    "parent_id": "pg_6"
+   }
+  },
+  {
+   "at": "2026-09-14T13:10:00Z",
+   "do": {
+    "name": "create_page",
+    "title": "How we work",
+    "text": "Small agreements, so that we do not make them again every month.",
+    "parent_id": "pg_2"
+   }
+  },
+  {
+   "at": "2026-09-14T13:22:00Z",
+   "do": {
+    "name": "create_page",
+    "title": "How we decide",
+    "text": "1. One person owns the decision. Name them at the start.\n2. Write down what we decided, the day, and what we left out.\n3. The newest page wins. If an older page says something else, the older page is wrong, so link to the new one.\n4. Silence for two working days is a yes.",
+    "parent_id": "pg_17"
+   }
+  },
+  {
+   "at": "2026-09-14T14:00:00Z",
+   "do": {
+    "name": "create_page",
+    "title": "Meeting notes",
+    "text": "One page for each meeting that decided something. Decisions in bold.",
+    "parent_id": "pg_2",
+    "position": 2
+   }
+  },
+  {
+   "at": "2026-09-20T10:00:00Z",
+   "do": {
+    "name": "create_page",
+    "title": "Packing list",
+    "text": "For a week or more\n\n- Passport or identity card\n- Charger, adapter\n- Clothes for six days, wash on the seventh\n- Rain jacket\n- First-aid things\n- A book, a real one",
+    "parent_id": "pg_4"
+   }
+  },
+  {
+   "at": "2026-09-27T16:30:00Z",
+   "do": {
+    "name": "create_page",
+    "title": "Lentil soup",
+    "text": "Fast, for two, 25 minutes\n\n- 200 g red lentils\n- 1 onion, 2 carrots\n- 1 teaspoon cumin\n- 800 ml water, salt, lemon\n\nFry the onion and the cumin. Everything else in. 15 minutes. Lemon at the end.",
+    "parent_id": "pg_5"
+   }
+  },
+  {
+   "at": "2026-09-28T09:20:00Z",
+   "do": {
+    "name": "create_page",
+    "title": "Customers",
+    "text": "Only the ones I talk to myself. Sam has all the others.",
+    "parent_id": "pg_2"
+   }
+  },
+  {
+   "at": "2026-10-04T09:00:00Z",
+   "do": {
+    "name": "create_page",
+    "title": "Papers",
+    "text": "- Passport: in the blue box\n- Rental contract: in the blue box too\n- Insurance: travel and gadget, both with Harbour",
+    "parent_id": "pg_3"
+   }
+  },
+  {
+   "at": "2026-10-04T09:30:00Z",
+   "do": {
+    "name": "create_page",
+    "title": "Things to fix",
+    "text": "- [ ] The window in the kitchen does not close\n- [x] Light in the hall\n- [ ] Bicycle: back brake",
+    "parent_id": "pg_3"
+   }
+  },
+  {
+   "at": "2026-10-12T09:00:00Z",
+   "do": {
+    "name": "create_page",
+    "title": "Compass 2.0",
+    "text": "The next release of Compass.\n\nWhat it is for: people who work away from a desk should be able to trust Compass without a connection.",
+    "parent_id": "pg_2",
+    "position": 1
+   }
+  },
+  {
+   "at": "2026-10-18T15:00:00Z",
+   "do": {
+    "name": "create_page",
+    "title": "Lentil soup, Grandma's",
+    "text": "Slow, for six, two hours\n\n- 500 g brown lentils, in water overnight\n- 2 onions, 3 carrots, a piece of celery\n- 2 bay leaves\n- 2 litres water\n- Vinegar and a little sugar at the end, that is the secret\n\nBetter on the second day.",
+    "parent_id": "pg_5"
+   }
+  },
+  {
+   "at": "2026-10-19T11:30:00Z",
+   "do": {
+    "name": "create_page",
+    "title": "Offline mode",
+    "text": "**Who and when:** a field planner in a cold store, no signal, gloves on.\n\n**What it does**\n- Opens the last 14 days of plans without a connection\n- Keeps changes on the device and sends them later\n- Shows clearly what has not been sent yet\n\n**What it does not do**\n- No new projects while offline\n- No search in old files\n\n**Open:** what happens when two people changed the same line?",
+    "parent_id": "pg_25"
+   }
+  },
+  {
+   "at": "2026-11-02T13:20:00Z",
+   "do": {
+    "name": "create_page",
+    "title": "Scope",
+    "text": "Wish list, not decided:\n\n- Offline mode, see [[pg_27]]\n- New icons\n- Shared views\n- Guest access\n- Dark mode\n- Import from spreadsheets",
+    "parent_id": "pg_25"
+   }
+  },
+  {
+   "at": "2026-11-03T09:20:00Z",
+   "do": {
+    "name": "change_page",
+    "page": "pg_11",
+    "replace": {
+     "old": "11:00 to 19:30 her time",
+     "new": "10:30 to 19:00 her time"
+    }
+   }
+  },
+  {
+   "at": "2026-11-08T09:40:00Z",
+   "do": {
+    "name": "create_page",
+    "title": "Shopping list",
+    "text": "- Coffee\n- Dishwasher tablets\n- Olive oil",
+    "parent_id": "pg_3"
+   }
+  },
+  {
+   "at": "2026-11-08T16:00:00Z",
+   "do": {
+    "name": "create_page",
+    "title": "Winter trip",
+    "text": "A long weekend in the snow in January, with Lukas.",
+    "parent_id": "pg_4"
+   }
+  },
+  {
+   "at": "2026-11-08T16:10:00Z",
+   "do": {
+    "name": "create_page",
+    "title": "Cabins",
+    "text": "- The one with the stove, no water in winter\n- The one near the lift, loud",
+    "parent_id": "pg_30"
+   }
+  },
+  {
+   "at": "2026-11-16T12:50:00Z",
+   "do": {
+    "name": "create_page",
+    "title": "Inês Duarte",
+    "text": "Client, Atlântico Foods in Lisbon. ines@atlantico.example\n\n- Lisbon is one hour behind Berlin\n- Write Inês with the ê. Sam forgets it every time.\n- Says what she thinks in the first five minutes",
+    "parent_id": "pg_7"
+   }
+  },
+  {
+   "at": "2026-11-16T13:00:00Z",
+   "do": {
+    "name": "create_page",
+    "title": "Atlântico Foods",
+    "text": "Frozen fish and vegetables, Lisbon. Sam has been talking to them since September, nothing signed yet.\n\n- Our person: [[pg_32]]\n- 60 planners, half of them in cold stores\n- They came for the reports, but it is the plans they need",
+    "parent_id": "pg_22"
+   }
+  },
+  {
+   "at": "2026-11-22T14:00:00Z",
+   "do": {
+    "name": "create_page",
+    "title": "Cardamom buns",
+    "text": "16 buns\n\n- 500 g flour\n- 250 ml milk\n- 75 g butter, and 100 g more for the filling\n- 75 g sugar\n- 25 g fresh yeast\n- 2 teaspoons cardamom, freshly ground\n\nLet it rise for 1 hour, shape, 30 minutes more. 225 degrees, 10 minutes.",
+    "parent_id": "pg_5"
+   }
+  },
+  {
+   "at": "2026-11-22T16:30:00Z",
+   "do": {
+    "name": "create_page",
+    "title": "Packing list",
+    "text": "For the snow\n\n- Thick socks, three pairs\n- Head lamp\n- Cards",
+    "parent_id": "pg_30"
+   }
+  },
+  {
+   "at": "2026-11-24T15:00:00Z",
+   "do": {
+    "name": "change_page",
+    "page": "pg_27",
+    "replace": {
+     "old": "Opens the last 14 days of plans",
+     "new": "Opens the last 30 days of plans"
+    }
+   }
+  },
+  {
+   "at": "2026-11-29T18:00:00Z",
+   "do": {
+    "name": "create_page",
+    "title": "Lukas",
+    "text": "Birthday: 19 March.\n\nIdeas for a present\n- A cookery course\n- The big atlas\n- Socks, as a joke. Not again as the only present.",
+    "parent_id": "pg_3"
+   }
+  },
+  {
+   "at": "2026-11-30T12:00:00Z",
+   "do": {
+    "name": "create_page",
+    "title": "Guest access",
+    "text": "**Who and when:** somebody from outside who needs one plan for one week.\n\n**What it does**\n- A link that works for 7 days\n- Reading only\n\n**Open:** may a guest see names?",
+    "parent_id": "pg_25"
+   }
+  },
+  {
+   "at": "2026-12-05T08:30:00Z",
+   "do": {
+    "name": "create_page",
+    "title": "Shopping list, big things",
+    "text": "- [ ] Desk lamp\n- [ ] A proper bread knife\n- [x] Winter boots\n- [ ] A second chair for the balcony",
+    "parent_id": "pg_3"
+   }
+  },
+  {
+   "at": "2026-12-06T09:10:00Z",
+   "do": {
+    "name": "delete_page",
+    "page": "pg_31"
+   }
+  },
+  {
+   "at": "2026-12-06T09:15:00Z",
+   "do": {
+    "name": "change_page",
+    "page": "pg_30",
+    "append": "\nNo cabin is free, so we stay at home and cook."
+   }
+  },
+  {
+   "at": "2026-12-14T11:50:00Z",
+   "do": {
+    "name": "change_page",
+    "page": "pg_8",
+    "append": "- Likes black tea, not coffee."
+   }
+  },
+  {
+   "at": "2026-12-20T15:40:00Z",
+   "do": {
+    "name": "change_page",
+    "page": "pg_34",
+    "replace": {
+     "old": "2 teaspoons cardamom",
+     "new": "3 teaspoons cardamom"
+    }
+   }
+  },
+  {
+   "at": "2027-01-03T13:00:00Z",
+   "do": {
+    "name": "change_page",
+    "page": "pg_16",
+    "replace": {
+     "old": "- [ ] A Short History of Maps",
+     "new": "- [x] A Short History of Maps"
+    }
+   }
+  },
+  {
+   "at": "2027-01-03T13:05:00Z",
+   "do": {
+    "name": "create_page",
+    "title": "Books read in 2027",
+    "text": "1. A Short History of Maps. Every map leaves something out, and says so by what it shows.",
+    "parent_id": "pg_6"
+   }
+  },
+  {
+   "at": "2027-01-11T09:30:00Z",
+   "do": {
+    "name": "change_page",
+    "page": "pg_18",
+    "replace": {
+     "old": "Silence for two working days is a yes.",
+     "new": "Silence for three working days is a yes. Two was too short for New York and Bengaluru."
+    }
+   }
+  },
+  {
+   "at": "2027-01-12T09:15:00Z",
+   "do": {
+    "name": "create_page",
+    "title": "Launch plan",
+    "text": "First plan, before the scope is fixed.\n\n- Scope fixed: 2027-02-16\n- Final icons: 2027-03-30\n- Code freeze: 2027-04-07\n- Launch: 2027-04-13\n\nI am not sure of any of this. Jonas thinks April is brave.",
+    "parent_id": "pg_25"
+   }
+  },
+  {
+   "at": "2027-01-18T14:45:00Z",
+   "do": {
+    "name": "create_page",
+    "title": "Risks",
+    "text": "1. Sync is one person: [[pg_11]]. If she is ill we stop.\n2. Icons come late and everything that shows them comes late too.\n3. We promise offline mode to customers before it is tested.\n4. Easter: Good Friday 2027-03-26 and Easter Monday 2027-03-29 are holidays in Berlin.",
+    "parent_id": "pg_25"
+   }
+  },
+  {
+   "at": "2027-01-20T13:30:00Z",
+   "do": {
+    "name": "create_page",
+    "title": "Team offsite",
+    "text": "All eight of us, two days.\n\nWhen: 2027-05-13 and 2027-05-14\n\n- Elena looks for the place\n- Grace keeps the budget",
+    "parent_id": "pg_2"
+   }
+  },
+  {
+   "at": "2027-01-20T13:40:00Z",
+   "do": {
+    "name": "change_page",
+    "page": "pg_1",
+    "append": "\nOften needed\n\n- [[pg_25]]\n- [[pg_42]]\n- [[pg_7]]"
+   }
+  },
+  {
+   "at": "2027-01-24T17:00:00Z",
+   "do": {
+    "name": "change_page",
+    "page": "pg_34",
+    "append": "\nBurnt at 225. It is the oven, not the recipe, see [[pg_24]]."
+   }
+  },
+  {
+   "at": "2027-01-24T17:05:00Z",
+   "do": {
+    "name": "change_page",
+    "page": "pg_24",
+    "append": "- [ ] The oven is about 20 degrees hotter than it says. Until it is fixed, set it 20 lower than in any recipe"
+   }
+  },
+  {
+   "at": "2027-01-31T16:00:00Z",
+   "do": {
+    "name": "create_page",
+    "title": "Summer holiday",
+    "text": "August, two weeks, maybe with Lukas for the first one.\n\n- Slovenia: lakes and mountains. Lukas wants to walk from hut to hut, I want a bed.\n- Denmark: by train with the bicycles. Wind, always wind.\n\nNo decision yet.",
+    "parent_id": "pg_4"
+   }
+  },
+  {
+   "at": "2027-02-01T09:15:00Z",
+   "do": {
+    "name": "change_page",
+    "page": "pg_42",
+    "replace": {
+     "old": "2027-05-13 and 2027-05-14",
+     "new": "2027-05-20 and 2027-05-21"
+    }
+   }
+  },
+  {
+   "at": "2027-02-02T12:05:00Z",
+   "do": {
+    "name": "create_page",
+    "title": "Tom Kessler",
+    "text": "Illustrator, Studio Kestrel in Berlin. tom@kestrel.example\n\n- Draws the Compass 2.0 icons\n- Works at night, answers at noon\n- Studio Kestrel is only Tom, there is nobody else",
+    "parent_id": "pg_7"
+   }
+  },
+  {
+   "at": "2027-02-02T12:15:00Z",
+   "do": {
+    "name": "create_page",
+    "title": "Icons",
+    "text": "Tom Kessler from Studio Kestrel draws the new set, see [[pg_44]].\n\n- 48 icons, one line weight, two sizes\n- First sketches: look good, the anchor looks like an umbrella\n- Final files: 2027-04-09",
+    "parent_id": "pg_25"
+   }
+  },
+  {
+   "at": "2027-02-07T15:00:00Z",
+   "do": {
+    "name": "create_page",
+    "title": "Packing list, short trips",
+    "text": "Two or three days, hand luggage only\n\n- Identity card\n- Charger, adapter\n- Two shirts, one pullover\n- Laptop\n- Toothbrush. I always forget it",
+    "parent_id": "pg_4"
+   }
+  },
+  {
+   "at": "2027-02-10T18:30:00Z",
+   "do": {
+    "name": "create_page",
+    "title": "London customer day, 10 February",
+    "text": "With Sam. Nine customers, one room, bad coffee.\n\n- Seven of nine asked about working without a connection\n- Two asked for guest access, and loudly\n- Nobody asked for dark mode\n- They like the reports more than we do",
+    "parent_id": "pg_22"
+   }
+  },
+  {
+   "at": "2027-02-13T11:00:00Z",
+   "do": {
+    "name": "create_page",
+    "title": "London, February",
+    "text": "Out on 2027-02-09, customer day on 2027-02-10, see [[pg_47]].\n\nThe flight home on 2027-02-11, LHR 18:30, was cancelled by the airline. One more night at Thameside Rooms, home on 2027-02-12.\n\nLearned\n- Ask for the reason in writing, at the desk\n- Keep the hotel receipt\n- The rooms over the river are loud",
+    "parent_id": "pg_4"
+   }
+  },
+  {
+   "at": "2027-02-13T11:20:00Z",
+   "do": {
+    "name": "change_page",
+    "page": "pg_46",
+    "append": "- Clothes for one day more than planned, after London, see [[pg_48]]"
+   }
+  },
+  {
+   "at": "2027-02-14T10:20:00Z",
+   "do": {
+    "name": "change_page",
+    "page": "pg_23",
+    "append": "\n**passport:** runs out this summer and has to be renewed by 2027-04-30. I need it only outside the EU, so not for Lisbon, but the office is slow."
+   }
+  },
+  {
+   "at": "2027-02-14T10:40:00Z",
+   "do": {
+    "name": "delete_page",
+    "page": "pg_30"
+   }
+  },
+  {
+   "at": "2027-02-15T09:05:00Z",
+   "do": {
+    "name": "create_page",
+    "title": "Who asked for guest access",
+    "text": "- Two at the London customer day, see [[pg_47]]\n- Three by mail to Sam\n- Atlântico Foods did not ask",
+    "parent_id": "pg_37"
+   }
+  },
+  {
+   "at": "2027-02-16T10:45:00Z",
+   "do": {
+    "name": "change_page",
+    "page": "pg_11",
+    "append": "- Afraid of the long flight. Ask about the offsite early, so that she can decide in peace."
+   }
+  },
+  {
+   "at": "2027-02-21T15:30:00Z",
+   "do": {
+    "name": "create_page",
+    "title": "Ideas",
+    "text": "- Read for a whole day without feeling bad\n- Swim every day\n- No laptop. Tell Jonas, so that he can hold me to it",
+    "parent_id": "pg_43"
+   }
+  },
+  {
+   "at": "2027-02-22T14:00:00Z",
+   "do": {
+    "name": "create_page",
+    "title": "Launch marketing",
+    "text": "Daniel owns this. I only collect what he needs from me.",
+    "parent_id": "pg_25"
+   }
+  },
+  {
+   "at": "2027-02-25T08:10:00Z",
+   "do": {
+    "name": "change_page",
+    "page": "pg_48",
+    "append": "\nClaim filed on 2027-02-20. Harbour now wants the hotel receipt. It is in my mail somewhere."
+   }
+  },
+  {
+   "at": "2027-02-27T09:10:00Z",
+   "do": {
+    "name": "change_page",
+    "page": "pg_29",
+    "text": "- Coffee\n- Light bulbs, small thread\n- Rye flour"
+   }
+  },
+  {
+   "at": "2027-02-28T17:15:00Z",
+   "do": {
+    "name": "create_page",
+    "title": "Caldo verde",
+    "text": "The green soup. For four\n\n- 600 g potatoes\n- 200 g kale, cut as thin as hair\n- 1 onion, 2 cloves of garlic\n- Sausage, or smoked paprika if Jonas comes\n\nCook the potatoes soft and mash them in the water. Kale in for the last 5 minutes.",
+    "parent_id": "pg_5"
+   }
+  },
+  {
+   "at": "2027-02-28T20:30:00Z",
+   "do": {
+    "name": "change_page",
+    "page": "pg_39",
+    "append": "2. The Night Baker. Short, warm, a little too sweet."
+   }
+  },
+  {
+   "at": "2027-03-02T08:50:00Z",
+   "do": {
+    "name": "create_page",
+    "title": "Compass weekly",
+    "text": "Tuesdays, 10:00 to 11:00. Jonas, Elena, Priya, Arjun and me.\n\nBlockers first, then dates. If there is no blocker and no date, we stop early.",
+    "parent_id": "pg_19"
+   }
+  },
+  {
+   "at": "2027-03-02T10:10:00Z",
+   "do": {
+    "name": "create_page",
+    "title": "Compass weekly, 2 March",
+    "text": "- Priya: sync works for plans, not yet for comments\n- Elena: icons on the way, see [[pg_45]]\n- Arjun: no test devices with a broken connection. **Jonas builds a switch for it.**\n- Dates: **no new date before the scope is decided.** That is on 2027-03-09.\n\nTo do\n- [x] Scope: one page, before the decision. Me\n- [x] The switch. Jonas",
+    "parent_id": "pg_53"
+   }
+  },
+  {
+   "at": "2027-03-03T15:20:00Z",
+   "do": {
+    "name": "create_page",
+    "title": "Atlântico workshop",
+    "text": "Lisbon, 2027-04-08, at their office.\n\nWho: Inês Duarte (ines@atlantico.example) with some of her planners, Sam and me.\n\nWhat we want: see how they plan on a normal day, and let them try offline mode with their own plans.",
+    "parent_id": "pg_33"
+   }
+  },
+  {
+   "at": "2027-03-04T14:35:00Z",
+   "do": {
+    "name": "create_page",
+    "title": "Maya and Jonas",
+    "text": "**4 March**\n- He wants fewer meetings on Mondays. Fair.\n- Interviews: two good people, one place\n- I should stop answering for his team in the chat. Also fair.",
+    "parent_id": "pg_19"
+   }
+  },
+  {
+   "at": "2027-03-05T14:00:00Z",
+   "do": {
+    "name": "create_page",
+    "title": "Places",
+    "text": "What matters\n1. Eight single rooms\n2. One room for all of us, with daylight\n3. A kitchen that can cook without nuts, meat and eggs\n4. Less than two hours from Berlin",
+    "parent_id": "pg_42"
+   }
+  },
+  {
+   "at": "2027-03-05T14:08:00Z",
+   "do": {
+    "name": "create_page",
+    "title": "Gut Birkenhof",
+    "text": "An old farm with a barn.\n\n- The barn is beautiful, and cold in May\n- They cook themselves and ask about allergies first\n- The last kilometres only by taxi\n- Elena's favourite",
+    "parent_id": "pg_57"
+   }
+  },
+  {
+   "at": "2027-03-05T14:14:00Z",
+   "do": {
+    "name": "create_page",
+    "title": "Haus Seeblick",
+    "text": "On a lake, with a small jetty.\n\n- Bright room with a view of the water, nobody will look at the slides\n- You can walk from the station\n- The kitchen is closed in the evening\n- Jonas would swim, even in May",
+    "parent_id": "pg_57"
+   }
+  },
+  {
+   "at": "2027-03-05T14:20:00Z",
+   "do": {
+    "name": "change_page",
+    "page": "pg_57",
+    "append": "\nTwo are left: [[pg_58]] and [[pg_59]]."
+   }
+  },
+  {
+   "at": "2027-03-05T14:30:00Z",
+   "do": {
+    "name": "change_page",
+    "page": "pg_42",
+    "append": "\nNo place is booked yet. It is between two, see [[pg_57]]. We plan the rest on 2027-04-15."
+   }
+  },
+  {
+   "at": "2027-03-06T20:10:00Z",
+   "do": {
+    "name": "change_page",
+    "page": "pg_16",
+    "append": "- [ ] Nobody Reads the Manual, Daniel says it is about us"
+   }
+  },
+  {
+   "at": "2027-03-07T11:00:00Z",
+   "do": {
+    "name": "change_page",
+    "page": "pg_24",
+    "replace": {
+     "old": "- [ ] Bicycle: back brake",
+     "new": "- [x] Bicycle: back brake"
+    }
+   }
+  },
+  {
+   "at": "2027-03-08T09:05:00Z",
+   "do": {
+    "name": "create_page",
+    "title": "Pricing ideas",
+    "text": "For the pricing round on 2027-03-31.\n\n- A: same price for all, 2.0 is simply the new Compass\n- B: offline mode costs extra for each person\n- C: old customers keep their price for a year, new ones pay more\n\nI lean to C. Sam leans to A because it is easy to say. Grace wants to see numbers for B.",
+    "parent_id": "pg_25"
+   }
+  },
+  {
+   "at": "2027-03-08T12:10:00Z",
+   "do": {
+    "name": "create_page",
+    "title": "Who eats what",
+    "text": "- Elena: no nuts, really none\n- Arjun: no meat, no eggs\n- Jonas: eats fish again since the new year, still no meat\n- Priya: no beef\n- Everybody else eats everything, Sam twice",
+    "parent_id": "pg_42"
+   }
+  },
+  {
+   "at": "2027-03-08T12:25:00Z",
+   "do": {
+    "name": "create_page",
+    "title": "Ideas",
+    "text": "- Half a day without any screen\n- Everybody shows one thing they are proud of, five minutes each\n- Look back at the launch, but only what we learned\n- Cook together on the first evening\n- No raft building. Never again raft building.",
+    "parent_id": "pg_42"
+   }
+  },
+  {
+   "at": "2027-03-09T10:15:00Z",
+   "do": {
+    "name": "create_page",
+    "title": "Compass weekly, 9 March",
+    "text": "Short, because the scope decision is this afternoon.\n\n- The switch works. Arjun found four faults on the first morning.\n- Comments sync now, but slowly\n- Jonas: guest access would cost four weeks. He will say so later too.\n\nTo do\n- [x] Bring the list of who asked for guest access. Me\n- [ ] Faster comments. Priya",
+    "parent_id": "pg_53"
+   }
+  },
+  {
+   "at": "2027-03-09T14:40:00Z",
+   "do": {
+    "name": "create_page",
+    "title": "Scope decision, 9 March",
+    "text": "Jonas, Elena, Sam and me, 14:00 to 15:30.\n\n**In:** offline mode, the new CSV import, faster search, the new map view, shared views, new icons.\n\n**Out:** guest access, dark mode.\n\n**Launch on 2027-04-27**, two weeks later than my plan from January, see [[pg_40]]. Go or no-go on 2027-04-20.\n\nWhy: guest access alone is four weeks. Sam is not happy, but he would rather have one thing that works.\n\nSam tells the customers who asked for guest access.",
+    "parent_id": "pg_19"
+   }
+  },
+  {
+   "at": "2027-03-09T15:05:00Z",
+   "do": {
+    "name": "create_page",
+    "title": "Launch plan",
+    "text": "- Launch: 2027-04-27\n- Freeze: ?",
+    "parent_id": "pg_2"
+   }
+  },
+  {
+   "at": "2027-03-09T15:20:00Z",
+   "do": {
+    "name": "create_page",
+    "title": "Launch plan",
+    "text": "After the scope decision today, see [[pg_64]].\n\n- Scope decided: 2027-03-09\n- Final icons: 2027-04-09\n- Go or no-go: 2027-04-20\n- Code freeze: 2027-04-21\n- Launch: **2027-04-27**, a Tuesday\n\nThis page is the one that counts.",
+    "parent_id": "pg_25",
+    "position": 1
+   }
+  },
+  {
+   "at": "2027-03-09T15:25:00Z",
+   "do": {
+    "name": "delete_page",
+    "page": "pg_65"
+   }
+  },
+  {
+   "at": "2027-03-09T15:32:00Z",
+   "do": {
+    "name": "change_page",
+    "page": "pg_40",
+    "title": "Launch plan (January)",
+    "append": "\nOut of date since 2027-03-09. The plan is now [[pg_66]]."
+   }
+  },
+  {
+   "at": "2027-03-09T15:45:00Z",
+   "do": {
+    "name": "change_page",
+    "page": "pg_28",
+    "text": "Decided on 2027-03-09, see [[pg_64]].\n\n**In**\n- Offline mode, see [[pg_27]]\n- New icons, see [[pg_45]]\n- Shared views\n- The new CSV import\n- Faster search\n- The new map view\n\n**Out, maybe in 2.1**\n- Guest access\n\n**Out for good**\n- Dark mode, until somebody pays for it"
+   }
+  },
+  {
+   "at": "2027-03-09T16:08:00Z",
+   "do": {
+    "name": "create_page",
+    "title": "Open questions",
+    "text": "- [ ] Do shared views work offline? Jonas\n- [ ] What do we call offline mode in the app? Daniel\n- [ ] Who tells the customers who asked for guest access? Sam\n- [ ] Price for existing customers? Me, see [[pg_60]]",
+    "parent_id": "pg_25"
+   }
+  },
+  {
+   "at": "2027-03-09T16:10:00Z",
+   "do": {
+    "name": "change_page",
+    "page": "pg_25",
+    "append": "\nLaunch: 2027-04-27.\n\n- The plan: [[pg_66]]\n- What is in and out: [[pg_28]]\n- What could go wrong: [[pg_41]]\n- Still open: [[pg_67]]"
+   }
+  },
+  {
+   "at": "2027-03-10T08:20:00Z",
+   "do": {
+    "name": "change_page",
+    "page": "pg_64",
+    "append": "\n2027-03-10, Jonas adds: code freeze is 2027-04-21, the day after go or no-go."
+   }
+  },
+  {
+   "at": "2027-03-10T08:30:00Z",
+   "do": {
+    "name": "change_page",
+    "page": "pg_67",
+    "replace": {
+     "old": "Who tells the customers who asked for guest access? Sam",
+     "new": "Who tells the customers who asked for guest access? Sam, the list is [[pg_49]]"
+    }
+   }
+  },
+  {
+   "at": "2027-03-10T10:10:00Z",
+   "do": {
+    "name": "change_page",
+    "page": "pg_55",
+    "replace": {
+     "old": "Lisbon, 2027-04-08, at their office.",
+     "new": "Lisbon, 2027-04-08, at Atlântico Foods, 10:00 to 16:30 Lisbon time."
+    }
+   }
+  },
+  {
+   "at": "2027-03-10T10:25:00Z",
+   "do": {
+    "name": "create_page",
+    "title": "Workshop agenda, draft",
+    "text": "Lisbon time\n\n- 10:00 Coffee with Inês\n- 10:30 A normal day, we walk along with the planners\n- 12:30 Lunch\n- 13:30 Offline mode, with their own plans\n- 15:30 What is missing\n- 16:30 End",
+    "parent_id": "pg_55"
+   }
+  },
+  {
+   "at": "2027-03-10T19:15:00Z",
+   "do": {
+    "name": "create_page",
+    "title": "Lisbon, April",
+    "text": "For the workshop, see [[pg_55]]. All times are local.\n\n- Out: SL 412, Wednesday 2027-04-07, BER 09:40, LIS 12:20\n- Home: SL 417, Friday 2027-04-09, LIS 14:55, BER 19:35\n- Hotel Miradouro, 2027-04-07 to 2027-04-09, I pay there\n\nThe hotel is free to cancel until 2027-04-05, 18:00 Lisbon time.",
+    "parent_id": "pg_4"
+   }
+  },
+  {
+   "at": "2027-03-11T10:30:00Z",
+   "do": {
+    "name": "create_page",
+    "title": "Beta feedback",
+    "text": "Raw, as it comes in. We sort it on 2027-04-01.\n\n- \"I did not notice that I was offline.\" Good or bad?\n- The \"not sent yet\" mark is too small with gloves on\n- Shared views: the owner's name is missing\n- Battery. Two people said battery.",
+    "parent_id": "pg_25"
+   }
+  },
+  {
+   "at": "2027-03-11T16:00:00Z",
+   "do": {
+    "name": "create_page",
+    "title": "Launch post, draft",
+    "text": "# Compass 2.0: your plan, wherever you are\n\nSome of the best planning happens where there is no signal at all.\n\nCompass 2.0 opens without a connection, keeps what you change and sends it when you are back.\n\nTODO: a real customer, with a name\nTODO: one picture with the new icons",
+    "parent_id": "pg_51"
+   }
+  },
+  {
+   "at": "2027-03-12T08:15:00Z",
+   "do": {
+    "name": "create_page",
+    "title": "Launch post for customers, draft",
+    "text": "Shorter than the public one, see [[pg_71]].\n\nDear all,\n\nCompass 2.0 comes out on 2027-04-27. You do not have to do anything. The app updates by itself, and your plans stay where they are.\n\nNew: it works without a connection.\n\nYour team at Halden",
+    "parent_id": "pg_51"
+   }
+  },
+  {
+   "at": "2027-03-12T09:30:00Z",
+   "do": {
+    "name": "create_page",
+    "title": "Questions for Inês",
+    "text": "- [x] Who joins from your side? *Herself and some of the planners, in two groups after lunch*\n- [x] Can we walk through the cold store? *Yes, she has jackets*\n- [ ] May we take photos?\n- [ ] Is the network for guests strong enough for a demo?",
+    "parent_id": "pg_32"
+   }
+  },
+  {
+   "at": "2027-03-12T11:45:00Z",
+   "do": {
+    "name": "create_page",
+    "title": "Icon workshop with Studio Kestrel, 12 March",
+    "text": "Elena, Tom Kessler and me.\n\n- 49 icons now, the new one is \"not sent yet\"\n- The anchor no longer looks like an umbrella\n- **Final icons on 2027-04-13.** The 2027-04-09 on my page was too early, Tom needs the weekend.\n- Tom sends his invoice to me",
+    "parent_id": "pg_19"
+   }
+  },
+  {
+   "at": "2027-03-12T13:30:00Z",
+   "do": {
+    "name": "change_page",
+    "page": "pg_45",
+    "append": "\n**After the icon workshop on 2027-03-12**\n- The anchor is fixed\n- \"Not sent yet\" gets its own icon, so 49 in all\n- Elena collects last remarks, see [[pg_74]]"
+   }
+  },
+  {
+   "at": "2027-03-12T13:35:00Z",
+   "do": {
+    "name": "change_page",
+    "page": "pg_66",
+    "replace": {
+     "old": "Final icons: 2027-04-09",
+     "new": "Final icons: 2027-04-13, moved on 2027-03-12, see [[pg_74]]"
+    }
+   }
+  },
+  {
+   "at": "2027-03-12T13:40:00Z",
+   "do": {
+    "name": "change_page",
+    "page": "pg_44",
+    "replace": {
+     "old": "- Draws the Compass 2.0 icons",
+     "new": "- Draws the Compass 2.0 icons, see [[pg_45]]. We talked on 2027-03-12: [[pg_74]]"
+    }
+   }
+  },
+  {
+   "at": "2027-03-12T13:45:00Z",
+   "do": {
+    "name": "change_page",
+    "page": "pg_41",
+    "append": "5. One week between final icons (2027-04-13) and go or no-go (2027-04-20). No air in there."
+   }
+  },
+  {
+   "at": "2027-03-14T16:45:00Z",
+   "do": {
+    "name": "change_page",
+    "page": "pg_23",
+    "append": "- [ ] New photo for the passport\n- [ ] Find the old one, it is not in the blue box"
+   }
+  },
+  {
+   "at": "2027-03-14T17:10:00Z",
+   "do": {
+    "name": "change_page",
+    "page": "pg_69",
+    "append": "\nFriday morning is free. Inês says: custard tarts, not from the famous place but from the one next to it. And green soup, see [[pg_52]]."
+   }
+  },
+  {
+   "at": "2027-03-15T08:00:00Z",
+   "do": {
+    "name": "change_page",
+    "page": "pg_1",
+    "append": "- [[pg_55]]\n- [[pg_23]], the passport!"
+   }
+  },
+  {
+   "at": "2027-03-15T08:05:00Z",
+   "do": {
+    "name": "change_page",
+    "page": "pg_15",
+    "append": "\n**15 March:** New York changed its clocks yesterday and we change ours on 28 March. Until then New York is only 5 hours behind, not 6. Daniel's calls are an hour earlier for us in these two weeks."
+   }
+  },
+  {
+   "at": "2027-03-15T12:20:00Z",
+   "do": {
+    "name": "change_page",
+    "page": "pg_59",
+    "replace": {
+     "old": "The kitchen is closed in the evening",
+     "new": "The kitchen is open in the evening for groups, Elena asked on 2027-03-15"
+    }
+   }
+  },
+  {
+   "at": "2027-03-16T10:20:00Z",
+   "do": {
+    "name": "create_page",
+    "title": "Compass weekly, 16 March",
+    "text": "- **Two people change the same line: both are kept, the planner picks one.** See [[pg_27]].\n- **Shared views work offline, but only for reading.**\n- Arjun: a comment got lost after a restart. First fault that really scares me, see [[pg_70]].\n- Next dates as in [[pg_66]], nothing moved\n\nTo do\n- [x] The lost comment. Priya and Arjun\n- [ ] Text for \"pick one of these two\". Elena\n- [ ] Ask Arjun whether we need a number for speed. Me",
+    "parent_id": "pg_53"
+   }
+  },
+  {
+   "at": "2027-03-16T10:50:00Z",
+   "do": {
+    "name": "change_page",
+    "page": "pg_67",
+    "replace": {
+     "old": "- [ ] Do shared views work offline? Jonas",
+     "new": "- [x] Do shared views work offline? Jonas: yes, but read only, see [[pg_75]]"
+    }
+   }
+  },
+  {
+   "at": "2027-03-16T11:10:00Z",
+   "do": {
+    "name": "change_page",
+    "page": "pg_27",
+    "replace": {
+     "old": "**Open:** what happens when two people changed the same line?",
+     "new": "**Decided on 2027-03-16:** when two people changed the same line, both are kept and the planner picks one. See [[pg_75]]."
+    }
+   }
+  },
+  {
+   "at": "2027-03-16T14:25:00Z",
+   "do": {
+    "name": "change_page",
+    "page": "pg_70",
+    "append": "- One tester lost a comment after a restart. Arjun can repeat it."
+   }
+  },
+  {
+   "at": "2027-03-17T08:20:00Z",
+   "do": {
+    "name": "create_page",
+    "title": "Go or no-go: what must be true",
+    "text": "For 2027-04-20. All of these, or we move the launch.\n\n- No open fault that loses a change\n- Offline mode used for a whole day by five people outside Halden\n- All final icons in the build\n- Support texts read by somebody who did not write them\n- Sam has told the three largest customers\n\nUnsure: do we need a number for speed? Ask Arjun.",
+    "parent_id": "pg_25"
+   }
+  },
+  {
+   "at": "2027-03-17T09:05:00Z",
+   "do": {
+    "name": "change_page",
+    "page": "pg_73",
+    "append": "- [x] When do we start? *09:30, not 10:00, and we stop at 16:30*"
+   }
+  },
+  {
+   "at": "2027-03-17T09:08:00Z",
+   "do": {
+    "name": "move_page",
+    "page": "pg_73",
+    "parent_id": "pg_55"
+   }
+  },
+  {
+   "at": "2027-03-17T14:55:00Z",
+   "do": {
+    "name": "create_page",
+    "title": "Sales and product, 17 March",
+    "text": "Sam, Daniel, Grace and me.\n\n- Atlântico Foods: the workshop stands, 2027-04-08\n- Sam has told two of the five customers who asked for guest access. One was angry, one had forgotten.\n- Daniel needs a customer who speaks in public. Inês? **I ask her in Lisbon, not before.**",
+    "parent_id": "pg_19"
+   }
+  },
+  {
+   "at": "2027-03-17T15:15:00Z",
+   "do": {
+    "name": "change_page",
+    "page": "pg_55",
+    "replace": {
+     "old": "10:00 to 16:30 Lisbon time.",
+     "new": "09:30 to 16:30 Lisbon time.\n\nHow I get there and back: [[pg_69]]"
+    }
+   }
+  },
+  {
+   "at": "2027-03-17T16:20:00Z",
+   "do": {
+    "name": "delete_page",
+    "page": "pg_37"
+   }
+  },
+  {
+   "at": "2027-03-18T11:00:00Z",
+   "do": {
+    "name": "create_page",
+    "title": "What to bring",
+    "text": "- [ ] Two test phones with the beta on them. Arjun prepares them\n- [ ] Adapter\n- [ ] Printed plans, in case nothing works\n- [ ] Something small from Berlin for Inês. No chocolate, she does not like it\n- [ ] Warm socks for the cold store",
+    "parent_id": "pg_55"
+   }
+  },
+  {
+   "at": "2027-03-18T11:10:00Z",
+   "do": {
+    "name": "create_page",
+    "title": "Open questions",
+    "text": "- [ ] Does Sam do the first hour or do I?\n- [ ] Ask Inês whether she would speak in public about Compass, see [[pg_77]]. In person only\n- [ ] Who writes the summary?",
+    "parent_id": "pg_55"
+   }
+  },
+  {
+   "at": "2027-03-18T14:40:00Z",
+   "do": {
+    "name": "change_page",
+    "page": "pg_56",
+    "text": "**18 March**\n- He now reads along on sync, so that it does not all hang on Priya\n- Worried about the week between icons and go or no-go, see [[pg_41]]\n- Asked whether he can bring his own tent to the offsite. I think he means it.\n\n**4 March**\n- He wants fewer meetings on Mondays. Fair.\n- Interviews: two good people, one place\n- I should stop answering for his team in the chat. Also fair."
+   }
+  },
+  {
+   "at": "2027-03-18T14:50:00Z",
+   "do": {
+    "name": "create_page",
+    "title": "Launch marketing, 18 March",
+    "text": "Daniel, Elena, Sam and me.\n\n- **One message: it works without a connection**\n- **In the app it is called \"Offline\".** Not \"offline mode\", not \"Compass Anywhere\".\n- The second draft is better. Still no customer in it.\n- Press list: Daniel and I go through it on 2027-03-24",
+    "parent_id": "pg_19"
+   }
+  },
+  {
+   "at": "2027-03-18T15:10:00Z",
+   "do": {
+    "name": "change_page",
+    "page": "pg_41",
+    "replace": {
+     "old": "If she is ill we stop.",
+     "new": "If she is ill we stop. Jonas reads along since 2027-03-18, so a little better."
+    }
+   }
+  },
+  {
+   "at": "2027-03-18T16:30:00Z",
+   "do": {
+    "name": "change_page",
+    "page": "pg_67",
+    "replace": {
+     "old": "- [ ] What do we call offline mode in the app? Daniel",
+     "new": "- [x] What do we call offline mode in the app? Daniel: just \"Offline\""
+    }
+   }
+  },
+  {
+   "at": "2027-03-18T16:50:00Z",
+   "do": {
+    "name": "change_page",
+    "page": "pg_71",
+    "text": "# Compass 2.0 works where you do\n\nThere is no signal in a cold store. There is work, though.\n\nCompass 2.0 opens without a connection. Change your plan, close the door, walk on. It sends everything when you are back.\n\nTODO: a real customer, with a name. Ask Inês at the workshop, see [[pg_55]]\nTODO: one picture with the new icons"
+   }
+  },
+  {
+   "at": "2027-03-19T08:30:00Z",
+   "do": {
+    "name": "change_page",
+    "page": "pg_71",
+    "replace": {
+     "old": "There is no signal in a cold store. There is work, though.",
+     "new": "There is no signal in a cold store. There is plenty of work."
+    }
+   }
+  },
+  {
+   "at": "2027-03-19T09:40:00Z",
+   "do": {
+    "name": "change_page",
+    "page": "pg_70",
+    "append": "- The lost comment is fixed, says Arjun. The tester has not tried again yet."
+   }
+  },
+  {
+   "at": "2027-03-19T10:30:00Z",
+   "do": {
+    "name": "change_page",
+    "page": "pg_68",
+    "append": "\n**Not finished.** The start is wrong, see [[pg_73]]. Sam also wants a part about shared views."
+   }
+  },
+  {
+   "at": "2027-03-19T15:30:00Z",
+   "do": {
+    "name": "create_page",
+    "title": "Compass weekly, 23 March",
+    "text": "To talk about\n\n- Faster comments, open since [[pg_63]]\n- Who is away around Easter? Good Friday is 2027-03-26, Easter Monday 2027-03-29\n- The weekly after that is on Wednesday, 2027-03-31, not on Tuesday\n\nNotes\n\n(not yet)",
+    "parent_id": "pg_53"
+   }
+  },
+  {
+   "at": "2027-03-20T09:30:00Z",
+   "do": {
+    "name": "change_page",
+    "page": "pg_29",
+    "text": "- Coffee\n- Cardamom, whole\n- Butter\n- Rye flour\n- Kitchen paper"
+   }
+  },
+  {
+   "at": "2027-03-20T10:15:00Z",
+   "do": {
+    "name": "change_page",
+    "page": "pg_36",
+    "append": "\n2027: the big atlas. He read it at the table.\n\nIdea for next year: the cookery course, then he can cook for me."
+   }
+  },
+  {
+   "at": "2027-03-21T16:30:00Z",
+   "do": {
+    "name": "create_page",
+    "title": "Dinners this week",
+    "text": "- Monday: [[pg_21]]\n- Tuesday: bread and cheese\n- Wednesday: the rest of Monday's soup\n- Thursday: dentist at 16:30, so something soft: [[pg_52]]\n- Friday: free day, [[pg_34]] for breakfast",
+    "parent_id": "pg_5"
+   }
+  },
+  {
+   "at": "2027-03-21T17:00:00Z",
+   "do": {
+    "name": "create_page",
+    "title": "This week",
+    "text": "Week of 2027-03-22. Friday is Good Friday, so four days.\n\n- [ ] Finish the agenda for Lisbon, see [[pg_68]]\n- [ ] Ask Arjun about the number for speed, see [[pg_76]]\n- [ ] Read the second draft once more, see [[pg_71]]\n- [ ] Three questions about pricing for Grace, see [[pg_60]]",
+    "parent_id": "pg_2",
+    "position": 1
+   }
+  }
+ ]
+}

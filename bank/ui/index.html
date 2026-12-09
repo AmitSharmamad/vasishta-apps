@@ -1,0 +1,1467 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Bank</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap"
+    />
+    <style>
+      :root {
+        color-scheme: light dark;
+      }
+      :root[data-mode="light"] {
+        color-scheme: light;
+      }
+      :root[data-mode="dark"] {
+        color-scheme: dark;
+      }
+      :root {
+        --bg: light-dark(#fbe9e1, #1b1114);
+        --ink: light-dark(#2a1219, #f8e6e0);
+        --dim: light-dark(#77555b, #c2a0a3);
+        --rule: light-dark(#e2c4ba, #46303a);
+        --cl: light-dark(#8c1237, #ff8fa5);
+        --te: light-dark(#0c6b70, #62cdcb);
+        --fld: light-dark(#fff8f4, #291a1f);
+      }
+      * {
+        box-sizing: border-box;
+        min-width: 0;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          16px/1.45 "Schibsted Grotesk",
+          Arial,
+          sans-serif;
+        overflow-x: clip;
+      }
+      button,
+      input {
+        font: inherit;
+        color: inherit;
+      }
+      button {
+        cursor: pointer;
+      }
+      h1,
+      h2,
+      p,
+      ul {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+      :focus-visible {
+        outline: 2px solid var(--te);
+        outline-offset: 3px;
+      }
+      .w {
+        max-width: 1240px;
+        margin: auto;
+        padding-inline: max(3vw, 16px);
+      }
+      header {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px 40px;
+        align-items: end;
+        padding-top: 22px;
+      }
+      header > div:first-child {
+        margin-right: auto;
+      }
+      .lab {
+        font-weight: 500;
+        color: var(--dim);
+      }
+      h1 {
+        font-size: clamp(44px, 6.4vw, 76px);
+        font-weight: 600;
+        line-height: 1;
+        letter-spacing: -0.045em;
+      }
+      .acc {
+        display: flex;
+        gap: 22px;
+      }
+      .acc button {
+        border: 0;
+        background: none;
+        padding: 8px 0;
+        min-height: 44px;
+        color: var(--dim);
+        font-weight: 500;
+      }
+      .acc [aria-current="true"] {
+        color: var(--ink);
+        box-shadow: inset 0 -2px var(--ink);
+      }
+      .fig {
+        position: relative;
+        height: clamp(250px, 42vh, 400px);
+        margin-top: 10px;
+        touch-action: pan-y;
+        cursor: ew-resize;
+        user-select: none;
+        -webkit-user-select: none;
+      }
+      .fig svg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+      .fig text {
+        font: 500 14px "Schibsted Grotesk";
+        fill: var(--dim);
+        paint-order: stroke;
+        stroke: var(--bg);
+        stroke-width: 5px;
+        stroke-linejoin: round;
+      }
+      .fig .b {
+        stroke: none;
+      }
+      .fig .b {
+        fill: var(--ink);
+        font-weight: 600;
+      }
+      .say {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px 28px;
+        justify-content: space-between;
+        align-items: center;
+        padding-block: 10px 4px;
+        color: var(--dim);
+        font-size: 15px;
+      }
+      .say b {
+        color: var(--ink);
+        font-weight: 600;
+      }
+      .say label {
+        display: flex;
+        gap: 9px;
+        align-items: center;
+        min-height: 44px;
+        color: var(--ink);
+      }
+      .say input {
+        width: 18px;
+        height: 18px;
+        accent-color: var(--te);
+      }
+      .cols {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 28px 48px;
+        padding-block: 16px 26px;
+        align-items: start;
+      }
+      h2 {
+        font-size: 19px;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+        padding-bottom: 10px;
+        border-bottom: 1px solid var(--ink);
+      }
+      li {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 2px 14px;
+        padding: 11px 0;
+        border-bottom: 1px solid var(--rule);
+      }
+      li small {
+        color: var(--dim);
+        font-size: 14px;
+        grid-column: 1;
+        overflow-wrap: anywhere;
+      }
+      li span:nth-child(2) {
+        font-weight: 600;
+        white-space: nowrap;
+      }
+      .in {
+        color: var(--te);
+      }
+      .lk {
+        border: 0;
+        background: none;
+        padding: 0;
+        min-height: 30px;
+        font-size: 14px;
+        color: var(--cl);
+        font-weight: 600;
+        justify-self: end;
+        grid-column: 2;
+      }
+      .lk:hover {
+        text-decoration: underline;
+      }
+      .day {
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--dim);
+        padding: 14px 0 2px;
+      }
+      #fm {
+        display: grid;
+        gap: 12px;
+        padding-top: 14px;
+      }
+      #fm label {
+        display: grid;
+        gap: 4px;
+        font-size: 14px;
+        font-weight: 500;
+        color: var(--dim);
+      }
+      #fm input,
+      #fm .pick {
+        min-height: 46px;
+        border: 1px solid var(--rule);
+        border-radius: 3px;
+        background: var(--fld);
+        padding: 0 12px;
+        font-size: 16px;
+        color: var(--ink);
+        width: 100%;
+      }
+      .two {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+      .go {
+        min-height: 48px;
+        border: 0;
+        border-radius: 3px;
+        background: var(--cl);
+        color: light-dark(#fff, #1b1114);
+        font-weight: 600;
+      }
+      .go:hover {
+        filter: brightness(1.12);
+      }
+      .eff {
+        font-size: 15px;
+        min-height: 44px;
+      }
+      .eff.bad {
+        color: var(--cl);
+        font-weight: 600;
+      }
+      .ok {
+        border-left: 0;
+        color: var(--te);
+        font-weight: 600;
+      }
+      footer {
+        border-top: 1px solid var(--rule);
+        padding-block: 14px 24px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 24px;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 14px;
+        color: var(--dim);
+      }
+      footer button {
+        border: 1px solid var(--rule);
+        border-radius: 3px;
+        background: none;
+        min-height: 44px;
+        padding: 0 16px;
+        color: var(--ink);
+        font-weight: 500;
+        font-size: 15px;
+      }
+      @media (max-width: 860px) {
+        .cols {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 28px 32px;
+        }
+        .cols section:last-child {
+          order: -1;
+          grid-column: 1/-1;
+        }
+        #fm {
+          grid-template-columns: 1fr 1fr;
+          align-items: end;
+        }
+        #fm .eff {
+          min-height: 0;
+          align-self: center;
+        }
+        #fm .go {
+          grid-column: 1/-1;
+        }
+        #fm label:first-child {
+          grid-column: auto;
+        }
+      }
+      @media (max-width: 560px) {
+        .cols,
+        #fm {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .cols section:last-child {
+          order: 0;
+        }
+      }
+      .two[hidden] {
+        display: none;
+      }
+      .no {
+        color: var(--cl) !important;
+        font-weight: 600;
+      }
+      .go:disabled {
+        opacity: 0.6;
+      }
+      #who {
+        grid-column: 1/-1;
+      }
+      .pick {
+        display: flex !important;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        text-align: left;
+        font-weight: inherit;
+        overflow: hidden;
+        white-space: nowrap;
+      }
+      .pick::after {
+        content: "";
+        flex: none;
+        width: 8px;
+        height: 8px;
+        border: solid currentColor;
+        border-width: 0 2px 2px 0;
+        transform: translateY(-2px) rotate(45deg);
+      }
+      .list {
+        position: fixed;
+        inset: auto;
+        margin: 0;
+        padding: 6px;
+        overflow: auto;
+        border: 1px solid color-mix(in srgb, currentColor 35%, transparent);
+        border-radius: 8px;
+        box-shadow: 0 14px 40px #0005;
+        max-width: calc(100vw - 16px);
+        font-size: 16px;
+        font-weight: 500;
+        letter-spacing: normal;
+        text-transform: none;
+      }
+      .list b {
+        display: block;
+        padding: 10px 12px 4px;
+        font-size: 14px;
+      }
+      .list [role="option"] {
+        min-height: 40px;
+        padding: 8px 12px;
+        border-radius: 5px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+      }
+      .list [role="option"]:hover {
+        background: color-mix(in srgb, currentColor 10%, transparent);
+      }
+      .list [aria-selected="true"] {
+        background: color-mix(in srgb, currentColor 18%, transparent) !important;
+      }
+
+      #trouble {
+        position: fixed;
+        left: 50%;
+        top: 16px;
+        transform: translateX(-50%);
+        z-index: 99;
+        background: #1a1a1a;
+        color: #fff;
+        border-radius: 10px;
+        padding: 12px 18px;
+        display: flex;
+        gap: 16px;
+        align-items: center;
+        max-width: calc(100vw - 24px);
+        font-size: 16px;
+      }
+      #trouble[hidden] {
+        display: none;
+      }
+      #trouble p {
+        margin: 0;
+      }
+      #trouble button {
+        background: #fff;
+        color: #1a1a1a;
+        border: 0;
+        border-radius: 7px;
+        min-height: 40px;
+        padding: 0 16px;
+        font-weight: 600;
+        flex: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="trouble" role="alert" hidden></div>
+
+    <main>
+      <header class="w">
+        <div>
+          <p class="lab" id="dl"></p>
+          <h1 id="bal" aria-live="polite"></h1>
+        </div>
+        <div class="acc" id="acc" role="group" aria-label="Account"></div>
+      </header>
+      <div class="w">
+        <div class="fig" id="fig" tabindex="0" role="slider" aria-label="Day" aria-valuemin="0"></div>
+      </div>
+      <div class="w say" id="say"></div>
+      <div class="w cols">
+        <section>
+          <h2 id="th"></h2>
+          <div id="tl"></div>
+        </section>
+        <section>
+          <h2>Planned</h2>
+          <ul id="pl"></ul>
+        </section>
+        <section>
+          <h2>Send money</h2>
+          <div id="fm" role="group" aria-label="Send money"></div>
+        </section>
+      </div>
+      <footer class="w"><span>Linden Bank</span><button id="card" data-a="card"></button></footer>
+    </main>
+
+    <!-- bridge -->
+    <script type="module">
+      const SERVICE = "bank";
+      const $ = (id) => document.getElementById(id);
+      const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => "&#" + c.charCodeAt(0) + ";");
+      const M = "January February March April May June July August September October November December".split(
+        " ",
+      );
+      const W = "Sunday Monday Tuesday Wednesday Thursday Friday Saturday".split(" ");
+      const wd = (d) => new Date(d.slice(0, 10)).getUTCDay();
+      const add = (d, n) => new Date(Date.parse(d.slice(0, 10)) + n * 864e5).toISOString().slice(0, 10);
+      const day = (d) =>
+        `${+d.slice(8, 10)} ${M[d.slice(5, 7) - 1].slice(0, 3)}${d.slice(0, 4) === TODAY.slice(0, 4) ? "" : " " + d.slice(0, 4)}`;
+
+      /** A moment as it stands in Berlin: 2027-03-22T09:00. */
+      const berlin = (moment) =>
+        new Intl.DateTimeFormat("sv-SE", {
+          timeZone: "Europe/Berlin",
+          dateStyle: "short",
+          timeStyle: "short",
+        })
+          .format(new Date(moment))
+          .replace(" ", "T");
+
+      /** What the page shows, as the app last said it, and the app's own day. */
+      let D = {};
+      let TODAY = "2027-03-22";
+
+      /** The app said no: its own words, and its code where it has one. */
+      class Refused extends Error {
+        constructor(message, code) {
+          super(message);
+          this.code = code;
+        }
+      }
+      /** The app's own time, as its last answer gave it. */
+      let NOW = new Date(0);
+
+      /*
+       * Protocol Buffers as the app's .proto has them. MESSAGE gives each message's fields in the order of
+       * their numbers, which run from 1: a name with its type, which is "string", "int", "bool", the names
+       * of an enum, or another message; "?" marks one that may be missing, and "*" one that repeats.
+       */
+      const words = new TextEncoder(),
+        letters = new TextDecoder();
+      const field = ([name, type]) => {
+        const many = name.endsWith("*"),
+          maybe = name.endsWith("?");
+        return { name: many || maybe ? name.slice(0, -1) : name, type, many, maybe };
+      };
+      const blank = { string: "", int: 0, bool: false };
+
+      function varint(number) {
+        const bytes = [];
+        let rest = BigInt.asUintN(64, BigInt(number));
+        for (; rest > 127n; rest >>= 7n) bytes.push(Number(rest & 127n) | 128);
+        return [...bytes, Number(rest)];
+      }
+
+      function packed(message, value) {
+        const bytes = [];
+        MESSAGE[message].map(field).forEach(({ name, type, many }, i) => {
+          for (const one of many ? (value[name] ?? []) : value[name] ? [value[name]] : []) {
+            if (type === "string" || MESSAGE[type]) {
+              const inner = type === "string" ? words.encode(one) : packed(type, one);
+              bytes.push(...varint((i + 1) * 8 + 2), ...varint(inner.length));
+              for (const byte of inner) bytes.push(byte);
+            } else
+              bytes.push(
+                ...varint((i + 1) * 8),
+                ...varint(Array.isArray(type) ? type.indexOf(one) : Number(one)),
+              );
+          }
+        });
+        return bytes;
+      }
+
+      function unpacked(message, bytes) {
+        const fields = MESSAGE[message].map(field),
+          value = {};
+        for (const { name, type, many, maybe } of fields)
+          if (!maybe) value[name] = many ? [] : (blank[type] ?? null);
+        let at = 0;
+        const number = () => {
+          let all = 0n,
+            shift = 0n,
+            byte;
+          do {
+            byte = bytes[at];
+            at += 1;
+            all |= BigInt(byte & 127) << shift;
+            shift += 7n;
+          } while (byte > 127);
+          return Number(BigInt.asIntN(64, all));
+        };
+        while (at < bytes.length) {
+          const tag = number(),
+            { name, type, many } = fields[Math.floor(tag / 8) - 1];
+          let one = number();
+          if (tag % 8 === 2) {
+            at += one;
+            const inner = bytes.subarray(at - one, at);
+            one = type === "string" ? letters.decode(inner) : unpacked(type, inner);
+          } else if (type === "bool") one = one === 1;
+          else if (Array.isArray(type)) one = type[one];
+          if (many) value[name].push(one);
+          else value[name] = one;
+        }
+        return value;
+      }
+
+      /** A refusal of the app, sent as "CODE: what is wrong". */
+      function refusal(status, text) {
+        const message = decodeURIComponent(text ?? ""),
+          end = message.indexOf(": ");
+        return end > 0 && message.slice(0, end) === message.slice(0, end).toUpperCase()
+          ? new Refused(message.slice(end + 2), message.slice(0, end))
+          : new Refused(message || `The app answered ${status}.`);
+      }
+
+      /** One call with gRPC-Web, straight to the app; gives every message of the answer. */
+      async function stream(method, asked, reply, value = {}) {
+        const body = packed(asked, value),
+          frame = new Uint8Array(5 + body.length);
+        new DataView(frame.buffer).setUint32(1, body.length);
+        frame.set(body, 5);
+        const answer = await fetch(`${ADDRESS}/${GRPC}/${method}`, {
+          method: "POST",
+          headers: { "content-type": "application/grpc-web+proto", "x-grpc-web": "1", ...(await signed()) },
+          body: frame,
+        });
+        if (answer.headers.get("date")) NOW = new Date(answer.headers.get("date"));
+        const early = answer.headers.get("grpc-status");
+        if (early && early !== "0") throw refusal(early, answer.headers.get("grpc-message"));
+        if (!answer.ok) throw new Refused(`The app answered ${answer.status}.`);
+        const bytes = new Uint8Array(await answer.arrayBuffer()),
+          view = new DataView(bytes.buffer),
+          messages = [];
+        for (let at = 0; at < bytes.length;) {
+          const end = at + 5 + view.getUint32(at + 1),
+            part = bytes.subarray(at + 5, end);
+          if (bytes[at] < 128) messages.push(unpacked(reply, part));
+          else {
+            const last = Object.fromEntries(
+              letters
+                .decode(part)
+                .split("\r\n")
+                .filter(Boolean)
+                .map((line) => [line.slice(0, line.indexOf(":")), line.slice(line.indexOf(":") + 1).trim()]),
+            );
+            if (last["grpc-status"] !== "0") throw refusal(last["grpc-status"], last["grpc-message"]);
+          }
+          at = end;
+        }
+        return messages;
+      }
+      /** Refusals that the user's sign-in in Vasishta settles. */
+      const SIGN_IN = [
+        "auth_missing",
+        "credential_missing",
+        "sign_in_required",
+        "credential_expired",
+        "credential_rejected",
+      ];
+      let shown = "";
+      let busy = 0;
+
+      /** Read everything again and draw it when something changed. */
+      async function refresh(force) {
+        const before = busy;
+        try {
+          const next = await load();
+          if (!force && (before !== busy || busy || held())) return;
+          const text = JSON.stringify(next);
+          $("trouble").hidden = true;
+          if (text === shown && !force) return;
+          shown = text;
+          D = next;
+          draw();
+        } catch (error) {
+          const signIn = SIGN_IN.includes(error.code);
+          $("trouble").hidden = false;
+          $("trouble").innerHTML =
+            `<p>${signIn ? "Vasishta is not signed in to this app yet." : `Can't read the app: ${esc(error.message)}`}</p>${signIn ? '<button data-a="signin">Sign in</button>' : ""}`;
+          if (!(error instanceof Refused)) console.error(error);
+        }
+      }
+
+      /** Do a change, then show what the app made of it. What it refuses is said in its own words. */
+      async function change(work, done) {
+        busy += 1;
+        let said = "";
+        try {
+          const result = await work();
+          said = typeof done === "function" ? done(result) : done;
+        } catch (error) {
+          said = error.message;
+          if (!(error instanceof Refused)) console.error(error);
+        }
+        busy -= 1;
+        await refresh(true);
+        if (said) toast(said);
+      }
+
+      /** A click on anything with data-a runs the action of that name with its data-v. */
+      const on = (actions) =>
+        document.addEventListener("click", (event) => {
+          const at = event.target.closest("[data-a]");
+          if (!at) return;
+          if (at.dataset.a === "signin") return window.openOutside?.(`/services/${SERVICE}`);
+          actions[at.dataset.a]?.(at.dataset.v, at, event);
+        });
+
+      /** The app is read again every few seconds, since the agent and the world change it too. */
+      function live() {
+        refresh(true);
+        setInterval(() => document.visibilityState === "visible" && !busy && !held() && refresh(), 4000);
+      }
+
+      /** The open list of a dropdown, with its button and its select. */
+      let picking = null;
+      const chosenName = (select, button) =>
+        (button.textContent = select.selectedOptions[0]?.text.trim() ?? "");
+
+      /** Close the open list. An option given is the new choice. */
+      function shut(option) {
+        if (!picking) return;
+        const { list, button, select } = picking;
+        picking = null;
+        list.remove();
+        button.setAttribute("aria-expanded", "false");
+        if (!option) return;
+        button.focus({ preventScroll: true });
+        if (select.value === option.dataset.o) return;
+        select.value = option.dataset.o;
+        for (const type of ["input", "change"]) select.dispatchEvent(new Event(type, { bubbles: true }));
+        chosenName(select, button);
+      }
+
+      function unfold(select, button) {
+        shut();
+        const list = document.createElement("div"),
+          option = (o) =>
+            `<div role="option" data-o="${esc(o.value)}" aria-selected="${o.selected}">${esc(o.text.trim())}</div>`;
+        list.className = "list";
+        list.popover = "manual";
+        list.setAttribute("role", "listbox");
+        list.setAttribute("aria-label", button.getAttribute("aria-label"));
+        list.innerHTML = [...select.children]
+          .map((one) =>
+            one.label && one.matches("optgroup")
+              ? `<div role="group" aria-label="${esc(one.label)}"><b>${esc(one.label)}</b>${[...one.children].map(option).join("")}</div>`
+              : option(one),
+          )
+          .join("");
+        button.after(list);
+        let ground = button;
+        while (ground.parentElement && getComputedStyle(ground).backgroundColor === "rgba(0, 0, 0, 0)")
+          ground = ground.parentElement;
+        const box = button.getBoundingClientRect(),
+          below = innerHeight - box.bottom - 12,
+          above = box.top - 12,
+          up = below < 220 && above > below;
+        Object.assign(list.style, {
+          background: getComputedStyle(ground).backgroundColor,
+          color: getComputedStyle(button).color,
+          left: `${box.left}px`,
+          minWidth: `${box.width}px`,
+          maxHeight: `${Math.min(340, up ? above : below)}px`,
+          ...(up ? { bottom: `${innerHeight - box.top + 4}px` } : { top: `${box.bottom + 4}px` }),
+        });
+        list.showPopover();
+        list.style.left = `${Math.max(8, Math.min(box.left, innerWidth - list.offsetWidth - 8))}px`;
+        button.setAttribute("aria-expanded", "true");
+        picking = { list, button, select };
+        list.querySelector("[aria-selected=true]")?.scrollIntoView({ block: "nearest" });
+        list.onclick = (event) => {
+          event.stopPropagation();
+          const at = event.target.closest("[role=option]");
+          if (at) shut(at);
+        };
+      }
+
+      /** Arrows walk the open list, a letter goes to the next name that starts with it, Enter takes it. */
+      function walk(event, select, button) {
+        if (!picking) {
+          if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
+          event.preventDefault();
+          return unfold(select, button);
+        }
+        const all = [...picking.list.querySelectorAll("[role=option]")],
+          i = all.findIndex((one) => one.getAttribute("aria-selected") === "true");
+        if (["Enter", " ", "Escape", "Tab"].includes(event.key)) {
+          if (event.key !== "Tab") event.preventDefault();
+          event.stopPropagation();
+          return shut(event.key === "Escape" ? null : all[i]);
+        }
+        const letter = event.key.length === 1 && event.key.toLowerCase();
+        const to = letter
+          ? [...all.slice(i + 1), ...all].find((one) => one.textContent.toLowerCase().startsWith(letter))
+          : all[i + ({ ArrowDown: 1, ArrowUp: -1 }[event.key] ?? 0)];
+        if (!to) return;
+        event.preventDefault();
+        all[i]?.setAttribute("aria-selected", "false");
+        to.setAttribute("aria-selected", "true");
+        to.scrollIntoView({ block: "nearest" });
+      }
+
+      /** Every select gets a button and a list that are part of the page: no script, and so no agent, can open the browser's own. The select stays behind them and keeps the value. */
+      function dropdowns() {
+        for (const select of document.querySelectorAll("select:not([hidden])")) {
+          const button = document.createElement("button"),
+            label = select.labels[0];
+          button.type = "button";
+          button.className = "pick";
+          button.id = `${select.id}-pick`;
+          const name = select.getAttribute("aria-label") ?? label?.firstChild.textContent.trim() ?? "";
+          for (const [key, value] of Object.entries({
+            role: "combobox",
+            "aria-haspopup": "listbox",
+            "aria-expanded": "false",
+            "aria-label": name,
+          }))
+            button.setAttribute(key, value);
+          if (label?.htmlFor) label.htmlFor = button.id;
+          const focused = document.activeElement === select;
+          select.before(button);
+          if (focused) button.focus({ preventScroll: true });
+          select.hidden = true;
+          chosenName(select, button);
+          new MutationObserver(() => chosenName(select, button)).observe(select, { childList: true });
+          button.onclick = () => (picking?.button === button ? shut() : unfold(select, button));
+          button.onkeydown = (event) => walk(event, select, button);
+        }
+        if (picking && !picking.button.isConnected) picking = null;
+      }
+      new MutationObserver(dropdowns).observe(document.body, { childList: true, subtree: true });
+      document.addEventListener(
+        "pointerdown",
+        (event) => picking && !event.target.closest(".list,.pick") && shut(),
+        true,
+      );
+      dropdowns();
+      const ADDRESS = "http://127.0.0.1:4106",
+        GRPC = "linden.bank.v1.Bank";
+      const ACCOUNT = [null, "CURRENT", "SAVINGS"],
+        STATUS = [null, "SCHEDULED", "PENDING", "SETTLED", "FAILED", "CANCELLED"],
+        FAILURE = [null, "NO_MONEY", "OVER_LIMIT", "ACCOUNT_CLOSED"],
+        FREQUENCY = [null, "WEEKLY", "MONTHLY"];
+      const MESSAGE = {
+        Nothing: [],
+        Account: [
+          ["name", ACCOUNT],
+          ["iban", "string"],
+          ["balance", "int"],
+          ["available", "int"],
+        ],
+        Card: [
+          ["last_digits", "string"],
+          ["frozen", "bool"],
+        ],
+        Accounts: [
+          ["accounts*", "Account"],
+          ["card", "Card"],
+          ["daily_limit", "int"],
+          ["limit_left", "int"],
+          ["today", "string"],
+        ],
+        AskStatement: [
+          ["account", ACCOUNT],
+          ["from_day", "string"],
+          ["to_day", "string"],
+          ["contains", "string"],
+        ],
+        Entry: [
+          ["id", "string"],
+          ["day", "string"],
+          ["name", "string"],
+          ["iban", "string"],
+          ["reference", "string"],
+          ["cents", "int"],
+          ["balance_after", "int"],
+          ["payment_id", "string"],
+        ],
+        Payee: [
+          ["id", "string"],
+          ["name", "string"],
+          ["iban", "string"],
+        ],
+        Payees: [["payees*", "Payee"]],
+        NewPayee: [
+          ["name", "string"],
+          ["iban", "string"],
+        ],
+        NewPayment: [
+          ["request_id", "string"],
+          ["from_account", ACCOUNT],
+          ["payee_id", "string"],
+          ["to_account", ACCOUNT],
+          ["cents", "int"],
+          ["reference", "string"],
+          ["day", "string"],
+        ],
+        Payment: [
+          ["id", "string"],
+          ["status", STATUS],
+          ["failure", FAILURE],
+          ["from_account", ACCOUNT],
+          ["payee_id", "string"],
+          ["to_account", ACCOUNT],
+          ["cents", "int"],
+          ["reference", "string"],
+          ["day", "string"],
+          ["goes_out", "string"],
+          ["settles", "string"],
+          ["standing_order_id", "string"],
+          ["made_at", "string"],
+        ],
+        Id: [["id", "string"]],
+        AskPayments: [
+          ["status", STATUS],
+          ["page", "int"],
+        ],
+        CardPayment: [
+          ["id", "string"],
+          ["name", "string"],
+          ["reference", "string"],
+          ["cents", "int"],
+          ["day", "string"],
+          ["settles", "string"],
+        ],
+        Payments: [
+          ["payments*", "Payment"],
+          ["more", "bool"],
+          ["card_payments*", "CardPayment"],
+        ],
+        NewOrder: [
+          ["request_id", "string"],
+          ["payee_id", "string"],
+          ["cents", "int"],
+          ["reference", "string"],
+          ["frequency", FREQUENCY],
+          ["first_day", "string"],
+          ["last_day", "string"],
+        ],
+        Order: [
+          ["id", "string"],
+          ["payee_id", "string"],
+          ["cents", "int"],
+          ["reference", "string"],
+          ["frequency", FREQUENCY],
+          ["first_day", "string"],
+          ["last_day", "string"],
+          ["next_day", "string"],
+          ["cancelled", "bool"],
+        ],
+        Orders: [["orders*", "Order"]],
+        Frozen: [["frozen", "bool"]],
+      };
+
+      /*
+       * The window signs in to the bank by itself, with the test client of compose.yaml: it guards only
+       * made-up data, and the bank approves at once. The verifier and its challenge are the standard's own.
+       */
+      const VERIFIER = "dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk",
+        CHALLENGE = "E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM";
+      const CLIENT = { client_id: "bank-test-client", redirect_uri: `${ADDRESS}/spec.json` };
+      let token = null;
+
+      async function signIn() {
+        const back = await fetch(
+          `${ADDRESS}/oauth/authorize?${new URLSearchParams({ ...CLIENT, response_type: "code", scope: "bank", code_challenge: CHALLENGE, code_challenge_method: "S256" })}`,
+        );
+        const code = new URL(back.url).searchParams.get("code");
+        const answer = await fetch(`${ADDRESS}/oauth/token`, {
+          method: "POST",
+          body: new URLSearchParams({
+            ...CLIENT,
+            client_secret: "bank-test-secret",
+            grant_type: "authorization_code",
+            code,
+            code_verifier: VERIFIER,
+          }),
+        });
+        return (await answer.json()).access_token;
+      }
+      async function signed() {
+        token ??= signIn();
+        return { authorization: `Bearer ${await token}` };
+      }
+
+      /** One call; a token that has run out is replaced once. */
+      async function all(...asked) {
+        try {
+          return await stream(...asked);
+        } catch (error) {
+          if (error.code !== "NOT_SIGNED_IN") throw error;
+          token = null;
+          return stream(...asked);
+        }
+      }
+      const call = async (...asked) => (await all(...asked))[0];
+
+      const NAME = { CURRENT: "Current account", SAVINGS: "Savings account" };
+      const WHY = {
+        NO_MONEY: "not enough money",
+        OVER_LIMIT: "over the daily limit",
+        ACCOUNT_CLOSED: "their account is closed",
+      };
+      const BEFORE = { CURRENT: -80, SAVINGS: -180 },
+        AHEAD = 70;
+      const euro = (cents) => (cents / 100).toLocaleString("en-GB", { style: "currency", currency: "EUR" });
+      const round = (cents) =>
+        `${cents < 0 ? "−" : ""}€${Math.round(Math.abs(cents) / 100).toLocaleString("en-GB")}`;
+
+      let account = "CURRENT",
+        at = null,
+        counted = true,
+        ghost = null,
+        dragging = false,
+        sure = false,
+        request = "",
+        line = [];
+      const held = () => dragging;
+      const payee = (id) => D.payees.find((p) => p.id === id);
+      const last = () => add(TODAY, AHEAD);
+
+      async function payments(status) {
+        const found = { payments: [], cards: [] };
+        for (let page = 1, more = true; more; page += 1) {
+          const got = await call("ListPayments", "AskPayments", "Payments", { status, page });
+          found.payments.push(...got.payments);
+          found.cards.push(...got.card_payments);
+          more = got.more;
+        }
+        return found;
+      }
+
+      async function load() {
+        const now = await call("GetAccounts", "Nothing", "Accounts");
+        TODAY = now.today;
+        const statement = (name) =>
+          all("GetStatement", "AskStatement", "Entry", {
+            account: name,
+            from_day: add(TODAY, BEFORE[name]),
+            to_day: TODAY,
+          });
+        const [CURRENT, SAVINGS, { payees }, { orders }, pending, scheduled, recent] = await Promise.all([
+          statement("CURRENT"),
+          statement("SAVINGS"),
+          call("ListPayees", "Nothing", "Payees"),
+          call("ListStandingOrders", "Nothing", "Orders"),
+          payments("PENDING"),
+          payments("SCHEDULED"),
+          call("ListPayments", "AskPayments", "Payments", { status: "FAILED" }),
+        ]);
+        return {
+          ...now,
+          entries: { CURRENT, SAVINGS },
+          payees,
+          orders: orders.filter((o) => o.next_day),
+          pending,
+          scheduled: scheduled.payments,
+          failed: recent.payments.filter((p) => p.goes_out >= add(TODAY, -10)),
+        };
+      }
+
+      /** The same day some months later, or the last day of a shorter month. */
+      function months(date, n) {
+        const first = new Date(Date.UTC(+date.slice(0, 4), +date.slice(5, 7) - 1 + n, 1)),
+          days = new Date(Date.UTC(first.getUTCFullYear(), first.getUTCMonth() + 1, 0)).getUTCDate();
+        return add(first.toISOString(), Math.min(days, +date.slice(8, 10)) - 1);
+      }
+      const weekday = (date) => add(date, { 6: 2, 0: 1 }[wd(date)] ?? 0);
+
+      /** The coming days of a standing order. The bank gives the next one; weekends move the rest. */
+      function dates(order) {
+        const found = [order.next_day];
+        for (let n = 1; ; n += 1) {
+          const due = order.frequency === "WEEKLY" ? add(order.first_day, 7 * n) : months(order.first_day, n),
+            goes = weekday(due);
+          if (due > last() || (order.last_day && due > order.last_day)) return found;
+          if (goes > order.next_day && due > order.next_day) found.push(goes);
+        }
+      }
+
+      /** What comes in once a month under one name, as a salary does, or null. */
+      function salary() {
+        const months = {};
+        for (const e of D.entries.CURRENT)
+          if (e.cents > 0 && e.iban && !Object.values(NAME).includes(e.name))
+            (months[e.name] ??= new Set()).add(e.day.slice(0, 7));
+        const [name] = Object.entries(months)
+          .filter(([, seen]) => seen.size > 1)
+          .map(([one]) => one)
+          .sort((a, b) => months[b].size - months[a].size);
+        return D.entries.CURRENT.findLast((e) => e.name === name && e.cents > 0) ?? null;
+      }
+
+      /** What will move on the account shown, soonest first. */
+      function plan() {
+        const list = [];
+        const moves = (p, rest) => {
+          if (p.from_account === account)
+            list.push({
+              name: p.payee_id ? payee(p.payee_id).name : NAME[p.to_account],
+              reference: p.reference,
+              cents: -p.cents,
+              id: p.id,
+              ...rest,
+            });
+          if (p.to_account === account)
+            list.push({
+              name: NAME[p.from_account],
+              reference: p.reference,
+              cents: p.cents,
+              id: p.id,
+              ...rest,
+            });
+        };
+        for (const p of D.pending.payments) moves(p, { day: p.settles, waiting: true, kind: "payment" });
+        for (const p of D.scheduled) moves(p, { day: p.goes_out, kind: "payment" });
+        if (account === "CURRENT") {
+          for (const c of D.pending.cards)
+            list.push({
+              name: c.name,
+              reference: "By card",
+              cents: -Math.abs(c.cents),
+              id: c.id,
+              day: c.settles,
+              waiting: true,
+              kind: "card",
+            });
+          for (const o of D.orders)
+            for (const day of dates(o))
+              list.push({
+                name: payee(o.payee_id).name,
+                reference: o.reference,
+                cents: -o.cents,
+                id: o.id,
+                day,
+                kind: "order",
+                every: o.frequency,
+              });
+          const pay = salary();
+          if (pay && counted)
+            for (let n = 1; months(pay.day, n) <= last(); n += 1)
+              if (months(pay.day, n) > TODAY)
+                list.push({
+                  name: pay.name,
+                  reference: "As in the last months",
+                  cents: pay.cents,
+                  day: weekday(months(pay.day, n)),
+                  kind: "guess",
+                });
+        }
+        return list.filter((p) => p.day <= last()).sort((a, b) => a.day.localeCompare(b.day));
+      }
+
+      /** The balance of each day, from the statement and then from the plan, with one more payment if given. */
+      function days(extra) {
+        const entries = D.entries[account],
+          past = {},
+          coming = {},
+          whole = [];
+        let balance = entries.length
+          ? entries[0].balance_after - entries[0].cents
+          : D.accounts.find((a) => a.name === account).balance;
+        for (const e of entries) past[e.day] = (past[e.day] ?? 0) + e.cents;
+        for (const p of plan())
+          coming[p.day > TODAY ? p.day : add(TODAY, 1)] = (coming[p.day] ?? 0) + p.cents;
+        if (extra) {
+          const day = extra.day > TODAY ? extra.day : add(TODAY, 1);
+          coming[day] = (coming[day] ?? 0) - extra.cents;
+        }
+        for (let d = add(TODAY, BEFORE[account]); d <= last(); d = add(d, 1)) {
+          balance += (past[d] ?? 0) + (coming[d] ?? 0);
+          whole.push([d, balance]);
+        }
+        return whole;
+      }
+
+      function chart() {
+        const box = $("fig"),
+          w = box.clientWidth,
+          h = box.clientHeight,
+          top = 26,
+          bottom = 30;
+        line = days();
+        const other = ghost ? days(ghost) : null,
+          values = [...line, ...(other ?? [])].map((d) => d[1]),
+          low = Math.min(0, ...values),
+          high = Math.max(1000, ...values) * 1.06,
+          end = line.length - 1;
+        const x = (i) => (i / end) * w,
+          y = (cents) => top + ((high - cents) / (high - low)) * (h - top - bottom);
+        const path = (list, from, to) =>
+          list
+            .slice(from, to + 1)
+            .map(([, c], i) =>
+              i
+                ? `H${x(from + i).toFixed(1)}V${y(c).toFixed(1)}`
+                : `M${x(from).toFixed(1)} ${y(c).toFixed(1)}`,
+            )
+            .join("");
+        const now = line.findIndex((d) => d[0] === TODAY),
+          i = line.findIndex((d) => d[0] === at),
+          step = [5e3, 2e4, 1e5, 2e5, 4e5, 1e6, 5e6].find((s) => high / s < 6) ?? 1e7;
+        let grid = "",
+          marks = "";
+        for (let c = 0; c < high; c += step) {
+          grid += `<path d="M0 ${y(c)}H${w}" stroke="var(${c ? "--rule" : "--ink"})" stroke-width="1"/>`;
+          if (c) marks += `<text x="0" y="${y(c) - 6}">${round(c)}</text>`;
+        }
+        line.forEach(([d], j) => {
+          if (!d.endsWith("-01")) return;
+          const name = M[d.slice(5, 7) - 1];
+          grid += `${x(j) < w - 70 ? `<text x="${x(j)}" y="${h - 8}">${w < 560 || account === "SAVINGS" ? name.slice(0, 3) : name}</text>` : ""}<path d="M${x(j)} ${y(0)}v6" stroke="var(--ink)"/>`;
+        });
+        const past = path(line, 0, now);
+        box.innerHTML = `<svg aria-hidden="true"><rect x="${x(now)}" y="0" width="${w - x(now)}" height="${h - bottom + 4}" fill="var(--te)" opacity=".07"/>${grid}<path d="${past}V${y(0)}H0Z" fill="var(--cl)" opacity=".1"/><path d="${past}" fill="none" stroke="var(--cl)" stroke-width="2.5" stroke-linejoin="round"/><path d="${path(line, now, end)}" fill="none" stroke="var(--te)" stroke-width="2.5" stroke-linejoin="round"/>${other ? `<path d="${path(other, now, end)}" fill="none" stroke="var(--cl)" stroke-width="2" stroke-dasharray="3 5"/>` : ""}${marks}<text x="${x(now) + 8}" y="16" class="b">${w < 560 ? "Ahead" : "Planned from here"}</text><path d="M${x(i)} 22V${h - bottom}" stroke="var(--ink)" stroke-width="1.5"/><circle cx="${x(i)}" cy="${y(line[i][1])}" r="7" fill="var(--ink)" stroke="var(--bg)" stroke-width="3"/></svg>`;
+        box.setAttribute("aria-valuemax", end);
+        box.setAttribute("aria-valuenow", i);
+        box.setAttribute("aria-valuetext", `${day(at)}, ${euro(line[i][1])}`);
+      }
+
+      const row = (e) =>
+        `<li><span>${esc(e.name)}</span> <span class="${e.cents > 0 ? "in" : ""}">${e.cents > 0 ? "+" : ""}${euro(e.cents)}</span>${e.reference ? `<small>${esc(e.reference)}</small>` : ""}</li>`;
+
+      /** Everything that follows the day chosen on the line. */
+      function read() {
+        chart();
+        const ahead = at > TODAY,
+          coming = line.filter(([d]) => d > TODAY),
+          lowest = coming.reduce((a, d) => (d[1] < a[1] ? d : a)),
+          free = D.accounts.find((a) => a.name === account).available;
+        $("dl").textContent =
+          `${NAME[account]}, ${at === TODAY ? "today" : `${W[wd(at)]} ${day(at)}`}${ahead ? ", if all goes as planned" : ""}`;
+        $("bal").textContent = euro(line.find(([d]) => d === at)[1]);
+        $("acc").innerHTML = Object.entries(NAME)
+          .map(
+            ([id, name]) =>
+              `<button data-a="account" data-v="${id}" aria-current="${id === account}">${name}</button>`,
+          )
+          .join("");
+        $("say").innerHTML =
+          `<span>Free to spend now: <b>${euro(free)}</b>. ${account === "CURRENT" ? `Lowest point ahead: <b>${euro(lowest[1])} on ${day(lowest[0])}</b>, without everyday spending.` : "Drag along the line to read any day."}</span>${account === "CURRENT" && salary() ? `<label><input type="checkbox" data-a="count" ${counted ? "checked" : ""}>Count on the monthly salary</label>` : ""}`;
+        const from = ahead ? plan() : D.entries[account],
+          all = [...new Set(from.map((e) => e.day))].sort(),
+          near = ahead
+            ? all.filter((d) => d >= at).slice(0, 4)
+            : all
+                .filter((d) => d <= at)
+                .slice(-4)
+                .reverse();
+        $("th").textContent = ahead ? `From ${day(at)} on` : `Up to ${day(at)}`;
+        $("tl").innerHTML =
+          near
+            .map(
+              (d) =>
+                `<p class="day">${W[wd(d)]} ${day(d)}</p><ul>${from
+                  .filter((e) => e.day === d)
+                  .map(row)
+                  .join("")}</ul>`,
+            )
+            .join("") || `<p class="day">Nothing ${ahead ? "more" : "before"}</p>`;
+      }
+
+      function list() {
+        const seen = new Set(),
+          next = plan().filter((p) => p.kind !== "guess" && !seen.has(p.id) && seen.add(p.id));
+        const often = { WEEKLY: ", then every week", MONTHLY: ", then every month" };
+        const failed =
+          account === "CURRENT"
+            ? D.failed
+                .map(
+                  (p) =>
+                    `<li><span>${esc(p.payee_id ? payee(p.payee_id).name : NAME[p.to_account])}</span> <span>${euro(p.cents)}</span> <small class="no">Failed on ${day(p.goes_out)}: ${WHY[p.failure]}</small></li>`,
+                )
+                .join("")
+            : "";
+        $("pl").innerHTML =
+          failed +
+            next
+              .map(
+                (p) =>
+                  `<li><span>${esc(p.name)}</span> <span class="${p.cents > 0 ? "in" : ""}">${euro(Math.abs(p.cents))}</span> <small>${p.waiting ? `On its way, there on ${day(p.day)}` : day(p.day)}${often[p.every] ?? ""}${p.reference ? `<br>${esc(p.reference)}` : ""}</small> ${p.kind === "card" ? "" : `<button class="lk" data-a="stop" data-v="${p.id}" aria-label="Stop ${esc(p.name)}, ${euro(Math.abs(p.cents))}, ${day(p.day)}">Stop</button>`}</li>`,
+              )
+              .join("") || "<li><span>Nothing planned</span></li>";
+      }
+
+      const HINT = "Type an amount to see what it does to your line.";
+      function form(said = "") {
+        ghost = null;
+        sure = false;
+        request = `window-${Date.now()}-${Math.random()}`.slice(0, 64);
+        $("fm").innerHTML =
+          `<label>To<select id="to"><option value="">Choose a person or company</option>${D.payees.map((p) => `<option value="${p.id}">${esc(p.name)}, …${p.iban.slice(-4)}</option>`).join("")}<option value="new">Someone new</option><option value="SAVINGS">My savings account</option><option value="CURRENT">My current account, from savings</option></select></label><div class="two" id="who" hidden><label>Name<input id="nn" maxlength="100"></label><label>IBAN<input id="ni" maxlength="42"></label></div> <div class="two"><label>Euros<input id="am" inputmode="decimal" placeholder="0.00"></label><label><span id="dw">Day</span><input id="dd" type="date" min="${TODAY}" max="${add(TODAY, 365)}" value="${TODAY}"></label></div> <div class="two"><label>Reference<input id="rf" maxlength="140"></label><label>Repeat<select id="rp"><option value="">Once</option><option value="WEEKLY">Every week</option><option value="MONTHLY">Every month</option></select></label></div><p class="eff ${said ? "ok" : ""}" id="ef" role="status">${esc(said) || HINT}</p><button class="go" id="go" data-a="send">Send</button>`;
+      }
+      const toast = (text) => form(text);
+
+      /** The amount typed, in cents; 0 when it is none. */
+      function cents() {
+        const typed = Number($("am").value.trim().replace(",", ".")) * 100;
+        return typed > 0 && Math.abs(typed - Math.round(typed)) < 1e-6 ? Math.round(typed) : 0;
+      }
+      /** The bank's words, with its cents as euros. */
+      const money = (text) =>
+        text
+          .split(" ")
+          .map((word, i, all) =>
+            all[i + 1] === "cents" || (word !== "" && Number(word) >= 1000)
+              ? euro(Number(word))
+              : word === "cents"
+                ? ""
+                : word,
+          )
+          .filter(Boolean)
+          .join(" ");
+      function say(text, kind = "") {
+        $("ef").className = `eff ${kind}`;
+        $("ef").textContent = text;
+      }
+
+      function draw() {
+        if (!line.length || at < add(TODAY, BEFORE[account]) || at > last()) at = TODAY;
+        read();
+        list();
+        $("card").textContent = `${D.card.frozen ? "Unfreeze" : "Freeze"} card ending ${D.card.last_digits}`;
+        if (
+          !$("am")?.value &&
+          !$("fm").contains(document.activeElement) &&
+          !($("ef")?.classList.contains("ok") && $("dd").min === TODAY)
+        )
+          form();
+      }
+
+      $("fm").oninput = () => {
+        const c = cents(),
+          date = $("dd").value,
+          from = $("to").value === "CURRENT" ? "SAVINGS" : "CURRENT";
+        $("who").hidden = $("to").value !== "new";
+        $("dw").textContent = $("rp").value ? "First day" : "Day";
+        sure = false;
+        ghost = c && date >= TODAY && date <= last() ? { cents: c, day: date } : null;
+        if (account !== from) {
+          account = from;
+          at = TODAY;
+          read();
+          list();
+        }
+        chart();
+        $("go").textContent = c ? `Send ${euro(c)}` : "Send";
+        if (!ghost) return say(HINT);
+        const low = days(ghost)
+          .filter(([d]) => d >= date && d > TODAY)
+          .reduce((a, d) => (d[1] < a[1] ? d : a));
+        say(`After this, your lowest point is ${euro(low[1])} on ${day(low[0])}.`, low[1] < 0 ? "bad" : "");
+      };
+      $("fm").onkeydown = (event) =>
+        event.key === "Enter" && event.target.tagName === "INPUT" && $("go").click();
+
+      /** Sends what the form holds; a person who is new becomes a payee first. */
+      async function send(to, c, date) {
+        const reference = $("rf").value.trim(),
+          frequency = $("rp").value;
+        const own = ACCOUNT.includes(to),
+          payee_id = own
+            ? ""
+            : to === "new"
+              ? (
+                  await call("AddPayee", "NewPayee", "Payee", {
+                    name: $("nn").value.trim(),
+                    iban: $("ni").value,
+                  })
+                ).id
+              : to;
+        if (frequency) {
+          const made = await call("CreateStandingOrder", "NewOrder", "Order", {
+            request_id: request,
+            payee_id,
+            cents: c,
+            reference,
+            frequency,
+            first_day: date,
+          });
+          return [
+            made.next_day,
+            `${euro(c)} goes out every ${frequency === "WEEKLY" ? "week" : "month"} from ${day(made.next_day)}.`,
+          ];
+        }
+        const made = await call("CreatePayment", "NewPayment", "Payment", {
+          request_id: request,
+          from_account: to === "CURRENT" ? "SAVINGS" : "CURRENT",
+          payee_id,
+          ...(own ? { to_account: to } : {}),
+          cents: c,
+          reference,
+          ...(date === TODAY ? {} : { day: date }),
+        });
+        if (made.status === "FAILED") throw new Refused(`It did not go through: ${WHY[made.failure]}.`);
+        return [
+          made.status === "SCHEDULED" ? made.goes_out : made.settles || TODAY,
+          `${euro(c)} ${{ SCHEDULED: `goes out on ${day(made.goes_out)}`, PENDING: "is on its way", SETTLED: "has moved" }[made.status]}.`,
+        ];
+      }
+
+      on({
+        account(name) {
+          account = name;
+          at = TODAY;
+          ghost = null;
+          read();
+          list();
+        },
+        count() {
+          counted = !counted;
+          read();
+          list();
+        },
+        stop(id, button) {
+          if (!button.dataset.sure) {
+            button.dataset.sure = "1";
+            button.textContent = "Really stop?";
+            setTimeout(() => button.isConnected && list(), 4000);
+            return;
+          }
+          const order = D.orders.some((o) => o.id === id);
+          change(
+            () =>
+              call(order ? "CancelStandingOrder" : "CancelPayment", "Id", order ? "Order" : "Payment", {
+                id,
+              }),
+            order ? "The standing order is stopped." : "The payment is stopped.",
+          );
+        },
+        async send(_, button) {
+          const c = cents(),
+            to = $("to").value,
+            date = $("dd").value,
+            name = to === "new" ? $("nn").value.trim() : ACCOUNT.includes(to) ? NAME[to] : payee(to)?.name;
+          if (!to) return say("Choose who gets the money.", "bad");
+          if (to === "new" && (!name || !$("ni").value.trim()))
+            return say("Give their name and IBAN.", "bad");
+          if (!c) return say("Give an amount, such as 24.50.", "bad");
+          if (!date) return say("Choose a day.", "bad");
+          if ($("rp").value && ACCOUNT.includes(to))
+            return say("Only a person or company can be paid again and again.", "bad");
+          if (!sure) {
+            sure = true;
+            button.textContent = `Yes, send ${euro(c)}`;
+            const iban = to === "new" ? $("ni").value : (payee(to)?.iban ?? "");
+            return say(
+              `${euro(c)} to ${name}${iban ? `, account ending ${iban.trim().slice(-4)}` : ""}, ${date === TODAY ? "today" : day(date)}${$("rp").value ? " and again after that" : ""}. Is that right?`,
+            );
+          }
+          button.disabled = true;
+          busy += 1;
+          let fault = null,
+            done;
+          try {
+            done = await send(to, c, date);
+          } catch (error) {
+            fault = error;
+          }
+          busy -= 1;
+          if (!fault) {
+            ghost = null;
+            at = done[0] <= last() ? done[0] : TODAY;
+          }
+          await refresh(true);
+          if (!fault) return form(done[1]);
+          sure = false;
+          button.disabled = false;
+          button.textContent = `Send ${euro(c)}`;
+          say(money(fault.message), "bad");
+        },
+        card: () => change(() => call("SetCardFrozen", "Frozen", "Card", { frozen: !D.card.frozen })),
+      });
+
+      const figure = $("fig");
+      function move(event) {
+        const r = figure.getBoundingClientRect(),
+          i = Math.max(
+            0,
+            Math.min(line.length - 1, Math.round(((event.clientX - r.x) / r.width) * (line.length - 1))),
+          );
+        if (line[i][0] === at) return;
+        at = line[i][0];
+        read();
+      }
+      figure.onpointerdown = (event) => {
+        if (!line.length) return;
+        dragging = true;
+        if (event.isTrusted) figure.setPointerCapture(event.pointerId);
+        move(event);
+      };
+      figure.onpointermove = (event) => dragging && move(event);
+      figure.onpointerup = figure.onpointercancel = () => (dragging = false);
+      figure.onkeydown = (event) => {
+        const by = { ArrowLeft: -1, ArrowRight: 1, PageUp: 30, PageDown: -30 }[event.key],
+          to = event.key === "Home" ? TODAY : by && add(at, by);
+        if (!to || to < line[0][0] || to > last()) return;
+        event.preventDefault();
+        at = to;
+        read();
+      };
+      new ResizeObserver(() => line.length && chart()).observe(figure);
+
+      live();
+    </script>
+  </body>
+</html>

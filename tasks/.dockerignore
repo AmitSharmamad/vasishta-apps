@@ -1,0 +1,11 @@
+node_modules
+tests
+tasks
+.git*
+.prettier*
+eslint.config.js
+tsconfig.json
+RULES.md
+Dockerfile
+compose.yaml
+cluster.sql

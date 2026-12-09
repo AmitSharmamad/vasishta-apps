@@ -1,0 +1,15 @@
+# The broker's settings at its first start.
+enable_sasl: true
+superusers: [hearth]
+sasl_mechanisms: [SCRAM]
+# Only the app makes topics.
+auto_create_topics_enabled: false
+# The app's date may lie far from the real one, in milliseconds.
+log_message_timestamp_before_max_ms: 9223372036854
+log_message_timestamp_after_max_ms: 9223372036854
+# It writes on while the disk has 100 MB left; the default is 5 GB.
+storage_min_free_bytes: 104857600
+# A consumer group starts at once; the default is to wait 3 seconds for others.
+group_initial_rebalance_delay: 0
+# It tells nobody that it runs.
+enable_metrics_reporter: false

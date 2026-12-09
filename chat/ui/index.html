@@ -1,0 +1,1124 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Chat</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap"
+    />
+    <style>
+      :root {
+        color-scheme: light dark;
+      }
+      :root[data-mode="light"] {
+        color-scheme: light;
+      }
+      :root[data-mode="dark"] {
+        color-scheme: dark;
+      }
+      * {
+        box-sizing: border-box;
+        min-width: 0;
+      }
+      body {
+        margin: 0;
+        overflow-x: clip;
+      }
+      button,
+      input,
+      textarea {
+        font: inherit;
+        color: inherit;
+      }
+      button {
+        cursor: pointer;
+      }
+      h1,
+      h2,
+      h3,
+      p,
+      ul,
+      ol,
+      dl,
+      dd {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+      .f {
+        display: grid;
+        gap: 5px;
+        margin-top: 14px;
+      }
+      .f input,
+      .f .pick,
+      .f textarea {
+        width: 100%;
+        min-height: 46px;
+        font-size: 16px;
+        padding: 8px 12px;
+      }
+      .f textarea {
+        min-height: 96px;
+        resize: vertical;
+      }
+      .pair {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+      .end {
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+        margin-top: 20px;
+        flex-wrap: wrap;
+      }
+      .err:empty,
+      .toast:empty {
+        display: none;
+      }
+      .err {
+        margin-top: 12px;
+      }
+      dialog {
+        width: min(520px, calc(100vw - 24px));
+        max-height: calc(100dvh - 24px);
+        overflow: auto;
+        padding: 24px;
+      }
+      .toast {
+        position: fixed;
+        left: 50%;
+        bottom: 22px;
+        transform: translateX(-50%);
+        width: max-content;
+        max-width: calc(100vw - 24px);
+        z-index: 9;
+        padding: 12px 20px;
+      }
+      .vh {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          animation: none !important;
+          transition: none !important;
+        }
+      }
+      :root {
+        --wall: light-dark(#e7ebee, #17191d);
+        --ink: light-dark(#15171a, #f3f4f6);
+        --dim: light-dark(#4d555d, #b0b7bf);
+        --box: light-dark(#fff, #262a30);
+        --line: light-dark(#b9c1c8, #444b54);
+      }
+      body {
+        background: var(--wall);
+        color: var(--ink);
+        font:
+          16px/1.4 "Bricolage Grotesque",
+          system-ui,
+          sans-serif;
+      }
+      :focus-visible {
+        outline: 3px solid var(--ink);
+        outline-offset: 2px;
+      }
+      main {
+        height: 100dvh;
+        display: grid;
+        grid-template-rows: auto minmax(0, 1fr);
+      }
+      .names {
+        display: flex;
+        gap: 6px;
+        padding: 12px 16px;
+        overflow-x: auto;
+        scrollbar-width: none;
+      }
+      .names button {
+        flex: none;
+        min-height: 44px;
+        padding: 0 15px;
+        border: 0;
+        background: none;
+        font-weight: 600;
+        color: var(--dim);
+      }
+      .names button:hover {
+        color: var(--ink);
+      }
+      .names [aria-checked="true"] {
+        background: var(--c, var(--ink));
+        color: var(--t, var(--wall));
+        clip-path: polygon(0 0, 100% 0, 100% calc(100% - 11px), calc(100% - 11px) 100%, 0 100%);
+      }
+      .cols {
+        display: flex;
+        gap: 22px;
+        overflow-x: auto;
+        padding: 0 16px;
+        scroll-snap-type: x proximity;
+        scroll-padding: 16px;
+      }
+      .col {
+        flex: 1 0 330px;
+        max-width: 520px;
+        display: grid;
+        grid-template-rows: auto minmax(0, 1fr) auto;
+        scroll-snap-align: start;
+      }
+      .hd {
+        display: flex;
+        gap: 8px;
+        align-items: start;
+        padding: 4px 0 10px;
+        border-bottom: 3px solid var(--ink);
+      }
+      .hd h2 {
+        font-size: 29px;
+        font-weight: 800;
+        line-height: 1;
+        letter-spacing: -0.03em;
+      }
+      .hd p {
+        font-size: 14px;
+        color: var(--dim);
+        margin-top: 4px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .hd div {
+        flex: 1;
+      }
+      .x {
+        flex: none;
+        width: 44px;
+        height: 44px;
+        margin: -8px -8px 0 0;
+        border: 0;
+        background: none;
+        font-size: 26px;
+      }
+      .ms {
+        overflow-y: auto;
+        padding: 14px 4px 14px 0;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        overscroll-behavior: contain;
+      }
+      .ms > :first-child {
+        margin-top: auto;
+      }
+      .day {
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--dim);
+        margin-top: 8px;
+      }
+      .n {
+        background: var(--c);
+        color: #15171a;
+        padding: 10px 14px 12px;
+        width: fit-content;
+        max-width: 90%;
+        clip-path: polygon(0 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%);
+        position: relative;
+        overflow-wrap: anywhere;
+      }
+      .n::after {
+        content: "";
+        position: absolute;
+        right: 0;
+        bottom: 0;
+        width: 16px;
+        height: 16px;
+        background: #0003;
+      }
+      .n.me {
+        align-self: flex-end;
+      }
+      .n b {
+        font-weight: 800;
+      }
+      .n time {
+        font-size: 13px;
+        margin-left: 6px;
+      }
+      .n p {
+        white-space: pre-wrap;
+      }
+      .n mark {
+        background: #fff9;
+        color: inherit;
+        font-weight: 600;
+        padding: 0 3px;
+      }
+      .rx {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5px;
+        margin-top: 8px;
+        padding-right: 10px;
+      }
+      .rx button {
+        min-height: 32px;
+        padding: 0 9px;
+        border: 0;
+        background: #ffffff8c;
+        color: #15171a;
+        font-size: 14px;
+        font-weight: 600;
+      }
+      .rx button:hover,
+      .rx [aria-checked="true"] {
+        background: #fff;
+      }
+      .rx .q {
+        background: none;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+        padding-inline: 4px;
+      }
+      .th {
+        margin: -2px 0 4px 26px;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        border-left: 3px solid var(--c);
+        padding-left: 12px;
+      }
+      .th .n {
+        font-size: 15px;
+        max-width: 100%;
+      }
+      .n.wait {
+        background: none;
+        border: 2px dashed var(--dim);
+        color: var(--ink);
+        clip-path: none;
+      }
+      .n.wait::after {
+        display: none;
+      }
+      .wait .rx button {
+        background: var(--box);
+        color: var(--ink);
+      }
+      .say {
+        display: flex;
+        gap: 8px;
+        padding: 10px 0;
+      }
+      .say textarea {
+        flex: 1;
+        height: 48px;
+        resize: none;
+        border: 0;
+        background: var(--box);
+        padding: 12px 14px;
+        font-size: 16px;
+      }
+      .btn {
+        min-height: 46px;
+        border: 0;
+        padding: 0 18px;
+        font-weight: 800;
+        background: var(--box);
+        color: var(--ink);
+      }
+      .btn.go {
+        background: #ffd91a;
+        color: #15171a;
+      }
+      .btn:hover {
+        filter: brightness(0.95);
+      }
+      .say .btn {
+        height: 48px;
+      }
+      .say p {
+        color: var(--dim);
+        flex: 1;
+        align-self: center;
+      }
+      .re {
+        font-size: 14px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+      }
+      .re button {
+        border: 0;
+        background: none;
+        text-decoration: underline;
+        min-height: 36px;
+      }
+      dialog {
+        border: 0;
+        background: var(--box);
+        color: var(--ink);
+      }
+      dialog::backdrop {
+        background: #000a;
+      }
+      .em {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 14px;
+      }
+      .em button {
+        font-size: 26px;
+        width: 56px;
+        height: 56px;
+        border: 0;
+        background: var(--wall);
+      }
+      .toast {
+        background: var(--ink);
+        color: var(--wall);
+        font-weight: 600;
+      }
+      @media (max-width: 560px) {
+        .cols {
+          gap: 12px;
+          scroll-snap-type: x mandatory;
+        }
+        .col {
+          flex-basis: calc(100vw - 44px);
+        }
+      }
+      .top {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        padding-right: 16px;
+      }
+      .top .names {
+        flex: 1;
+      }
+      #find {
+        flex: none;
+        width: 190px;
+        height: 44px;
+        border: 0;
+        background: var(--box);
+        padding: 0 14px;
+      }
+      .q2 {
+        border: 0;
+        background: none;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+        min-height: 36px;
+        color: var(--dim);
+      }
+      .ms > .btn {
+        align-self: center;
+        flex: none;
+      }
+      .say textarea {
+        min-width: 0;
+      }
+      @media (max-width: 560px) {
+        .top {
+          flex-direction: column;
+          align-items: stretch;
+          gap: 0;
+          padding: 0;
+        }
+        #find {
+          margin: 0 16px 10px;
+          width: auto;
+        }
+      }
+
+      #trouble {
+        position: fixed;
+        left: 50%;
+        top: 16px;
+        transform: translateX(-50%);
+        z-index: 99;
+        background: #1a1a1a;
+        color: #fff;
+        border-radius: 10px;
+        padding: 12px 18px;
+        display: flex;
+        gap: 16px;
+        align-items: center;
+        max-width: calc(100vw - 24px);
+        font-size: 16px;
+      }
+      #trouble[hidden] {
+        display: none;
+      }
+      #trouble p {
+        margin: 0;
+      }
+      #trouble button {
+        background: #fff;
+        color: #1a1a1a;
+        border: 0;
+        border-radius: 7px;
+        min-height: 40px;
+        padding: 0 16px;
+        font-weight: 600;
+        flex: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="trouble" role="alert" hidden></div>
+    <dialog id="dlg" aria-labelledby="dt"></dialog>
+    <div class="toast" id="toast" role="status"></div>
+    <main>
+      <div class="top">
+        <nav class="names" id="names" aria-label="Conversations"></nav>
+        <input id="find" type="search" placeholder="Search" aria-label="Search all messages" />
+      </div>
+      <div class="cols" id="cols"></div>
+    </main>
+
+    <!-- bridge -->
+    <script type="module">
+      const SERVICE = "chat";
+      const $ = (id) => document.getElementById(id);
+      const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => "&#" + c.charCodeAt(0) + ";");
+      const M = "January February March April May June July August September October November December".split(
+        " ",
+      );
+      const W = "Sunday Monday Tuesday Wednesday Thursday Friday Saturday".split(" ");
+      const wd = (d) => new Date(d.slice(0, 10)).getUTCDay();
+      const add = (d, n) => new Date(Date.parse(d.slice(0, 10)) + n * 864e5).toISOString().slice(0, 10);
+      const day = (d) =>
+        `${+d.slice(8, 10)} ${M[d.slice(5, 7) - 1].slice(0, 3)}${d.slice(0, 4) === TODAY.slice(0, 4) ? "" : " " + d.slice(0, 4)}`;
+
+      /** A moment as it stands in Berlin: 2027-03-22T09:00. */
+      const berlin = (moment) =>
+        new Intl.DateTimeFormat("sv-SE", {
+          timeZone: "Europe/Berlin",
+          dateStyle: "short",
+          timeStyle: "short",
+        })
+          .format(new Date(moment))
+          .replace(" ", "T");
+
+      /** What the page shows, as the app last said it, and the app's own day. */
+      let D = {};
+      let TODAY = "2027-03-22";
+
+      /** The app said no: its own words, and its code where it has one. */
+      class Refused extends Error {
+        constructor(message, code) {
+          super(message);
+          this.code = code;
+        }
+      }
+      /** The app's own time, as its last answer gave it. */
+      let NOW = new Date(0);
+
+      /** One call of the app's API. The window makes it with Vasishta's rest tool, which adds the sign-in. */
+      async function call(reason, method, endpoint, { path = {}, query = {}, body, headers = {} } = {}) {
+        const answer = await fetch("/api/agent/tools/rest", {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({
+            reason,
+            service: SERVICE,
+            method,
+            endpoint,
+            path_params: path,
+            query_params: query,
+            headers,
+            ...(body ? { body } : {}),
+          }),
+        });
+        const out = await answer.json();
+        if (out.refusal) throw new Refused(out.message, out.refusal);
+        if (!out.status) throw new Refused(out.message ?? "Vasishta did not make the call.");
+        if (out.headers?.date) NOW = new Date(out.headers.date);
+        const error = out.body?.error;
+        if (out.body?.ok === false) throw new Refused(out.body.message, error);
+        if (out.status >= 400)
+          throw new Refused(
+            error?.message ?? `${SERVICE} answered ${out.status}.`,
+            error?.code ?? String(out.status),
+          );
+        return out.body;
+      }
+      let hide;
+      const toast = (text) => {
+        $("toast").textContent = text;
+        clearTimeout(hide);
+        hide = setTimeout(() => ($("toast").textContent = ""), 5000);
+      };
+
+      /** A dialog, without a form, which the window's sandbox would block; `work` gives a fault in words, or nothing and the dialog closes. */
+      function ask(title, body, go, work) {
+        const at = $("dlg");
+        at.innerHTML = `<div class="form"><h2 id="dt">${title}</h2>${body}<p class="err" id="err" role="alert"></p><div class="end"><button type="button" class="btn" data-x>Close</button>${go ? `<button type="button" class="btn go">${go}</button>` : ""}</div></div>`;
+        at.showModal();
+        at.querySelector("[data-x]").onclick = () => at.close();
+        const button = at.querySelector(".end .go");
+        at.onkeydown = (event) => {
+          if (!button || event.key !== "Enter" || event.target.tagName !== "INPUT") return;
+          event.preventDefault();
+          button.click();
+        };
+        if (!button) return;
+        button.onclick = async () => {
+          button.disabled = true;
+          busy += 1;
+          let fault;
+          try {
+            fault = await work();
+          } catch (error) {
+            fault = error.message;
+          }
+          busy -= 1;
+          button.disabled = false;
+          if (fault) return ($("err").textContent = fault);
+          at.close();
+          refresh(true);
+        };
+      }
+      /** Escape closes it wherever the focus is: the browser does that only for a person's own key. */
+      document.addEventListener(
+        "keydown",
+        (event) => event.key === "Escape" && $("dlg").open && $("dlg").close(),
+      );
+      /** Refusals that the user's sign-in in Vasishta settles. */
+      const SIGN_IN = [
+        "auth_missing",
+        "credential_missing",
+        "sign_in_required",
+        "credential_expired",
+        "credential_rejected",
+      ];
+      let shown = "";
+      let busy = 0;
+
+      /** Read everything again and draw it when something changed. */
+      async function refresh(force) {
+        const before = busy;
+        try {
+          const next = await load();
+          if (!force && (before !== busy || busy || held())) return;
+          const text = JSON.stringify(next);
+          $("trouble").hidden = true;
+          if (text === shown && !force) return;
+          shown = text;
+          D = next;
+          draw();
+        } catch (error) {
+          const signIn = SIGN_IN.includes(error.code);
+          $("trouble").hidden = false;
+          $("trouble").innerHTML =
+            `<p>${signIn ? "Vasishta is not signed in to this app yet." : `Can't read the app: ${esc(error.message)}`}</p>${signIn ? '<button data-a="signin">Sign in</button>' : ""}`;
+          if (!(error instanceof Refused)) console.error(error);
+        }
+      }
+
+      /** Do a change, then show what the app made of it. What it refuses is said in its own words. */
+      async function change(work, done) {
+        busy += 1;
+        let said = "";
+        try {
+          const result = await work();
+          said = typeof done === "function" ? done(result) : done;
+        } catch (error) {
+          said = error.message;
+          if (!(error instanceof Refused)) console.error(error);
+        }
+        busy -= 1;
+        await refresh(true);
+        if (said) toast(said);
+      }
+
+      /** A click on anything with data-a runs the action of that name with its data-v. */
+      const on = (actions) =>
+        document.addEventListener("click", (event) => {
+          const at = event.target.closest("[data-a]");
+          if (!at) return;
+          if (at.dataset.a === "signin") return window.openOutside?.(`/services/${SERVICE}`);
+          actions[at.dataset.a]?.(at.dataset.v, at, event);
+        });
+
+      /** The app is read again every few seconds, since the agent and the world change it too. */
+      function live() {
+        refresh(true);
+        setInterval(() => document.visibilityState === "visible" && !busy && !held() && refresh(), 4000);
+      }
+      const SIDE = "#names,#cols";
+
+      /** A strip that goes sideways takes the wheel too: the agent's only goes up and down, and so do many mice. */
+      document.addEventListener(
+        "wheel",
+        (event) => {
+          const strip = event.target.closest(SIDE);
+          if (!strip || event.deltaX || event.ctrlKey || strip.scrollHeight > strip.clientHeight + 1) return;
+          for (let at = event.target; at !== strip; at = at.parentElement)
+            if (at.scrollHeight > at.clientHeight + 1 && getComputedStyle(at).overflowY === "auto") return;
+          const before = strip.scrollLeft;
+          strip.scrollBy({ left: event.deltaY, behavior: "instant" });
+          if (strip.scrollLeft !== before) event.preventDefault();
+        },
+        { passive: false },
+      );
+      const LONG = ".n,.day";
+
+      /** What is scrolled away is hidden until it comes near again, so whoever reads the page as words reads what is in view. What has the focus stays. */
+      const sight = new IntersectionObserver(
+        (all) => {
+          for (const { target, isIntersecting } of all) {
+            if (!target.isConnected) sight.unobserve(target);
+            else
+              target.style.visibility =
+                isIntersecting || target.contains(document.activeElement) ? "" : "hidden";
+          }
+        },
+        { root: document, rootMargin: "80px", scrollMargin: "80px" },
+      );
+      const watched = new WeakSet();
+      function sighted() {
+        for (const one of document.querySelectorAll(LONG)) {
+          if (watched.has(one)) continue;
+          watched.add(one);
+          sight.observe(one);
+        }
+      }
+      new MutationObserver(sighted).observe(document.body, { childList: true, subtree: true });
+      sighted();
+      const FORM = { "content-type": "application/x-www-form-urlencoded" };
+      const COLOURS = [
+        "#ffd91a",
+        "#7cc4ff",
+        "#ff9ec7",
+        "#7fe0a0",
+        "#ffab5e",
+        "#c9b3ff",
+        "#73e3dc",
+        "#ff9486",
+      ];
+      const EMOJI = {
+        thumbs_up: "👍",
+        thumbs_down: "👎",
+        heart: "❤️",
+        laugh: "😂",
+        tada: "🎉",
+        rocket: "🚀",
+        eyes: "👀",
+        check: "✅",
+        thanks: "🙏",
+        thinking: "🤔",
+      };
+      let open = null,
+        words = "",
+        unfolded = new Set(),
+        pages = {},
+        replyTo = {},
+        editing = {},
+        drafts = {};
+
+      const held = () =>
+        $("dlg").open ||
+        (document.activeElement?.matches("textarea,input") === true && Boolean(document.activeElement.value));
+      const send = (reason, method, endpoint, path, body) =>
+        call(reason, method, endpoint, { path, body, headers: body ? FORM : {} });
+
+      /** Every item of a list that comes in pages; `most` pages at most. */
+      async function all(reason, endpoint, key, options = {}, most = 20) {
+        const items = [];
+        let cursor, more;
+        do {
+          const got = await call(reason, "GET", endpoint, {
+            ...options,
+            query: { ...options.query, ...(cursor ? { cursor } : {}) },
+          });
+          items.push(...got[key]);
+          cursor = got.next_cursor;
+          more = Boolean(cursor);
+          most -= 1;
+        } while (cursor && most);
+        return { items, more };
+      }
+
+      async function load() {
+        const people = (await all("Show the people", "/people", "people")).items;
+        const conversations = (await all("Show the conversations", "/conversations", "conversations")).items;
+        open ??= [
+          ...conversations.filter((c) => c.member && c.kind === "channel").slice(0, 2),
+          ...conversations.filter((c) => c.kind === "direct").slice(0, 1),
+        ].map((c) => c.id);
+        const scheduled = (
+          await all("Show what is scheduled", "/scheduled", "scheduled", { query: { status: "waiting" } })
+        ).items;
+        const messages = {},
+          more = {},
+          threads = {};
+        await Promise.all(
+          open.map(async (id) => {
+            const got = await all(
+              "Show the messages",
+              "/conversations/{id}/messages",
+              "messages",
+              { path: { id } },
+              pages[id] ?? 1,
+            );
+            messages[id] = got.items.reverse();
+            more[id] = got.more;
+          }),
+        );
+        await Promise.all(
+          [...unfolded].map(async (id) => {
+            const got = await all("Show the thread", "/messages/{id}/thread", "replies", {
+              path: { id },
+            }).catch(() => null);
+            if (got) threads[id] = got.items;
+          }),
+        );
+        const found = words
+          ? (await all("Search the messages", "/search", "messages", { query: { q: words } }, 2)).items
+          : [];
+        const direct = conversations.filter((c) => c.kind === "direct");
+        const me = people.find((p) => direct.every((c) => c.members.includes(p.email)))?.email;
+        return {
+          people,
+          conversations,
+          scheduled,
+          messages,
+          more,
+          threads,
+          found,
+          me,
+          now: NOW.toISOString(),
+        };
+      }
+
+      const conversation = (id) => D.conversations.find((c) => c.id === id);
+      const colour = (email) => COLOURS[D.people.findIndex((p) => p.email === email) % COLOURS.length];
+      const other = (c) => c.members.find((m) => m !== D.me);
+      const first = (name) => esc(name.split(" ")[0]);
+      const message = (id) =>
+        [...Object.values(D.messages), ...Object.values(D.threads), D.found].flat().find((m) => m.id === id);
+      const when = (moment) => (berlin(moment).startsWith(TODAY) ? "today" : day(berlin(moment)));
+
+      /** The text with its mentions marked; a mention is a word that starts with @ or #. */
+      const marked = (text) =>
+        text
+          .split(" ")
+          .map((word) =>
+            ["@", "#"].includes(word[0]) && word.length > 1 ? `<mark>${esc(word)}</mark>` : esc(word),
+          )
+          .join(" ");
+
+      function note(m, inThread) {
+        const me = m.author === D.me,
+          { member } = conversation(m.conversation_id),
+          of = `${me ? "your" : `${first(m.author_name)}’s`} “${esc(m.text?.slice(0, 40))}”`,
+          act = (a, text) =>
+            `<button class="q" data-a="${a}" data-v="${m.id}" aria-label="${text}: ${of}">${text}</button>`;
+        const reactions = m.reactions
+          .map(
+            (r) =>
+              `<button data-a="react" data-v="${m.id}|${r.emoji}" role="checkbox" aria-checked="${r.people.includes(D.me)}" aria-label="${r.emoji.replaceAll("_", " ")} ${r.people.length}: ${of}" title="${r.people.map((p) => esc(D.people.find((one) => one.email === p)?.name)).join(", ")}" ${member ? "" : "disabled"}>${EMOJI[r.emoji]} ${r.people.length}</button>`,
+          )
+          .join("");
+        const thread =
+          !inThread && m.replies
+            ? `<button class="q" data-a="unfold" data-v="${m.id}" aria-expanded="${unfolded.has(m.id)}" aria-label="${m.replies} ${m.replies > 1 ? "replies" : "reply"}: ${of}">${m.replies} ${m.replies > 1 ? "replies" : "reply"}</button>`
+            : "";
+        const own = me && member ? act("edit", "Edit") + act("remove", "Delete") : "";
+        const buttons = m.deleted
+          ? thread
+          : reactions +
+            thread +
+            (member ? act("pick", "React") + (inThread ? "" : act("reply", "Reply")) : "") +
+            own;
+        return `<article class="n ${me ? "me" : ""}" data-m="${m.id}" style="--c:${colour(m.author)}"><b>${me ? "You" : first(m.author_name)}</b> <time>${berlin(m.sent_at).slice(11)}${m.edited_at ? ", edited" : ""}</time><p>${m.deleted ? "<i>This message was deleted.</i>" : marked(m.text)}</p>${buttons ? `<div class="rx">${buttons}</div>` : ""}</article>`;
+      }
+
+      const waiting = (s, member) =>
+        `<article class="n me wait"><b>Goes out ${when(s.send_at)} at ${berlin(s.send_at).slice(11)}</b><p>${marked(s.text)}</p><div class="rx">${member ? `<button data-a="now" data-v="${s.id}" aria-label="Send now: “${esc(s.text.slice(0, 40))}”">Send now</button>` : ""}<button data-a="drop" data-v="${s.id}" aria-label="Cancel: “${esc(s.text.slice(0, 40))}”">Cancel</button></div></article>`;
+
+      function column(id) {
+        const c = conversation(id),
+          direct = c.kind === "direct",
+          person = direct && D.people.find((p) => p.email === other(c));
+        let last = "";
+        const notes = D.messages[id]
+          .map((m) => {
+            const d = berlin(m.sent_at).slice(0, 10),
+              head =
+                d === last ? "" : `<p class="day">${d === TODAY ? "Today" : `${W[wd(d)]} ${day(d)}`}</p>`;
+            last = d;
+            return (
+              head +
+              note(m) +
+              (D.threads[m.id]
+                ? `<div class="th" style="--c:${colour(m.author)}">${D.threads[m.id].map((r) => note(r, true)).join("")}</div>`
+                : "")
+            );
+          })
+          .join("");
+        const about = direct
+          ? `${person.role}, works ${person.works_from} to ${person.works_to} ${person.time_zone.split("/")[1].replaceAll("_", " ")} time`
+          : c.topic;
+        const doing = editing[id]
+          ? "Changing your message"
+          : replyTo[id]
+            ? `Reply to ${first(message(replyTo[id])?.author_name ?? "the thread")}`
+            : "";
+        const say = c.member
+          ? `<textarea aria-label="Message to ${esc(c.name)}" placeholder="Message" data-d="${id}">${esc(drafts[id])}</textarea><button class="btn" data-a="later" data-v="${id}" aria-label="Later, to ${esc(c.name)}">Later</button><button class="btn go" data-a="send" data-v="${id}" aria-label="${editing[id] ? "Save" : "Send"}, to ${esc(c.name)}">${editing[id] ? "Save" : "Send"}</button>`
+          : `<p>You are not in this channel.</p><button class="btn go" data-a="join" data-v="${id}" aria-label="Join ${esc(c.name)}">Join</button>`;
+        return `<section class="col" data-c="${id}" aria-label="${esc(c.name)}"><header class="hd"><div><h2>${esc(c.name)}</h2><p>${esc(about)}</p></div>${!direct && c.member ? `<button class="q2" data-a="leave" data-v="${id}" aria-label="Leave ${esc(c.name)}">Leave</button>` : ""}<button class="x" data-a="toggle" data-v="${id}" aria-label="Close ${esc(c.name)}">×</button></header><div class="ms" tabindex="0" role="region" aria-label="Messages of ${esc(c.name)}">${D.more[id] ? `<button class="btn" data-a="earlier" data-v="${id}" aria-label="Earlier messages of ${esc(c.name)}">Earlier messages</button>` : ""}${notes}${D.scheduled
+          .filter((s) => s.conversation_id === id)
+          .map((s) => waiting(s, c.member))
+          .join(
+            "",
+          )}</div> <div>${doing ? `<p class="re"><span>${doing}</span><button data-a="stop" data-v="${id}">Stop</button></p>` : ""}<div class="say">${say}</div></div></section>`;
+      }
+
+      const results = () =>
+        `<section class="col" aria-label="Search"><header class="hd"><div><h2>${D.found.length} found</h2><p>${esc(words)}</p></div><button class="x" data-a="clear" aria-label="Close the search">×</button></header><div class="ms" tabindex="0" role="region" aria-label="Messages found" style="justify-content:start">${D.found.map((m) => `<p class="day">${esc(m.conversation_name)}, ${when(m.sent_at)} <button class="q2" data-a="jump" data-v="${m.id}" aria-label="Open: “${esc(m.text?.slice(0, 40))}”">Open</button></p>${note(m, true)}`).join("")}</div></section>`;
+
+      function draw(end) {
+        TODAY = berlin(D.now).slice(0, 10);
+        const kept = {},
+          writing = document.activeElement.dataset?.d,
+          caret = document.activeElement.selectionStart,
+          names = $("names").scrollLeft,
+          across = $("cols").scrollLeft;
+        for (const c of document.querySelectorAll(".col[data-c]")) {
+          const at = c.querySelector(".ms");
+          kept[c.dataset.c] = at.scrollHeight - at.scrollTop - at.clientHeight;
+        }
+        $("names").innerHTML = D.conversations
+          .map(
+            (c) =>
+              `<button data-a="toggle" data-v="${c.id}" role="checkbox" aria-checked="${open.includes(c.id)}" ${c.kind === "direct" ? `style="--c:${colour(other(c))};--t:#15171a"` : ""}>${esc(c.name)}</button>`,
+          )
+          .join("");
+        $("cols").innerHTML =
+          (words ? results() : "") +
+            open
+              .filter((id) => D.messages[id])
+              .map(column)
+              .join("") || '<p style="padding:20px 0">Pick a conversation above.</p>';
+        $("names").scrollLeft = names;
+        $("cols").scrollLeft = across;
+        for (const c of document.querySelectorAll(".col[data-c]")) {
+          const at = c.querySelector(".ms");
+          at.scrollTop =
+            at.scrollHeight - at.clientHeight - (end === c.dataset.c ? 0 : (kept[c.dataset.c] ?? 0));
+        }
+        if (!writing || !box(writing)) return;
+        box(writing).focus({ preventScroll: true });
+        box(writing).setSelectionRange(caret, caret);
+      }
+
+      const box = (id) => document.querySelector(`[data-d="${id}"]`);
+      /** Where a message goes: into a thread, or to the conversation. */
+      const target = (id) => (replyTo[id] ? { thread: replyTo[id] } : { to: id });
+      function finished(id) {
+        if (replyTo[id]) unfolded.add(message(replyTo[id])?.thread_id ?? replyTo[id]);
+        drafts[id] = "";
+        replyTo[id] = editing[id] = null;
+      }
+
+      const acts = {
+        toggle(id) {
+          const was = open.includes(id);
+          open = was ? open.filter((o) => o !== id) : [id, ...open];
+          refresh(true).then(() => was || $("cols").scrollTo({ left: 0, behavior: "smooth" }));
+        },
+        earlier(id) {
+          pages[id] = (pages[id] ?? 1) + 1;
+          refresh(true);
+        },
+        async send(id) {
+          const text = drafts[id] ?? "";
+          if (!text.trim()) return box(id).focus();
+          await change(async () => {
+            if (editing[id])
+              await send("Change the message", "PATCH", "/messages/{id}", { id: editing[id] }, { text });
+            else await send("Send a message", "POST", "/messages", {}, { ...target(id), text });
+            finished(id);
+          });
+          box(id)?.focus();
+        },
+        later(id) {
+          const text = drafts[id] ?? "";
+          if (!text.trim()) return toast("Write the message first.");
+          ask(
+            "Send it later",
+            `<div class="pair"><div class="f"><label for="ld">Day</label><input id="ld" type="date" value="${add(TODAY, 1)}"></div> <div class="f"><label for="lt">Time in Berlin</label><input id="lt" type="time" value="09:00"></div></div>`,
+            "Schedule",
+            async () => {
+              const local = `${$("ld").value}T${$("lt").value}`,
+                guess = new Date(`${local}:00Z`),
+                off = Date.parse(`${berlin(guess)}:00Z`) - guess;
+              await send(
+                "Schedule a message",
+                "POST",
+                "/scheduled",
+                {},
+                { ...target(id), text, send_at: new Date(guess - off).toISOString().replace(".000", "") },
+              );
+              finished(id);
+            },
+          );
+        },
+        join: (id) =>
+          change(
+            () =>
+              send("Join the channel", "POST", "/conversations/{id}/membership", { id }, { member: "true" }),
+            `You joined ${conversation(id).name}.`,
+          ),
+        leave: (id) =>
+          change(
+            () =>
+              send(
+                "Leave the channel",
+                "POST",
+                "/conversations/{id}/membership",
+                { id },
+                { member: "false" },
+              ),
+            `You left ${conversation(id).name}.`,
+          ),
+        react(v) {
+          const [id, emoji] = v.split("|"),
+            has = message(id)
+              .reactions.find((r) => r.emoji === emoji)
+              ?.people.includes(D.me);
+          if ($("dlg").open) $("dlg").close();
+          change(() =>
+            send(
+              "React to the message",
+              "POST",
+              "/messages/{id}/reactions",
+              { id },
+              { emoji, reacted: String(!has) },
+            ),
+          );
+        },
+        pick: (id) =>
+          ask(
+            "React with",
+            `<div class="em">${Object.entries(EMOJI)
+              .map(
+                ([k, e]) =>
+                  `<button type="button" data-a="react" data-v="${id}|${k}" aria-label="${k.replaceAll("_", " ")}">${e}</button>`,
+              )
+              .join("")}</div>`,
+          ),
+        unfold(id) {
+          if (!unfolded.delete(id)) unfolded.add(id);
+          refresh(true);
+        },
+        reply(id) {
+          const at = message(id).conversation_id;
+          replyTo[at] = id;
+          editing[at] = null;
+          draw();
+          box(at).focus();
+          if (!message(id).replies) return;
+          unfolded.add(id);
+          refresh(true);
+        },
+        edit(id) {
+          const m = message(id),
+            at = m.conversation_id;
+          editing[at] = id;
+          replyTo[at] = null;
+          drafts[at] = m.text;
+          draw();
+          box(at)?.focus();
+        },
+        remove: (id) =>
+          ask("Delete this message?", `<p>${esc(message(id).text)}</p>`, "Delete", async () => {
+            await send("Delete the message", "DELETE", "/messages/{id}", { id });
+          }),
+        stop(id) {
+          if (editing[id]) drafts[id] = "";
+          replyTo[id] = editing[id] = null;
+          draw();
+        },
+        now(id) {
+          const s = D.scheduled.find((one) => one.id === id);
+          change(async () => {
+            await send("Cancel the scheduled message", "POST", "/scheduled/{id}/cancel", { id });
+            await send(
+              "Send it now",
+              "POST",
+              "/messages",
+              {},
+              {
+                ...(s.thread_id
+                  ? { thread: s.thread_id, also_in_conversation: String(s.also_in_conversation) }
+                  : { to: s.conversation_id }),
+                text: s.text,
+              },
+            );
+          }, "Sent.");
+        },
+        drop: (id) =>
+          change(
+            () => send("Cancel the scheduled message", "POST", "/scheduled/{id}/cancel", { id }),
+            "It will not be sent.",
+          ),
+        clear() {
+          words = $("find").value = "";
+          refresh(true);
+        },
+        async jump(id) {
+          const m = message(id),
+            at = m.conversation_id,
+            shown = m.thread_id ?? m.id;
+          if (!open.includes(at)) open = [at, ...open];
+          if (m.thread_id) unfolded.add(m.thread_id);
+          do {
+            await refresh(true);
+            if (D.messages[at].some((one) => one.id === shown) || !D.more[at]) break;
+            pages[at] = (pages[at] ?? 1) + 1;
+          } while (pages[at] < 20);
+          document
+            .querySelector(`.col[data-c="${at}"] [data-m="${id}"]`)
+            ?.scrollIntoView({ block: "center", inline: "start" });
+        },
+      };
+      on(acts);
+
+      let typing;
+      document.addEventListener("input", (event) => {
+        if (event.target.dataset.d) drafts[event.target.dataset.d] = event.target.value;
+        if (event.target.id !== "find") return;
+        clearTimeout(typing);
+        typing = setTimeout(() => {
+          words = $("find").value.trim();
+          refresh(true);
+        }, 300);
+      });
+      document.addEventListener("keydown", (event) => {
+        if (!event.target.dataset?.d || event.key !== "Enter" || event.shiftKey || event.isComposing) return;
+        event.preventDefault();
+        acts.send(event.target.dataset.d);
+      });
+
+      live();
+    </script>
+  </body>
+</html>

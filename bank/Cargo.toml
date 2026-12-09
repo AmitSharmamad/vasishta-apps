@@ -1,0 +1,39 @@
+[package]
+name = "bank"
+version = "1.0.0"
+edition = "2021"
+rust-version = "1.83"
+publish = false
+
+[dependencies]
+axum = { version = "=0.7.9", default-features = false, features = ["form", "http1", "http2", "json", "query", "tokio"] }
+base64 = "=0.22.1"
+chrono = { version = "=0.4.39", default-features = false, features = ["serde", "std"] }
+chrono-tz = { version = "=0.10.0", default-features = false, features = ["serde", "std"] }
+getrandom = "=0.2.15"
+prost = "=0.13.4"
+rusqlite = { version = "=0.32.1", features = ["bundled"] }
+serde = { version = "=1.0.217", features = ["derive"] }
+serde_json = "=1.0.135"
+serde_urlencoded = "=0.7.1"
+sha2 = "=0.10.8"
+tokio = { version = "=1.43.0", features = ["macros", "net", "rt-multi-thread"] }
+tokio-stream = { version = "=0.1.17", default-features = false }
+tonic = "=0.12.3"
+tonic-web = "=0.12.3"
+
+[build-dependencies]
+protox = "=0.7.2"
+tonic-build = "=0.12.3"
+
+[dev-dependencies]
+proptest = { version = "=1.6.0", default-features = false, features = ["std"] }
+tower = { version = "=0.5.2", features = ["util"] }
+
+[lints.rust]
+unsafe_code = "forbid"
+unused = { level = "deny", priority = -1 }
+
+[lints.clippy]
+all = { level = "deny", priority = -1 }
+unwrap_used = "deny"

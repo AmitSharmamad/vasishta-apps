@@ -1,0 +1,27 @@
+# Calendar alone: the API on 4101 and the test controls on 4201, open to this machine only.
+name: apps-calendar
+services:
+  app:
+    build: .
+    image: apps-calendar:1.0.0
+    ports:
+      - "127.0.0.1:4101:4101"
+      - "127.0.0.1:4201:4201"
+    environment:
+      CALENDAR_ADDRESS: http://127.0.0.1:4101
+      CALENDAR_DATA: /app/data/calendar.json
+      CALENDAR_FILE: /kept/calendar.db
+      # Made up for this app alone: it guards nothing but the test data.
+      CALENDAR_CLIENT_ID: calendar-test-client
+      CALENDAR_CLIENT_SECRET: calendar-test-secret
+    volumes:
+      - kept:/kept
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    healthcheck:
+      test: ["CMD", "/app/.venv/bin/python", "-c", "import httpx; httpx.get('http://127.0.0.1:4201/health').raise_for_status()"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+volumes:
+  kept:

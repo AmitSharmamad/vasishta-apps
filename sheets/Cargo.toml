@@ -1,0 +1,46 @@
+[package]
+name = "sheets"
+version = "1.0.0"
+edition = "2021"
+rust-version = "1.83"
+description = "Workbooks with formulas, sorting, filters and CSV import, for testing agents"
+publish = false
+
+[dependencies]
+axum = { version = "=0.7.9", features = ["http2"] }
+base64 = "=0.22.1"
+chrono = { version = "=0.4.39", default-features = false, features = ["std", "serde"] }
+prost = "=0.13.4"
+rusqlite = { version = "=0.32.1", features = ["bundled"] }
+serde = { version = "=1.0.217", features = ["derive"] }
+serde_json = "=1.0.135"
+tokio = { version = "=1.42.0", features = ["macros", "net", "rt-multi-thread"] }
+tokio-stream = "=0.1.17"
+tonic = "=0.12.3"
+tonic-web = "=0.12.3"
+
+[build-dependencies]
+prost = "=0.13.4"
+protox = "=0.7.2"
+tonic-build = "=0.12.3"
+
+[dev-dependencies]
+http-body-util = "=0.1.2"
+proptest = "=1.6.0"
+tempfile = "=3.14.0"
+tower = { version = "=0.5.2", features = ["util"] }
+
+[lints.rust]
+unsafe_code = "forbid"
+unused_qualifications = "deny"
+
+[lints.clippy]
+all = { level = "deny", priority = -1 }
+pedantic = { level = "deny", priority = -1 }
+# These three ask for notes to outside users of a library, and this one has none.
+missing_errors_doc = "allow"
+must_use_candidate = "allow"
+return_self_not_must_use = "allow"
+
+[profile.dev.package."*"]
+opt-level = 1

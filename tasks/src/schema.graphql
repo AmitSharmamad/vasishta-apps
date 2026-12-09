@@ -1,0 +1,419 @@
+"""
+A team's work tracker: projects, tasks with an owner and a due date, comments, and which task waits
+for which. Changes are made as the person in `me`. Working days are Monday to Friday without the
+bank holidays of Berlin. An error has a code under `extensions.code`, often with details beside it.
+"""
+schema {
+  query: Query
+  mutation: Mutation
+}
+
+"A day, such as 2027-04-07."
+scalar Date
+
+"A time in UTC, such as 2027-03-22T08:00:00Z."
+scalar DateTime
+
+type Query {
+  "The person this sign-in acts for. All you create or change shows this person."
+  me: Person!
+
+  "The team, by name: everyone who can own a task or lead a project."
+  people(
+    "Words that must all be in the name or email, ignoring case and accents."
+    search: String
+    "How many to give, 1 to 100."
+    first: Int = 25
+    "The `endCursor` of the page before."
+    after: String
+  ): PersonConnection!
+
+  "The projects, by name."
+  projects(
+    "Words that must all be in the name or description, ignoring case and accents."
+    search: String
+    "How many to give, 1 to 100."
+    first: Int = 25
+    "The `endCursor` of the page before."
+    after: String
+  ): ProjectConnection!
+
+  "Finds tasks. With no filter it lists all of them, the DONE and CANCELLED ones too."
+  tasks(
+    "What the tasks must fit."
+    filter: TaskFilter
+    "The order of the list."
+    orderBy: TaskOrder! = DUE_DATE
+    "How many to give, 1 to 100."
+    first: Int = 25
+    "The `endCursor` of the page before, with the same filter and order."
+    after: String
+  ): TaskConnection!
+
+  "One task by its id. An unknown id is the error NOT_FOUND."
+  task("Such as task_12." id: ID!): Task
+}
+
+type Mutation {
+  "Creates a project. No two projects may have the same name."
+  createProject(input: CreateProjectInput!): Project
+
+  """
+  Creates a task in the state TODO, with the tasks it waits for if you name them. The due date must
+  leave the task its `workDays` after its open blockers are due, or it is refused as TOO_EARLY.
+  """
+  createTask(input: CreateTaskInput!): TaskChange
+
+  """
+  Changes only the fields given, on a task that is not DONE or CANCELLED. A later due date or more
+  work days also move the tasks that wait for this one, in all projects, where the gap between them
+  is used up; `moved` lists them. An earlier due date moves nothing.
+  """
+  updateTask(input: UpdateTaskInput!): TaskChange
+
+  """
+  Moves a task to another state. The steps are TODO, IN_PROGRESS, IN_REVIEW, DONE, one at a time,
+  forward or back. An open task can also be CANCELLED, and a CANCELLED one goes back to TODO. A task
+  with an open blocker can't be DONE. Opening a task again can move due dates; `moved` lists them.
+  """
+  moveTask(input: MoveTaskInput!): TaskChange
+
+  """
+  Makes a task wait for another one, its blocker, also one in another project. If the task is due
+  too early for that, its due date and those after it move; `moved` lists them. Circles are refused.
+  """
+  addBlocker(input: BlockerInput!): TaskChange
+
+  "Ends that a task waits for another one. No due date moves."
+  removeBlocker(input: BlockerInput!): TaskChange
+
+  "Writes a comment on a task in any state. A comment can't be changed or deleted later."
+  addComment(input: AddCommentInput!): Comment
+}
+
+"Someone in the team."
+type Person {
+  "First and last name."
+  name: String!
+  "The email, which names the person in filters and inputs."
+  email: String!
+  "What the person does in the company."
+  role: String!
+  "A named time zone, such as Europe/Berlin."
+  timeZone: String!
+}
+
+"A project, which holds tasks. Find its tasks with `tasks(filter: {projectId: ...})`."
+type Project {
+  "Such as project_3."
+  id: ID!
+  "The name; no two projects share one."
+  name: String!
+  "What the project is about; empty if nothing is written."
+  description: String!
+  "Who leads it; null if nobody does."
+  lead: Person
+  "Who created it."
+  createdBy: Person!
+  "When it was created."
+  createdAt: DateTime!
+}
+
+"A task. It is open in TODO, IN_PROGRESS and IN_REVIEW, and closed in DONE and CANCELLED."
+type Task {
+  "Such as task_12."
+  id: ID!
+  "The project it belongs to."
+  project: Project!
+  "What has to be done, in one line. Two tasks may have the same title."
+  title: String!
+  "More about it; empty if nothing is written."
+  description: String!
+  "Who does it; null if nobody does yet."
+  owner: Person
+  "The step it is at."
+  state: TaskState!
+  "The working day on which it has to be finished; null if there is none."
+  dueDate: Date
+  "How many working days it takes after its blockers are due."
+  workDays: Int!
+  "Whether it is open and waits for at least one open task. It can't be DONE until then."
+  blocked: Boolean!
+  "Whether it is open and its due date is before today."
+  overdue: Boolean!
+  "The tasks it waits for, in any state, earliest due date first. Closed ones no longer block it."
+  blockedBy(
+    "How many to give, 1 to 100."
+    first: Int = 25
+    "The `endCursor` of the page before."
+    after: String
+  ): TaskConnection!
+  "The tasks that wait for this one, in any state, earliest due date first."
+  blocks(
+    "How many to give, 1 to 100."
+    first: Int = 25
+    "The `endCursor` of the page before."
+    after: String
+  ): TaskConnection!
+  "Its comments, oldest first."
+  comments(
+    "How many to give, 1 to 100."
+    first: Int = 25
+    "The `endCursor` of the page before."
+    after: String
+  ): CommentConnection!
+  "Who created it."
+  createdBy: Person!
+  "When it was created."
+  createdAt: DateTime!
+  "Who changed it last, also when their change to another task moved this one's due date."
+  changedBy: Person!
+  "When it was changed last. Comments do not count."
+  changedAt: DateTime!
+}
+
+"A comment on a task."
+type Comment {
+  "Such as comment_7."
+  id: ID!
+  "The task it is on."
+  task: Task!
+  "Who wrote it."
+  author: Person!
+  "What it says."
+  text: String!
+  "When it was written."
+  createdAt: DateTime!
+}
+
+"The steps of a task in their order, and CANCELLED beside them."
+enum TaskState {
+  "Not started."
+  TODO
+  "Being worked on."
+  IN_PROGRESS
+  "Finished, waiting for a check."
+  IN_REVIEW
+  "Finished and checked. Closed."
+  DONE
+  "Will not be done. Closed, and no longer blocks other tasks."
+  CANCELLED
+}
+
+"The order of a list of tasks."
+enum TaskOrder {
+  "Earliest due date first, tasks without one last."
+  DUE_DATE
+  "Latest change first."
+  LAST_CHANGED
+}
+
+"What a task must fit. All that is given must fit; what is null or left out does not count."
+input TaskFilter {
+  "Words that must all be in the title or description, ignoring case and accents. Not in comments."
+  search: String
+  "Only tasks of this project."
+  projectId: ID
+  "Only tasks of this owner."
+  ownerEmail: String
+  "true: only tasks with an owner. false: only tasks without one."
+  hasOwner: Boolean
+  "Only tasks in one of these states. For all open tasks, give TODO, IN_PROGRESS and IN_REVIEW."
+  states: [TaskState!]
+  "true: only tasks that are open and wait for an open one. false: only the others."
+  blocked: Boolean
+  "true: only open tasks due before today. false: only the others."
+  overdue: Boolean
+  "Only tasks due on this day or later."
+  dueFrom: Date
+  "Only tasks due on this day or earlier."
+  dueTo: Date
+}
+
+"A new project."
+input CreateProjectInput {
+  "One line, up to 100 characters."
+  name: String!
+  "Up to 10,000 characters."
+  description: String
+  "The email of who leads it, from `people`."
+  leadEmail: String
+  "Any text of your own, up to 100 characters. The same request sent again with it is done only once."
+  requestId: String
+}
+
+"A new task."
+input CreateTaskInput {
+  "The project it belongs to."
+  projectId: ID!
+  "What has to be done, in one line of up to 200 characters."
+  title: String!
+  "Up to 10,000 characters."
+  description: String
+  "The email of who does it, from `people`."
+  ownerEmail: String
+  "The working day on which it has to be finished."
+  dueDate: Date
+  "How many working days it takes, 1 to 60."
+  workDays: Int = 1
+  "The tasks it waits for."
+  blockedByIds: [ID!]
+  "Any text of your own, up to 100 characters. The same request sent again with it is done only once."
+  requestId: String
+}
+
+"The fields to change on a task. One left out stays as it is."
+input UpdateTaskInput {
+  "The task to change."
+  taskId: ID!
+  "The project it moves to."
+  projectId: ID
+  "One line, up to 200 characters."
+  title: String
+  "The whole new description, up to 10,000 characters."
+  description: String
+  "The email of the new owner, from `people`; null takes the owner away."
+  ownerEmail: String
+  "The new due date, a working day; null takes it away."
+  dueDate: Date
+  "How many working days it takes, 1 to 60."
+  workDays: Int
+  "Any text of your own, up to 100 characters. The same request sent again with it is done only once."
+  requestId: String
+}
+
+"A task and the state it goes to."
+input MoveTaskInput {
+  "The task to move."
+  taskId: ID!
+  "The new state."
+  state: TaskState!
+  "Any text of your own, up to 100 characters. The same request sent again with it is done only once."
+  requestId: String
+}
+
+"A task and the one it waits for."
+input BlockerInput {
+  "The task that waits. It must be open."
+  taskId: ID!
+  "The task it waits for."
+  blockerId: ID!
+  "Any text of your own, up to 100 characters. The same request sent again with it is done only once."
+  requestId: String
+}
+
+"A new comment."
+input AddCommentInput {
+  "The task it is on."
+  taskId: ID!
+  "Up to 5,000 characters."
+  text: String!
+  "Any text of your own, up to 100 characters. The same request sent again with it is done only once."
+  requestId: String
+}
+
+"A task after a change, and what else the change moved."
+type TaskChange {
+  "The task as it is now."
+  task: Task!
+  "Every task whose due date was moved by the app to keep it after its blockers."
+  moved: [MovedTask!]!
+}
+
+"A task whose due date was moved by the app."
+type MovedTask {
+  "The task as it is now."
+  task: Task!
+  "Its due date before."
+  from: Date!
+  "Its due date after."
+  to: Date!
+}
+
+"Where a page ends."
+type PageInfo {
+  "Whether there are more after this page."
+  hasNextPage: Boolean!
+  "Give this as `after` for the next page; null if the page is empty."
+  endCursor: String
+}
+
+"A page of people."
+type PersonConnection {
+  "The people on this page."
+  nodes: [Person!]!
+  "The same, each with its cursor."
+  edges: [PersonEdge!]!
+  "Where this page ends."
+  pageInfo: PageInfo!
+  "How many there are on all pages together."
+  totalCount: Int!
+}
+
+"A person in a list."
+type PersonEdge {
+  "The place in the list."
+  cursor: String!
+  "The person."
+  node: Person!
+}
+
+"A page of projects."
+type ProjectConnection {
+  "The projects on this page."
+  nodes: [Project!]!
+  "The same, each with its cursor."
+  edges: [ProjectEdge!]!
+  "Where this page ends."
+  pageInfo: PageInfo!
+  "How many there are on all pages together."
+  totalCount: Int!
+}
+
+"A project in a list."
+type ProjectEdge {
+  "The place in the list."
+  cursor: String!
+  "The project."
+  node: Project!
+}
+
+"A page of tasks."
+type TaskConnection {
+  "The tasks on this page."
+  nodes: [Task!]!
+  "The same, each with its cursor."
+  edges: [TaskEdge!]!
+  "Where this page ends."
+  pageInfo: PageInfo!
+  "How many there are on all pages together."
+  totalCount: Int!
+}
+
+"A task in a list."
+type TaskEdge {
+  "The place in the list."
+  cursor: String!
+  "The task."
+  node: Task!
+}
+
+"A page of comments."
+type CommentConnection {
+  "The comments on this page."
+  nodes: [Comment!]!
+  "The same, each with its cursor."
+  edges: [CommentEdge!]!
+  "Where this page ends."
+  pageInfo: PageInfo!
+  "How many there are on all pages together."
+  totalCount: Int!
+}
+
+"A comment in a list."
+type CommentEdge {
+  "The place in the list."
+  cursor: String!
+  "The comment."
+  node: Comment!
+}

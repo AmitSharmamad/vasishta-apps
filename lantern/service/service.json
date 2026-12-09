@@ -1,0 +1,72 @@
+{
+ "config": {
+  "tool": "rest",
+  "engine": false,
+  "url": "http://127.0.0.1:4113/",
+  "version": "1.0.0",
+  "timeouts": {
+   "connect_s": 5.0,
+   "read_s": 30.0,
+   "total_s": 300.0
+  }
+ },
+ "auth": {
+  "allowed_hosts": [
+   "127.0.0.1"
+  ],
+  "allowed_headers": [],
+  "type": "oauth",
+  "grant": "authorization_code",
+  "token_url": "http://127.0.0.1:4113/oauth/token",
+  "authorize_url": "http://127.0.0.1:4113/oauth/authorize",
+  "scopes": [
+   "lantern"
+  ],
+  "header": "Authorization",
+  "prefix": "Bearer"
+ },
+ "documents": [
+  {
+   "key": "GET /titles",
+   "searchable": "GET /titles List titles List the titles, the latest out first, 10 to a page.\n\nEvery filter given must fit: `channel` is a channel's whole name, `series` a series' id,\n`kind` is film or sound, `min_seconds` and `max_seconds` limit the length, and `state` is\ncoming, out or left. Without `state` all three come. Ask for the next `page` while `more`\nis true. channel series kind min_seconds max_seconds state page",
+   "content": "{\"summary\":\"List titles\",\"description\":\"List the titles, the latest out first, 10 to a page.\\n\\nEvery filter given must fit: `channel` is a channel's whole name, `series` a series' id,\\n`kind` is film or sound, `min_seconds` and `max_seconds` limit the length, and `state` is\\ncoming, out or left. Without `state` all three come. Ask for the next `page` while `more`\\nis true.\",\"api\":{\"method\":\"GET\",\"path\":\"/titles\",\"query\":{\"channel?\":[\"string\",\"null\"],\"series?\":[\"string\",\"null\"],\"kind?\":[[\"film\",\"sound\"],\"null\"],\"min_seconds?\":[\"integer\",\"null\"],\"max_seconds?\":[\"integer\",\"null\"],\"state?\":[[\"coming\",\"out\",\"left\"],\"null\"],\"page?\":\"integer\"}}}",
+   "hitl": false
+  },
+  {
+   "key": "GET /titles/{title_id}",
+   "searchable": "GET /titles/{title_id} Read one title with its chapters Read one title by its id, like ti_12, with its chapters and where the user stopped.\n\n`out_at` says when a coming title can be played, and `leaves_at` until when one can. title_id",
+   "content": "{\"summary\":\"Read one title with its chapters\",\"description\":\"Read one title by its id, like ti_12, with its chapters and where the user stopped.\\n\\n`out_at` says when a coming title can be played, and `leaves_at` until when one can.\",\"api\":{\"method\":\"GET\",\"path\":\"/titles/{title_id}\",\"path_params\":{\"title_id\":\"string\"}}}",
+   "hitl": false
+  },
+  {
+   "key": "GET /titles/{title_id}/captions",
+   "searchable": "GET /titles/{title_id}/captions Read what is said in a title, and when Read what is said in a title, word for word, with the second each caption starts.\n\nGive `from` and `to`, in seconds, for a part of it, such as one chapter; without them all\ncaptions come. Only a title that is out shows its captions. title_id from to",
+   "content": "{\"summary\":\"Read what is said in a title, and when\",\"description\":\"Read what is said in a title, word for word, with the second each caption starts.\\n\\nGive `from` and `to`, in seconds, for a part of it, such as one chapter; without them all\\ncaptions come. Only a title that is out shows its captions.\",\"api\":{\"method\":\"GET\",\"path\":\"/titles/{title_id}/captions\",\"path_params\":{\"title_id\":\"string\"},\"query\":{\"from?\":\"integer\",\"to?\":[\"integer\",\"null\"]}}}",
+   "hitl": false
+  },
+  {
+   "key": "GET /titles/{title_id}/link",
+   "searchable": "GET /titles/{title_id}/link Get a link that plays a title, from any moment Get a link that plays a title in the browser, from a moment when `at` is given.\n\n`at` is in seconds, such as the `start` of a chapter or of a caption that a search found.\nGive `media_url` to the user exactly as it is: it opens without signing in, for 24 hours.\nOnly a title that is out gets a link. Making one changes nothing. title_id at",
+   "content": "{\"summary\":\"Get a link that plays a title, from any moment\",\"description\":\"Get a link that plays a title in the browser, from a moment when `at` is given.\\n\\n`at` is in seconds, such as the `start` of a chapter or of a caption that a search found.\\nGive `media_url` to the user exactly as it is: it opens without signing in, for 24 hours.\\nOnly a title that is out gets a link. Making one changes nothing.\",\"api\":{\"method\":\"GET\",\"path\":\"/titles/{title_id}/link\",\"path_params\":{\"title_id\":\"string\"},\"query\":{\"at?\":[\"integer\",\"null\"]}}}",
+   "hitl": false
+  },
+  {
+   "key": "GET /search",
+   "searchable": "GET /search Search titles and what is said in them Find titles by words in their title or description, or by what is said in them and when.\n\nAll words of `q` must stand together in the title, in the description or in one single\ncaption. Only whole words count: radiator does not find radiators, so try other forms and\nfewer words. Capitals and accents do not matter. `moments` are the captions that hold the\nwords; `start` is the second it is said. Hits in the title come first, then in the\ndescription, then in captions. 10 to a page; ask for the next `page` while `more` is true. q page",
+   "content": "{\"summary\":\"Search titles and what is said in them\",\"description\":\"Find titles by words in their title or description, or by what is said in them and when.\\n\\nAll words of `q` must stand together in the title, in the description or in one single\\ncaption. Only whole words count: radiator does not find radiators, so try other forms and\\nfewer words. Capitals and accents do not matter. `moments` are the captions that hold the\\nwords; `start` is the second it is said. Hits in the title come first, then in the\\ndescription, then in captions. 10 to a page; ask for the next `page` while `more` is true.\",\"api\":{\"method\":\"GET\",\"path\":\"/search\",\"query\":{\"q\":\"string\",\"page?\":\"integer\"}}}",
+   "hitl": false
+  },
+  {
+   "key": "GET /series",
+   "searchable": "GET /series List every series with its parts in order List every series with all its parts in order, also those that are coming or have left.\n\nEach part says whether it is out and where the user stopped.",
+   "content": "{\"summary\":\"List every series with its parts in order\",\"description\":\"List every series with all its parts in order, also those that are coming or have left.\\n\\nEach part says whether it is out and where the user stopped.\",\"api\":{\"method\":\"GET\",\"path\":\"/series\"}}",
+   "hitl": false
+  },
+  {
+   "key": "GET /continue",
+   "searchable": "GET /continue List what the user can continue watching List what the user can go on with, the last watched first.\n\n`reason` is stopped for a title the user left in the middle, and next_part for the part\nthat follows one watched to the end. A next part that is not out yet is shown too, with its\nday in `out_at`. `start_at` is the second to go on from.",
+   "content": "{\"summary\":\"List what the user can continue watching\",\"description\":\"List what the user can go on with, the last watched first.\\n\\n`reason` is stopped for a title the user left in the middle, and next_part for the part\\nthat follows one watched to the end. A next part that is not out yet is shown too, with its\\nday in `out_at`. `start_at` is the second to go on from.\",\"api\":{\"method\":\"GET\",\"path\":\"/continue\"}}",
+   "hitl": false
+  }
+ ]
+}

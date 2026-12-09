@@ -1,0 +1,11 @@
+<!doctype html>
+<!-- Only for test_browser.py: a film with its captions, as any player would show them. -->
+<meta charset="utf-8">
+<title>Player</title>
+<body style="margin: 0; background: black">
+<video controls muted width="640" height="360"><track default kind="captions"></video>
+<script>
+  const given = new URLSearchParams(location.hash.slice(1));
+  document.querySelector("track").src = given.get("captions");
+  document.querySelector("video").src = given.get("media");
+</script>

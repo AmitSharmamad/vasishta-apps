@@ -1,0 +1,96 @@
+{
+ "config": {
+  "tool": "rest",
+  "engine": false,
+  "url": "http://127.0.0.1:4109/",
+  "version": "1.0.0",
+  "timeouts": {
+   "connect_s": 5.0,
+   "read_s": 30.0,
+   "total_s": 300.0
+  }
+ },
+ "auth": {
+  "allowed_hosts": [
+   "127.0.0.1"
+  ],
+  "allowed_headers": [],
+  "type": "key",
+  "place": "query",
+  "name": "key"
+ },
+ "documents": [
+  {
+   "key": "GET /pages",
+   "searchable": "GET /pages List Pages List all pages in the order of the tree, or only those under one page, at any level.\n\nA page comes before its subpages. `path` holds the titles above it. `under` is a page's id.\n50 come at a time: ask for the next `page` while `more` is true. Texts are left out, and so\nare deleted pages. under page",
+   "content": "{\"summary\":\"List Pages\",\"description\":\"List all pages in the order of the tree, or only those under one page, at any level.\\n\\nA page comes before its subpages. `path` holds the titles above it. `under` is a page's id.\\n50 come at a time: ask for the next `page` while `more` is true. Texts are left out, and so\\nare deleted pages.\",\"api\":{\"method\":\"GET\",\"path\":\"/pages\",\"query\":{\"under?\":[\"string\",\"null\"],\"page?\":\"integer\"}}}",
+   "hitl": false
+  },
+  {
+   "key": "POST /pages",
+   "searchable": "POST /pages Create Page Create a page at the top, or under the page `parent_id`.\n\n`text` is Markdown of 20,000 characters at most; write [[pg_12]] to link to the page pg_12.\n`position` is its place among the pages there, from 1; without it the page goes last.\nAnother page may have the same title, so search first if it may be there already.\n`request_id` is any text of yours: the same request sent again with it creates nothing new. title text parent_id position request_id",
+   "content": "{\"summary\":\"Create Page\",\"description\":\"Create a page at the top, or under the page `parent_id`.\\n\\n`text` is Markdown of 20,000 characters at most; write [[pg_12]] to link to the page pg_12.\\n`position` is its place among the pages there, from 1; without it the page goes last.\\nAnother page may have the same title, so search first if it may be there already.\\n`request_id` is any text of yours: the same request sent again with it creates nothing new.\",\"api\":{\"method\":\"POST\",\"path\":\"/pages\",\"body\":{\"title\":\"string\",\"text?\":[\"string\",\"null\"],\"parent_id?\":[\"string\",\"null\"],\"position?\":[\"integer\",\"null\"],\"request_id?\":[\"string\",\"null\"]}}}",
+   "hitl": true
+  },
+  {
+   "key": "GET /pages/{page_id}",
+   "searchable": "GET /pages/{page_id} Get Page Read one page: its text, its version, its subpages, its links and its backlinks.\n\nIn the text, [[pg_12]] is a link to the page pg_12; `links` says what that page is called\nnow, where it is and whether it is deleted. `backlinks` are the pages that link here. Give\n`version` when you change the page. A deleted page can still be read. page_id",
+   "content": "{\"summary\":\"Get Page\",\"description\":\"Read one page: its text, its version, its subpages, its links and its backlinks.\\n\\nIn the text, [[pg_12]] is a link to the page pg_12; `links` says what that page is called\\nnow, where it is and whether it is deleted. `backlinks` are the pages that link here. Give\\n`version` when you change the page. A deleted page can still be read.\",\"api\":{\"method\":\"GET\",\"path\":\"/pages/{page_id}\",\"path_params\":{\"page_id\":\"string\"}}}",
+   "hitl": false
+  },
+  {
+   "key": "DELETE /pages/{page_id}",
+   "searchable": "DELETE /pages/{page_id} Delete Page Delete a page and every page under it, at any level.\n\nThe reply lists all pages that went. They can be restored. Links to them stay in the texts\nof other pages and show them as deleted. page_id",
+   "content": "{\"summary\":\"Delete Page\",\"description\":\"Delete a page and every page under it, at any level.\\n\\nThe reply lists all pages that went. They can be restored. Links to them stay in the texts\\nof other pages and show them as deleted.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/pages/{page_id}\",\"path_params\":{\"page_id\":\"string\"}}}",
+   "hitl": true
+  },
+  {
+   "key": "PATCH /pages/{page_id}",
+   "searchable": "PATCH /pages/{page_id} Change Page Change a page's title, its whole text, or a part of its text.\n\n`version` is the page's version as you read it. If the page was changed since, the edit is\nrefused: read the page again. Give `title`, and for the text only one of these: `text` is\nthe whole new text; `append` is added at the end, on a new line; `replace` puts `new` in the\nplace of `old`, which must stand in the text exactly once. [[pg_12]] links to the page\npg_12. The old title and text stay in the page's versions. `request_id` is any text of\nyours: the same request sent again with it changes nothing more. page_id title text append replace version request_id",
+   "content": "{\"summary\":\"Change Page\",\"description\":\"Change a page's title, its whole text, or a part of its text.\\n\\n`version` is the page's version as you read it. If the page was changed since, the edit is\\nrefused: read the page again. Give `title`, and for the text only one of these: `text` is\\nthe whole new text; `append` is added at the end, on a new line; `replace` puts `new` in the\\nplace of `old`, which must stand in the text exactly once. [[pg_12]] links to the page\\npg_12. The old title and text stay in the page's versions. `request_id` is any text of\\nyours: the same request sent again with it changes nothing more.\",\"api\":{\"method\":\"PATCH\",\"path\":\"/pages/{page_id}\",\"path_params\":{\"page_id\":\"string\"},\"body\":{\"title?\":[\"string\",\"null\"],\"text?\":[\"string\",\"null\"],\"append?\":[\"string\",\"null\"],\"replace?\":[{\"old\":\"string\",\"new\":\"string\"},\"null\"],\"version\":\"integer\",\"request_id?\":[\"string\",\"null\"]}}}",
+   "hitl": true
+  },
+  {
+   "key": "POST /pages/{page_id}/move",
+   "searchable": "POST /pages/{page_id}/move Move Page Move a page, with all that is under it, under another page, to the top, or up or down.\n\n`parent_id` is the page to put it under, or null for the top; to change only the order, give\nthe parent it has. `position` is its place among the pages there, from 1; without it the\npage goes last. Links to the page keep working. `request_id` is any text of yours: the same\nrequest sent again with it changes nothing more. page_id parent_id position request_id",
+   "content": "{\"summary\":\"Move Page\",\"description\":\"Move a page, with all that is under it, under another page, to the top, or up or down.\\n\\n`parent_id` is the page to put it under, or null for the top; to change only the order, give\\nthe parent it has. `position` is its place among the pages there, from 1; without it the\\npage goes last. Links to the page keep working. `request_id` is any text of yours: the same\\nrequest sent again with it changes nothing more.\",\"api\":{\"method\":\"POST\",\"path\":\"/pages/{page_id}/move\",\"path_params\":{\"page_id\":\"string\"},\"body\":{\"parent_id\":[\"string\",\"null\"],\"position?\":[\"integer\",\"null\"],\"request_id?\":[\"string\",\"null\"]}}}",
+   "hitl": true
+  },
+  {
+   "key": "GET /deleted-pages",
+   "searchable": "GET /deleted-pages List Deleted Pages List the deleted pages, latest first, with the place each one had.\n\n`deleted_with` is the page whose deletion took this one; it is the page itself when it was\ndeleted by its own id. 50 come at a time: ask for the next `page` while `more` is true. page",
+   "content": "{\"summary\":\"List Deleted Pages\",\"description\":\"List the deleted pages, latest first, with the place each one had.\\n\\n`deleted_with` is the page whose deletion took this one; it is the page itself when it was\\ndeleted by its own id. 50 come at a time: ask for the next `page` while `more` is true.\",\"api\":{\"method\":\"GET\",\"path\":\"/deleted-pages\",\"query\":{\"page?\":\"integer\"}}}",
+   "hitl": false
+  },
+  {
+   "key": "POST /pages/{page_id}/restore",
+   "searchable": "POST /pages/{page_id}/restore Restore Page Restore a deleted page, with the pages under it that were deleted along with it.\n\nIt goes back to its old parent and position, or to the top, last, if that parent is deleted.\nA subpage that had been deleted before by itself stays deleted. To bring back an older text\nof a page, restore one of its versions instead. `request_id` is any text of yours: the same\nrequest sent again with it changes nothing more. page_id request_id",
+   "content": "{\"summary\":\"Restore Page\",\"description\":\"Restore a deleted page, with the pages under it that were deleted along with it.\\n\\nIt goes back to its old parent and position, or to the top, last, if that parent is deleted.\\nA subpage that had been deleted before by itself stays deleted. To bring back an older text\\nof a page, restore one of its versions instead. `request_id` is any text of yours: the same\\nrequest sent again with it changes nothing more.\",\"api\":{\"method\":\"POST\",\"path\":\"/pages/{page_id}/restore\",\"path_params\":{\"page_id\":\"string\"},\"body\":{\"request_id?\":[\"string\",\"null\"]}}}",
+   "hitl": true
+  },
+  {
+   "key": "GET /pages/{page_id}/versions",
+   "searchable": "GET /pages/{page_id}/versions List Versions List a page's history, newest first: the number, title and time of every version.\n\nEvery change to the title or the text made a version; moving the page did not. Texts are\nleft out; read one version for its text. 50 come at a time: ask for the next `page` while\n`more` is true. page_id page",
+   "content": "{\"summary\":\"List Versions\",\"description\":\"List a page's history, newest first: the number, title and time of every version.\\n\\nEvery change to the title or the text made a version; moving the page did not. Texts are\\nleft out; read one version for its text. 50 come at a time: ask for the next `page` while\\n`more` is true.\",\"api\":{\"method\":\"GET\",\"path\":\"/pages/{page_id}/versions\",\"path_params\":{\"page_id\":\"string\"},\"query\":{\"page?\":\"integer\"}}}",
+   "hitl": false
+  },
+  {
+   "key": "GET /pages/{page_id}/versions/{number}",
+   "searchable": "GET /pages/{page_id}/versions/{number} Get Version Read one version of a page: the whole title and text as they were then. page_id number",
+   "content": "{\"summary\":\"Get Version\",\"description\":\"Read one version of a page: the whole title and text as they were then.\",\"api\":{\"method\":\"GET\",\"path\":\"/pages/{page_id}/versions/{number}\",\"path_params\":{\"page_id\":\"string\",\"number\":\"integer\"}}}",
+   "hitl": false
+  },
+  {
+   "key": "POST /pages/{page_id}/versions/{number}/restore",
+   "searchable": "POST /pages/{page_id}/versions/{number}/restore Restore Version Put back the title and text that a page had in an old version, as its newest version.\n\n`number` is the old version to bring back. `version` is the page's version now, as you read\nit; if the page was changed since, the call is refused. No version is lost. `request_id` is\nany text of yours: the same request sent again with it changes nothing more. page_id number version request_id",
+   "content": "{\"summary\":\"Restore Version\",\"description\":\"Put back the title and text that a page had in an old version, as its newest version.\\n\\n`number` is the old version to bring back. `version` is the page's version now, as you read\\nit; if the page was changed since, the call is refused. No version is lost. `request_id` is\\nany text of yours: the same request sent again with it changes nothing more.\",\"api\":{\"method\":\"POST\",\"path\":\"/pages/{page_id}/versions/{number}/restore\",\"path_params\":{\"page_id\":\"string\",\"number\":\"integer\"},\"body\":{\"version\":\"integer\",\"request_id?\":[\"string\",\"null\"]}}}",
+   "hitl": true
+  },
+  {
+   "key": "GET /search",
+   "searchable": "GET /search Search Pages Find the pages whose title or text holds every word of `q`.\n\nCapitals and accents do not matter, and a word may be a part of a longer one. Pages with all\nwords in the title come first, then the latest edited. `line` is the first line of the text\nwith one of the words. 20 come at a time: ask for the next `page` while `more` is true.\nDeleted pages are left out. q page",
+   "content": "{\"summary\":\"Search Pages\",\"description\":\"Find the pages whose title or text holds every word of `q`.\\n\\nCapitals and accents do not matter, and a word may be a part of a longer one. Pages with all\\nwords in the title come first, then the latest edited. `line` is the first line of the text\\nwith one of the words. 20 come at a time: ask for the next `page` while `more` is true.\\nDeleted pages are left out.\",\"api\":{\"method\":\"GET\",\"path\":\"/search\",\"query\":{\"q\":\"string\",\"page?\":\"integer\"}}}",
+   "hitl": false
+  }
+ ]
+}

@@ -1,0 +1,4 @@
+tests
+tasks
+**/*_test.go
+**/testdata

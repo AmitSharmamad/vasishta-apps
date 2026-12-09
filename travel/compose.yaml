@@ -1,0 +1,26 @@
+# Travel alone: the API on 4105 and the test controls on 4205, open to this machine only.
+name: apps-travel
+services:
+  app:
+    build: .
+    image: apps-travel:1.0.0
+    ports:
+      - "127.0.0.1:4105:4105"
+      - "127.0.0.1:4205:4205"
+    environment:
+      TRAVEL_DATA: /data/travel.json
+      TRAVEL_FILE: /kept/travel.db
+      # Made up for this app alone: they guard nothing but the test data.
+      TRAVEL_ACCESS_KEY_ID: skylark-test-key
+      TRAVEL_SECRET_ACCESS_KEY: skylark-test-secret
+    volumes:
+      - kept:/kept
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    healthcheck:
+      test: ["CMD", "/travel", "health"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+volumes:
+  kept:

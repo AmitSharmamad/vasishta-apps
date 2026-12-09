@@ -1,0 +1,81 @@
+# Hearth alone: the API on 4111, the test controls on 4211 and Kafka on 4311, open to this machine
+# only. The agent reads Kafka as hearth-reader, never as hearth.
+name: apps-hearth
+services:
+  app:
+    build: .
+    image: apps-hearth:1.0.0
+    depends_on:
+      db:
+        condition: service_healthy
+      kafka:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:4111:4111"
+      - "127.0.0.1:4211:4211"
+    environment:
+      HEARTH_DATA: /data/hearth.json
+      # Made up for this app alone: they guard nothing but the test data.
+      HEARTH_DATABASE: postgres://hearth:hearth-test-owner@db:5432/hearth
+      HEARTH_KAFKA: kafka:9092
+      HEARTH_KAFKA_PASSWORD: hearth-test-writer
+      HEARTH_READER_PASSWORD: hearth-test-reader
+      HEARTH_KEY: hearth-test-key
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    healthcheck:
+      test: ["CMD", "/hearth", "health"]
+      interval: 5s
+      timeout: 5s
+      retries: 24
+  db:
+    image: postgres:17@sha256:97fb53376be3e4fb1a8a61421daa69dcc3bf2fa39bda3259f5245f9a455af1a9
+    environment:
+      POSTGRES_DB: hearth
+      POSTGRES_USER: hearth
+      # Made up for this app alone: it guards nothing but the test data.
+      POSTGRES_PASSWORD: hearth-test-owner
+    volumes:
+      - kept:/var/lib/postgresql/data
+    healthcheck:
+      # Over TCP, since the server that first fills the volume listens only on its socket.
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "hearth", "-d", "hearth"]
+      interval: 2s
+      timeout: 5s
+      retries: 30
+  kafka:
+    # Redpanda v26.1.8, which speaks Kafka.
+    image: redpandadata/redpanda@sha256:38479b2fa7db291dca9809eeb19dbb9309751820d650fef80c3645ed74142570
+    command:
+      - redpanda
+      - start
+      - --node-id=0
+      - --smp=1
+      - --memory=512M
+      - --reserve-memory=0M
+      - --overprovisioned
+      - --check=false
+      - --unsafe-bypass-fsync=false
+      - --set
+      - redpanda.developer_mode=true
+      - --set
+      - redpanda.admin=[{"address":"127.0.0.1","port":9644}]
+      - --rpc-addr=127.0.0.1:33145
+      - --kafka-addr=inside://0.0.0.0:9092,outside://0.0.0.0:4311
+      - --advertise-kafka-addr=inside://kafka:9092,outside://127.0.0.1:4311
+    ports:
+      - "127.0.0.1:4311:4311"
+    environment:
+      # Made up for this app alone: it guards nothing but the test data.
+      RP_BOOTSTRAP_USER: hearth:hearth-test-writer:SCRAM-SHA-256
+    volumes:
+      - topics:/var/lib/redpanda/data
+      - ./broker/bootstrap.yaml:/etc/redpanda/.bootstrap.yaml:ro
+    healthcheck:
+      test: ["CMD-SHELL", "rpk cluster health | grep -q 'Healthy:.*true'"]
+      interval: 3s
+      timeout: 5s
+      retries: 40
+volumes:
+  kept:
+  topics:

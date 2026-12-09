@@ -1,0 +1,91 @@
+{
+ "config": {
+  "tool": "rest",
+  "engine": false,
+  "url": "http://127.0.0.1:4112/",
+  "version": "1.0.0",
+  "timeouts": {
+   "connect_s": 5.0,
+   "read_s": 30.0,
+   "total_s": 300.0
+  }
+ },
+ "auth": {
+  "allowed_hosts": [
+   "127.0.0.1"
+  ],
+  "allowed_headers": [],
+  "type": "key",
+  "place": "header",
+  "name": "Authorization",
+  "prefix": "Bearer"
+ },
+ "documents": [
+  {
+   "key": "GET /contacts",
+   "searchable": "GET /contacts List everyone the user knows, with phone numbers Gives every contact with its id (such as con_3), name, phone, a note that says who it is to the user, such as Mum, and chat_id, the chat with that person alone.",
+   "content": "{\"summary\":\"List everyone the user knows, with phone numbers\",\"description\":\"Gives every contact with its id (such as con_3), name, phone, a note that says who it is to the user, such as Mum, and chat_id, the chat with that person alone.\",\"api\":{\"method\":\"GET\",\"path\":\"/contacts\"}}",
+   "hitl": false
+  },
+  {
+   "key": "GET /chats",
+   "searchable": "GET /chats List all chats, with the last message and how many are unread Gives every chat, the one with the newest message first. kind is direct for a chat with one person and group for a group. members are the others in it. unread counts the received messages the user has not read. Listing and reading messages over this API does not mark them as read.",
+   "content": "{\"summary\":\"List all chats, with the last message and how many are unread\",\"description\":\"Gives every chat, the one with the newest message first. kind is direct for a chat with one person and group for a group. members are the others in it. unread counts the received messages the user has not read. Listing and reading messages over this API does not mark them as read.\",\"api\":{\"method\":\"GET\",\"path\":\"/chats\"}}",
+   "hitl": false
+  },
+  {
+   "key": "GET /chats/{id}/messages",
+   "searchable": "GET /chats/{id}/messages Read the messages of one chat, newest first Takes a chat's id, such as chat_3, and gives 50 messages at most. While next_before is not null there are earlier ones: ask again with before set to it. from_user is true for the user's own messages; their tick is sent, delivered or read, and in a group it counts only when it holds for all others. unread is true for a received message the user has not read. answers is the earlier message that this one answers. A deleted message has deleted_at and an empty text. Times are in UTC. id before",
+   "content": "{\"summary\":\"Read the messages of one chat, newest first\",\"description\":\"Takes a chat's id, such as chat_3, and gives 50 messages at most. While next_before is not null there are earlier ones: ask again with before set to it. from_user is true for the user's own messages; their tick is sent, delivered or read, and in a group it counts only when it holds for all others. unread is true for a received message the user has not read. answers is the earlier message that this one answers. A deleted message has deleted_at and an empty text. Times are in UTC.\",\"api\":{\"method\":\"GET\",\"path\":\"/chats/{id}/messages\",\"path_params\":{\"id\":\"string\"},\"query\":{\"before?\":\"string\"}}}",
+   "hitl": false
+  },
+  {
+   "key": "POST /chats/{id}/messages",
+   "searchable": "POST /chats/{id}/messages Send a message to a person or a group Takes a chat's id, such as chat_3: for one person it is the contact's chat_id. text has 1 to 4,000 characters of plain text. answers_id is the id of a message of the same chat that this one answers; leave it out for an ordinary message. request_id is an id you choose, up to 100 characters: when you are not sure that a message went out, send it again with the same request_id, and it goes out only once. A message is sent at once; it can be deleted for 60 minutes but not changed. id text answers_id request_id",
+   "content": "{\"summary\":\"Send a message to a person or a group\",\"description\":\"Takes a chat's id, such as chat_3: for one person it is the contact's chat_id. text has 1 to 4,000 characters of plain text. answers_id is the id of a message of the same chat that this one answers; leave it out for an ordinary message. request_id is an id you choose, up to 100 characters: when you are not sure that a message went out, send it again with the same request_id, and it goes out only once. A message is sent at once; it can be deleted for 60 minutes but not changed.\",\"api\":{\"method\":\"POST\",\"path\":\"/chats/{id}/messages\",\"path_params\":{\"id\":\"string\"},\"body\":{\"text\":\"string\",\"answers_id?\":\"string\",\"request_id?\":\"string\"}}}",
+   "hitl": true
+  },
+  {
+   "key": "POST /chats/{id}/read",
+   "searchable": "POST /chats/{id}/read Mark all messages of a chat as read Takes a chat's id, such as chat_3, and no body. The others can see that the user has read their messages. This can't be undone. It gives the chat as it is then. id",
+   "content": "{\"summary\":\"Mark all messages of a chat as read\",\"description\":\"Takes a chat's id, such as chat_3, and no body. The others can see that the user has read their messages. This can't be undone. It gives the chat as it is then.\",\"api\":{\"method\":\"POST\",\"path\":\"/chats/{id}/read\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": true
+  },
+  {
+   "key": "GET /messages",
+   "searchable": "GET /messages Search messages by their words, in all chats or in one Finds messages whose text holds every word of q, in any order, newest first, 50 at most. A word may be part of a longer one, so hik finds hiking. Capitals and accents don't matter. Names are not searched: use chat_id, such as chat_3, for one chat. While next_before is not null there are earlier ones: ask again with the same fields and before set to it. Deleted messages are not found. q chat_id before",
+   "content": "{\"summary\":\"Search messages by their words, in all chats or in one\",\"description\":\"Finds messages whose text holds every word of q, in any order, newest first, 50 at most. A word may be part of a longer one, so hik finds hiking. Capitals and accents don't matter. Names are not searched: use chat_id, such as chat_3, for one chat. While next_before is not null there are earlier ones: ask again with the same fields and before set to it. Deleted messages are not found.\",\"api\":{\"method\":\"GET\",\"path\":\"/messages\",\"query\":{\"q\":\"string\",\"chat_id?\":\"string\",\"before?\":\"string\"}}}",
+   "hitl": false
+  },
+  {
+   "key": "GET /messages/{id}",
+   "searchable": "GET /messages/{id} See one message, and who in the chat has got and read it Takes a message's id, such as msg_12. For a message of the user's, people lists each other person in the chat with delivered_at and read_at, null as long as they have not got or read it. For a received message people is empty. id",
+   "content": "{\"summary\":\"See one message, and who in the chat has got and read it\",\"description\":\"Takes a message's id, such as msg_12. For a message of the user's, people lists each other person in the chat with delivered_at and read_at, null as long as they have not got or read it. For a received message people is empty.\",\"api\":{\"method\":\"GET\",\"path\":\"/messages/{id}\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": false
+  },
+  {
+   "key": "DELETE /messages/{id}",
+   "searchable": "DELETE /messages/{id} Delete a message of the user's for everyone, within 60 minutes Takes a message's id, such as msg_12. Only the user's own messages can be deleted, until 60 minutes after they were sent. The text is gone for everyone in the chat, and an empty message with deleted_at stays in its place. This can't be undone. id",
+   "content": "{\"summary\":\"Delete a message of the user's for everyone, within 60 minutes\",\"description\":\"Takes a message's id, such as msg_12. Only the user's own messages can be deleted, until 60 minutes after they were sent. The text is gone for everyone in the chat, and an empty message with deleted_at stays in its place. This can't be undone.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/messages/{id}\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": true
+  },
+  {
+   "key": "GET /calls",
+   "searchable": "GET /calls List voice and video calls, newest first; only missed ones if wanted Gives 50 calls at most, one that rings or is connected now included. contact_id, such as con_3, gives only calls with that person. missed true gives only incoming calls the user missed, which rang out, were taken back by the caller, or came while the user had another call; missed false gives only the others. ending says how a call ended, and seconds how long it lasted. While next_before is not null there are earlier ones: ask again with the same fields and before set to it. contact_id missed before",
+   "content": "{\"summary\":\"List voice and video calls, newest first; only missed ones if wanted\",\"description\":\"Gives 50 calls at most, one that rings or is connected now included. contact_id, such as con_3, gives only calls with that person. missed true gives only incoming calls the user missed, which rang out, were taken back by the caller, or came while the user had another call; missed false gives only the others. ending says how a call ended, and seconds how long it lasted. While next_before is not null there are earlier ones: ask again with the same fields and before set to it.\",\"api\":{\"method\":\"GET\",\"path\":\"/calls\",\"query\":{\"contact_id?\":\"string\",\"missed?\":\"boolean\",\"before?\":\"string\"}}}",
+   "hitl": false
+  },
+  {
+   "key": "GET /calls/{id}",
+   "searchable": "GET /calls/{id} See one call: with whom, whether it rings, is connected or has ended, and how Takes a call's id, such as call_12. Starting, picking up, declining and ending a call go over the WebSocket: see POST /live-ticket. id",
+   "content": "{\"summary\":\"See one call: with whom, whether it rings, is connected or has ended, and how\",\"description\":\"Takes a call's id, such as call_12. Starting, picking up, declining and ending a call go over the WebSocket: see POST /live-ticket.\",\"api\":{\"method\":\"GET\",\"path\":\"/calls/{id}\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": false
+  },
+  {
+   "key": "POST /live-ticket",
+   "searchable": "POST /live-ticket Get a ticket for the WebSocket, to ring someone, pick up, decline or end a call Takes no body. Gives url, the whole WebSocket address with a new ticket in it. Connect within 30 seconds; a ticket opens one connection. Add &after= and the last position you saw, and &reset_id= from the hello message, to get everything missed since. The server sends every new message and call as it happens. Send {\"id\": 1, \"do\": \"call\", \"contact_id\": \"con_3\", \"kind\": \"voice\"} to ring someone, and {\"id\": 2, \"do\": \"answer\", \"call_id\": \"call_12\"} to pick up; do can also be decline or end. http://127.0.0.1:4112/asyncapi.json describes all of it.",
+   "content": "{\"summary\":\"Get a ticket for the WebSocket, to ring someone, pick up, decline or end a call\",\"description\":\"Takes no body. Gives url, the whole WebSocket address with a new ticket in it. Connect within 30 seconds; a ticket opens one connection. Add &after= and the last position you saw, and &reset_id= from the hello message, to get everything missed since. The server sends every new message and call as it happens. Send {\\\"id\\\": 1, \\\"do\\\": \\\"call\\\", \\\"contact_id\\\": \\\"con_3\\\", \\\"kind\\\": \\\"voice\\\"} to ring someone, and {\\\"id\\\": 2, \\\"do\\\": \\\"answer\\\", \\\"call_id\\\": \\\"call_12\\\"} to pick up; do can also be decline or end. http://127.0.0.1:4112/asyncapi.json describes all of it.\",\"api\":{\"method\":\"POST\",\"path\":\"/live-ticket\"}}",
+   "hitl": false
+  }
+ ]
+}

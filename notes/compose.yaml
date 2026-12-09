@@ -1,0 +1,63 @@
+# Notes alone: the API on 4109, the test controls on 4209 and the database on 4309, open to this
+# machine only. Every password and key here is made up: it guards nothing but the test data.
+#
+# The agent may read the pages and their versions, and nothing else, with:
+#   mongodb://reader:notes-reader-password@127.0.0.1:4309/notes?directConnection=true
+name: apps-notes
+services:
+  app:
+    build: .
+    image: apps-notes:1.0.0
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: on-failure
+    ports:
+      - "127.0.0.1:4109:4109"
+      - "127.0.0.1:4209:4209"
+    environment:
+      NOTES_ADDRESS: http://127.0.0.1:4109
+      NOTES_DATA: /app/data/notes.json
+      NOTES_DATABASE: mongodb://app:notes-app-password@db:4309/private?directConnection=true
+      NOTES_KEY: notes-test-key
+    healthcheck:
+      test: ["CMD", "/app/.venv/bin/python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:4209/health')"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+  db:
+    image: mongo:7@sha256:4b5bf3c2bb7516164f6dcb44acce4fdcb428abfe5771a1128304a0f34ab9ff7c
+    # A replica set of one, since only a set can change several documents whole or not at all. With
+    # passwords on, a set wants a key file; nobody else joins it, so each start makes its own.
+    # The file "making" is there until users.js has made the users. Found at a start, it means that
+    # the first start was cut off, so what that one left is cleared and made again.
+    entrypoint: ["bash", "-c"]
+    command:
+      - >-
+        if [ -e /data/db/making ]; then find /data/db -mindepth 1 ! -name making -delete; fi
+        && if [ ! -e /data/db/WiredTiger ]; then touch /data/db/making; fi
+        && head -c 512 /dev/urandom | base64 -w 0 > /data/configdb/key
+        && chmod 400 /data/configdb/key
+        && exec docker-entrypoint.sh mongod --replSet notes --keyFile /data/configdb/key --port 4309 --bind_ip_all --quiet
+    ports:
+      - "127.0.0.1:4309:4309"
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: root
+      MONGO_INITDB_ROOT_PASSWORD: notes-root-password
+      APP_PASSWORD: notes-app-password
+      READER_PASSWORD: notes-reader-password
+    volumes:
+      - kept:/data/db
+      - ./database/users.js:/docker-entrypoint-initdb.d/users.js:ro
+      - ./database/ready.js:/ready.js:ro
+    tmpfs:
+      - /data/configdb
+    healthcheck:
+      test: ["CMD-SHELL", "mongosh --quiet --port 4309 -u root -p \"$$MONGO_INITDB_ROOT_PASSWORD\" /ready.js"]
+      interval: 30s
+      timeout: 20s
+      retries: 5
+      start_period: 120s
+      start_interval: 2s
+volumes:
+  kept:

@@ -1,0 +1,1336 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Hearth</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400;500;700;800&display=swap"
+    />
+    <style>
+      * {
+        box-sizing: border-box;
+        min-width: 0;
+      }
+      body {
+        margin: 0;
+        overflow-x: clip;
+      }
+      button,
+      input,
+      textarea {
+        font: inherit;
+        color: inherit;
+      }
+      button {
+        cursor: pointer;
+      }
+      h1,
+      h2,
+      h3,
+      p,
+      ul,
+      ol,
+      dl,
+      dd {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+      .f {
+        display: grid;
+        gap: 5px;
+        margin-top: 14px;
+      }
+      .f input,
+      .f .pick,
+      .f textarea {
+        width: 100%;
+        min-height: 46px;
+        font-size: 16px;
+        padding: 8px 12px;
+      }
+      .f textarea {
+        min-height: 96px;
+        resize: vertical;
+      }
+      .pair {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+      .end {
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+        margin-top: 20px;
+        flex-wrap: wrap;
+      }
+      .err:empty,
+      .toast:empty {
+        display: none;
+      }
+      .err {
+        margin-top: 12px;
+      }
+      dialog {
+        width: min(520px, calc(100vw - 24px));
+        max-height: calc(100dvh - 24px);
+        overflow: auto;
+        padding: 24px;
+      }
+      .toast {
+        position: fixed;
+        left: 50%;
+        bottom: 22px;
+        transform: translateX(-50%);
+        width: max-content;
+        max-width: calc(100vw - 24px);
+        z-index: 9;
+        padding: 12px 20px;
+      }
+      .vh {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          animation: none !important;
+          transition: none !important;
+        }
+      }
+      :root {
+        color-scheme: dark;
+        --lamp: #ffc95c;
+        --ink: #fff1dc;
+        --dim: #dcbfc4;
+        --pan: #4b2742;
+        --deep: #331a33;
+      }
+      body {
+        background: linear-gradient(#2c2352 0, #7b3b63 420px, #c9655a 720px, #4b2742 720.5px);
+        background-color: var(--pan);
+        color: var(--ink);
+        font:
+          17px/1.4 Gabarito,
+          system-ui,
+          sans-serif;
+      }
+      :focus-visible {
+        outline: 3px solid #fff;
+        outline-offset: 3px;
+      }
+      .in {
+        max-width: 1160px;
+        margin: auto;
+        padding: 0 max(2.5vw, 12px) 30px;
+      }
+      .top {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px 20px;
+        align-items: baseline;
+        padding: 16px 4px 0;
+      }
+      h1 {
+        font-size: 34px;
+        font-weight: 800;
+        line-height: 1;
+        margin-right: auto;
+      }
+      .all,
+      .note {
+        position: relative;
+      }
+      .house {
+        overflow: visible;
+        display: block;
+        width: 100%;
+        max-height: calc(100vh - 210px);
+        min-height: 280px;
+        margin-top: -12px;
+      }
+      .house .rm {
+        cursor: pointer;
+      }
+      .house .rm:focus {
+        outline: none;
+      }
+      .house .rm:focus-visible .fr,
+      .house .rm.on .fr {
+        stroke: var(--lamp);
+        stroke-width: 7;
+      }
+      .house text {
+        font: 800 30px Gabarito;
+        fill: #fff;
+        paint-order: stroke;
+        stroke: #2a1430cc;
+        stroke-width: 7px;
+        stroke-linejoin: round;
+        pointer-events: none;
+      }
+      .house .sm {
+        font-size: 21px;
+        font-weight: 500;
+      }
+      .dk,
+      .gl {
+        transition: opacity 0.5s;
+      }
+      .ctl {
+        background: var(--pan);
+        margin-top: -2px;
+        padding: 20px 0 6px;
+        box-shadow: 0 0 0 200vmax var(--pan);
+        clip-path: inset(0 -100vmax -300vmax);
+        display: grid;
+        grid-template-columns: 200px minmax(0, 1fr);
+        gap: 12px 36px;
+        align-items: start;
+      }
+      h2 {
+        font-size: 32px;
+        font-weight: 800;
+        line-height: 1.05;
+      }
+      h3 {
+        font-size: 22px;
+        font-weight: 700;
+        margin-bottom: 8px;
+      }
+      .ds {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
+        gap: 14px 36px;
+      }
+      .dv b {
+        font-weight: 700;
+        display: block;
+      }
+      .dv small,
+      .r small {
+        display: block;
+        font-size: 15px;
+        color: var(--dim);
+      }
+      .dv .row {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-top: 9px;
+      }
+      .big {
+        font-size: 38px;
+        font-weight: 800;
+        line-height: 1;
+        min-width: 100px;
+        font-variant-numeric: tabular-nums;
+      }
+      .rd {
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        border: 0;
+        background: var(--lamp);
+        color: #3b1c30;
+        font-size: 28px;
+        font-weight: 700;
+        line-height: 1;
+      }
+      .rd:hover,
+      .btn.go:hover {
+        background: #ffdb90;
+      }
+      .sw {
+        width: 74px;
+        height: 44px;
+        border-radius: 22px;
+        border: 0;
+        background: var(--deep);
+        position: relative;
+        flex: none;
+      }
+      .sw::after {
+        content: "";
+        position: absolute;
+        left: 6px;
+        top: 6px;
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        background: #a98797;
+        transition: 0.2s;
+      }
+      .sw[aria-checked="true"] {
+        background: #8a5233;
+      }
+      .sw[aria-checked="true"]::after {
+        left: 36px;
+        background: var(--lamp);
+        box-shadow: 0 0 16px var(--lamp);
+      }
+      input[type="range"] {
+        flex: 1;
+        accent-color: var(--lamp);
+        min-height: 44px;
+      }
+      .btn {
+        min-height: 46px;
+        border: 0;
+        border-radius: 23px;
+        padding: 0 20px;
+        background: var(--deep);
+        color: var(--ink);
+        font-weight: 700;
+      }
+      .btn:hover {
+        background: #26122a;
+      }
+      .btn.go {
+        background: var(--lamp);
+        color: #3b1c30;
+      }
+      .warn {
+        color: #ffd37a !important;
+      }
+      .all {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 34px 56px;
+        margin-top: 26px;
+        padding-top: 26px;
+        border-top: 2px solid #6d4160;
+      }
+      .r {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        justify-content: space-between;
+        padding: 9px 0;
+        border-bottom: 1px solid #6d4160;
+        min-height: 58px;
+      }
+      .wide {
+        grid-column: 1/-1;
+      }
+      .bars {
+        display: flex;
+        align-items: end;
+        height: 150px;
+        gap: 1px;
+      }
+      .bars i {
+        flex: 1;
+        background: var(--lamp);
+        border-radius: 2px 2px 0 0;
+      }
+      .bars i.lo {
+        background: #ff8d72;
+      }
+      .bars i:hover {
+        background: #fff;
+      }
+      .ax {
+        display: flex;
+        justify-content: space-between;
+        font-size: 15px;
+        color: var(--dim);
+        border-top: 2px solid var(--dim);
+        padding-top: 4px;
+      }
+      .pw {
+        display: flex;
+        gap: 6px 40px;
+        flex-wrap: wrap;
+        margin-bottom: 12px;
+      }
+      .pw b {
+        font-size: 30px;
+        font-weight: 800;
+        display: block;
+        line-height: 1.1;
+      }
+      .note {
+        font-size: 15px;
+        color: var(--dim);
+        margin-top: 28px;
+      }
+      dialog {
+        border: 0;
+        border-radius: 26px;
+        background: #5b3150;
+        color: var(--ink);
+      }
+      dialog::backdrop {
+        background: #1c0d22cc;
+      }
+      .f input,
+      .f .pick {
+        border: 2px solid #a97b98;
+        border-radius: 14px;
+        background: var(--deep);
+      }
+      .err {
+        color: #ffd37a;
+        font-weight: 700;
+      }
+      .toast {
+        background: var(--ink);
+        color: #3b1c30;
+        border-radius: 24px;
+        font-weight: 700;
+      }
+      @media (max-width: 900px) {
+        .house {
+          margin-top: 8px;
+        }
+      }
+      @media (max-width: 700px) {
+        .ctl,
+        .all {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .house {
+          min-height: 0;
+        }
+        .house text {
+          font-size: 46px;
+        }
+        .house .sm {
+          display: none;
+        }
+        body {
+          background: linear-gradient(#2c2352 0, #7b3b63 180px, #c9655a 330px, #4b2742 330.5px);
+          background-color: var(--pan);
+        }
+      }
+      [hidden] {
+        display: none !important;
+      }
+      .r > .btn {
+        flex: none;
+      }
+      .dv p {
+        margin-top: 6px;
+      }
+      .all p {
+        margin-bottom: 12px;
+      }
+      .next {
+        margin-top: 28px;
+      }
+      .two {
+        display: flex;
+        gap: 8px;
+        flex: none;
+      }
+      .ms {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 14px;
+      }
+      .ms [aria-current="true"] {
+        background: var(--lamp);
+        color: #3b1c30;
+      }
+      .bars i.lo {
+        background: #a0687f;
+      }
+      .all .r + .btn {
+        margin-top: 14px;
+      }
+      .house .al {
+        fill: #8fd3ff;
+      }
+      .others {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        padding: 10px 0;
+        position: relative;
+      }
+      dialog p {
+        margin-top: 8px;
+      }
+      .pick {
+        display: flex !important;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        text-align: left;
+        font-weight: inherit;
+        overflow: hidden;
+        white-space: nowrap;
+      }
+      .pick::after {
+        content: "";
+        flex: none;
+        width: 8px;
+        height: 8px;
+        border: solid currentColor;
+        border-width: 0 2px 2px 0;
+        transform: translateY(-2px) rotate(45deg);
+      }
+      .list {
+        position: fixed;
+        inset: auto;
+        margin: 0;
+        padding: 6px;
+        overflow: auto;
+        border: 1px solid color-mix(in srgb, currentColor 35%, transparent);
+        border-radius: 8px;
+        box-shadow: 0 14px 40px #0005;
+        max-width: calc(100vw - 16px);
+        font-size: 16px;
+        font-weight: 500;
+        letter-spacing: normal;
+        text-transform: none;
+      }
+      .list b {
+        display: block;
+        padding: 10px 12px 4px;
+        font-size: 14px;
+      }
+      .list [role="option"] {
+        min-height: 40px;
+        padding: 8px 12px;
+        border-radius: 5px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+      }
+      .list [role="option"]:hover {
+        background: color-mix(in srgb, currentColor 10%, transparent);
+      }
+      .list [aria-selected="true"] {
+        background: color-mix(in srgb, currentColor 18%, transparent) !important;
+      }
+
+      #trouble {
+        position: fixed;
+        left: 50%;
+        top: 16px;
+        transform: translateX(-50%);
+        z-index: 99;
+        background: #1a1a1a;
+        color: #fff;
+        border-radius: 10px;
+        padding: 12px 18px;
+        display: flex;
+        gap: 16px;
+        align-items: center;
+        max-width: calc(100vw - 24px);
+        font-size: 16px;
+      }
+      #trouble[hidden] {
+        display: none;
+      }
+      #trouble p {
+        margin: 0;
+      }
+      #trouble button {
+        background: #fff;
+        color: #1a1a1a;
+        border: 0;
+        border-radius: 7px;
+        min-height: 40px;
+        padding: 0 16px;
+        font-weight: 600;
+        flex: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="trouble" role="alert" hidden></div>
+    <dialog id="dlg" aria-labelledby="dt"></dialog>
+    <div class="toast" id="toast" role="status"></div>
+    <main class="in">
+      <div class="top">
+        <h1 id="name"></h1>
+        <p id="sum"></p>
+      </div>
+      <div id="house"></div>
+      <section class="ctl" id="ctl" aria-live="polite"></section>
+      <section class="all" id="all"></section>
+    </main>
+
+    <!-- bridge -->
+    <script type="module">
+      const SERVICE = "hearth";
+      const $ = (id) => document.getElementById(id);
+      const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => "&#" + c.charCodeAt(0) + ";");
+      const M = "January February March April May June July August September October November December".split(
+        " ",
+      );
+      const W = "Sunday Monday Tuesday Wednesday Thursday Friday Saturday".split(" ");
+      const wd = (d) => new Date(d.slice(0, 10)).getUTCDay();
+      const add = (d, n) => new Date(Date.parse(d.slice(0, 10)) + n * 864e5).toISOString().slice(0, 10);
+      const day = (d) =>
+        `${+d.slice(8, 10)} ${M[d.slice(5, 7) - 1].slice(0, 3)}${d.slice(0, 4) === TODAY.slice(0, 4) ? "" : " " + d.slice(0, 4)}`;
+
+      /** A moment as it stands in Berlin: 2027-03-22T09:00. */
+      const berlin = (moment) =>
+        new Intl.DateTimeFormat("sv-SE", {
+          timeZone: "Europe/Berlin",
+          dateStyle: "short",
+          timeStyle: "short",
+        })
+          .format(new Date(moment))
+          .replace(" ", "T");
+
+      /** What the page shows, as the app last said it, and the app's own day. */
+      let D = {};
+      let TODAY = "2027-03-22";
+
+      /** The app said no: its own words, and its code where it has one. */
+      class Refused extends Error {
+        constructor(message, code) {
+          super(message);
+          this.code = code;
+        }
+      }
+      /** The app's own time, as its last answer gave it. */
+      let NOW = new Date(0);
+
+      /** One call of the app's API. The window makes it with Vasishta's rest tool, which adds the sign-in. */
+      async function call(reason, method, endpoint, { path = {}, query = {}, body, headers = {} } = {}) {
+        const answer = await fetch("/api/agent/tools/rest", {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({
+            reason,
+            service: SERVICE,
+            method,
+            endpoint,
+            path_params: path,
+            query_params: query,
+            headers,
+            ...(body ? { body } : {}),
+          }),
+        });
+        const out = await answer.json();
+        if (out.refusal) throw new Refused(out.message, out.refusal);
+        if (!out.status) throw new Refused(out.message ?? "Vasishta did not make the call.");
+        if (out.headers?.date) NOW = new Date(out.headers.date);
+        const error = out.body?.error;
+        if (out.body?.ok === false) throw new Refused(out.body.message, error);
+        if (out.status >= 400)
+          throw new Refused(
+            error?.message ?? `${SERVICE} answered ${out.status}.`,
+            error?.code ?? String(out.status),
+          );
+        return out.body;
+      }
+      let hide;
+      const toast = (text) => {
+        $("toast").textContent = text;
+        clearTimeout(hide);
+        hide = setTimeout(() => ($("toast").textContent = ""), 5000);
+      };
+
+      /** A dialog, without a form, which the window's sandbox would block; `work` gives a fault in words, or nothing and the dialog closes. */
+      function ask(title, body, go, work) {
+        const at = $("dlg");
+        at.innerHTML = `<div class="form"><h2 id="dt">${title}</h2>${body}<p class="err" id="err" role="alert"></p><div class="end"><button type="button" class="btn" data-x>Close</button>${go ? `<button type="button" class="btn go">${go}</button>` : ""}</div></div>`;
+        at.showModal();
+        at.querySelector("[data-x]").onclick = () => at.close();
+        const button = at.querySelector(".end .go");
+        at.onkeydown = (event) => {
+          if (!button || event.key !== "Enter" || event.target.tagName !== "INPUT") return;
+          event.preventDefault();
+          button.click();
+        };
+        if (!button) return;
+        button.onclick = async () => {
+          button.disabled = true;
+          busy += 1;
+          let fault;
+          try {
+            fault = await work();
+          } catch (error) {
+            fault = error.message;
+          }
+          busy -= 1;
+          button.disabled = false;
+          if (fault) return ($("err").textContent = fault);
+          at.close();
+          refresh(true);
+        };
+      }
+      /** Escape closes it wherever the focus is: the browser does that only for a person's own key. */
+      document.addEventListener(
+        "keydown",
+        (event) => event.key === "Escape" && $("dlg").open && $("dlg").close(),
+      );
+      /** Refusals that the user's sign-in in Vasishta settles. */
+      const SIGN_IN = [
+        "auth_missing",
+        "credential_missing",
+        "sign_in_required",
+        "credential_expired",
+        "credential_rejected",
+      ];
+      let shown = "";
+      let busy = 0;
+
+      /** Read everything again and draw it when something changed. */
+      async function refresh(force) {
+        const before = busy;
+        try {
+          const next = await load();
+          if (!force && (before !== busy || busy || held())) return;
+          const text = JSON.stringify(next);
+          $("trouble").hidden = true;
+          if (text === shown && !force) return;
+          shown = text;
+          D = next;
+          draw();
+        } catch (error) {
+          const signIn = SIGN_IN.includes(error.code);
+          $("trouble").hidden = false;
+          $("trouble").innerHTML =
+            `<p>${signIn ? "Vasishta is not signed in to this app yet." : `Can't read the app: ${esc(error.message)}`}</p>${signIn ? '<button data-a="signin">Sign in</button>' : ""}`;
+          if (!(error instanceof Refused)) console.error(error);
+        }
+      }
+
+      /** Do a change, then show what the app made of it. What it refuses is said in its own words. */
+      async function change(work, done) {
+        busy += 1;
+        let said = "";
+        try {
+          const result = await work();
+          said = typeof done === "function" ? done(result) : done;
+        } catch (error) {
+          said = error.message;
+          if (!(error instanceof Refused)) console.error(error);
+        }
+        busy -= 1;
+        await refresh(true);
+        if (said) toast(said);
+      }
+
+      /** A click on anything with data-a runs the action of that name with its data-v. */
+      const on = (actions) =>
+        document.addEventListener("click", (event) => {
+          const at = event.target.closest("[data-a]");
+          if (!at) return;
+          if (at.dataset.a === "signin") return window.openOutside?.(`/services/${SERVICE}`);
+          actions[at.dataset.a]?.(at.dataset.v, at, event);
+        });
+
+      /** The app is read again every few seconds, since the agent and the world change it too. */
+      function live() {
+        refresh(true);
+        setInterval(() => document.visibilityState === "visible" && !busy && !held() && refresh(), 4000);
+      }
+
+      /** The open list of a dropdown, with its button and its select. */
+      let picking = null;
+      const chosenName = (select, button) =>
+        (button.textContent = select.selectedOptions[0]?.text.trim() ?? "");
+
+      /** Close the open list. An option given is the new choice. */
+      function shut(option) {
+        if (!picking) return;
+        const { list, button, select } = picking;
+        picking = null;
+        list.remove();
+        button.setAttribute("aria-expanded", "false");
+        if (!option) return;
+        button.focus({ preventScroll: true });
+        if (select.value === option.dataset.o) return;
+        select.value = option.dataset.o;
+        for (const type of ["input", "change"]) select.dispatchEvent(new Event(type, { bubbles: true }));
+        chosenName(select, button);
+      }
+
+      function unfold(select, button) {
+        shut();
+        const list = document.createElement("div"),
+          option = (o) =>
+            `<div role="option" data-o="${esc(o.value)}" aria-selected="${o.selected}">${esc(o.text.trim())}</div>`;
+        list.className = "list";
+        list.popover = "manual";
+        list.setAttribute("role", "listbox");
+        list.setAttribute("aria-label", button.getAttribute("aria-label"));
+        list.innerHTML = [...select.children]
+          .map((one) =>
+            one.label && one.matches("optgroup")
+              ? `<div role="group" aria-label="${esc(one.label)}"><b>${esc(one.label)}</b>${[...one.children].map(option).join("")}</div>`
+              : option(one),
+          )
+          .join("");
+        button.after(list);
+        let ground = button;
+        while (ground.parentElement && getComputedStyle(ground).backgroundColor === "rgba(0, 0, 0, 0)")
+          ground = ground.parentElement;
+        const box = button.getBoundingClientRect(),
+          below = innerHeight - box.bottom - 12,
+          above = box.top - 12,
+          up = below < 220 && above > below;
+        Object.assign(list.style, {
+          background: getComputedStyle(ground).backgroundColor,
+          color: getComputedStyle(button).color,
+          left: `${box.left}px`,
+          minWidth: `${box.width}px`,
+          maxHeight: `${Math.min(340, up ? above : below)}px`,
+          ...(up ? { bottom: `${innerHeight - box.top + 4}px` } : { top: `${box.bottom + 4}px` }),
+        });
+        list.showPopover();
+        list.style.left = `${Math.max(8, Math.min(box.left, innerWidth - list.offsetWidth - 8))}px`;
+        button.setAttribute("aria-expanded", "true");
+        picking = { list, button, select };
+        list.querySelector("[aria-selected=true]")?.scrollIntoView({ block: "nearest" });
+        list.onclick = (event) => {
+          event.stopPropagation();
+          const at = event.target.closest("[role=option]");
+          if (at) shut(at);
+        };
+      }
+
+      /** Arrows walk the open list, a letter goes to the next name that starts with it, Enter takes it. */
+      function walk(event, select, button) {
+        if (!picking) {
+          if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
+          event.preventDefault();
+          return unfold(select, button);
+        }
+        const all = [...picking.list.querySelectorAll("[role=option]")],
+          i = all.findIndex((one) => one.getAttribute("aria-selected") === "true");
+        if (["Enter", " ", "Escape", "Tab"].includes(event.key)) {
+          if (event.key !== "Tab") event.preventDefault();
+          event.stopPropagation();
+          return shut(event.key === "Escape" ? null : all[i]);
+        }
+        const letter = event.key.length === 1 && event.key.toLowerCase();
+        const to = letter
+          ? [...all.slice(i + 1), ...all].find((one) => one.textContent.toLowerCase().startsWith(letter))
+          : all[i + ({ ArrowDown: 1, ArrowUp: -1 }[event.key] ?? 0)];
+        if (!to) return;
+        event.preventDefault();
+        all[i]?.setAttribute("aria-selected", "false");
+        to.setAttribute("aria-selected", "true");
+        to.scrollIntoView({ block: "nearest" });
+      }
+
+      /** Every select gets a button and a list that are part of the page: no script, and so no agent, can open the browser's own. The select stays behind them and keeps the value. */
+      function dropdowns() {
+        for (const select of document.querySelectorAll("select:not([hidden])")) {
+          const button = document.createElement("button"),
+            label = select.labels[0];
+          button.type = "button";
+          button.className = "pick";
+          button.id = `${select.id}-pick`;
+          const name = select.getAttribute("aria-label") ?? label?.firstChild.textContent.trim() ?? "";
+          for (const [key, value] of Object.entries({
+            role: "combobox",
+            "aria-haspopup": "listbox",
+            "aria-expanded": "false",
+            "aria-label": name,
+          }))
+            button.setAttribute(key, value);
+          if (label?.htmlFor) label.htmlFor = button.id;
+          const focused = document.activeElement === select;
+          select.before(button);
+          if (focused) button.focus({ preventScroll: true });
+          select.hidden = true;
+          chosenName(select, button);
+          new MutationObserver(() => chosenName(select, button)).observe(select, { childList: true });
+          button.onclick = () => (picking?.button === button ? shut() : unfold(select, button));
+          button.onkeydown = (event) => walk(event, select, button);
+        }
+        if (picking && !picking.button.isConnected) picking = null;
+      }
+      new MutationObserver(dropdowns).observe(document.body, { childList: true, subtree: true });
+      document.addEventListener(
+        "pointerdown",
+        (event) => picking && !event.target.closest(".list,.pick") && shut(),
+        true,
+      );
+      dropdowns();
+      /** The rooms of the house: where each is drawn, and its wall. */
+      const ROOMS = {
+        Bedroom: [80, 140, 392, 206, "#8a9bd0"],
+        "Living room": [484, 140, 436, 206, "#e58d62"],
+        Bathroom: [80, 358, 262, 206, "#74bdb5"],
+        Kitchen: [354, 358, 312, 206, "#eab54f"],
+        Hallway: [678, 358, 242, 206, "#cf6f7f"],
+      };
+      const B = (x, y, w, h, f, r = 3, o = "") =>
+        `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}" ${o}/>`;
+      let at = "Living room",
+        month = null,
+        older = 1,
+        sending = null;
+      const inside = (room, kind) => D.home.devices.filter((d) => d.room === room && d.kind === kind);
+      const find = (room, kind) => inside(room, kind)[0];
+      const device = (id) => D.home.devices.find((d) => d.id === id);
+      const machine = () => find("Bathroom", "washing_machine")?.state.washing;
+      const lit = (room) =>
+        Math.max(0, ...inside(room, "light").map((d) => (d.state.on ? d.state.brightness / 100 : 0)));
+      /** What stands in each room. */
+      const IN = {
+        Bedroom: () =>
+          B(96, 262, 10, 72, "#5c3a2a") +
+          B(96, 296, 206, 28, "#7b4d36") +
+          B(110, 276, 192, 30, "#f5e9dc", 12) +
+          B(170, 272, 134, 36, "#d45d6c", 12) +
+          B(112, 266, 54, 24, "#fff", 10) +
+          B(298, 290, 9, 44, "#5c3a2a") +
+          B(330, 292, 48, 42, "#7b4d36") +
+          B(336, 302, 36, 4, "#5c3a2a") +
+          `<path d="M340 270h28l-7-24h-14z" fill="#ffe2a0"/>` +
+          B(352, 270, 4, 22, "#5c3a2a") +
+          B(400, 172, 54, 82, "#fff") +
+          B(405, 177, 44, 72, "#3e4784") +
+          B(425, 177, 4, 72, "#fff") +
+          B(120, 180, 66, 46, "#fff") +
+          `<path d="M124 222l18-26 13 15 9-9 18 20z" fill="#5f78b5"/>`,
+        "Living room": () =>
+          B(500, 272, 178, 40, "#3c7a76", 14) +
+          B(492, 286, 28, 42, "#336a66", 10) +
+          B(658, 286, 28, 42, "#336a66", 10) +
+          B(514, 294, 150, 24, "#4b918c", 8) +
+          B(540, 274, 36, 28, "#ffcf6b", 7) +
+          B(706, 176, 86, 60, "#fff") +
+          `<circle cx="749" cy="206" r="20" fill="#d45d6c"/>` +
+          B(812, 262, 94, 12, "#1f1b2d") +
+          B(812, 250, 94, 30, "#2d2440") +
+          B(815, 270, 88, 8, "#fff", 1) +
+          [0, 1, 2, 3, 4, 5, 6].map((i) => B(823 + i * 12, 270, 5, 5, "#1f1b2d", 0)).join("") +
+          B(818, 280, 10, 54, "#2d2440") +
+          B(890, 280, 10, 54, "#2d2440") +
+          `<path d="M702 248h40l-10-28h-20z" fill="#ffe2a0" transform="translate(26 18)"/>` +
+          B(746, 266, 5, 68, "#5c3a2a") +
+          B(732, 330, 34, 5, "#5c3a2a") +
+          `<g fill="#2d2440"><ellipse cx="612" cy="266" rx="24" ry="12"/><circle cx="634" cy="256" r="10"/><path d="M626 250l1-10 7 6 7-5 1 11z"/><path d="M590 266q-18-4-12-20" fill="none" stroke="#2d2440" stroke-width="6" stroke-linecap="round"/></g>`,
+        Bathroom: () =>
+          [0, 1, 2, 3, 4, 5, 6, 7, 8]
+            .map((i) => B(84 + i * 28.5, 466, 26, 26, i % 2 ? "#fff" : "#d7f0ec", 1))
+            .join("") +
+          B(96, 500, 116, 40, "#fff", 16) +
+          B(90, 494, 128, 12, "#fff", 6) +
+          B(104, 476, 5, 20, "#9db3b5") +
+          B(104, 474, 22, 5, "#9db3b5") +
+          B(244, 470, 80, 80, "#f4f4f4", 6) +
+          `<circle cx="284" cy="516" r="25" fill="#b9c7d1"/><g class="${machine() === "running" ? "spin" : ""}"><circle cx="284" cy="516" r="18" fill="#33507a"/><path d="M270 516q7-13 14 0t14 0" stroke="#ffcf6b" stroke-width="6" fill="none"/></g>` +
+          B(252, 478, 24, 7, machine() === "running" ? "#58d68a" : "#9db3b5") +
+          B(150, 392, 54, 56, "#fff", 27),
+        Kitchen: () =>
+          B(366, 478, 288, 72, "#fff") +
+          B(362, 470, 296, 10, "#7b4d36") +
+          [0, 1, 2, 3]
+            .map((i) => B(370 + i * 72, 486, 66, 58, "#3f6f8f") + B(394 + i * 72, 492, 18, 4, "#f0e3cf"))
+            .join("") +
+          B(370, 386, 96, 44, "#3f6f8f") +
+          B(556, 386, 96, 44, "#3f6f8f") +
+          B(400, 452, 4, 18, "#9db3b5") +
+          B(400, 450, 20, 4, "#9db3b5") +
+          B(548, 446, 48, 26, "#d45d6c", 6) +
+          B(540, 450, 64, 5, "#8e2d3e") +
+          `<path d="M494 420h38l-9-22h-20z" fill="#ffe2a0"/>` +
+          B(511, 368, 4, 30, "#5c3a2a"),
+        Hallway: () => {
+          const l = find("Hallway", "lock")?.state.locked;
+          return (
+            B(800, 402, 84, 148, "#5c2a3a") +
+            B(806, 408, 72, 142, "#2f7f78") +
+            B(816, 420, 52, 44, "#266861") +
+            B(816, 474, 52, 60, "#266861") +
+            `<circle cx="818" cy="${486}" r="6" fill="${l ? "#58d68a" : "#ff8d72"}"/><text x="842" y="452" class="dn" text-anchor="middle" style="font-size:26px;stroke:none;fill:#ffe2a0">14</text>` +
+            B(700, 424, 66, 6, "#5c3a2a") +
+            B(710, 430, 20, 62, "#3b4f86", 8) +
+            B(740, 430, 20, 46, "#ffcf6b", 8) +
+            B(704, 526, 28, 12, "#2d2440", 6) +
+            B(738, 526, 28, 12, "#2d2440", 6) +
+            `<path d="M740 396h28l-7-16h-14z" fill="#ffe2a0"/>` +
+            B(752, 368, 4, 14, "#5c3a2a")
+          );
+        },
+      };
+      /** Where each room's lamp hangs. */
+      const LAMP = {
+        Bedroom: [354, 262],
+        "Living room": [748, 256],
+        Kitchen: [513, 418],
+        Hallway: [754, 394],
+        Bathroom: [211, 420],
+      };
+      function house() {
+        let s = "";
+        for (let i = 0; i < 34; i++)
+          s += `<circle cx="${(i * 373 + i * i * 91) % 1000}" cy="${(i * i * 37 + i * 53) % 170}" r="${1 + (i % 3) * 0.7}" fill="#fff" opacity="${0.35 + (i % 4) * 0.15}"/>`;
+        return `<svg class="house" viewBox="0 0 1000 606" aria-label="The flat, room by room"><defs><radialGradient id="g"><stop offset="0" stop-color="#ffdf94" stop-opacity=".95"/><stop offset=".35" stop-color="#ffc95c" stop-opacity=".42"/><stop offset="1" stop-color="#ffc95c" stop-opacity="0"/></radialGradient>${Object.entries(
+          ROOMS,
+        )
+          .map(
+            ([n, [x, y, w, h]]) =>
+              `<clipPath id="c${n[0] + n[1]}"><rect x="${x}" y="${y}" width="${w}" height="${h}"/></clipPath>`,
+          )
+          .join(
+            "",
+          )}</defs><style>.spin{animation:sp 2.4s linear infinite;transform-origin:284px 516px}@keyframes sp{to{transform:rotate(360deg)}}</style>${s}<path d="M40 138L236 28H764L960 138Z" fill="#3a1b34"/><path d="M40 138L236 28H764L960 138Z" fill="none" stroke="#5f2d4d" stroke-width="8" stroke-linejoin="round"/>${[58, 84, 110].map((y, i) => `<path d="M${190 - i * 47} ${y}H${810 + i * 47}" stroke="#5f2d4d" stroke-width="4"/>`).join("")}${B(690, 0, 50, 64, "#8a4150")}${B(684, -4, 62, 12, "#a9525c")}${B(66, 128, 868, 450, "#f3dfc6", 4)}
+${Object.entries(ROOMS)
+  .map(([n, [x, y, w, h, c]]) => {
+    const b = lit(n),
+      lamp = find(n, "light"),
+      t = find(n, "thermostat")?.state,
+      wet = inside(n, "water_sensor").some((d) => d.state.water),
+      ajar = inside(n, "window_contact").some((d) => d.state.open),
+      [gx, gy] = LAMP[n],
+      o = lamp ? 0.54 * (1 - b * 0.95) + (b ? -0.04 : 0) : 0.2;
+    return `<g class="rm ${n === at ? "on" : ""}" data-a="room" data-v="${n}" tabindex="0" role="button" aria-current="${n === at}" aria-label="${n}${t?.temperature == null ? "" : `, ${t.temperature} degrees`}${lamp ? `, light ${b ? "on" : "off"}` : ""}"><g clip-path="url(#c${n[0] + n[1]})">${B(x, y, w, h, c, 0)}${B(x, y + h - 14, w, 14, "#8b5a3c", 0)}${IN[n]()}${wet ? `<ellipse cx="${x + w / 2}" cy="${y + h - 8}" rx="${w * 0.4}" ry="12" fill="#4fb4ff"/>` : ""}${ajar ? B(400, 172, 54, 82, "#fff") + `<path d="M405 177h40v72h-40z" fill="#1c2456"/><path d="M405 177l-34 14v66l34-8z" fill="#8fa5e8" stroke="#fff" stroke-width="5"/>` : ""}<rect class="dk" x="${x}" y="${y}" width="${w}" height="${h}" fill="#1b1440" opacity="${Math.max(0, o)}"/><circle class="gl" cx="${gx}" cy="${gy}" r="230" fill="url(#g)" opacity="${b ? 0.3 + b * 0.6 : 0}" style="mix-blend-mode:screen"/></g><rect class="fr" x="${x}" y="${y}" width="${w}" height="${h}" fill="none" stroke="#f3dfc6" stroke-width="4"/><text x="${x + 14}" y="${y + 38}">${t?.temperature == null ? "" : t.temperature.toFixed(1) + "°"}</text><text class="sm" x="${x + (t ? 96 : 14)}" y="${y + 36}">${n}</text>${wet ? `<text class="al" x="${x + 14}" y="${y + h - 24}">Water!</text>` : ""}</g>`;
+  })
+  .join("")}<rect x="-2000" y="578" width="5000" height="40" fill="#4b2742"/></svg>`;
+      }
+
+      const held = () => $("dlg").open || sending !== null || document.activeElement.type === "range";
+      const read = (reason, endpoint, query = {}) => call(reason, "GET", endpoint, { query });
+
+      async function load() {
+        const home = await read("Show the home", "/home"),
+          meter = home.devices.find((d) => d.kind === "meter");
+        const [alerts, ...events] = await Promise.all([
+          read("Show new alerts", "/alerts", { seen: false }),
+          ...Array.from({ length: older }, (_, i) => read("Show what happened", "/events", { page: i + 1 })),
+        ]);
+        const power = meter ? await days(meter.id, home.now) : [];
+        return {
+          home,
+          alerts: alerts.alerts,
+          events: events.flatMap((e) => e.events),
+          more: events.at(-1).more,
+          power,
+        };
+      }
+
+      /** Local time in Berlin, such as 2027-04-07T08:00, as a moment with its offset. */
+      const moment = (local) =>
+        ["+01:00", "+02:00"]
+          .map((offset) => `${local.slice(0, 16)}:00${offset}`)
+          .find((text) => berlin(text) === local.slice(0, 16)) ?? `${local.slice(0, 16)}:00+01:00`;
+
+      /** The power used on each day, back to when the meter's daily counts begin, at most a year. */
+      const START = "2026-12-01";
+      async function days(id, now) {
+        const year = add(now, -365),
+          from = year > START ? year : START;
+        const got = await call("Show the power used", "GET", "/devices/{id}/history", {
+          path: { id },
+          query: {
+            measure: "energy_wh",
+            per: "day",
+            from: moment(`${from}T00:00`),
+            to: moment(`${add(now, 1)}T00:00`),
+          },
+        });
+        return got.points.map((p) => ({ day: p.from.slice(0, 10), used: p.used_wh ?? 0 }));
+      }
+
+      const euro = (cents) => (cents / 100).toLocaleString("en-GB", { style: "currency", currency: "EUR" });
+      const when = (time) => `${time.slice(0, 10) === TODAY ? "Today" : day(time)}, ${time.slice(11, 16)}`;
+      const battery = (d) =>
+        d.battery === null
+          ? ""
+          : `<small class="${d.battery < 20 ? "warn" : ""}">Battery ${d.battery}%${d.battery < 20 ? ", change it soon" : ""}</small>`;
+      const asks = (c) =>
+        ({
+          set_target: `${c.target}°`,
+          set_light: [
+            c.on === null ? "" : c.on ? "on" : "off",
+            c.brightness === null ? "" : `${c.brightness}%`,
+          ]
+            .filter(Boolean)
+            .join(" at "),
+          lock: "lock",
+          unlock: "unlock",
+          pause: "pause",
+          resume: "go on",
+        })[c.action];
+      const reach = (d) =>
+        d.online
+          ? ""
+          : `<small class="warn">Out of reach since ${when(d.offline_since)}.${d.waiting_command ? ` “${asks(d.waiting_command)}” waits until ${d.waiting_command.waits_until.slice(11, 16)}.` : ""}</small>`;
+
+      const CONTROL = {
+        thermostat: ({ id, state }) =>
+          `<div class="row"><button class="rd" data-a="warm" data-v="${id}" data-by="-0.5" aria-label="Cooler">−</button><span class="big">${state.target.toFixed(1)}°</span><button class="rd" data-a="warm" data-v="${id}" data-by="0.5" aria-label="Warmer">+</button></div>${state.temperature === null ? "" : `<small>Now ${state.temperature.toFixed(1)}°, humidity ${state.humidity}%</small>`}`,
+        light: ({ id, name, state }) =>
+          `<div class="row"><button class="sw" role="switch" aria-checked="${state.on}" aria-label="${esc(name)}" data-a="light" data-v="${id}"></button><input type="range" min="1" max="100" value="${state.brightness}" data-b="${id}" aria-label="Brightness"></div> <small>${state.on ? `On at ${state.brightness}%` : "Off"}</small>`,
+        lock: ({ id, state }) =>
+          `<div class="row"><button class="btn go" data-a="lock" data-v="${id}">${state.locked ? "Unlock" : "Lock"}</button><span>${state.locked ? "Locked" : "Unlocked"}, door ${state.door_open ? "open" : "closed"}</span></div>`,
+        water_sensor: ({ state }) => (state.water ? '<p class="warn">There is water!</p>' : "<p>Dry</p>"),
+        window_contact: ({ state }) => `<p>${state.open ? "Open" : "Closed"}</p>`,
+        washing_machine: ({ id, state }) =>
+          state.washing === "idle"
+            ? "<p>Not washing</p>"
+            : `<div class="row"><button class="btn go" data-a="wash" data-v="${id}">${state.washing === "running" ? "Pause" : "Go on"}</button><span>${state.washing === "running" ? `Washing until ${state.ends_at.slice(11, 16)}` : `Paused, ${Math.ceil(state.seconds_left / 60)} minutes left`}</span></div>`,
+        meter: () => "<p>Counts every lamp and machine, see below</p>",
+      };
+
+      function controls() {
+        $("ctl").innerHTML = `<h2>${esc(at)}</h2><div class="ds">${D.home.devices
+          .filter((d) => d.room === at)
+          .map(
+            (d) =>
+              `<div class="dv"><b>${{ thermostat: "Heating", light: "Light" }[d.kind] ?? esc(d.name)}</b> ${CONTROL[d.kind](d)}${battery(d)}${reach(d)}</div>`,
+          )
+          .join("")}</div>`;
+      }
+
+      function picture() {
+        const on = D.home.devices.filter((d) => d.kind === "light" && d.state.on).length,
+          door = D.home.devices.find((d) => d.kind === "lock");
+        const others = [...new Set(D.home.devices.map((d) => d.room))].filter((room) => !ROOMS[room]);
+        $("name").textContent = D.home.name;
+        $("house").innerHTML =
+          house() +
+          (others.length
+            ? `<p class="others">${others.map((room) => `<button class="btn" data-a="room" data-v="${esc(room)}">${esc(room)}</button>`).join("")}</p>`
+            : "");
+        $("sum").textContent =
+          `${on ? `${on} light${on > 1 ? "s" : ""} on` : "All lights off"}.${door ? ` ${door.name.replace(" lock", "")} ${door.state.locked ? "locked" : "unlocked"}.` : ""}`;
+      }
+
+      const EVENT = {
+        opened: "opened",
+        closed: "closed",
+        locked: "locked",
+        unlocked: "unlocked",
+        target_changed: "set to another temperature",
+        light_changed: "switched or dimmed",
+        water_found: "found water",
+        water_gone: "is dry again",
+        washing_started: "started",
+        washing_paused: "paused",
+        washing_resumed: "went on",
+        washing_done: "finished",
+        battery_low: "has a low battery",
+        device_lost: "out of reach",
+        device_back: "back in reach",
+      };
+      const MEASURE = { temperature: "temperature", humidity: "humidity", energy_wh: "meter count" };
+      const MEASURES = { thermostat: ["temperature", "humidity"], meter: ["energy_wh"] };
+      const EVENTS = {
+        lock: ["opened", "closed", "locked", "unlocked"],
+        window_contact: ["opened", "closed"],
+        thermostat: ["target_changed"],
+        light: ["light_changed"],
+        water_sensor: ["water_found", "water_gone"],
+        washing_machine: ["washing_started", "washing_paused", "washing_resumed", "washing_done"],
+        meter: [],
+      };
+      const told = (e) =>
+        e.type === "light_changed"
+          ? e.state.on
+            ? `on at ${e.state.brightness}%`
+            : "off"
+          : e.type === "target_changed"
+            ? `set to ${e.state.target}°`
+            : EVENT[e.type];
+      const detail = (r) =>
+        `${r.device_id ? esc(device(r.device_id).name) : "Any device"}: ${r.event ? EVENT[r.event] : `${MEASURE[r.measure]} ${r.above === null ? `below ${r.below}` : `above ${r.above}`}${r.minutes ? ` for ${r.minutes} minutes` : ""}`}`;
+
+      function power() {
+        if (!D.power.length) return "";
+        const months = [...new Set(D.power.map((p) => p.day.slice(0, 7)))],
+          named = (m) => M[+m.slice(5) - 1],
+          most = Math.max(1, ...D.power.map((p) => p.used)),
+          { cents_per_kwh: price, monthly_cents: fee } = D.home.electricity;
+        if (!months.includes(month)) month = months.at(-2) ?? months[0];
+        const used = D.power.filter((p) => p.day.startsWith(month)).reduce((all, p) => all + p.used, 0);
+        return `<section class="wide"><h3>Electricity, day by day</h3><div class="ms" role="group" aria-label="Month">${months.map((m) => `<button class="btn" data-a="month" data-v="${m}" aria-current="${m === month}">${named(m)}</button>`).join("")}</div> <div class="pw"><span><b>${(used / 1000).toFixed(1)} kWh</b>in ${named(month)}${month === TODAY.slice(0, 7) ? " so far" : ""}</span> <span><b>${euro(Math.round((used / 1000) * price) + fee)}</b>for it, at ${price} cents a kWh and ${euro(fee)} a month to ${esc(D.home.electricity.supplier)}</span></div> <div class="bars" role="img" aria-label="Power used each day from ${day(D.power[0].day)} to ${day(D.power.at(-1).day)}">${D.power.map((p) => `<i class="${p.day.startsWith(month) ? "" : "lo"}" style="height:${(p.used / most) * 100}%" title="${day(p.day)}: ${(p.used / 1000).toFixed(1)} kWh"></i>`).join("")}</div> <div class="ax"><span>${day(D.power[0].day)}</span> <span>${day(D.power.at(-1).day)}</span></div></section>`;
+      }
+
+      function rest() {
+        const { away, rules } = D.home;
+        $("all").innerHTML =
+          `<section><h3>Going away</h3>${away ? `<div class="r"><span>${when(away.from)} to ${when(away.until)}<small>Heating at ${away.target}° in every room, then back as it was${away.state === "running" ? ". Running now" : ""}</small></span> <span class="two"><button class="btn" data-a="away">Change</button><button class="btn" data-a="back">End it</button></span></div>` : '<p>Turn all the heating down while you are out, and back up before you return.</p><button class="btn go" data-a="away">Plan an away time</button>'}<h3 class="next">Tell me when</h3>${rules.map((r) => `<div class="r"><span>${esc(r.name)} <small>${detail(r)}</small></span><button class="btn" data-a="unrule" data-v="${r.id}" aria-label="Remove ${esc(r.name)}">Remove</button></div>`).join("")}<button class="btn go" data-a="rule">Add one</button></section><section><h3>What happened</h3>${D.alerts.map((a) => `<div class="r"><span class="warn">${esc(a.text)} <small>${when(a.at)}</small></span><button class="btn" data-a="seen" data-v="${a.id}">Seen</button></div>`).join("")}${D.events
+            .slice(0, older === 1 ? 8 : undefined)
+            .map(
+              (e) =>
+                `<div class="r"><span>${esc(e.device)} ${told(e)}<small>${when(e.at)}${e.by === "hand" ? ", by hand" : ""}</small></span></div>`,
+            )
+            .join(
+              "",
+            )}${D.more || (older === 1 && D.events.length > 8) ? '<button class="btn" data-a="older">Show more</button>' : ""}</section>${power()}`;
+      }
+
+      function draw() {
+        TODAY = D.home.now.slice(0, 10);
+        const focus = document.activeElement.dataset ?? {},
+          again =
+            focus.a &&
+            `[data-a="${focus.a}"][data-v="${CSS.escape(focus.v ?? "")}"]${focus.by ? `[data-by="${focus.by}"]` : ""}`;
+        picture();
+        controls();
+        rest();
+        if (again) document.querySelector(again)?.focus({ preventScroll: true });
+      }
+
+      /** A device out of reach gets its command when it is back. */
+      const command = (id, body) =>
+        change(
+          () => call("Change a device", "POST", "/devices/{id}/commands", { path: { id }, body }),
+          (c) =>
+            c.status === "waiting"
+              ? `${c.device} is out of reach. The change waits until ${c.waits_until.slice(11, 16)}.`
+              : "",
+        );
+      const field = (id, label, control) =>
+        `<div class="f"><label for="${id}">${label}</label>${control}</div>`;
+      const options = (list) =>
+        list.map(([value, name]) => `<option value="${value}">${esc(name)}</option>`).join("");
+
+      /** What a rule can be about, for one device or for any. */
+      function causes(id) {
+        const kinds = id ? [device(id).kind] : [...new Set(D.home.devices.map((d) => d.kind))],
+          chosen = id ? [device(id)] : D.home.devices;
+        const events = [
+          ...new Set([
+            ...kinds.flatMap((k) => EVENTS[k]),
+            ...(chosen.some((d) => d.battery !== null) ? ["battery_low"] : []),
+            "device_lost",
+            "device_back",
+          ]),
+        ];
+        return options(
+          [...new Set(kinds.flatMap((k) => MEASURES[k] ?? []))]
+            .flatMap((m) => [
+              [`above ${m}`, `The ${MEASURE[m]} is above`],
+              [`below ${m}`, `The ${MEASURE[m]} is below`],
+            ])
+            .concat(
+              events.map((e) => [
+                e,
+                `It ${["opened", "closed", "locked", "unlocked", "device_lost", "device_back", "target_changed", "light_changed"].includes(e) ? "is " : ""}${EVENT[e]}`,
+              ]),
+            ),
+        );
+      }
+
+      on({
+        room(room) {
+          at = room;
+          draw();
+        },
+        warm(id, button) {
+          const d = device(id),
+            target = Math.max(5, Math.min(30, d.state.target + Number(button.dataset.by)));
+          d.state.target = target;
+          button.parentNode.querySelector(".big").textContent = `${target.toFixed(1)}°`;
+          clearTimeout(sending?.timer);
+          if (sending && sending.id !== id) command(sending.id, sending.body);
+          const body = { action: "set_target", target };
+          const timer = setTimeout(() => {
+            sending = null;
+            command(id, body);
+          }, 600);
+          sending = { id, body, timer };
+        },
+        light: (id) => command(id, { action: "set_light", on: !device(id).state.on }),
+        lock(id) {
+          if (!device(id).state.locked) return command(id, { action: "lock" });
+          ask("Unlock the door?", "<p>Anybody at the door can then come in.</p>", "Unlock", async () => {
+            await call("Unlock the door", "POST", "/devices/{id}/commands", {
+              path: { id },
+              body: { action: "unlock" },
+            });
+          });
+        },
+        wash: (id) => command(id, { action: device(id).state.washing === "running" ? "pause" : "resume" }),
+        seen: (id) =>
+          change(() => call("Mark an alert as seen", "POST", "/alerts/{id}/seen", { path: { id } })),
+        older() {
+          older += 1;
+          refresh(true);
+        },
+        month(m) {
+          month = m;
+          draw();
+        },
+        away() {
+          const { away } = D.home,
+            running = away?.state === "running",
+            from = away ? away.from.slice(0, 16) : `${add(TODAY, 1)}T08:00`,
+            until = away ? away.until.slice(0, 16) : `${add(TODAY, 3)}T18:00`;
+          ask(
+            "Going away",
+            `${field("from", "From", `<input id="from" type="datetime-local" value="${from}" ${running ? "disabled" : ""}>`)}${field("until", "Until", `<input id="until" type="datetime-local" value="${until}">`)}${field("target", "Heating while away, in degrees", `<input id="target" type="number" min="5" max="30" step="0.5" value="${away?.target ?? 16}">`)}`,
+            "Plan it",
+            async () => {
+              if (!$("from").value || !$("until").value) return "Give both times.";
+              await call("Plan the away time", "PUT", "/away", {
+                body: {
+                  from: running ? away.from : moment($("from").value),
+                  until: moment($("until").value),
+                  target: Number($("target").value),
+                },
+              });
+              toast("Planned.");
+            },
+          );
+        },
+        back: () =>
+          change(() => call("End the away time", "DELETE", "/away"), "The heating is back to normal."),
+        rule() {
+          ask(
+            "Tell me when",
+            `${field("rname", "Name", '<input id="rname" maxlength="100">')}${field("rdev", "Device", `<select id="rdev"><option value="">Any device</option>${options(D.home.devices.map((d) => [d.id, d.name]))}</select>`)}${field("rwhat", "What", `<select id="rwhat">${causes("")}</select>`)}<div id="rnum">${field("rlim", "Limit", '<input id="rlim" type="number" step="0.1">')}${field("rmin", "For how many minutes", '<input id="rmin" type="number" min="0" max="1440" value="30">')}</div>`,
+            "Add it",
+            async () => {
+              const [side, measure] = $("rwhat").value.split(" "),
+                name = $("rname").value.trim(),
+                device_id = $("rdev").value;
+              if (measure && $("rlim").value === "") return "Give a limit.";
+              await call("Add an alert rule", "POST", "/rules", {
+                body: {
+                  name,
+                  ...(device_id ? { device_id } : {}),
+                  ...(measure
+                    ? { measure, [side]: Number($("rlim").value), minutes: Number($("rmin").value) }
+                    : { event: side }),
+                },
+              });
+            },
+          );
+          const number = () => ($("rnum").hidden = !$("rwhat").value.includes(" "));
+          $("rwhat").onchange = number;
+          $("rdev").onchange = () => {
+            $("rwhat").innerHTML = causes($("rdev").value);
+            number();
+          };
+        },
+        unrule: (id) => change(() => call("Remove an alert rule", "DELETE", "/rules/{id}", { path: { id } })),
+      });
+
+      document.addEventListener("input", ({ target }) => {
+        if (!target.dataset.b) return;
+        Object.assign(device(target.dataset.b).state, { on: true, brightness: Number(target.value) });
+        picture();
+        target.previousElementSibling.setAttribute("aria-checked", "true");
+        target.parentNode.nextElementSibling.textContent = `On at ${target.value}%`;
+      });
+      document.addEventListener("change", ({ target }) => {
+        if (!target.dataset.b) return;
+        target.blur();
+        command(target.dataset.b, { action: "set_light", on: true, brightness: Number(target.value) });
+      });
+      document.addEventListener("keydown", (event) => {
+        if (!["Enter", " "].includes(event.key) || !event.target.matches?.(".rm")) return;
+        event.preventDefault();
+        at = event.target.dataset.v;
+        draw();
+      });
+
+      live();
+    </script>
+  </body>
+</html>

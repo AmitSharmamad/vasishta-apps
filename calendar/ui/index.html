@@ -1,0 +1,1275 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Calendar</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap"
+    />
+    <style>
+      :root {
+        color-scheme: light dark;
+      }
+      :root[data-mode="light"] {
+        color-scheme: light;
+      }
+      :root[data-mode="dark"] {
+        color-scheme: dark;
+      }
+      :root {
+        --bg: light-dark(#fff, #141416);
+        --ink: light-dark(#141416, #f4f4f2);
+        --dim: light-dark(#62626a, #a6a6ae);
+        --rule: light-dark(#e6e6e8, #2b2b30);
+        --free: light-dark(#ffe45e, #f2d13c);
+        --fi: #141416;
+        --ask: light-dark(#1d4ed8, #8fb0ff);
+        --off: light-dark(#f6f6f6, #1b1b1f);
+      }
+      * {
+        box-sizing: border-box;
+        min-width: 0;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          15px/1.35 Onest,
+          system-ui,
+          sans-serif;
+        overflow: hidden;
+        font-variant-numeric: tabular-nums;
+      }
+      button,
+      input {
+        font: inherit;
+        color: inherit;
+      }
+      button {
+        cursor: pointer;
+      }
+      h1,
+      h2,
+      p {
+        margin: 0;
+      }
+      :focus-visible {
+        outline: 2px solid var(--ask);
+        outline-offset: 2px;
+      }
+      main {
+        height: 100dvh;
+        display: grid;
+        grid-template-rows: auto auto minmax(0, 1fr);
+      }
+      header {
+        display: flex;
+        gap: 4px 24px;
+        align-items: baseline;
+        padding: 16px 20px 8px;
+      }
+      h1 {
+        font-size: 32px;
+        font-weight: 600;
+        letter-spacing: -0.03em;
+        line-height: 1.1;
+      }
+      h1,
+      .hb {
+        white-space: nowrap;
+      }
+      header p {
+        color: var(--dim);
+        margin-right: auto;
+        font-size: 16px;
+      }
+      header b {
+        color: var(--ink);
+        font-weight: 600;
+      }
+      .hb {
+        border: 0;
+        background: none;
+        min-height: 44px;
+        padding: 0 4px;
+        font-weight: 600;
+      }
+      .hb:hover {
+        text-decoration: underline;
+        text-underline-offset: 4px;
+      }
+      .hb.q {
+        color: var(--ask);
+      }
+      .mini {
+        display: flex;
+        gap: 2px;
+        padding: 0 20px 10px;
+        overflow-x: auto;
+        scrollbar-width: none;
+      }
+      .mini button {
+        flex: 7 0 75px;
+        height: 38px;
+        border: 0;
+        padding: 0;
+        background: none;
+        display: flex;
+        gap: 2px;
+      }
+      .mini i {
+        flex: 1 0 2px;
+        display: flex;
+        align-items: end;
+        position: relative;
+      }
+      .mini u {
+        display: block;
+        width: 100%;
+        background: var(--free);
+        border-radius: 2px;
+        min-height: 2px;
+      }
+      .mini .we u {
+        background: var(--rule);
+      }
+      .mini .see::after {
+        content: "";
+        position: absolute;
+        left: -1px;
+        right: -1px;
+        bottom: -5px;
+        height: 3px;
+        background: var(--ink);
+      }
+      .mini .m1 {
+        margin-left: 8px;
+      }
+      .rib {
+        overflow: auto;
+        display: flex;
+        border-top: 1px solid var(--rule);
+        scroll-padding-left: 52px;
+        overscroll-behavior-x: contain;
+        position: relative;
+      }
+      .hrs {
+        position: sticky;
+        left: 0;
+        z-index: 4;
+        background: var(--bg);
+        flex: none;
+        width: 52px;
+      }
+      .hrs span {
+        position: absolute;
+        right: 9px;
+        transform: translateY(-50%);
+        font-size: 13px;
+        color: var(--dim);
+      }
+      .dy {
+        flex: none;
+        width: var(--w);
+        border-right: 1px solid var(--rule);
+        position: relative;
+      }
+      .dy.we {
+        background: var(--off);
+      }
+      .dh,
+      .hh {
+        position: sticky;
+        top: 0;
+        height: 58px;
+        background: inherit;
+        z-index: 3;
+        padding: 9px 12px;
+        display: flex;
+        gap: 9px;
+        align-items: baseline;
+        border-bottom: 1px solid var(--rule);
+      }
+      .hh {
+        background: var(--bg);
+        z-index: 5;
+      }
+      .dy:not(.we) .dh {
+        background: var(--bg);
+      }
+      .dh b {
+        font-size: 27px;
+        font-weight: 600;
+        letter-spacing: -0.03em;
+        line-height: 1;
+      }
+      .dh small {
+        font-size: 14px;
+        color: var(--dim);
+        margin-left: auto;
+        white-space: nowrap;
+      }
+      .now .dh b {
+        background: var(--ink);
+        color: var(--bg);
+        border-radius: 6px;
+        padding: 4px 7px;
+        margin: -4px 0 -4px -5px;
+      }
+      .gone .ev,
+      .gone .dh {
+        opacity: 0.55;
+      }
+      .dy,
+      .hrs {
+        min-height: calc(var(--h) + 58px);
+      }
+      .bd {
+        position: relative;
+        height: var(--h);
+      }
+      .fr {
+        position: absolute;
+        left: 5px;
+        right: 5px;
+        border: 0;
+        border-radius: 8px;
+        background: var(--free);
+        color: var(--fi);
+        text-align: left;
+        padding: 8px 11px;
+        font-size: 22px;
+        font-weight: 600;
+        letter-spacing: -0.03em;
+        line-height: 1;
+        display: flex;
+        align-items: start;
+        justify-content: space-between;
+        transition: filter 0.15s;
+      }
+      .fr.s {
+        font-size: 14px;
+        letter-spacing: 0;
+        padding: 4px 11px;
+        align-items: center;
+      }
+      .fr span {
+        font-size: 14px;
+        font-weight: 600;
+        letter-spacing: 0;
+        opacity: 0;
+      }
+      .fr:hover span,
+      .fr:focus-visible span {
+        opacity: 1;
+      }
+      .fr:hover {
+        filter: brightness(1.05) saturate(1.15);
+      }
+      .ev {
+        position: absolute;
+        border: 0;
+        background: none;
+        text-align: left;
+        padding: 3px 7px 2px 12px;
+        overflow: hidden;
+        line-height: 1.25;
+        border-radius: 6px;
+        display: block;
+      }
+      .ev::before {
+        content: "";
+        position: absolute;
+        left: 4px;
+        top: 4px;
+        bottom: 4px;
+        width: 2px;
+        background: var(--ink);
+      }
+      .ev:hover {
+        background: light-dark(#ededf0, #2b2b30);
+        z-index: 2;
+      }
+      .ev b {
+        font-weight: 600;
+      }
+      .ev small {
+        font-size: 13px;
+        color: var(--dim);
+        display: block;
+      }
+      .ev.ask {
+        color: var(--ask);
+      }
+      .ev.ask::before {
+        background: repeating-linear-gradient(var(--ask) 0 4px, transparent 4px 7px);
+      }
+      .ev.ask small {
+        color: inherit;
+      }
+      .ev.no {
+        color: var(--dim);
+        text-decoration: line-through;
+      }
+      .nl {
+        position: absolute;
+        left: 0;
+        right: 0;
+        height: 2px;
+        background: #e11d2e;
+        z-index: 2;
+        pointer-events: none;
+      }
+      .pop {
+        position: fixed;
+        z-index: 20;
+        width: 330px;
+        max-height: calc(100vh - 16px);
+        overflow: auto;
+        background: var(--bg);
+        border: 1px solid var(--rule);
+        border-radius: 14px;
+        box-shadow:
+          0 18px 50px #0003,
+          0 2px 8px #0002;
+        padding: 18px;
+      }
+      .pop h2 {
+        font-size: 20px;
+        font-weight: 600;
+        letter-spacing: -0.02em;
+        line-height: 1.2;
+        padding-right: 34px;
+      }
+      .pop p {
+        margin-top: 6px;
+        color: var(--dim);
+      }
+      .x {
+        position: absolute;
+        right: 8px;
+        top: 8px;
+        width: 40px;
+        height: 40px;
+        border: 0;
+        background: none;
+        font-size: 22px;
+        border-radius: 8px;
+      }
+      .ro {
+        display: flex;
+        gap: 8px;
+        margin-top: 14px;
+      }
+      .ro > * {
+        flex: 1;
+      }
+      .b {
+        min-height: 44px;
+        border: 1px solid var(--rule);
+        background: none;
+        border-radius: 9px;
+        font-weight: 600;
+        padding: 0 12px;
+      }
+      .b:hover {
+        border-color: var(--ink);
+      }
+      .b[aria-checked="true"],
+      .b.go {
+        background: var(--ink);
+        color: var(--bg);
+        border-color: var(--ink);
+      }
+      .ti {
+        width: 100%;
+        border: 0;
+        border-bottom: 2px solid var(--ink);
+        background: none;
+        font-size: 20px;
+        font-weight: 600;
+        padding: 4px 34px 8px 0;
+        border-radius: 0;
+      }
+      .ti:focus {
+        outline: 0;
+      }
+      .pop .pick {
+        min-height: 44px;
+        border: 1px solid var(--rule);
+        border-radius: 9px;
+        background: var(--bg);
+        padding: 0 8px;
+        font-size: 16px;
+        width: 100%;
+      }
+      .pop .er {
+        color: light-dark(#c01422, #ff9a9a);
+        font-weight: 500;
+      }
+      .pop .er:empty {
+        display: none;
+      }
+      .ms {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-top: 14px;
+        max-height: 128px;
+        overflow: auto;
+      }
+      .ms button {
+        min-height: 36px;
+        border: 1px solid var(--rule);
+        background: none;
+        border-radius: 18px;
+        padding: 0 12px;
+        font-size: 14px;
+      }
+      .ms button[aria-checked="true"] {
+        background: var(--ink);
+        color: var(--bg);
+      }
+      #msg {
+        position: fixed;
+        left: 50%;
+        bottom: 44px;
+        transform: translateX(-50%);
+        z-index: 30;
+        background: var(--ink);
+        color: var(--bg);
+        padding: 12px 18px;
+        border-radius: 9px;
+        max-width: calc(100vw - 24px);
+      }
+      #msg:empty {
+        display: none;
+      }
+      .mi {
+        font-size: 14px;
+      }
+      @media (max-width: 560px) {
+        header {
+          flex-wrap: wrap;
+          padding: 12px 14px 4px;
+          gap: 0 16px;
+        }
+        header p {
+          order: 3;
+          width: 100%;
+          font-size: 15px;
+        }
+        h1 {
+          margin-right: auto;
+          font-size: 28px;
+        }
+        .mini {
+          padding-inline: 14px;
+        }
+        .mini button {
+          flex-basis: 44px;
+        }
+        .mini .we {
+          flex-grow: 0.5;
+        }
+        .hrs {
+          width: 34px;
+        }
+        .hrs span {
+          right: 6px;
+        }
+        .rib {
+          scroll-padding-left: 34px;
+          scroll-snap-type: x proximity;
+        }
+        .dy {
+          scroll-snap-align: start;
+        }
+        .pop {
+          left: 8px !important;
+          right: 8px;
+          width: auto;
+          top: auto !important;
+          bottom: 8px;
+        }
+      }
+      .pick {
+        display: flex !important;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        text-align: left;
+        font-weight: inherit;
+        overflow: hidden;
+        white-space: nowrap;
+      }
+      .pick::after {
+        content: "";
+        flex: none;
+        width: 8px;
+        height: 8px;
+        border: solid currentColor;
+        border-width: 0 2px 2px 0;
+        transform: translateY(-2px) rotate(45deg);
+      }
+      .list {
+        position: fixed;
+        inset: auto;
+        margin: 0;
+        padding: 6px;
+        overflow: auto;
+        border: 1px solid color-mix(in srgb, currentColor 35%, transparent);
+        border-radius: 8px;
+        box-shadow: 0 14px 40px #0005;
+        max-width: calc(100vw - 16px);
+        font-size: 16px;
+        font-weight: 500;
+        letter-spacing: normal;
+        text-transform: none;
+      }
+      .list b {
+        display: block;
+        padding: 10px 12px 4px;
+        font-size: 14px;
+      }
+      .list [role="option"] {
+        min-height: 40px;
+        padding: 8px 12px;
+        border-radius: 5px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+      }
+      .list [role="option"]:hover {
+        background: color-mix(in srgb, currentColor 10%, transparent);
+      }
+      .list [aria-selected="true"] {
+        background: color-mix(in srgb, currentColor 18%, transparent) !important;
+      }
+
+      #trouble {
+        position: fixed;
+        left: 50%;
+        top: 16px;
+        transform: translateX(-50%);
+        z-index: 99;
+        background: #1a1a1a;
+        color: #fff;
+        border-radius: 10px;
+        padding: 12px 18px;
+        display: flex;
+        gap: 16px;
+        align-items: center;
+        max-width: calc(100vw - 24px);
+        font-size: 16px;
+      }
+      #trouble[hidden] {
+        display: none;
+      }
+      #trouble p {
+        margin: 0;
+      }
+      #trouble button {
+        background: #fff;
+        color: #1a1a1a;
+        border: 0;
+        border-radius: 7px;
+        min-height: 40px;
+        padding: 0 16px;
+        font-weight: 600;
+        flex: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="trouble" role="alert" hidden></div>
+
+    <div id="pop"></div>
+    <div id="msg" role="status"></div>
+    <main>
+      <header>
+        <h1 id="mo"></h1>
+        <p id="fs"></p>
+        <button class="hb q" id="iv" data-a="next" hidden></button
+        ><button class="hb" data-a="today">Today</button>
+      </header>
+      <nav class="mini" id="mini" aria-label="All days"></nav>
+      <section class="rib" id="rib" tabindex="0" aria-label="Days"></section>
+    </main>
+
+    <!-- bridge -->
+    <script type="module">
+      const SERVICE = "calendar";
+      const $ = (id) => document.getElementById(id);
+      const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => "&#" + c.charCodeAt(0) + ";");
+      const M = "January February March April May June July August September October November December".split(
+        " ",
+      );
+      const W = "Sunday Monday Tuesday Wednesday Thursday Friday Saturday".split(" ");
+      const wd = (d) => new Date(d.slice(0, 10)).getUTCDay();
+      const add = (d, n) => new Date(Date.parse(d.slice(0, 10)) + n * 864e5).toISOString().slice(0, 10);
+      const day = (d) =>
+        `${+d.slice(8, 10)} ${M[d.slice(5, 7) - 1].slice(0, 3)}${d.slice(0, 4) === TODAY.slice(0, 4) ? "" : " " + d.slice(0, 4)}`;
+
+      /** A moment as it stands in Berlin: 2027-03-22T09:00. */
+      const berlin = (moment) =>
+        new Intl.DateTimeFormat("sv-SE", {
+          timeZone: "Europe/Berlin",
+          dateStyle: "short",
+          timeStyle: "short",
+        })
+          .format(new Date(moment))
+          .replace(" ", "T");
+
+      /** What the page shows, as the app last said it, and the app's own day. */
+      let D = {};
+      let TODAY = "2027-03-22";
+
+      /** The app said no: its own words, and its code where it has one. */
+      class Refused extends Error {
+        constructor(message, code) {
+          super(message);
+          this.code = code;
+        }
+      }
+      /** The app's own time, as its last answer gave it. */
+      let NOW = new Date(0);
+
+      /** One call of the app's API. The window makes it with Vasishta's rest tool, which adds the sign-in. */
+      async function call(reason, method, endpoint, { path = {}, query = {}, body, headers = {} } = {}) {
+        const answer = await fetch("/api/agent/tools/rest", {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({
+            reason,
+            service: SERVICE,
+            method,
+            endpoint,
+            path_params: path,
+            query_params: query,
+            headers,
+            ...(body ? { body } : {}),
+          }),
+        });
+        const out = await answer.json();
+        if (out.refusal) throw new Refused(out.message, out.refusal);
+        if (!out.status) throw new Refused(out.message ?? "Vasishta did not make the call.");
+        if (out.headers?.date) NOW = new Date(out.headers.date);
+        const error = out.body?.error;
+        if (out.body?.ok === false) throw new Refused(out.body.message, error);
+        if (out.status >= 400)
+          throw new Refused(
+            error?.message ?? `${SERVICE} answered ${out.status}.`,
+            error?.code ?? String(out.status),
+          );
+        return out.body;
+      }
+      /** Refusals that the user's sign-in in Vasishta settles. */
+      const SIGN_IN = [
+        "auth_missing",
+        "credential_missing",
+        "sign_in_required",
+        "credential_expired",
+        "credential_rejected",
+      ];
+      let shown = "";
+      let busy = 0;
+
+      /** Read everything again and draw it when something changed. */
+      async function refresh(force) {
+        const before = busy;
+        try {
+          const next = await load();
+          if (!force && (before !== busy || busy || held())) return;
+          const text = JSON.stringify(next);
+          $("trouble").hidden = true;
+          if (text === shown && !force) return;
+          shown = text;
+          D = next;
+          draw();
+        } catch (error) {
+          const signIn = SIGN_IN.includes(error.code);
+          $("trouble").hidden = false;
+          $("trouble").innerHTML =
+            `<p>${signIn ? "Vasishta is not signed in to this app yet." : `Can't read the app: ${esc(error.message)}`}</p>${signIn ? '<button data-a="signin">Sign in</button>' : ""}`;
+          if (!(error instanceof Refused)) console.error(error);
+        }
+      }
+
+      /** Do a change, then show what the app made of it. What it refuses is said in its own words. */
+      async function change(work, done) {
+        busy += 1;
+        let said = "";
+        try {
+          const result = await work();
+          said = typeof done === "function" ? done(result) : done;
+        } catch (error) {
+          said = error.message;
+          if (!(error instanceof Refused)) console.error(error);
+        }
+        busy -= 1;
+        await refresh(true);
+        if (said) toast(said);
+      }
+
+      /** A click on anything with data-a runs the action of that name with its data-v. */
+      const on = (actions) =>
+        document.addEventListener("click", (event) => {
+          const at = event.target.closest("[data-a]");
+          if (!at) return;
+          if (at.dataset.a === "signin") return window.openOutside?.(`/services/${SERVICE}`);
+          actions[at.dataset.a]?.(at.dataset.v, at, event);
+        });
+
+      /** The app is read again every few seconds, since the agent and the world change it too. */
+      function live() {
+        refresh(true);
+        setInterval(() => document.visibilityState === "visible" && !busy && !held() && refresh(), 4000);
+      }
+      const SIDE = "#rib,#mini";
+
+      /** A strip that goes sideways takes the wheel too: the agent's only goes up and down, and so do many mice. */
+      document.addEventListener(
+        "wheel",
+        (event) => {
+          const strip = event.target.closest(SIDE);
+          if (!strip || event.deltaX || event.ctrlKey || strip.scrollHeight > strip.clientHeight + 1) return;
+          for (let at = event.target; at !== strip; at = at.parentElement)
+            if (at.scrollHeight > at.clientHeight + 1 && getComputedStyle(at).overflowY === "auto") return;
+          const before = strip.scrollLeft;
+          strip.scrollBy({ left: event.deltaY, behavior: "instant" });
+          if (strip.scrollLeft !== before) event.preventDefault();
+        },
+        { passive: false },
+      );
+      const LONG = ".dy";
+
+      /** What is scrolled away is hidden until it comes near again, so whoever reads the page as words reads what is in view. What has the focus stays. */
+      const sight = new IntersectionObserver(
+        (all) => {
+          for (const { target, isIntersecting } of all) {
+            if (!target.isConnected) sight.unobserve(target);
+            else
+              target.style.visibility =
+                isIntersecting || target.contains(document.activeElement) ? "" : "hidden";
+          }
+        },
+        { root: document, rootMargin: "80px", scrollMargin: "80px" },
+      );
+      const watched = new WeakSet();
+      function sighted() {
+        for (const one of document.querySelectorAll(LONG)) {
+          if (watched.has(one)) continue;
+          watched.add(one);
+          sight.observe(one);
+        }
+      }
+      new MutationObserver(sighted).observe(document.body, { childList: true, subtree: true });
+      sighted();
+
+      /** The open list of a dropdown, with its button and its select. */
+      let picking = null;
+      const chosenName = (select, button) =>
+        (button.textContent = select.selectedOptions[0]?.text.trim() ?? "");
+
+      /** Close the open list. An option given is the new choice. */
+      function shut(option) {
+        if (!picking) return;
+        const { list, button, select } = picking;
+        picking = null;
+        list.remove();
+        button.setAttribute("aria-expanded", "false");
+        if (!option) return;
+        button.focus({ preventScroll: true });
+        if (select.value === option.dataset.o) return;
+        select.value = option.dataset.o;
+        for (const type of ["input", "change"]) select.dispatchEvent(new Event(type, { bubbles: true }));
+        chosenName(select, button);
+      }
+
+      function unfold(select, button) {
+        shut();
+        const list = document.createElement("div"),
+          option = (o) =>
+            `<div role="option" data-o="${esc(o.value)}" aria-selected="${o.selected}">${esc(o.text.trim())}</div>`;
+        list.className = "list";
+        list.popover = "manual";
+        list.setAttribute("role", "listbox");
+        list.setAttribute("aria-label", button.getAttribute("aria-label"));
+        list.innerHTML = [...select.children]
+          .map((one) =>
+            one.label && one.matches("optgroup")
+              ? `<div role="group" aria-label="${esc(one.label)}"><b>${esc(one.label)}</b>${[...one.children].map(option).join("")}</div>`
+              : option(one),
+          )
+          .join("");
+        button.after(list);
+        let ground = button;
+        while (ground.parentElement && getComputedStyle(ground).backgroundColor === "rgba(0, 0, 0, 0)")
+          ground = ground.parentElement;
+        const box = button.getBoundingClientRect(),
+          below = innerHeight - box.bottom - 12,
+          above = box.top - 12,
+          up = below < 220 && above > below;
+        Object.assign(list.style, {
+          background: getComputedStyle(ground).backgroundColor,
+          color: getComputedStyle(button).color,
+          left: `${box.left}px`,
+          minWidth: `${box.width}px`,
+          maxHeight: `${Math.min(340, up ? above : below)}px`,
+          ...(up ? { bottom: `${innerHeight - box.top + 4}px` } : { top: `${box.bottom + 4}px` }),
+        });
+        list.showPopover();
+        list.style.left = `${Math.max(8, Math.min(box.left, innerWidth - list.offsetWidth - 8))}px`;
+        button.setAttribute("aria-expanded", "true");
+        picking = { list, button, select };
+        list.querySelector("[aria-selected=true]")?.scrollIntoView({ block: "nearest" });
+        list.onclick = (event) => {
+          event.stopPropagation();
+          const at = event.target.closest("[role=option]");
+          if (at) shut(at);
+        };
+      }
+
+      /** Arrows walk the open list, a letter goes to the next name that starts with it, Enter takes it. */
+      function walk(event, select, button) {
+        if (!picking) {
+          if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
+          event.preventDefault();
+          return unfold(select, button);
+        }
+        const all = [...picking.list.querySelectorAll("[role=option]")],
+          i = all.findIndex((one) => one.getAttribute("aria-selected") === "true");
+        if (["Enter", " ", "Escape", "Tab"].includes(event.key)) {
+          if (event.key !== "Tab") event.preventDefault();
+          event.stopPropagation();
+          return shut(event.key === "Escape" ? null : all[i]);
+        }
+        const letter = event.key.length === 1 && event.key.toLowerCase();
+        const to = letter
+          ? [...all.slice(i + 1), ...all].find((one) => one.textContent.toLowerCase().startsWith(letter))
+          : all[i + ({ ArrowDown: 1, ArrowUp: -1 }[event.key] ?? 0)];
+        if (!to) return;
+        event.preventDefault();
+        all[i]?.setAttribute("aria-selected", "false");
+        to.setAttribute("aria-selected", "true");
+        to.scrollIntoView({ block: "nearest" });
+      }
+
+      /** Every select gets a button and a list that are part of the page: no script, and so no agent, can open the browser's own. The select stays behind them and keeps the value. */
+      function dropdowns() {
+        for (const select of document.querySelectorAll("select:not([hidden])")) {
+          const button = document.createElement("button"),
+            label = select.labels[0];
+          button.type = "button";
+          button.className = "pick";
+          button.id = `${select.id}-pick`;
+          const name = select.getAttribute("aria-label") ?? label?.firstChild.textContent.trim() ?? "";
+          for (const [key, value] of Object.entries({
+            role: "combobox",
+            "aria-haspopup": "listbox",
+            "aria-expanded": "false",
+            "aria-label": name,
+          }))
+            button.setAttribute(key, value);
+          if (label?.htmlFor) label.htmlFor = button.id;
+          const focused = document.activeElement === select;
+          select.before(button);
+          if (focused) button.focus({ preventScroll: true });
+          select.hidden = true;
+          chosenName(select, button);
+          new MutationObserver(() => chosenName(select, button)).observe(select, { childList: true });
+          button.onclick = () => (picking?.button === button ? shut() : unfold(select, button));
+          button.onkeydown = (event) => walk(event, select, button);
+        }
+        if (picking && !picking.button.isConnected) picking = null;
+      }
+      new MutationObserver(dropdowns).observe(document.body, { childList: true, subtree: true });
+      document.addEventListener(
+        "pointerdown",
+        (event) => picking && !event.target.closest(".list,.pick") && shut(),
+        true,
+      );
+      dropdowns();
+
+      const OPEN = 7 * 60,
+        SHUT = 21 * 60 + 30;
+      const HOLIDAYS = {
+        "2027-03-08": "Women's Day",
+        "2027-03-26": "Good Friday",
+        "2027-03-29": "Easter Monday",
+        "2027-05-01": "Labour Day",
+        "2027-05-06": "Ascension",
+        "2027-05-17": "Whit Monday",
+      };
+      const clock = (t) => +t.slice(0, 2) * 60 + +t.slice(3, 5);
+      const minutes = (moment) => clock(moment.slice(11));
+      const hm = (m) => `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
+      const len = (m) =>
+        `${m >= 60 ? Math.floor(m / 60) + " h " : ""}${m % 60 ? (m % 60) + (m < 60 ? " min" : "") : ""}`.trim();
+      let days = [],
+        px = 0.8,
+        opener = null,
+        current = null,
+        told;
+
+      const toast = (text) => {
+        $("msg").textContent = text;
+        clearTimeout(told);
+        told = setTimeout(() => ($("msg").textContent = ""), 5000);
+      };
+      const held = () => opener !== null;
+
+      /** Ninety days from three weeks ago, which is as far as one question may reach. */
+      async function load() {
+        const { people } = await call("Show the people", "GET", "/people");
+        const { rooms } = await call("Show the rooms", "GET", "/rooms");
+        const today = berlin(NOW).slice(0, 10),
+          from = add(today, -21),
+          to = add(from, 90),
+          events = [];
+        for (let page = 1, more = true; more; page += 1) {
+          const got = await call("Show the events", "GET", "/events", {
+            query: { from: `${from}T00:00:00Z`, to: `${to}T00:00:00Z`, page: String(page) },
+          });
+          events.push(...got.events);
+          more = got.more;
+        }
+        const inAll = (p) =>
+          events.every((e) => e.organiser === p.email || e.people.some((one) => one.email === p.email));
+        for (const e of events) {
+          const start = berlin(e.start_utc),
+            end = berlin(e.end_utc);
+          Object.assign(e, {
+            day: start.slice(0, 10),
+            from: minutes(start),
+            to: end.slice(0, 10) > start.slice(0, 10) ? 1440 : minutes(end),
+          });
+        }
+        return { people, rooms, events, from, now: berlin(NOW), me: people.find(inAll) };
+      }
+
+      const named = (email) => D.people.find((p) => p.email === email)?.name ?? email;
+      const answer = (e) => e.people.find((p) => p.email === D.me.email)?.reply;
+      const ahead = (e) => e.day > TODAY || (e.day === TODAY && e.to > minutes(D.now));
+      const waits = (e) => answer(e) === "waiting" && ahead(e);
+      const works = (d) => D.me.working_days.includes(W[wd(d)].toLowerCase()) && !HOLIDAYS[d];
+      const dayEvents = (d) =>
+        D.events.filter((e) => e.day === d).sort((a, b) => a.from - b.from || b.to - a.to);
+
+      /** The free stretches of a working day, of a quarter of an hour or more, as [from, to] in minutes. */
+      function free(d) {
+        if (!works(d)) return [];
+        const last = clock(D.me.works_to),
+          found = [];
+        let at = clock(D.me.works_from);
+        for (const e of dayEvents(d).filter((e) => answer(e) !== "no")) {
+          if (e.from - at >= 15 && at < last) found.push([at, Math.min(e.from, last)]);
+          at = Math.max(at, e.to);
+        }
+        if (last - at >= 15) found.push([at, last]);
+        return found;
+      }
+      const total = (d) => free(d).reduce((sum, [a, z]) => sum + z - a, 0);
+
+      /** Events that share time stand side by side: each one's lane and how many lanes there are. */
+      function lanes(list) {
+        const groups = [],
+          placed = {};
+        let end = -1;
+        for (const e of list) {
+          if (e.from >= end) groups.push([]);
+          groups.at(-1).push(e);
+          end = Math.max(end, e.to);
+        }
+        for (const group of groups) {
+          const ends = [];
+          for (const e of group) {
+            let lane = ends.findIndex((z) => z <= e.from);
+            if (lane < 0) lane = ends.push(0) - 1;
+            ends[lane] = e.to;
+            placed[e.id] = lane;
+          }
+          for (const e of group) placed[e.id] = [placed[e.id], ends.length];
+        }
+        return placed;
+      }
+
+      const y = (m) => (Math.max(OPEN, Math.min(SHUT, m)) - OPEN) * px;
+
+      function block(d, list, [a, z]) {
+        const top = Math.max(y(a), ...list.filter((e) => e.to === a).map((e) => y(e.from) + 21)),
+          height = y(z) - top - 4;
+        if (height <= 14) return "";
+        return `<button class="fr ${height < 38 ? "s" : ""}" style="top:${top + 2}px;height:${height}px" data-a="add" data-v="${d}|${a}|${z}" aria-label="Free ${day(d)}, ${hm(a)} to ${hm(z)}, plan something">${len(z - a)}<span>Plan</span></button>`;
+      }
+
+      function event(d, e, [lane, of]) {
+        const height = Math.max(21, (e.to - e.from) * px),
+          look = waits(e) ? "ask" : answer(e) === "no" ? "no" : "";
+        return `<button class="ev ${look}" data-a="show" data-v="${e.id}" aria-label="${esc(e.title)}, ${W[wd(d)].slice(0, 3)} ${day(d)}, ${hm(e.from)} to ${hm(e.to % 1440)}${{ ask: ", to answer", no: ", declined" }[look] ?? ""}" style="top:${Math.min(y(e.from), (SHUT - OPEN) * px - 21)}px;height:${height}px;left:${(lane / of) * 100}%;width:${100 / of}%"><b>${esc(e.title)}</b> ${height > 36 ? `<small>${hm(e.from)} to ${hm(e.to % 1440)}</small>` : ""}</button>`;
+      }
+
+      function column(d) {
+        const list = dayEvents(d),
+          place = lanes(list),
+          open = total(d);
+        return `<section class="dy ${works(d) ? "" : "we"} ${d === TODAY ? "now" : ""} ${d < TODAY ? "gone" : ""}" data-d="${d}"><div class="dh"><b>${+d.slice(8)}</b> <span>${W[wd(d)].slice(0, innerWidth < 560 ? 9 : 3)}</span> <small>${HOLIDAYS[d] ?? (works(d) ? (open ? `${len(open)} free` : "full") : "")}</small></div> <div class="bd">${free(
+          d,
+        )
+          .map((f) => block(d, list, f))
+          .join(
+            "",
+          )}${list.map((e) => event(d, e, place[e.id])).join("")}${d === TODAY ? `<i class="nl" style="top:${y(minutes(D.now))}px"></i>` : ""}</div></section>`;
+      }
+
+      let first = true;
+      /** The first day in view, by its place in the list. */
+      let seenFrom = 0;
+      function draw() {
+        TODAY = D.now.slice(0, 10);
+        days = Array.from({ length: 90 }, (_, i) => add(D.from, i));
+        const at = $("rib"),
+          left = at.scrollLeft,
+          top = at.scrollTop,
+          narrow = innerWidth < 560;
+        px = Math.max(0.74, (at.clientHeight - 62) / (SHUT - OPEN));
+        const wide = at.clientWidth - 52;
+        at.style.setProperty(
+          "--w",
+          `${narrow ? Math.round((innerWidth - 34) * 0.82) : Math.max(176, Math.floor(wide / Math.max(3, Math.round(wide / 205))))}px`,
+        );
+        at.style.setProperty("--h", `${(SHUT - OPEN) * px}px`);
+        at.innerHTML = `<div class="hrs"><div class="hh" style="padding:0"></div> <div class="bd">${Array.from({ length: 14 }, (_, i) => `<span style="top:${y((8 + i) * 60)}px">${narrow ? 8 + i : hm((8 + i) * 60)}</span>`).join("")}</div></div>${days.map(column).join("")}`;
+        const most = Math.max(...days.map(total));
+        const bar = (d, i) =>
+          `<i class="${works(d) ? "" : "we"} ${d.endsWith("-01") && i ? "m1" : ""}" title="${W[wd(d)]} ${day(d)}${works(d) ? `, ${len(total(d)) || "nothing"} free` : ""}"><u style="height:${works(d) ? (total(d) / most) * 100 : 8}%"></u></i>`;
+        $("mini").innerHTML = days
+          .map((d, i) =>
+            i % 7
+              ? ""
+              : `<button data-a="jump" data-v="${d}" aria-label="Week of ${day(d)}">${days
+                  .slice(i, i + 7)
+                  .map((one, j) => bar(one, i + j))
+                  .join("")}</button>`,
+          )
+          .join("");
+        const asked = D.events.filter(waits).length;
+        $("iv").textContent = asked ? `${asked} to answer` : "";
+        $("iv").hidden = !asked;
+        if (first) jump(TODAY, "auto");
+        else at.scrollTo({ left, top, behavior: "instant" });
+        first = false;
+        look();
+      }
+
+      /** The month and the free time of the days in view. */
+      function look() {
+        const at = $("rib"),
+          width = at.querySelector(".dy")?.offsetWidth;
+        if (!width) return;
+        const from = Math.max(0, Math.min(days.length - 1, Math.round(at.scrollLeft / width)));
+        const to = Math.min(
+          days.length,
+          from + Math.max(1, Math.floor((at.clientWidth - at.querySelector(".hrs").offsetWidth + 4) / width)),
+        );
+        seenFrom = from;
+        const seen = days.slice(from, to),
+          [m1, m2] = [seen[0], seen.at(-1)].map((d) => M[d.slice(5, 7) - 1]);
+        $("mo").textContent =
+          `${m1 === m2 ? m1 : `${m1.slice(0, 3)} and ${m2.slice(0, 3)}`} ${seen[0].slice(0, 4)}`;
+        const next = seen.filter((d) => d >= TODAY && works(d));
+        const longest = next
+          .flatMap((d) => free(d).map(([a, z]) => [z - a, d]))
+          .sort((a, b) => b[0] - a[0])[0];
+        $("fs").innerHTML = longest
+          ? `<b>${len(next.reduce((sum, d) => sum + total(d), 0))} free</b> in view${innerWidth > 560 && innerWidth < 900 ? "" : `. Longest: ${len(longest[0])} on ${W[wd(longest[1])]}.`}`
+          : "";
+        $("mini")
+          .querySelectorAll("i")
+          .forEach((b, i) => b.classList.toggle("see", i >= from && i < to));
+      }
+
+      const jump = (d, behavior = "smooth") =>
+        $("rib").scrollTo({ left: days.indexOf(d) * $("rib").querySelector(".dy").offsetWidth, behavior });
+
+      function close() {
+        $("pop").innerHTML = "";
+        if (opener?.isConnected) opener.focus({ preventScroll: true });
+        opener = null;
+      }
+
+      function pop(html, button) {
+        opener = button;
+        $("pop").innerHTML =
+          `<div class="pop" role="dialog" aria-label="Event"><button class="x" data-a="close" aria-label="Close">×</button>${html}</div>`;
+        const box = $("pop").firstChild,
+          at = button.getBoundingClientRect(),
+          width = 330;
+        box.style.left = `${Math.max(8, at.right + width + 14 < innerWidth ? at.right + 8 : at.left - width - 8 > 0 ? at.left - width - 8 : innerWidth - width - 10)}px`;
+        const within = () =>
+          (box.style.top = `${Math.max(8, Math.min(innerHeight - box.offsetHeight - 10, at.top))}px`);
+        within();
+        // An answer from the calendar makes the box taller, its buttons stay in the window.
+        new ResizeObserver(within).observe(box);
+      }
+
+      /** The fields of a new event or of one of the user's own. */
+      function form(e, button) {
+        current = e;
+        const others = D.people.filter((p) => p.email !== D.me.email),
+          invited = e.people.map((p) => p.email);
+        const repeat = e.id
+          ? ""
+          : '<div class="ro"><select id="every" aria-label="Repeat"><option value="">Once</option><option value="day">Every day</option><option value="week">Every week</option><option value="month">Every month</option></select><input id="count" class="b" type="number" min="2" max="366" value="4" aria-label="How many times" hidden></div>';
+        pop(
+          `<input class="ti" id="title" placeholder="What is it?" aria-label="Title" maxlength="200" value="${esc(e.title)}"><div class="ro"><input class="b" id="day" type="date" aria-label="Day" value="${e.day}"></div> <div class="ro"><input class="b" id="from" type="time" aria-label="From" value="${hm(e.from)}"><input class="b" id="to" type="time" aria-label="Until" value="${hm(e.to % 1440)}"></div>${repeat}<div class="ms" role="group" aria-label="With">${others.map((p) => `<button data-a="invite" data-v="${p.email}" role="checkbox" aria-checked="${invited.includes(p.email)}">${esc(p.name)}</button>`).join("")}</div> <div class="ro"><select id="room" aria-label="Room"><option value="">No room</option>${D.rooms.map((r) => `<option value="${r.id}" ${r.id === e.room ? "selected" : ""}>${esc(r.name)}, ${r.seats} seats</option>`).join("")}</select></div><p class="er" id="er" role="alert"></p><div class="ro"><button class="b go" data-a="save">${e.id ? "Save" : "Add it"}</button></div>`,
+          button,
+        );
+        $("title").focus();
+        if (!e.id) $("every").onchange = () => ($("count").hidden = !$("every").value);
+      }
+
+      /** What the form says, as the API takes it. */
+      function given() {
+        const d = $("day").value,
+          from = $("from").value,
+          to = $("to").value;
+        return {
+          title: $("title").value.trim(),
+          start: `${d}T${from}:00`,
+          end: `${to <= from ? add(d, 1) : d}T${to}:00`,
+          time_zone: "Europe/Berlin",
+          people: [...document.querySelectorAll('[data-a=invite][aria-checked="true"]')].map(
+            (b) => b.dataset.v,
+          ),
+          room: $("room").value || null,
+        };
+      }
+
+      /** Only what differs, so that a new title does not ask everyone to answer again. */
+      function differing(e, all) {
+        const change = {};
+        if (all.title !== e.title) change.title = all.title;
+        if (all.room !== e.room) change.room = all.room;
+        if (String([...all.people].sort()) !== String(e.people.map((p) => p.email).sort()))
+          change.people = all.people;
+        if (all.start !== `${berlin(e.start_utc)}:00` || all.end !== `${berlin(e.end_utc)}:00`)
+          Object.assign(change, { start: all.start, end: all.end, time_zone: all.time_zone });
+        return change;
+      }
+
+      function show(id, button) {
+        const e = D.events.find((one) => one.id === id),
+          mine = e.organiser === D.me.email,
+          reply = answer(e),
+          room = D.rooms.find((r) => r.id === e.room);
+        current = e;
+        const others = e.people
+          .filter((p) => p.email !== D.me.email)
+          .map((p) => `${esc(named(p.email))}${mine ? ` (${p.reply})` : ""}`)
+          .join(", ");
+        const answers = reply
+          ? `<div class="ro" role="radiogroup" aria-label="Your answer">${["yes", "maybe", "no"].map((k) => `<button class="b" data-a="reply" data-v="${k}" role="radio" aria-checked="${reply === k}">${k[0].toUpperCase()}${k.slice(1)}</button>`).join("")}</div>`
+          : "";
+        const own = mine
+          ? `<div class="ro"><button class="b" data-a="edit">Change</button><button class="b" data-a="cancel" data-v="${id}">${e.series_id ? "Cancel this one" : "Cancel it"}</button></div>${e.series_id ? `<div class="ro"><button class="b" data-a="cancel" data-v="${e.series_id}">Cancel the whole series</button></div>` : ""}`
+          : "";
+        pop(
+          `<h2>${esc(e.title)}</h2><p>${W[wd(e.day)]} ${day(e.day)}, ${hm(e.from)} to ${hm(e.to % 1440)}${room ? `<br>Room ${esc(room.name)}` : ""}${e.series_id ? "<br>Repeats" : ""}</p>${e.people.length ? `<p>${mine ? "" : `From ${esc(named(e.organiser))}. `}${others ? `With ${others}` : "Only you are invited"}</p>` : ""}${e.notes ? `<p style="color:inherit">${esc(e.notes)}</p>` : ""}${answers || own}`,
+          button,
+        );
+        $("pop").querySelector(".b,.x").focus();
+      }
+
+      on({
+        today: () => jump(TODAY),
+        jump: (d) => jump(d),
+        close,
+        show,
+        next() {
+          const e = D.events.filter(waits)[0];
+          jump(e.day, "instant");
+          const button = document.querySelector(`[data-a=show][data-v="${e.id}"]`);
+          $("rib").scrollTop = Math.max(0, button.offsetTop - 80);
+          show(e.id, button);
+        },
+        invite: (_, button) =>
+          button.setAttribute("aria-checked", button.getAttribute("aria-checked") !== "true"),
+        add(v, button) {
+          const [d, a, z] = v.split("|");
+          form({ title: "", day: d, from: +a, to: Math.min(+z, +a + 60), people: [], room: null }, button);
+        },
+        edit: () => form(current, opener),
+        async save(_, button) {
+          const all = given(),
+            e = current;
+          if (!all.title) return ($("er").textContent = "Give it a name.");
+          button.disabled = true;
+          try {
+            if (e.id)
+              await call("Change the event", "PATCH", "/events/{event_id}", {
+                path: { event_id: e.id },
+                body: differing(e, all),
+              });
+            else {
+              const every = $("every").value;
+              await call("Add an event", "POST", "/events", {
+                body: { ...all, ...(every ? { repeat: { every, count: +$("count").value } } : {}) },
+              });
+            }
+            close();
+            await refresh(true);
+            toast(e.id ? "Saved." : `${all.title} is on ${day(all.start)}.`);
+          } catch (error) {
+            $("er").textContent = error.message;
+            button.disabled = false;
+          }
+        },
+        reply(reply) {
+          const { id } = current;
+          close();
+          change(
+            () =>
+              call("Answer the invitation", "POST", "/events/{event_id}/reply", {
+                path: { event_id: id },
+                body: { reply },
+              }),
+            `Your answer is ${reply}.`,
+          );
+        },
+        cancel(id, button) {
+          if (!button.dataset.sure) {
+            button.dataset.sure = "1";
+            button.textContent = "Really cancel?";
+            return;
+          }
+          close();
+          change(
+            () => call("Cancel the event", "POST", "/events/{event_id}/cancel", { path: { event_id: id } }),
+            "Cancelled.",
+          );
+        },
+      });
+
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") close();
+        if (event.key === "Enter" && event.target.id === "title")
+          document.querySelector("[data-a=save]").click();
+      });
+      document.addEventListener("pointerdown", (event) => opener && !event.target.closest(".pop") && close());
+      $("rib").onscroll = () => requestAnimationFrame(look);
+      addEventListener("resize", () => {
+        if (!D.events || opener) return;
+        const kept = days[seenFrom];
+        draw();
+        jump(kept, "auto");
+      });
+
+      live();
+    </script>
+  </body>
+</html>

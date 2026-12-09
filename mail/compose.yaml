@@ -1,0 +1,27 @@
+# Mail alone: the API on 4104 and the test controls on 4204, open to this machine only.
+name: apps-mail
+services:
+  app:
+    build: .
+    image: apps-mail:1.0.0
+    ports:
+      - "127.0.0.1:4104:4104"
+      - "127.0.0.1:4204:4204"
+    environment:
+      MAIL_ADDRESS: http://127.0.0.1:4104
+      MAIL_DATA: /app/data/mail.json
+      MAIL_FILE: /kept/mail.db
+      # Made up for this app alone: it guards nothing but the test data.
+      MAIL_CLIENT_ID: mail-test-client
+      MAIL_CLIENT_SECRET: mail-test-secret
+    volumes:
+      - kept:/kept
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:4204/health').then((answer) => process.exit(answer.ok ? 0 : 1), () => process.exit(1))"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+volumes:
+  kept:

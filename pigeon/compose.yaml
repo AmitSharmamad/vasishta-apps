@@ -1,0 +1,26 @@
+# Pigeon alone: the API and the WebSocket on 4112 and the test controls on 4212, open to this machine only.
+name: apps-pigeon
+services:
+  app:
+    build: .
+    image: apps-pigeon:1.0.0
+    ports:
+      - "127.0.0.1:4112:4112"
+      - "127.0.0.1:4212:4212"
+    environment:
+      PIGEON_ADDRESS: http://127.0.0.1:4112
+      PIGEON_DATA: /app/data/pigeon.json
+      PIGEON_FILE: /kept/pigeon.db
+      # Made up for this app alone: it guards nothing but the test data.
+      PIGEON_TOKEN: pigeon-test-token
+      # Web pages that may connect, such as http://127.0.0.1:8080, with a comma between them.
+      PIGEON_ORIGINS: ${PIGEON_ORIGINS:-null}
+    volumes:
+      - kept:/kept
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:4212/health').then((answer) => process.exit(answer.ok ? 0 : 1), () => process.exit(1))"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+volumes:
+  kept:

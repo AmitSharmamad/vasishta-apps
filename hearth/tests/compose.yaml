@@ -1,0 +1,33 @@
+# The database and the broker alone, for the tests, on ports that the app itself does not use:
+#   docker compose -f tests/compose.yaml up --wait
+#   docker compose -f tests/compose.yaml down --volumes
+name: apps-hearth-dev
+services:
+  db:
+    extends: {file: ../compose.yaml, service: db}
+    ports:
+      - "127.0.0.1:4511:5432"
+  kafka:
+    extends: {file: ../compose.yaml, service: kafka}
+    command:
+      - redpanda
+      - start
+      - --node-id=0
+      - --smp=1
+      - --memory=512M
+      - --reserve-memory=0M
+      - --overprovisioned
+      - --check=false
+      - --unsafe-bypass-fsync=false
+      - --set
+      - redpanda.developer_mode=true
+      - --set
+      - redpanda.admin=[{"address":"127.0.0.1","port":9644}]
+      - --rpc-addr=127.0.0.1:33145
+      - --kafka-addr=inside://0.0.0.0:9092,outside://0.0.0.0:4611
+      - --advertise-kafka-addr=inside://kafka:9092,outside://127.0.0.1:4611
+    ports: !override
+      - "127.0.0.1:4611:4611"
+volumes:
+  kept:
+  topics:

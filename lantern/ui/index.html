@@ -1,0 +1,953 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Lantern</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Limelight&family=Figtree:wght@400;500;700&display=swap"
+    />
+    <style>
+      * {
+        box-sizing: border-box;
+        min-width: 0;
+      }
+      body {
+        margin: 0;
+        overflow-x: clip;
+      }
+      button,
+      input,
+      textarea {
+        font: inherit;
+        color: inherit;
+      }
+      button {
+        cursor: pointer;
+      }
+      h1,
+      h2,
+      h3,
+      p,
+      ul,
+      ol,
+      dl,
+      dd {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+      .f {
+        display: grid;
+        gap: 5px;
+        margin-top: 14px;
+      }
+      .f input,
+      .f .pick,
+      .f textarea {
+        width: 100%;
+        min-height: 46px;
+        font-size: 16px;
+        padding: 8px 12px;
+      }
+      .f textarea {
+        min-height: 96px;
+        resize: vertical;
+      }
+      .pair {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+      .end {
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+        margin-top: 20px;
+        flex-wrap: wrap;
+      }
+      .err:empty,
+      .toast:empty {
+        display: none;
+      }
+      .err {
+        margin-top: 12px;
+      }
+      dialog {
+        width: min(520px, calc(100vw - 24px));
+        max-height: calc(100dvh - 24px);
+        overflow: auto;
+        padding: 24px;
+      }
+      .toast {
+        position: fixed;
+        left: 50%;
+        bottom: 22px;
+        transform: translateX(-50%);
+        width: max-content;
+        max-width: calc(100vw - 24px);
+        z-index: 9;
+        padding: 12px 20px;
+      }
+      .vh {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          animation: none !important;
+          transition: none !important;
+        }
+      }
+      :root {
+        color-scheme: dark;
+        --red: #a3121f;
+        --bulb: #ffd98a;
+        --ink: #fff0e2;
+        --dim: #dfb3a8;
+        --bg: #2a060b;
+      }
+      body {
+        background: radial-gradient(1100px 620px at 50% 220px, #6b0d18, var(--bg) 90%) no-repeat var(--bg);
+        color: var(--ink);
+        font:
+          400 17px/1.45 Figtree,
+          system-ui,
+          sans-serif;
+      }
+      :focus-visible {
+        outline: 3px solid var(--bulb);
+        outline-offset: 3px;
+      }
+      h1,
+      h2 {
+        font-family: Limelight, "Broadway", serif;
+        font-weight: 400;
+      }
+      .in {
+        max-width: 1200px;
+        margin: auto;
+        padding: 0 max(2.5vw, 14px) 34px;
+      }
+      .stage {
+        position: relative;
+        max-width: min(1000px, calc((100vh - 210px) * 1.9));
+        margin: 0 auto;
+        padding: 30px 7% 18px;
+      }
+      .stage::before,
+      .stage::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        bottom: 78px;
+        width: 21%;
+        background: repeating-linear-gradient(90deg, #5c0710 0 7px, #b71826 15px, #8a0e1a 23px, #5c0710 30px);
+        transition:
+          width 0.9s cubic-bezier(0.3, 0.7, 0.2, 1),
+          bottom 0.9s;
+        z-index: 2;
+        box-shadow: 0 0 34px #000a;
+        pointer-events: none;
+      }
+      .stage::before {
+        left: 0;
+        border-radius: 0 0 60px 0;
+      }
+      .stage::after {
+        right: 0;
+        border-radius: 0 0 0 60px;
+      }
+      .stage.play::before,
+      .stage.play::after {
+        width: 6.4%;
+        bottom: 0;
+      }
+      .snd[hidden] {
+        display: none;
+      }
+      .val {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 0;
+        height: 34px;
+        z-index: 3;
+        background: repeating-linear-gradient(90deg, #7c0b17 0 9px, #c71f2e 20px, #7c0b17 40px);
+        border-bottom: 4px solid var(--bulb);
+        border-radius: 0 0 14px 14px;
+      }
+      .scr {
+        aspect-ratio: 16/9;
+        background: #000;
+        position: relative;
+        box-shadow: 0 0 90px #ffcf8a3d;
+      }
+      .scr video {
+        width: 100%;
+        height: 100%;
+        display: block;
+        background: #000;
+      }
+      .scr video::cue {
+        background: #000c;
+        color: #fff;
+      }
+      .snd {
+        position: absolute;
+        inset: 0 0 54px;
+        display: grid;
+        place-items: center;
+        text-align: center;
+        background: #3d0810;
+        padding: 16px;
+        pointer-events: none;
+      }
+      .snd b {
+        font: 400 clamp(24px, 4vw, 44px)/1.1 Limelight;
+      }
+      .now {
+        max-width: 1000px;
+        margin: 16px auto 0;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 8px 44px;
+      }
+      h1 {
+        font-size: clamp(28px, 4vw, 42px);
+        line-height: 1.08;
+        text-wrap: balance;
+      }
+      .now p {
+        margin-top: 8px;
+      }
+      .meta {
+        color: var(--dim);
+      }
+      .pp {
+        margin-top: 14px;
+        min-height: 44px;
+        padding: 0 22px;
+        border: 0;
+        border-radius: 4px;
+        background: var(--bulb);
+        color: #3d0810;
+        font-weight: 700;
+      }
+      .ch button {
+        display: flex;
+        gap: 14px;
+        width: 100%;
+        text-align: left;
+        border: 0;
+        border-bottom: 1px solid #7a2630;
+        background: none;
+        min-height: 44px;
+        align-items: center;
+        padding: 4px 8px;
+      }
+      .ch button:hover,
+      .ch .on {
+        background: #7a1420;
+      }
+      .ch time {
+        color: var(--bulb);
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+      }
+      .board {
+        display: flex;
+        gap: 14px 24px;
+        align-items: center;
+        flex-wrap: wrap;
+        margin: 38px 0 4px;
+        padding: 16px 20px;
+        background: #fff6e6;
+        color: #2a060b;
+        border: 8px solid var(--red);
+        outline: 5px dotted var(--bulb);
+        outline-offset: -7px;
+      }
+      .board h2 {
+        font-size: clamp(25px, 3.4vw, 36px);
+        line-height: 1.05;
+        margin-right: auto;
+      }
+      .board input {
+        min-height: 46px;
+        width: min(330px, 100%);
+        border: 2px solid #2a060b;
+        background: #fff;
+        color: #2a060b;
+        padding: 0 14px;
+        font-size: 16px;
+        color-scheme: light;
+      }
+      h3 {
+        font: 400 26px/1.1 Limelight;
+        margin: 30px 0 12px;
+      }
+      .g {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(min(215px, 46%), 1fr));
+        gap: 22px 18px;
+        align-items: start;
+      }
+      .t {
+        border: 0;
+        background: none;
+        padding: 0;
+        text-align: left;
+        display: block;
+      }
+      .ps {
+        aspect-ratio: 16/10;
+        position: relative;
+        overflow: hidden;
+        background: #3d0810;
+        border: 3px solid #7a2630;
+        transition: 0.2s;
+      }
+      .t:hover .ps,
+      .t[aria-current="true"] .ps {
+        border-color: var(--bulb);
+        box-shadow: 0 0 30px #ffcf8a66;
+      }
+      .ps canvas {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+      .shut {
+        background: repeating-linear-gradient(90deg, #3d060c 0 7px, #7c111c 15px, #5e0a14 23px, #3d060c 30px);
+      }
+      .ps .w {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+      }
+      .ps .w i {
+        width: 6px;
+        background: var(--bulb);
+        border-radius: 3px;
+      }
+      .ps u {
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        height: 6px;
+        background: var(--bulb);
+      }
+      .ps em {
+        position: absolute;
+        right: 6px;
+        top: 6px;
+        background: #2a060be6;
+        padding: 2px 8px;
+        font-style: normal;
+        font-size: 14px;
+        font-weight: 700;
+      }
+      .t b {
+        display: block;
+        margin-top: 8px;
+        line-height: 1.25;
+        font-weight: 700;
+      }
+      .t small {
+        display: block;
+        font-size: 15px;
+        color: var(--dim);
+      }
+      .t .hot {
+        color: var(--bulb);
+      }
+      .hit {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr);
+        gap: 4px 16px;
+        width: 100%;
+        border: 0;
+        border-bottom: 1px solid #7a2630;
+        background: none;
+        text-align: left;
+        padding: 11px 8px;
+        min-height: 48px;
+      }
+      .hit:hover {
+        background: #7a1420;
+      }
+      .hit time {
+        color: var(--bulb);
+        font-weight: 700;
+      }
+      .hit small {
+        color: var(--dim);
+        font-size: 15px;
+      }
+      .note {
+        color: var(--dim);
+        font-size: 15px;
+        margin-top: 38px;
+      }
+      .toast {
+        background: #fff6e6;
+        color: #2a060b;
+        font-weight: 700;
+      }
+      @media (max-width: 640px) {
+        .now {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .in {
+          padding-inline: 12px;
+        }
+        .stage {
+          margin-inline: -12px;
+          padding: 22px 5% 12px;
+        }
+        .val {
+          height: 24px;
+        }
+        .stage.play::before,
+        .stage.play::after {
+          width: 4.6%;
+        }
+        .g {
+          gap: 18px 12px;
+        }
+      }
+      .none {
+        margin-top: 24px;
+      }
+      #cap {
+        margin-top: 14px;
+        min-height: 3em;
+      }
+
+      #trouble {
+        position: fixed;
+        left: 50%;
+        top: 16px;
+        transform: translateX(-50%);
+        z-index: 99;
+        background: #1a1a1a;
+        color: #fff;
+        border-radius: 10px;
+        padding: 12px 18px;
+        display: flex;
+        gap: 16px;
+        align-items: center;
+        max-width: calc(100vw - 24px);
+        font-size: 16px;
+      }
+      #trouble[hidden] {
+        display: none;
+      }
+      #trouble p {
+        margin: 0;
+      }
+      #trouble button {
+        background: #fff;
+        color: #1a1a1a;
+        border: 0;
+        border-radius: 7px;
+        min-height: 40px;
+        padding: 0 16px;
+        font-weight: 600;
+        flex: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="trouble" role="alert" hidden></div>
+    <dialog id="dlg" aria-labelledby="dt"></dialog>
+    <div class="toast" id="toast" role="status"></div>
+    <main class="in">
+      <div class="stage" id="stage">
+        <div class="val"></div>
+        <div class="scr">
+          <video id="v" controls playsinline preload="metadata"></video>
+          <div class="snd" id="snd" hidden></div>
+        </div>
+      </div>
+      <section class="now" id="now" aria-live="polite"></section>
+      <div class="board">
+        <h2>Now showing</h2>
+        <input
+          id="q"
+          type="search"
+          placeholder="Search titles and spoken words"
+          aria-label="Search titles and spoken words"
+        />
+      </div>
+      <div id="list"></div>
+    </main>
+
+    <!-- bridge -->
+    <script type="module">
+      const SERVICE = "lantern";
+      const $ = (id) => document.getElementById(id);
+      const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => "&#" + c.charCodeAt(0) + ";");
+      const M = "January February March April May June July August September October November December".split(
+        " ",
+      );
+      const W = "Sunday Monday Tuesday Wednesday Thursday Friday Saturday".split(" ");
+      const wd = (d) => new Date(d.slice(0, 10)).getUTCDay();
+      const add = (d, n) => new Date(Date.parse(d.slice(0, 10)) + n * 864e5).toISOString().slice(0, 10);
+      const day = (d) =>
+        `${+d.slice(8, 10)} ${M[d.slice(5, 7) - 1].slice(0, 3)}${d.slice(0, 4) === TODAY.slice(0, 4) ? "" : " " + d.slice(0, 4)}`;
+
+      /** A moment as it stands in Berlin: 2027-03-22T09:00. */
+      const berlin = (moment) =>
+        new Intl.DateTimeFormat("sv-SE", {
+          timeZone: "Europe/Berlin",
+          dateStyle: "short",
+          timeStyle: "short",
+        })
+          .format(new Date(moment))
+          .replace(" ", "T");
+
+      /** What the page shows, as the app last said it, and the app's own day. */
+      let D = {};
+      let TODAY = "2027-03-22";
+
+      /** The app said no: its own words, and its code where it has one. */
+      class Refused extends Error {
+        constructor(message, code) {
+          super(message);
+          this.code = code;
+        }
+      }
+      /** The app's own time, as its last answer gave it. */
+      let NOW = new Date(0);
+
+      /** One call of the app's API. The window makes it with Vasishta's rest tool, which adds the sign-in. */
+      async function call(reason, method, endpoint, { path = {}, query = {}, body, headers = {} } = {}) {
+        const answer = await fetch("/api/agent/tools/rest", {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({
+            reason,
+            service: SERVICE,
+            method,
+            endpoint,
+            path_params: path,
+            query_params: query,
+            headers,
+            ...(body ? { body } : {}),
+          }),
+        });
+        const out = await answer.json();
+        if (out.refusal) throw new Refused(out.message, out.refusal);
+        if (!out.status) throw new Refused(out.message ?? "Vasishta did not make the call.");
+        if (out.headers?.date) NOW = new Date(out.headers.date);
+        const error = out.body?.error;
+        if (out.body?.ok === false) throw new Refused(out.body.message, error);
+        if (out.status >= 400)
+          throw new Refused(
+            error?.message ?? `${SERVICE} answered ${out.status}.`,
+            error?.code ?? String(out.status),
+          );
+        return out.body;
+      }
+      let hide;
+      const toast = (text) => {
+        $("toast").textContent = text;
+        clearTimeout(hide);
+        hide = setTimeout(() => ($("toast").textContent = ""), 5000);
+      };
+
+      /** A dialog, without a form, which the window's sandbox would block; `work` gives a fault in words, or nothing and the dialog closes. */
+      function ask(title, body, go, work) {
+        const at = $("dlg");
+        at.innerHTML = `<div class="form"><h2 id="dt">${title}</h2>${body}<p class="err" id="err" role="alert"></p><div class="end"><button type="button" class="btn" data-x>Close</button>${go ? `<button type="button" class="btn go">${go}</button>` : ""}</div></div>`;
+        at.showModal();
+        at.querySelector("[data-x]").onclick = () => at.close();
+        const button = at.querySelector(".end .go");
+        at.onkeydown = (event) => {
+          if (!button || event.key !== "Enter" || event.target.tagName !== "INPUT") return;
+          event.preventDefault();
+          button.click();
+        };
+        if (!button) return;
+        button.onclick = async () => {
+          button.disabled = true;
+          busy += 1;
+          let fault;
+          try {
+            fault = await work();
+          } catch (error) {
+            fault = error.message;
+          }
+          busy -= 1;
+          button.disabled = false;
+          if (fault) return ($("err").textContent = fault);
+          at.close();
+          refresh(true);
+        };
+      }
+      /** Escape closes it wherever the focus is: the browser does that only for a person's own key. */
+      document.addEventListener(
+        "keydown",
+        (event) => event.key === "Escape" && $("dlg").open && $("dlg").close(),
+      );
+      /** Refusals that the user's sign-in in Vasishta settles. */
+      const SIGN_IN = [
+        "auth_missing",
+        "credential_missing",
+        "sign_in_required",
+        "credential_expired",
+        "credential_rejected",
+      ];
+      let shown = "";
+      let busy = 0;
+
+      /** Read everything again and draw it when something changed. */
+      async function refresh(force) {
+        const before = busy;
+        try {
+          const next = await load();
+          if (!force && (before !== busy || busy || held())) return;
+          const text = JSON.stringify(next);
+          $("trouble").hidden = true;
+          if (text === shown && !force) return;
+          shown = text;
+          D = next;
+          draw();
+        } catch (error) {
+          const signIn = SIGN_IN.includes(error.code);
+          $("trouble").hidden = false;
+          $("trouble").innerHTML =
+            `<p>${signIn ? "Vasishta is not signed in to this app yet." : `Can't read the app: ${esc(error.message)}`}</p>${signIn ? '<button data-a="signin">Sign in</button>' : ""}`;
+          if (!(error instanceof Refused)) console.error(error);
+        }
+      }
+
+      /** Do a change, then show what the app made of it. What it refuses is said in its own words. */
+      async function change(work, done) {
+        busy += 1;
+        let said = "";
+        try {
+          const result = await work();
+          said = typeof done === "function" ? done(result) : done;
+        } catch (error) {
+          said = error.message;
+          if (!(error instanceof Refused)) console.error(error);
+        }
+        busy -= 1;
+        await refresh(true);
+        if (said) toast(said);
+      }
+
+      /** A click on anything with data-a runs the action of that name with its data-v. */
+      const on = (actions) =>
+        document.addEventListener("click", (event) => {
+          const at = event.target.closest("[data-a]");
+          if (!at) return;
+          if (at.dataset.a === "signin") return window.openOutside?.(`/services/${SERVICE}`);
+          actions[at.dataset.a]?.(at.dataset.v, at, event);
+        });
+
+      /** The app is read again every few seconds, since the agent and the world change it too. */
+      function live() {
+        refresh(true);
+        setInterval(() => document.visibilityState === "visible" && !busy && !held() && refresh(), 4000);
+      }
+      const video = $("v"),
+        minutes = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
+      /** How often, in seconds of film, the app is told how far the user is. */
+      const TELL = 5;
+      let at = null,
+        film = null,
+        query = "",
+        want = 0,
+        told = 0,
+        words = [],
+        track = null;
+      const held = () => false;
+      const title = (id) => D.titles.find((t) => t.id === id);
+
+      async function pages(reason, endpoint, name, asked = {}) {
+        const found = [];
+        for (let page = 1, more = true; more; page += 1) {
+          const got = await call(reason, "GET", endpoint, { query: { ...asked, page } });
+          found.push(...got[name]);
+          more = got.more;
+        }
+        return found;
+      }
+
+      async function search(q) {
+        try {
+          return await pages("Search the films", "/search", "hits", { q });
+        } catch (error) {
+          if (error.code !== "bad_search") throw error;
+          return [];
+        }
+      }
+
+      async function load() {
+        const q = query;
+        const [titles, going, hits] = await Promise.all([
+          pages("Show the programme", "/titles", "titles"),
+          call("Show what to go on with", "GET", "/continue"),
+          q ? search(q) : [],
+        ]);
+        return { titles, going: going.entries, hits, q };
+      }
+
+      /** Where a title starts: where the user stopped, unless it was seen to the end. */
+      const from = (t) => (t.place && !t.place.watched ? t.place.at : 0);
+      const short = (t) =>
+        t.series && t.title.startsWith(`${t.series.name}: `)
+          ? t.title.slice(t.series.name.length + 2)
+          : t.title;
+
+      function card(t) {
+        const coming = t.state === "coming";
+        const bars = Array.from(
+          { length: 17 },
+          (_, i) => `<i style="height:${18 + Math.abs(Math.sin(i * 1.7 + t.seconds)) * 52}%"></i>`,
+        ).join("");
+        return `<button class="t ${coming ? "soon" : ""}" data-a="${coming ? "soon" : "play"}" data-v="${t.id}" aria-current="${t.id === at}"><div class="ps">${t.kind === "sound" ? `<div class="w">${bars}</div>` : coming ? '<div class="w shut"></div>' : `<canvas width="480" height="300" data-p="${t.id}"></canvas>`}<em>${t.kind === "sound" ? "Sound, " : ""}${minutes(t.seconds)}</em>${t.place ? `<u style="width:${Math.min(100, (t.place.at / t.seconds) * 100)}%"></u>` : ""}</div> <b>${esc(short(t))}</b> <small>${esc(t.channel)}</small> ${coming ? `<small class="hot">From ${day(t.out_at)}</small>` : t.leaves_at ? `<small class="hot">Leaves on ${day(t.leaves_at)}, ${t.leaves_at.slice(11, 16)}</small>` : ""}</button>`;
+      }
+      const row = (name, titles) =>
+        titles.length ? `<h3>${esc(name)}</h3><div class="g">${titles.map(card).join("")}</div>` : "";
+
+      function list() {
+        const there = D.titles.filter((t) => t.state !== "left"),
+          alone = there.filter((t) => !t.series);
+        if (query) {
+          if (D.q !== query) return;
+          const hits = D.hits.filter((h) => h.title.state !== "left"),
+            said = hits.flatMap((h) => h.moments.map((m) => ({ ...m, title: h.title })));
+          const named = hits
+            .filter((h) => h.found_in.some((place) => place !== "captions"))
+            .map((h) => h.title);
+          $("list").innerHTML =
+            row("Titles", named) +
+              (said.length
+                ? `<h3>Spoken in a film</h3>${said.map((m) => `<button class="hit" data-a="jump" data-v="${m.title.id}" data-s="${m.start}"><time>${minutes(m.start)}</time> <span>“${esc(m.text)}”<br><small>${esc(m.title.title)}</small></span></button>`).join("")}`
+                : "") || '<p class="none">Nothing has all of these words. Only whole words count.</p>';
+        } else {
+          const series = [...new Map(there.filter((t) => t.series).map((t) => [t.series.id, t.series.name]))];
+          const parts = (id) =>
+            there.filter((t) => t.series?.id === id).sort((a, b) => a.series.part - b.series.part);
+          $("list").innerHTML =
+            row(
+              "Carry on watching",
+              D.going.map((e) => title(e.title.id)),
+            ) +
+            series.map(([id, name]) => row(name, parts(id))).join("") +
+            row(
+              "Films",
+              alone.filter((t) => t.kind === "film"),
+            ) +
+            row(
+              "To listen to",
+              alone.filter((t) => t.kind === "sound"),
+            );
+        }
+        for (const canvas of document.querySelectorAll("[data-p]"))
+          pictures.has(canvas.dataset.p) ? paint(canvas) : near.observe(canvas);
+      }
+
+      /*
+       * The app has no posters, so each card shows a moment of its own film, fetched once when the card
+       * first comes near the screen.
+       */
+      const pictures = new Map();
+      const paint = (canvas) =>
+        pictures.get(canvas.dataset.p) &&
+        canvas.getContext("2d").drawImage(pictures.get(canvas.dataset.p), 0, 0);
+      const near = new IntersectionObserver(
+        (seen) => {
+          for (const { isIntersecting, target } of seen) {
+            if (!isIntersecting) continue;
+            near.unobserve(target);
+            if (!pictures.has(target.dataset.p)) picture(target.dataset.p);
+          }
+        },
+        { rootMargin: "200px" },
+      );
+      async function picture(id) {
+        pictures.set(id, null);
+        try {
+          const { media_url } = await link(id),
+            still = document.createElement("video"),
+            kept = document.createElement("canvas");
+          [still.muted, still.preload, still.src] = [true, "auto", media_url];
+          still.onloadedmetadata = () => (still.currentTime = still.duration * 0.3);
+          still.onseeked = () => {
+            const { videoWidth: w, videoHeight: h } = still,
+              high = Math.min(h, w / 1.6),
+              wide = high * 1.6;
+            [kept.width, kept.height] = [480, 300];
+            kept
+              .getContext("2d")
+              .drawImage(still, (w - wide) / 2, (h - high) / 2, wide, high, 0, 0, 480, 300);
+            pictures.set(id, kept);
+            document.querySelectorAll(`[data-p="${id}"]`).forEach(paint);
+            still.removeAttribute("src");
+            still.load();
+          };
+        } catch (error) {
+          pictures.delete(id);
+          if (!(error instanceof Refused)) throw error;
+        }
+      }
+
+      const link = (id) => call("Play a film", "GET", "/titles/{title_id}/link", { path: { title_id: id } });
+
+      function about() {
+        const t = title(at);
+        $("now").innerHTML =
+          `<div><h1>${esc(t.title)}</h1><p class="meta">${esc(t.channel)}, ${minutes(t.seconds)}, in ${new Intl.DisplayNames("en", { type: "language" }).of(t.language)}${words.length ? ", with captions" : ""}</p><p>${esc(t.description)}</p><button class="pp" id="pp" data-a="run"></button></div> <div class="ch">${film.chapters.map((c) => `<button data-a="chapter" data-v="${c.start}"><time>${minutes(c.start)}</time> ${esc(c.name)}</button>`).join("")}</div>`;
+        mark();
+      }
+
+      /** Play; without sound where the browser wants a person's own press first. */
+      async function play() {
+        try {
+          await video.play();
+        } catch (error) {
+          if (error.name !== "NotAllowedError") return;
+          video.muted = true;
+          await video.play();
+          toast("Playing without sound. Turn it on at the screen.");
+        }
+      }
+
+      /** The chapter that plays, and for sound alone the words being said. */
+      function mark() {
+        const here = film.chapters.findLastIndex((c) => c.start <= video.currentTime + 0.1);
+        document
+          .querySelectorAll(".ch button")
+          .forEach((button, i) => button.classList.toggle("on", i === here));
+        $("pp").textContent =
+          `${video.paused ? "Play" : "Pause"}, ${minutes(Math.floor(video.currentTime))} of ${minutes(title(at).seconds)}`;
+        if ($("cap"))
+          $("cap").textContent =
+            words.find((c) => c.start <= video.currentTime && video.currentTime < c.end)?.text ?? "";
+      }
+
+      /** Put a title on the screen, at a second, and start it when asked. */
+      async function open(id, second, start) {
+        tell();
+        at = id;
+        const path = { title_id: id };
+        let found;
+        try {
+          found = await Promise.all([
+            link(id),
+            call("Show the chapters", "GET", "/titles/{title_id}", { path }),
+            call("Show the captions", "GET", "/titles/{title_id}/captions", { path }),
+          ]);
+        } catch (error) {
+          return toast(error.message);
+        }
+        if (at !== id) return;
+        const [{ media_url }, whole, { captions }] = found,
+          picture = whole.kind === "film";
+        [film, words, want, told] = [
+          { id, url: media_url, chapters: whole.chapters },
+          captions,
+          second,
+          second,
+        ];
+        if (track) track.mode = "disabled";
+        track = null;
+        video.src = media_url;
+        $("snd").hidden = picture;
+        $("snd").innerHTML = picture ? "" : `<div><b>${esc(whole.title)}</b><p id="cap"></p></div>`;
+        if (picture && captions.length) {
+          track = video.addTextTrack("captions", "Captions", whole.language);
+          track.mode = "showing";
+          for (const c of captions) track.addCue(new VTTCue(c.start, c.end, c.text));
+        }
+        about();
+        list();
+        if (start) play();
+      }
+
+      /** Tell the app how far the user watched, as any player with the link can. */
+      async function tell() {
+        const second = Math.floor(video.currentTime);
+        if (!film || want || second < 1 || second === told) return;
+        told = second;
+        await fetch(`${film.url}&at=${second}`, { method: "POST", mode: "no-cors", keepalive: true });
+      }
+
+      video.onloadedmetadata = () => {
+        if (want) video.currentTime = want;
+        want = 0;
+      };
+      video.onplay = () => {
+        $("stage").classList.add("play");
+        mark();
+      };
+      video.onpause = async () => {
+        if (video.seeking) return;
+        $("stage").classList.remove("play");
+        mark();
+        await tell();
+        refresh();
+      };
+      video.ontimeupdate = () => {
+        if (!film) return;
+        mark();
+        if (!video.paused && Math.abs(video.currentTime - told) >= TELL) tell();
+      };
+      video.onerror = () => video.getAttribute("src") && toast("This film can't be played any more.");
+      addEventListener("pagehide", tell);
+
+      function draw() {
+        TODAY = berlin(NOW).slice(0, 10);
+        list();
+        if (at) return;
+        const first =
+          D.going.find((e) => e.title.state === "out")?.title ?? D.titles.find((t) => t.state === "out");
+        if (first) open(first.id, from(first), false);
+      }
+
+      const up = () => scrollTo({ top: 0, behavior: "smooth" });
+      on({
+        play(id) {
+          up();
+          open(id, from(title(id)), true);
+        },
+        jump(id, button) {
+          up();
+          open(id, +button.dataset.s, true);
+        },
+        soon(id) {
+          const t = title(id);
+          toast(`${short(t)} opens on ${day(t.out_at)} at ${t.out_at.slice(11, 16)}.`);
+        },
+        run: () => (video.paused ? play() : video.pause()),
+        chapter(second) {
+          video.currentTime = +second;
+          play();
+        },
+      });
+      let typing;
+      $("q").oninput = () => {
+        query = $("q").value.trim();
+        clearTimeout(typing);
+        if (query) typing = setTimeout(() => refresh(true), 250);
+        else list();
+      };
+
+      live();
+    </script>
+  </body>
+</html>

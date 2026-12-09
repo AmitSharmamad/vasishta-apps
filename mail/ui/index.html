@@ -1,0 +1,1081 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mail</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Hanken+Grotesk:wght@400;500;600&display=swap"
+    />
+    <style>
+      :root {
+        color-scheme: light dark;
+      }
+      :root[data-mode="light"] {
+        color-scheme: light;
+      }
+      :root[data-mode="dark"] {
+        color-scheme: dark;
+      }
+      :root {
+        --bg: light-dark(#fff, #121212);
+        --ink: light-dark(#161616, #efedea);
+        --dim: light-dark(#6c6a67, #a09d98);
+        --rule: light-dark(#e8e6e3, #2c2b2a);
+        --hot: light-dark(#d93a12, #ff7b55);
+        --on: light-dark(#fff, #121212);
+      }
+      * {
+        box-sizing: border-box;
+        min-width: 0;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          16px/1.45 "Hanken Grotesk",
+          system-ui,
+          sans-serif;
+        overflow: hidden;
+      }
+      button,
+      input,
+      textarea {
+        font: inherit;
+        color: inherit;
+      }
+      button {
+        cursor: pointer;
+        border: 0;
+        background: none;
+      }
+      h1,
+      h2,
+      p {
+        margin: 0;
+      }
+      :focus-visible {
+        outline: 2px solid var(--hot);
+        outline-offset: 3px;
+      }
+      main {
+        height: 100dvh;
+        display: grid;
+        grid-template-rows: auto minmax(0, 1fr) auto;
+      }
+      header {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        padding: 8px max(2.4vw, 16px);
+      }
+      .marks {
+        flex: 1;
+        display: flex;
+        height: 44px;
+        align-items: center;
+        max-width: 620px;
+        margin-right: auto;
+      }
+      .marks button {
+        flex: 1;
+        height: 44px;
+        padding: 0 1.5px;
+        display: flex;
+        align-items: center;
+      }
+      .marks i {
+        display: block;
+        width: 100%;
+        height: 3px;
+        background: var(--rule);
+        transition: height 0.25s;
+      }
+      .marks .un i {
+        background: var(--ink);
+      }
+      .marks .at i {
+        height: 17px;
+        background: var(--hot);
+      }
+      header > button {
+        min-height: 44px;
+        font-weight: 600;
+        white-space: nowrap;
+      }
+      header > button:hover {
+        color: var(--hot);
+      }
+      .pg {
+        overflow-y: auto;
+        overscroll-behavior: contain;
+      }
+      .lt {
+        max-width: 728px;
+        margin: auto;
+        padding: clamp(22px, 7vh, 76px) 24px 60px;
+        animation: in 0.38s cubic-bezier(0.2, 0.7, 0.2, 1);
+      }
+      @keyframes in {
+        from {
+          opacity: 0;
+          transform: translateX(34px);
+        }
+      }
+      .who {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        align-items: baseline;
+        color: var(--dim);
+        font-size: 17px;
+      }
+      .who b {
+        color: var(--ink);
+        font-weight: 600;
+      }
+      .who time {
+        flex: none;
+      }
+      .who span {
+        overflow-wrap: anywhere;
+      }
+      h1 {
+        font:
+          400 clamp(34px, 5.4vw, 56px)/1.06 Newsreader,
+          Georgia,
+          serif;
+        letter-spacing: -0.025em;
+        text-wrap: balance;
+        margin: 12px 0 30px;
+      }
+      .tx {
+        font:
+          400 21px/1.6 Newsreader,
+          Georgia,
+          serif;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+      }
+      .at2 {
+        display: inline-flex;
+        gap: 10px;
+        align-items: baseline;
+        border: 1px solid var(--rule);
+        border-radius: 7px;
+        padding: 10px 14px;
+        margin: 24px 10px 0 0;
+        font-weight: 500;
+      }
+      .at2 small {
+        color: var(--dim);
+        font-size: 13px;
+      }
+      details {
+        border-top: 1px solid var(--rule);
+        margin-top: 34px;
+      }
+      details ~ details {
+        margin-top: 0;
+      }
+      summary {
+        cursor: pointer;
+        padding: 13px 0;
+        color: var(--dim);
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        list-style: none;
+      }
+      summary::-webkit-details-marker {
+        display: none;
+      }
+      summary b {
+        color: var(--ink);
+        font-weight: 600;
+      }
+      summary:hover b {
+        color: var(--hot);
+      }
+      details .tx {
+        font-size: 18px;
+        padding-bottom: 22px;
+      }
+      .re {
+        margin-top: 40px;
+        border-top: 2px solid var(--hot);
+        padding-top: 14px;
+      }
+      .re p {
+        color: var(--dim);
+      }
+      .re textarea,
+      .wr textarea {
+        width: 100%;
+        border: 0;
+        background: none;
+        resize: none;
+        font:
+          400 21px/1.6 Newsreader,
+          Georgia,
+          serif;
+        padding: 8px 0;
+        min-height: 150px;
+        field-sizing: content;
+      }
+      .re textarea:focus,
+      .wr :focus {
+        outline: 0;
+      }
+      .tag {
+        color: var(--dim);
+      }
+      .bar {
+        border-top: 1px solid var(--rule);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 16px;
+        min-height: 69px;
+      }
+      .bar button {
+        min-height: 48px;
+        padding: 0 22px;
+        border-radius: 24px;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        white-space: nowrap;
+      }
+      .bar button:hover {
+        background: var(--rule);
+      }
+      .bar .go {
+        background: var(--ink);
+        color: var(--on);
+      }
+      .bar .go:hover {
+        background: var(--hot);
+      }
+      .bar .go.s {
+        background: var(--hot);
+      }
+      kbd {
+        font: 500 13px "Hanken Grotesk";
+        opacity: 0.6;
+      }
+      .st {
+        position: absolute;
+        left: max(2.4vw, 16px);
+        color: var(--dim);
+      }
+      .st button {
+        min-height: 44px;
+        padding: 0 6px;
+        color: var(--hot);
+        display: inline;
+      }
+      .nx {
+        position: absolute;
+        right: max(2.4vw, 16px);
+        color: var(--dim);
+        max-width: 22vw;
+        text-align: right;
+        font-size: 15px;
+        line-height: 1.3;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .ix {
+        max-width: 1080px;
+        margin: auto;
+        padding: 26px 24px 60px;
+      }
+      .ix .q {
+        width: 100%;
+        border: 0;
+        border-bottom: 2px solid var(--ink);
+        background: none;
+        border-radius: 0;
+        font:
+          400 clamp(28px, 4vw, 42px)/1.2 Newsreader,
+          serif;
+        padding: 6px 0 12px;
+      }
+      .ix .q:focus {
+        outline: 0;
+        border-color: var(--hot);
+      }
+      .ix .q::placeholder,
+      .wr ::placeholder {
+        color: var(--dim);
+        opacity: 0.75;
+      }
+      .fl {
+        display: flex;
+        gap: 22px;
+        padding: 8px 0 14px;
+      }
+      .fl button {
+        min-height: 44px;
+        padding: 0;
+        color: var(--dim);
+        font-weight: 600;
+      }
+      .fl [aria-current="true"] {
+        color: var(--hot);
+      }
+      .rw {
+        display: grid;
+        grid-template-columns: 190px minmax(0, 1fr) 70px;
+        gap: 18px;
+        width: 100%;
+        text-align: left;
+        padding: 12px 0;
+        border-bottom: 1px solid var(--rule);
+        align-items: baseline;
+      }
+      .rw span {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        color: var(--dim);
+      }
+      .rw b {
+        font-weight: 400;
+        color: var(--ink);
+      }
+      .rw.un b {
+        font-weight: 600;
+      }
+      .rw time {
+        color: var(--dim);
+        text-align: right;
+      }
+      .rw:hover b {
+        color: var(--hot);
+      }
+      .wr input {
+        width: 100%;
+        border: 0;
+        background: none;
+        padding: 6px 0;
+      }
+      .wr .to {
+        font-size: 19px;
+        border-bottom: 1px solid var(--rule);
+      }
+      .wr .su {
+        font:
+          400 clamp(34px, 5.4vw, 56px)/1.1 Newsreader,
+          serif;
+        letter-spacing: -0.025em;
+        margin: 12px 0 16px;
+      }
+      .er {
+        color: var(--hot);
+        font-weight: 600;
+        min-height: 24px;
+      }
+      .end h1 {
+        margin-top: 8vh;
+      }
+      .note {
+        color: var(--dim);
+        font-size: 13px;
+        margin-top: 50px;
+      }
+      @media (max-width: 1060px) {
+        .nx,
+        .st {
+          display: none;
+        }
+        .bar .st.up {
+          display: flex;
+          align-items: center;
+          position: static;
+        }
+      }
+      @media (max-width: 700px) {
+        kbd {
+          display: none;
+        }
+        .rw {
+          grid-template-columns: minmax(0, 1fr) auto;
+          gap: 0 12px;
+        }
+        .rw span:nth-child(2) {
+          grid-row: 2;
+          grid-column: 1/-1;
+        }
+        .lt {
+          padding-inline: 20px;
+        }
+        .tx {
+          font-size: 20px;
+        }
+        .bar {
+          gap: 4px;
+          padding-inline: 8px;
+          flex-wrap: wrap;
+        }
+        .bar button {
+          padding: 0 17px;
+        }
+        header {
+          gap: 14px;
+        }
+        .bar .st.up {
+          width: 100%;
+          justify-content: center;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          animation: none !important;
+          transition: none !important;
+        }
+      }
+      .still .lt {
+        animation: none;
+      }
+      .lb {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-top: 34px;
+      }
+      .lb button {
+        min-height: 36px;
+        padding: 0 13px;
+        border: 1px solid var(--rule);
+        border-radius: 18px;
+        font-size: 14px;
+        color: var(--dim);
+      }
+      .lb [aria-checked="true"] {
+        color: var(--on);
+        background: var(--ink);
+        border-color: var(--ink);
+      }
+      .lb button:hover {
+        border-color: var(--ink);
+      }
+      button.at2:hover {
+        border-color: var(--ink);
+      }
+      .fi {
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        border: 1px solid var(--rule);
+        border-radius: 7px;
+        padding: 14px;
+        margin: 14px 0 0;
+        max-height: 340px;
+        overflow: auto;
+        font-size: 14px;
+      }
+      .all {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        min-height: 44px;
+      }
+      .all input {
+        width: 20px;
+        height: 20px;
+        accent-color: var(--hot);
+      }
+      .bar .st {
+        z-index: 1;
+      }
+      .fl {
+        flex-wrap: wrap;
+        gap: 0 22px;
+      }
+
+      #trouble {
+        position: fixed;
+        left: 50%;
+        top: 16px;
+        transform: translateX(-50%);
+        z-index: 99;
+        background: #1a1a1a;
+        color: #fff;
+        border-radius: 10px;
+        padding: 12px 18px;
+        display: flex;
+        gap: 16px;
+        align-items: center;
+        max-width: calc(100vw - 24px);
+        font-size: 16px;
+      }
+      #trouble[hidden] {
+        display: none;
+      }
+      #trouble p {
+        margin: 0;
+      }
+      #trouble button {
+        background: #fff;
+        color: #1a1a1a;
+        border: 0;
+        border-radius: 7px;
+        min-height: 40px;
+        padding: 0 16px;
+        font-weight: 600;
+        flex: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="trouble" role="alert" hidden></div>
+
+    <main>
+      <header>
+        <nav class="marks" id="mk" aria-label="Inbox, letter by letter"></nav>
+        <button data-a="index" id="ib">All letters</button><button data-a="write">Write</button>
+      </header>
+      <div class="pg" id="pg" aria-live="polite"></div>
+      <div class="bar" id="bar"></div>
+    </main>
+
+    <!-- bridge -->
+    <script type="module">
+      const SERVICE = "mail";
+      const $ = (id) => document.getElementById(id);
+      const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => "&#" + c.charCodeAt(0) + ";");
+      const M = "January February March April May June July August September October November December".split(
+        " ",
+      );
+      const W = "Sunday Monday Tuesday Wednesday Thursday Friday Saturday".split(" ");
+      const wd = (d) => new Date(d.slice(0, 10)).getUTCDay();
+      const add = (d, n) => new Date(Date.parse(d.slice(0, 10)) + n * 864e5).toISOString().slice(0, 10);
+      const day = (d) =>
+        `${+d.slice(8, 10)} ${M[d.slice(5, 7) - 1].slice(0, 3)}${d.slice(0, 4) === TODAY.slice(0, 4) ? "" : " " + d.slice(0, 4)}`;
+
+      /** A moment as it stands in Berlin: 2027-03-22T09:00. */
+      const berlin = (moment) =>
+        new Intl.DateTimeFormat("sv-SE", {
+          timeZone: "Europe/Berlin",
+          dateStyle: "short",
+          timeStyle: "short",
+        })
+          .format(new Date(moment))
+          .replace(" ", "T");
+
+      /** What the page shows, as the app last said it, and the app's own day. */
+      let D = {};
+      let TODAY = "2027-03-22";
+
+      /** The app said no: its own words, and its code where it has one. */
+      class Refused extends Error {
+        constructor(message, code) {
+          super(message);
+          this.code = code;
+        }
+      }
+      /** The app's own time, as its last answer gave it. */
+      let NOW = new Date(0);
+
+      /** One call of the app's API. The window makes it with Vasishta's rest tool, which adds the sign-in. */
+      async function call(reason, method, endpoint, { path = {}, query = {}, body, headers = {} } = {}) {
+        const answer = await fetch("/api/agent/tools/rest", {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({
+            reason,
+            service: SERVICE,
+            method,
+            endpoint,
+            path_params: path,
+            query_params: query,
+            headers,
+            ...(body ? { body } : {}),
+          }),
+        });
+        const out = await answer.json();
+        if (out.refusal) throw new Refused(out.message, out.refusal);
+        if (!out.status) throw new Refused(out.message ?? "Vasishta did not make the call.");
+        if (out.headers?.date) NOW = new Date(out.headers.date);
+        const error = out.body?.error;
+        if (out.body?.ok === false) throw new Refused(out.body.message, error);
+        if (out.status >= 400)
+          throw new Refused(
+            error?.message ?? `${SERVICE} answered ${out.status}.`,
+            error?.code ?? String(out.status),
+          );
+        return out.body;
+      }
+      /** Refusals that the user's sign-in in Vasishta settles. */
+      const SIGN_IN = [
+        "auth_missing",
+        "credential_missing",
+        "sign_in_required",
+        "credential_expired",
+        "credential_rejected",
+      ];
+      let shown = "";
+      let busy = 0;
+
+      /** Read everything again and draw it when something changed. */
+      async function refresh(force) {
+        const before = busy;
+        try {
+          const next = await load();
+          if (!force && (before !== busy || busy || held())) return;
+          const text = JSON.stringify(next);
+          $("trouble").hidden = true;
+          if (text === shown && !force) return;
+          shown = text;
+          D = next;
+          draw();
+        } catch (error) {
+          const signIn = SIGN_IN.includes(error.code);
+          $("trouble").hidden = false;
+          $("trouble").innerHTML =
+            `<p>${signIn ? "Vasishta is not signed in to this app yet." : `Can't read the app: ${esc(error.message)}`}</p>${signIn ? '<button data-a="signin">Sign in</button>' : ""}`;
+          if (!(error instanceof Refused)) console.error(error);
+        }
+      }
+
+      /** Do a change, then show what the app made of it. What it refuses is said in its own words. */
+      async function change(work, done) {
+        busy += 1;
+        let said = "";
+        try {
+          const result = await work();
+          said = typeof done === "function" ? done(result) : done;
+        } catch (error) {
+          said = error.message;
+          if (!(error instanceof Refused)) console.error(error);
+        }
+        busy -= 1;
+        await refresh(true);
+        if (said) toast(said);
+      }
+
+      /** A click on anything with data-a runs the action of that name with its data-v. */
+      const on = (actions) =>
+        document.addEventListener("click", (event) => {
+          const at = event.target.closest("[data-a]");
+          if (!at) return;
+          if (at.dataset.a === "signin") return window.openOutside?.(`/services/${SERVICE}`);
+          actions[at.dataset.a]?.(at.dataset.v, at, event);
+        });
+
+      /** The app is read again every few seconds, since the agent and the world change it too. */
+      function live() {
+        refresh(true);
+        setInterval(() => document.visibilityState === "visible" && !busy && !held() && refresh(), 4000);
+      }
+      const LONG = ".rw";
+
+      /** What is scrolled away is hidden until it comes near again, so whoever reads the page as words reads what is in view. What has the focus stays. */
+      const sight = new IntersectionObserver(
+        (all) => {
+          for (const { target, isIntersecting } of all) {
+            if (!target.isConnected) sight.unobserve(target);
+            else
+              target.style.visibility =
+                isIntersecting || target.contains(document.activeElement) ? "" : "hidden";
+          }
+        },
+        { root: document, rootMargin: "80px", scrollMargin: "80px" },
+      );
+      const watched = new WeakSet();
+      function sighted() {
+        for (const one of document.querySelectorAll(LONG)) {
+          if (watched.has(one)) continue;
+          watched.add(one);
+          sight.observe(one);
+        }
+      }
+      new MutationObserver(sighted).observe(document.body, { childList: true, subtree: true });
+      sighted();
+      const PLACES = { inbox: "Inbox", archive: "Filed", sent: "Sent", drafts: "Drafts", trash: "Trash" };
+      let queue = [],
+        at = null,
+        view = "letter",
+        place = "inbox",
+        words = "",
+        answering = null,
+        undo = null,
+        fading,
+        filed = 0,
+        answered = 0;
+
+      const held = () => view === "write" || answering !== null || document.activeElement?.id === "q";
+      const toast = (text) => say(esc(text));
+
+      /** Every mail of a search, whatever the number of pages; `most` pages at most. */
+      async function find(query, most = 8) {
+        const mails = [];
+        let page;
+        do {
+          const got = await call("Find mails", "GET", "/mails", {
+            query: { ...query, ...(page ? { page } : {}) },
+          });
+          mails.push(...got.mails);
+          page = got.next_page;
+          most -= 1;
+        } while (page && most);
+        return mails;
+      }
+
+      /** The newest mail of each thread, in the order given. */
+      function threads(mails) {
+        const seen = new Map();
+        for (const mail of mails) {
+          const first = seen.get(mail.thread_id);
+          if (first) first.unread ||= mail.unread;
+          else seen.set(mail.thread_id, { ...mail });
+        }
+        return [...seen.values()];
+      }
+
+      /** The list as asked for: a place, or words looked for in names, subjects and texts. */
+      async function listed() {
+        if (!words) return threads(await find({ in: place }));
+        const found = [];
+        for (const field of ["from", "to", "subject", "text"])
+          found.push(...(await find({ [field]: words }, 2)));
+        return threads(found.sort((a, b) => Date.parse(b.date) - Date.parse(a.date)));
+      }
+
+      async function load() {
+        const inbox = threads(await find({ in: "inbox" })).sort((a, b) => b.unread - a.unread);
+        const { labels } = await call("Show the labels", "GET", "/labels");
+        const there = new Set(inbox.map((m) => m.thread_id));
+        queue = [...new Set([...queue.filter((id) => there.has(id)), ...there])];
+        if (at === null) at = queue[0];
+        const letter = at
+          ? await call("Read the letter", "GET", "/threads/{id}", { path: { id: at } }).catch(gone)
+          : null;
+        return {
+          inbox,
+          labels,
+          letter,
+          list: view === "index" ? await listed() : [],
+          now: NOW.toISOString(),
+        };
+      }
+
+      function gone(error) {
+        if (error.code !== "not_found") throw error;
+        return null;
+      }
+
+      const name = (person) => person.name ?? person.email;
+      const own = (mail) => mail.state !== "received";
+      const newest = (thread) =>
+        thread.mails.filter((m) => m.state !== "draft").at(-1) ?? thread.mails.at(-1);
+      const draft = (thread) => thread.mails.find((m) => m.state === "draft");
+      const row = (id) => D.inbox.find((m) => m.thread_id === id);
+      const names = (people) => people.map((p) => esc(name(p))).join(", ");
+      function when(moment) {
+        const at = berlin(moment);
+        return at.startsWith(TODAY) ? `Today, ${at.slice(11)}` : `${W[wd(at)]} ${day(at)}`;
+      }
+
+      function marks() {
+        $("mk").innerHTML = queue
+          .map((id) => {
+            const mail = row(id),
+              text = `${esc(name(mail.from))}: ${esc(mail.subject)}, ${day(berlin(mail.date))}${mail.unread ? ", unread" : ""}`;
+            return `<button class="${mail.unread ? "un" : ""} ${id === at && view === "letter" ? "at" : ""}" data-a="go" data-v="${id}" title="${text}" aria-label="${text}"><i></i></button>`;
+          })
+          .join("");
+        $("ib").textContent = view === "index" ? "Back to reading" : "All letters";
+      }
+
+      const file = (a) =>
+        `<button class="at2" data-a="open" data-v="${a.id}">${esc(a.name)} <small>${a.size} bytes</small></button>`;
+
+      function letter() {
+        const thread = D.letter;
+        if (!thread) {
+          const left = queue.length;
+          return `<div class="lt end"><h1>${left ? "That was the last one." : "Your inbox is empty."}</h1><p class="tx">You filed ${filed} and answered ${answered}.${left ? ` ${left} letters stay for later.` : ""}</p></div>`;
+        }
+        const mail = newest(thread),
+          older = thread.mails.filter((m) => m !== mail && m.state !== "draft").reverse();
+        const labels = D.labels
+          .map(
+            ({ name }) =>
+              `<button data-a="label" data-v="${esc(name)}" role="checkbox" aria-checked="${thread.labels.includes(name)}">${esc(name)}</button>`,
+          )
+          .join("");
+        const back = mail.bounced.length
+          ? `<p class="er">Came back from ${mail.bounced.map(esc).join(", ")}</p>`
+          : "";
+        const reply =
+          answering === null
+            ? ""
+            : `<section class="re"><p>Your answer to ${draft(thread) ? names(draft(thread).to) : own(mail) ? names(mail.to) : esc(name(mail.reply_to ?? mail.from))}</p><textarea id="rt" aria-label="Your answer">${esc(answering)}</textarea>${!draft(thread) && mail.to.length + mail.cc.length > 1 ? '<label class="all"><input type="checkbox" id="all"> Answer everyone</label>' : ""}<p class="er" id="er" role="alert"></p></section>`;
+        return `<article class="lt"><div class="who"><span><b>${own(mail) ? "You" : esc(name(mail.from))}</b>${own(mail) || !mail.from.name ? "" : ` (${esc(mail.from.email)})`} to ${names(mail.to)}${mail.cc.length ? `, copy to ${names(mail.cc)}` : ""}</span> <time>${when(mail.date)}</time></div><h1>${esc(thread.subject || "No subject").replaceAll("-", "‑")}</h1>${back}<div class="tx">${esc(mail.text)}</div>${mail.attachments.map(file).join("")}<div id="file"></div>${reply}<div class="lb" role="group" aria-label="Labels">${labels}</div>${older.map((m) => `<details><summary><span><b>${own(m) ? "You" : esc(name(m.from))}</b> wrote before</span> <span>${day(berlin(m.date))}</span></summary><div class="tx">${esc(m.text)}</div>${m.attachments.map(file).join("")}</details>`).join("")}</article>`;
+      }
+
+      const rows = () =>
+        D.list
+          .map(
+            (m) =>
+              `<button class="rw ${m.unread ? "un" : ""}" data-a="go" data-v="${m.thread_id}"><span><b>${esc(["received"].includes(m.state) ? name(m.from) : m.to.map(name).join(", ") || "Nobody yet")}</b></span> <span><b>${esc(m.subject || "No subject")}</b>&ensp;${esc(m.preview)}</span> <time>${day(berlin(m.date))}</time></button>`,
+          )
+          .join("") || '<p style="padding:20px 0">No letter matches that.</p>';
+      const places = () =>
+        Object.entries(PLACES)
+          .map(
+            ([k, n]) =>
+              `<button data-a="place" data-v="${k}" aria-current="${!words && place === k}">${n}</button>`,
+          )
+          .join("");
+
+      function bar() {
+        const thread = D.letter,
+          next = row(queue[queue.indexOf(at) + 1]);
+        const told = undo
+          ? `<span class="st up" role="status">${undo.text}${undo.act ? '&nbsp;<button data-a="undo">Undo</button>' : ""}</span>`
+          : "";
+        const unread = D.inbox.filter((m) => m.unread).length;
+        let html = told;
+        if (view === "write")
+          html +=
+            '<button data-a="leave">Throw away</button><button data-a="keep">Keep as draft</button><button class="go s" data-a="post">Send</button>';
+        else if (view === "letter" && !thread)
+          html += '<button class="go" data-a="again">Start again from the top</button>';
+        else if (view === "letter" && answering !== null)
+          html +=
+            '<button data-a="leave">Not now</button><button data-a="keep">Keep as draft</button><button class="go s" data-a="send">Send</button>';
+        else if (view === "letter")
+          html += `${told || `<span class="st">${unread} unread</span>`}<button class="go" data-a="answer">${draft(thread) ? "Finish draft" : "Answer"} <kbd>R</kbd></button><button data-a="move" data-v="${thread.place === "inbox" ? "archive" : "inbox"}">${thread.place === "inbox" ? "File" : "To inbox"} <kbd>E</kbd></button>${thread.place === "trash" ? "" : '<button data-a="move" data-v="trash">Trash</button>'}<button data-a="next">Leave it <kbd>→</kbd></button>${next ? `<span class="nx">Next: ${esc(name(next.from))}</span>` : ""}`;
+        $("bar").innerHTML =
+          view === "letter" && thread && answering === null && told ? html.slice(told.length) : html;
+        $("bar").style.display = html ? "" : "none";
+      }
+
+      const write = () =>
+        `<div class="lt wr"><input class="to" id="to" list="pp" placeholder="To, several with a comma between" aria-label="To"><datalist id="pp">${[...new Set(D.inbox.map((m) => m.from.email))].map((e) => `<option value="${esc(e)}">`).join("")}</datalist><input class="to" id="cc" placeholder="Copy to" aria-label="Copy to"><input class="su" id="su" placeholder="Subject" aria-label="Subject" maxlength="200"><textarea id="bo" placeholder="Write your letter" aria-label="Letter"></textarea><p class="er" id="er" role="alert"></p></div>`;
+
+      let drawn = "";
+      function draw() {
+        TODAY = berlin(D.now).slice(0, 10);
+        marks();
+        const html =
+          view === "index"
+            ? `<div class="ix"><input class="q" id="q" type="search" placeholder="Search all letters" aria-label="Search all letters" value="${esc(words)}"><div class="fl" id="fl">${places()}</div> <div id="rows">${rows()}</div></div>`
+            : view === "write"
+              ? write()
+              : letter();
+        const key = `${view} ${at}`,
+          top = key === drawn ? $("pg").scrollTop : 0;
+        $("pg").innerHTML = html;
+        $("pg").classList.toggle("still", key === drawn);
+        $("pg").scrollTop = top;
+        drawn = key;
+        bar();
+      }
+
+      function say(text, act) {
+        clearTimeout(fading);
+        undo = { text, act };
+        fading = setTimeout(() => {
+          undo = null;
+          bar();
+        }, 9000);
+        bar();
+      }
+
+      /** Another letter, or the end; the one left behind was read. */
+      async function show(id) {
+        const left = D.letter;
+        view = "letter";
+        answering = null;
+        at = id ?? "";
+        if (left?.unread && left.id !== at)
+          await call("Mark the letter as read", "PATCH", "/threads/{id}", {
+            path: { id: left.id },
+            body: { unread: false },
+          });
+      }
+      const following = () => queue[queue.indexOf(at) + 1] ?? null;
+      const patch = (id, body) => call("Change the letter", "PATCH", "/threads/{id}", { path: { id }, body });
+      const people = (text) =>
+        text
+          .split(",")
+          .map((one) => one.trim())
+          .filter(Boolean);
+      const written = () => ({
+        to: people($("to").value),
+        cc: people($("cc").value),
+        subject: $("su").value.trim(),
+        text: $("bo").value,
+      });
+      const takeBack = (mail) => async () => {
+        await call("Take the mail back", "POST", "/mails/{id}/undo", { path: { id: mail.id } });
+        await show(mail.thread_id);
+      };
+
+      /** A step that may be refused while something is being written: the words stay where they are. */
+      async function step(work) {
+        busy += 1;
+        try {
+          await work();
+        } catch (error) {
+          $("er").textContent = error.message;
+          return;
+        } finally {
+          busy -= 1;
+        }
+        await refresh(true);
+      }
+
+      const acts = {
+        go: (id) => change(() => show(id)),
+        next: () => change(() => show(following())),
+        prev: () =>
+          change(() => show(queue[Math.max(0, (queue.includes(at) ? queue.indexOf(at) : queue.length) - 1)])),
+        again: () => change(() => show(queue[0])),
+        index() {
+          view = view === "index" ? "letter" : "index";
+          words = "";
+          refresh(true);
+        },
+        place(k) {
+          place = k;
+          words = "";
+          refresh(true);
+        },
+        write() {
+          view = "write";
+          draw();
+          $("to").focus();
+        },
+        leave() {
+          view = "letter";
+          answering = null;
+          draw();
+        },
+        move(to) {
+          const { id, place: from } = D.letter,
+            next = following();
+          change(async () => {
+            await show(next);
+            await patch(id, { place: to });
+            if (to === "archive") filed += 1;
+            say({ archive: "Filed.", inbox: "Back in the inbox.", trash: "In the trash." }[to], async () => {
+              await patch(id, { place: from });
+              if (to === "archive") filed -= 1;
+              queue = [id, ...queue];
+              await show(id);
+            });
+          });
+        },
+        label(name) {
+          const has = D.letter.labels.includes(name);
+          change(() => patch(D.letter.id, { [has ? "remove_labels" : "add_labels"]: [name] }));
+        },
+        async open(id) {
+          try {
+            const body = await call("Open the attachment", "GET", "/attachments/{id}", { path: { id } });
+            $("file").innerHTML =
+              `<pre class="fi">${esc(typeof body === "string" ? body : "This file can't be shown here.")}</pre>`;
+          } catch (error) {
+            say(esc(error.message));
+          }
+        },
+        answer() {
+          answering = draft(D.letter)?.text ?? "";
+          draw();
+          $("rt").oninput = () => (answering = $("rt").value);
+          $("rt").scrollIntoView({ block: "center" });
+          $("rt").focus({ preventScroll: true });
+        },
+        keep: () =>
+          step(async () => {
+            if (view === "write") await call("Keep a draft", "POST", "/drafts", { body: written() });
+            else {
+              const thread = D.letter,
+                held = draft(thread);
+              if (held)
+                await call("Change the draft", "PATCH", "/drafts/{id}", {
+                  path: { id: held.id },
+                  body: { text: answering },
+                });
+              else
+                await call("Keep a draft", "POST", "/drafts", {
+                  body: { in_reply_to: newest(thread).id, all: Boolean($("all")?.checked), text: answering },
+                });
+            }
+            view = "letter";
+            answering = null;
+            say("Kept under Drafts.");
+          }),
+        send: () =>
+          step(async () => {
+            const thread = D.letter,
+              held = draft(thread),
+              next = queue.includes(at) ? following() : at;
+            let mail;
+            if (held) {
+              if (held.text !== answering)
+                await call("Change the draft", "PATCH", "/drafts/{id}", {
+                  path: { id: held.id },
+                  body: { text: answering },
+                });
+              mail = await call("Send the draft", "POST", "/drafts/{id}/send", { path: { id: held.id } });
+            } else
+              mail = await call("Answer the mail", "POST", "/mails/{id}/reply", {
+                path: { id: newest(thread).id },
+                body: { text: answering, all: Boolean($("all")?.checked) },
+              });
+            answered += 1;
+            await show(next);
+            say(`Sent to ${names(mail.to)}.`, takeBack(mail));
+          }),
+        post: () =>
+          step(async () => {
+            const mail = await call("Send a mail", "POST", "/mails", { body: written() });
+            view = "letter";
+            say(`Sent to ${names(mail.to)}.`, takeBack(mail));
+          }),
+        undo() {
+          const { act } = undo;
+          undo = null;
+          change(act);
+        },
+      };
+      on(acts);
+
+      let typing;
+      document.addEventListener("input", (event) => {
+        if (event.target.id !== "q") return;
+        clearTimeout(typing);
+        typing = setTimeout(async () => {
+          if (view !== "index") return;
+          words = $("q").value.trim();
+          D.list = await listed();
+          $("fl").innerHTML = places();
+          $("rows").innerHTML = rows();
+        }, 250);
+      });
+      document.addEventListener("keydown", (event) => {
+        if (event.target.matches("input,textarea")) return;
+        if (event.metaKey || event.ctrlKey || event.altKey || view !== "letter" || answering !== null) return;
+        const key = { ArrowRight: "next", ArrowLeft: "prev", r: "answer" }[event.key];
+        if (event.key === "e" && D.letter) acts.move(D.letter.place === "inbox" ? "archive" : "inbox");
+        if (key && (D.letter || key === "prev")) {
+          event.preventDefault();
+          acts[key]();
+        }
+      });
+
+      live();
+    </script>
+  </body>
+</html>

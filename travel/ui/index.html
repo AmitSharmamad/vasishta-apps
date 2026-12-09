@@ -1,0 +1,1431 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Travel</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=B612+Mono:wght@400;700&family=B612:wght@400;700&display=swap"
+    />
+    <style>
+      * {
+        box-sizing: border-box;
+        min-width: 0;
+      }
+      body {
+        margin: 0;
+        overflow-x: clip;
+      }
+      button,
+      input,
+      textarea {
+        font: inherit;
+        color: inherit;
+      }
+      button {
+        cursor: pointer;
+      }
+      h1,
+      h2,
+      h3,
+      p,
+      ul,
+      ol,
+      dl,
+      dd {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+      .f {
+        display: grid;
+        gap: 5px;
+        margin-top: 14px;
+      }
+      .f input,
+      .f .pick,
+      .f textarea {
+        width: 100%;
+        min-height: 46px;
+        font-size: 16px;
+        padding: 8px 12px;
+      }
+      .f textarea {
+        min-height: 96px;
+        resize: vertical;
+      }
+      .pair {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+      .end {
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+        margin-top: 20px;
+        flex-wrap: wrap;
+      }
+      .err:empty,
+      .toast:empty {
+        display: none;
+      }
+      .err {
+        margin-top: 12px;
+      }
+      dialog {
+        width: min(520px, calc(100vw - 24px));
+        max-height: calc(100dvh - 24px);
+        overflow: auto;
+        padding: 24px;
+      }
+      .toast {
+        position: fixed;
+        left: 50%;
+        bottom: 22px;
+        transform: translateX(-50%);
+        width: max-content;
+        max-width: calc(100vw - 24px);
+        z-index: 9;
+        padding: 12px 20px;
+      }
+      .vh {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          animation: none !important;
+          transition: none !important;
+        }
+      }
+      :root {
+        color-scheme: dark;
+        --y: #ffc800;
+        --k: #0b0b0b;
+      }
+      body {
+        background: #0b0b0b;
+        color: #fff;
+        font:
+          16px/1.45 B612,
+          Verdana,
+          sans-serif;
+      }
+      :focus-visible {
+        outline: 3px solid #fff;
+        outline-offset: 3px;
+      }
+      .in {
+        max-width: 1220px;
+        margin: auto;
+        padding-inline: max(3vw, 14px);
+      }
+      .sign {
+        background: var(--y);
+        color: #0b0b0b;
+      }
+      .sign .in {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        min-height: 84px;
+        flex-wrap: wrap;
+        padding-block: 12px;
+      }
+      .sign svg {
+        width: 46px;
+        height: 46px;
+        flex: none;
+      }
+      h1 {
+        font-size: clamp(26px, 3.6vw, 42px);
+        line-height: 1.05;
+        letter-spacing: -0.02em;
+        margin-right: auto;
+      }
+      .sign time {
+        font:
+          700 clamp(24px, 3vw, 36px)/1 "B612 Mono",
+          monospace;
+      }
+      .tabs {
+        display: flex;
+        gap: 4px;
+        padding-block: 18px 10px;
+      }
+      .tabs button {
+        background: none;
+        border: 0;
+        border-bottom: 4px solid transparent;
+        min-height: 44px;
+        padding: 0 14px;
+        color: #fff;
+      }
+      .tabs [aria-current="true"] {
+        border-color: var(--y);
+        color: var(--y);
+        font-weight: 700;
+      }
+      .board {
+        padding-block: 8px;
+        background: #161616;
+        border-radius: 6px;
+        padding-inline: 14px;
+      }
+      .hd,
+      .r {
+        display: grid;
+        grid-template-columns: 148px minmax(0, 1fr) 150px 218px;
+        gap: 0 18px;
+        align-items: center;
+      }
+      .hd {
+        color: #bdbdbd;
+        font-size: 14px;
+        padding: 6px 8px;
+      }
+      .r {
+        width: 100%;
+        background: none;
+        border: 0;
+        text-align: left;
+        padding: 9px 8px;
+        border-radius: 4px;
+        color: #fff;
+      }
+      .r:hover {
+        background: #262626;
+      }
+      .r[aria-current="true"] {
+        background: #333;
+      }
+      .fl i::before {
+        content: attr(data-c);
+        white-space: pre;
+      }
+      .fl {
+        display: flex;
+        gap: 2px;
+        font:
+          700 22px/34px "B612 Mono",
+          monospace;
+        overflow: hidden;
+      }
+      .fl i {
+        flex: none;
+        width: 21px;
+        height: 34px;
+        text-align: center;
+        font-style: normal;
+        border-radius: 3px;
+        background: linear-gradient(#2c2c2c 0 49%, #000 49% 52%, #222 52%);
+      }
+      .r[aria-current="true"] .fl i {
+        background: linear-gradient(#050505 0 49%, #444 49% 52%, #0d0d0d 52%);
+      }
+      .yel {
+        color: var(--y);
+      }
+      .red {
+        color: #ff7a6b;
+      }
+      .grn {
+        color: #7be08c;
+      }
+      .pass {
+        margin-block: 30px;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 300px;
+        background: #fff;
+        color: #111;
+        border-radius: 14px;
+        color-scheme: light;
+        position: relative;
+      }
+      .bd {
+        padding: 0 28px 22px;
+      }
+      .band {
+        background: var(--y);
+        margin: 0 -28px;
+        padding: 12px 28px;
+        font-weight: 700;
+        border-radius: 14px 0 0 0;
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .route {
+        display: grid;
+        grid-template-columns: auto minmax(40px, 1fr) auto;
+        gap: 20px;
+        align-items: center;
+        padding: 20px 0 4px;
+      }
+      .route + .route {
+        border-top: 1px solid #ccc;
+        margin-top: 16px;
+      }
+      .route b {
+        font:
+          700 clamp(38px, 6vw, 68px)/1 "B612 Mono",
+          monospace;
+        letter-spacing: -0.05em;
+        display: block;
+      }
+      .route div:last-child {
+        text-align: right;
+      }
+      .ln {
+        height: 2px;
+        background: #111;
+        position: relative;
+      }
+      .ln svg {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: 34px;
+        height: 34px;
+        margin: -17px;
+        background: #fff;
+      }
+      .facts {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px 34px;
+        margin-top: 16px;
+      }
+      .facts dt {
+        font-size: 13px;
+        color: #555;
+      }
+      .facts dd {
+        font-weight: 700;
+      }
+      .stub {
+        border-left: 3px dashed #8b8b8b;
+        padding: 20px 24px 22px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .stub::before,
+      .stub::after {
+        content: "";
+        position: absolute;
+        right: 287px;
+        width: 26px;
+        height: 26px;
+        border-radius: 50%;
+        background: #0b0b0b;
+      }
+      .stub::before {
+        top: -13px;
+      }
+      .stub::after {
+        bottom: -13px;
+      }
+      .stub strong {
+        font-size: 30px;
+        line-height: 1.1;
+      }
+      .bars {
+        height: 64px;
+        margin-top: auto;
+        background: repeating-linear-gradient(
+          90deg,
+          #111 0 2px,
+          #fff 2px 5px,
+          #111 5px 9px,
+          #fff 9px 11px,
+          #111 11px 12px,
+          #fff 12px 16px,
+          #111 16px 19px,
+          #fff 19px 21px
+        );
+      }
+      .btn {
+        min-height: 46px;
+        padding: 0 18px;
+        border: 2px solid currentColor;
+        border-radius: 6px;
+        background: none;
+        font-weight: 700;
+      }
+      .btn:hover {
+        background: #8883;
+      }
+      .btn.go {
+        background: var(--y);
+        border-color: var(--y);
+        color: #111;
+      }
+      .stub .go {
+        background: #111;
+        border-color: #111;
+        color: #fff;
+      }
+      .small {
+        font-size: 14px;
+        color: #444;
+      }
+      .hold {
+        color: #a32100;
+        font-weight: 700;
+      }
+      .find {
+        border-top: 6px solid var(--y);
+        padding-block: 26px 20px;
+      }
+      .find h2 {
+        font-size: 24px;
+      }
+      #ask {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 12px;
+        align-items: end;
+        margin-bottom: 18px;
+      }
+      .f input,
+      .f .pick {
+        background: #1d1d1d;
+        border: 2px solid #8c8c8c;
+        border-radius: 6px;
+        color: #fff;
+      }
+      .offers li {
+        display: grid;
+        grid-template-columns: 200px minmax(0, 1fr) auto;
+        gap: 8px 20px;
+        align-items: center;
+        border-top: 1px solid #4a4a4a;
+        padding: 12px 0;
+      }
+      .offers b {
+        font:
+          700 20px "B612 Mono",
+          monospace;
+      }
+      .fares {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+      }
+      .fares button {
+        min-height: 48px;
+        line-height: 1.2;
+        font-size: 14px;
+        padding: 4px 14px;
+      }
+      .note {
+        color: #bdbdbd;
+        font-size: 14px;
+        padding-bottom: 28px;
+      }
+      dialog {
+        border: 0;
+        border-radius: 12px;
+        background: #fff;
+        color: #111;
+        color-scheme: light;
+        border-top: 12px solid var(--y);
+      }
+      dialog::backdrop {
+        background: #000b;
+      }
+      dialog .f input,
+      dialog .f .pick {
+        background: #fff;
+        color: #111;
+      }
+      .err {
+        color: #a32100;
+        font-weight: 700;
+      }
+      .toast {
+        background: #fff;
+        color: #111;
+        border-radius: 6px;
+        font-weight: 700;
+      }
+      @keyframes flip {
+        0% {
+          transform: rotateX(90deg);
+        }
+        100% {
+          transform: none;
+        }
+      }
+      .fl i {
+        animation: flip 0.28s both;
+        animation-delay: calc(var(--n) * 16ms);
+      }
+      @media (max-width: 980px) {
+        .hd,
+        .r {
+          grid-template-columns: 112px minmax(0, 1fr) 104px 148px;
+          gap: 0 12px;
+        }
+        .fl {
+          font-size: 16px;
+          line-height: 28px;
+        }
+        .fl i {
+          width: 15px;
+          height: 28px;
+        }
+        .pass {
+          grid-template-columns: minmax(0, 1fr) 230px;
+        }
+        .stub::before,
+        .stub::after {
+          right: 217px;
+        }
+      }
+      @media (max-width: 640px) {
+        .sign .in {
+          gap: 8px;
+        }
+        .sign svg {
+          width: 30px;
+          height: 30px;
+        }
+        h1 {
+          font-size: 22px;
+        }
+        .sign time {
+          font-size: 17px;
+        }
+        .hd {
+          display: none;
+        }
+        .r {
+          grid-template-columns: minmax(0, 1fr) auto;
+          gap: 6px 12px;
+          border-bottom: 1px solid #3a3a3a;
+          border-radius: 0;
+          padding: 12px 0;
+        }
+        .r .c {
+          order: 3;
+        }
+        .r .s {
+          order: 4;
+          justify-self: end;
+        }
+        .r .w {
+          order: 1;
+        }
+        .r .n {
+          order: 2;
+        }
+        .pass {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .band {
+          border-radius: 14px 14px 0 0;
+        }
+        .bd {
+          padding-inline: 18px;
+        }
+        .band {
+          margin-inline: -18px;
+          padding-inline: 18px;
+        }
+        .route {
+          gap: 12px;
+        }
+        .stub {
+          border-left: 0;
+          border-top: 3px dashed #8b8b8b;
+        }
+        .stub::before,
+        .stub::after {
+          display: none;
+        }
+        #ask {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        #ask .btn {
+          grid-column: 1/-1;
+        }
+        .offers li {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .fares {
+          justify-content: flex-start;
+        }
+      }
+      .hotel {
+        grid-template-columns: 1fr;
+      }
+      .hotel div:last-child {
+        text-align: left;
+      }
+      .hotel b {
+        font-size: clamp(30px, 4.6vw, 50px);
+        letter-spacing: -0.04em;
+        line-height: 1.1;
+      }
+      .none {
+        padding: 14px 8px;
+        color: #d0d0d0;
+      }
+      .offers .none {
+        display: block;
+      }
+      #what {
+        display: flex;
+        gap: 4px;
+        align-items: center;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        margin-bottom: 6px;
+      }
+      #what:not(:has(h2)) {
+        justify-content: flex-start;
+      }
+      #what [aria-current] {
+        background: none;
+        border: 0;
+        border-bottom: 4px solid transparent;
+        min-height: 48px;
+        padding: 0 14px;
+        color: #fff;
+        font-size: 22px;
+      }
+      #what [aria-current="true"] {
+        border-color: var(--y);
+        color: var(--y);
+        font-weight: 700;
+      }
+      #find {
+        min-height: 60vh;
+      }
+      .btn:disabled {
+        opacity: 0.6;
+      }
+      .pick {
+        display: flex !important;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        text-align: left;
+        font-weight: inherit;
+        overflow: hidden;
+        white-space: nowrap;
+      }
+      .pick::after {
+        content: "";
+        flex: none;
+        width: 8px;
+        height: 8px;
+        border: solid currentColor;
+        border-width: 0 2px 2px 0;
+        transform: translateY(-2px) rotate(45deg);
+      }
+      .list {
+        position: fixed;
+        inset: auto;
+        margin: 0;
+        padding: 6px;
+        overflow: auto;
+        border: 1px solid color-mix(in srgb, currentColor 35%, transparent);
+        border-radius: 8px;
+        box-shadow: 0 14px 40px #0005;
+        max-width: calc(100vw - 16px);
+        font-size: 16px;
+        font-weight: 500;
+        letter-spacing: normal;
+        text-transform: none;
+      }
+      .list b {
+        display: block;
+        padding: 10px 12px 4px;
+        font-size: 14px;
+      }
+      .list [role="option"] {
+        min-height: 40px;
+        padding: 8px 12px;
+        border-radius: 5px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+      }
+      .list [role="option"]:hover {
+        background: color-mix(in srgb, currentColor 10%, transparent);
+      }
+      .list [aria-selected="true"] {
+        background: color-mix(in srgb, currentColor 18%, transparent) !important;
+      }
+
+      #trouble {
+        position: fixed;
+        left: 50%;
+        top: 16px;
+        transform: translateX(-50%);
+        z-index: 99;
+        background: #1a1a1a;
+        color: #fff;
+        border-radius: 10px;
+        padding: 12px 18px;
+        display: flex;
+        gap: 16px;
+        align-items: center;
+        max-width: calc(100vw - 24px);
+        font-size: 16px;
+      }
+      #trouble[hidden] {
+        display: none;
+      }
+      #trouble p {
+        margin: 0;
+      }
+      #trouble button {
+        background: #fff;
+        color: #1a1a1a;
+        border: 0;
+        border-radius: 7px;
+        min-height: 40px;
+        padding: 0 16px;
+        font-weight: 600;
+        flex: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="trouble" role="alert" hidden></div>
+    <dialog id="dlg" aria-labelledby="dt"></dialog>
+    <div class="toast" id="toast" role="status"></div>
+    <main>
+      <div id="app"></div>
+      <section class="find" id="find" aria-label="Find a trip">
+        <div class="in">
+          <div id="what"></div>
+          <datalist id="places"></datalist>
+          <div id="ask"></div>
+          <div id="res" aria-live="polite"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- bridge -->
+    <script type="module">
+      const SERVICE = "travel";
+      const $ = (id) => document.getElementById(id);
+      const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => "&#" + c.charCodeAt(0) + ";");
+      const M = "January February March April May June July August September October November December".split(
+        " ",
+      );
+      const W = "Sunday Monday Tuesday Wednesday Thursday Friday Saturday".split(" ");
+      const wd = (d) => new Date(d.slice(0, 10)).getUTCDay();
+      const add = (d, n) => new Date(Date.parse(d.slice(0, 10)) + n * 864e5).toISOString().slice(0, 10);
+      const day = (d) =>
+        `${+d.slice(8, 10)} ${M[d.slice(5, 7) - 1].slice(0, 3)}${d.slice(0, 4) === TODAY.slice(0, 4) ? "" : " " + d.slice(0, 4)}`;
+
+      /** A moment as it stands in Berlin: 2027-03-22T09:00. */
+      const berlin = (moment) =>
+        new Intl.DateTimeFormat("sv-SE", {
+          timeZone: "Europe/Berlin",
+          dateStyle: "short",
+          timeStyle: "short",
+        })
+          .format(new Date(moment))
+          .replace(" ", "T");
+
+      /** What the page shows, as the app last said it, and the app's own day. */
+      let D = {};
+      let TODAY = "2027-03-22";
+
+      /** The app said no: its own words, and its code where it has one. */
+      class Refused extends Error {
+        constructor(message, code) {
+          super(message);
+          this.code = code;
+        }
+      }
+      /** The app's own time, as its last answer gave it. */
+      let NOW = new Date(0);
+
+      /** One call of the app's API. The window makes it with Vasishta's rest tool, which adds the sign-in. */
+      async function call(reason, method, endpoint, { path = {}, query = {}, body, headers = {} } = {}) {
+        const answer = await fetch("/api/agent/tools/rest", {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({
+            reason,
+            service: SERVICE,
+            method,
+            endpoint,
+            path_params: path,
+            query_params: query,
+            headers,
+            ...(body ? { body } : {}),
+          }),
+        });
+        const out = await answer.json();
+        if (out.refusal) throw new Refused(out.message, out.refusal);
+        if (!out.status) throw new Refused(out.message ?? "Vasishta did not make the call.");
+        if (out.headers?.date) NOW = new Date(out.headers.date);
+        const error = out.body?.error;
+        if (out.body?.ok === false) throw new Refused(out.body.message, error);
+        if (out.status >= 400)
+          throw new Refused(
+            error?.message ?? `${SERVICE} answered ${out.status}.`,
+            error?.code ?? String(out.status),
+          );
+        return out.body;
+      }
+      let hide;
+      const toast = (text) => {
+        $("toast").textContent = text;
+        clearTimeout(hide);
+        hide = setTimeout(() => ($("toast").textContent = ""), 5000);
+      };
+
+      /** A dialog, without a form, which the window's sandbox would block; `work` gives a fault in words, or nothing and the dialog closes. */
+      function ask(title, body, go, work) {
+        const at = $("dlg");
+        at.innerHTML = `<div class="form"><h2 id="dt">${title}</h2>${body}<p class="err" id="err" role="alert"></p><div class="end"><button type="button" class="btn" data-x>Close</button>${go ? `<button type="button" class="btn go">${go}</button>` : ""}</div></div>`;
+        at.showModal();
+        at.querySelector("[data-x]").onclick = () => at.close();
+        const button = at.querySelector(".end .go");
+        at.onkeydown = (event) => {
+          if (!button || event.key !== "Enter" || event.target.tagName !== "INPUT") return;
+          event.preventDefault();
+          button.click();
+        };
+        if (!button) return;
+        button.onclick = async () => {
+          button.disabled = true;
+          busy += 1;
+          let fault;
+          try {
+            fault = await work();
+          } catch (error) {
+            fault = error.message;
+          }
+          busy -= 1;
+          button.disabled = false;
+          if (fault) return ($("err").textContent = fault);
+          at.close();
+          refresh(true);
+        };
+      }
+      /** Escape closes it wherever the focus is: the browser does that only for a person's own key. */
+      document.addEventListener(
+        "keydown",
+        (event) => event.key === "Escape" && $("dlg").open && $("dlg").close(),
+      );
+      /** Refusals that the user's sign-in in Vasishta settles. */
+      const SIGN_IN = [
+        "auth_missing",
+        "credential_missing",
+        "sign_in_required",
+        "credential_expired",
+        "credential_rejected",
+      ];
+      let shown = "";
+      let busy = 0;
+
+      /** Read everything again and draw it when something changed. */
+      async function refresh(force) {
+        const before = busy;
+        try {
+          const next = await load();
+          if (!force && (before !== busy || busy || held())) return;
+          const text = JSON.stringify(next);
+          $("trouble").hidden = true;
+          if (text === shown && !force) return;
+          shown = text;
+          D = next;
+          draw();
+        } catch (error) {
+          const signIn = SIGN_IN.includes(error.code);
+          $("trouble").hidden = false;
+          $("trouble").innerHTML =
+            `<p>${signIn ? "Vasishta is not signed in to this app yet." : `Can't read the app: ${esc(error.message)}`}</p>${signIn ? '<button data-a="signin">Sign in</button>' : ""}`;
+          if (!(error instanceof Refused)) console.error(error);
+        }
+      }
+
+      /** Do a change, then show what the app made of it. What it refuses is said in its own words. */
+      async function change(work, done) {
+        busy += 1;
+        let said = "";
+        try {
+          const result = await work();
+          said = typeof done === "function" ? done(result) : done;
+        } catch (error) {
+          said = error.message;
+          if (!(error instanceof Refused)) console.error(error);
+        }
+        busy -= 1;
+        await refresh(true);
+        if (said) toast(said);
+      }
+
+      /** A click on anything with data-a runs the action of that name with its data-v. */
+      const on = (actions) =>
+        document.addEventListener("click", (event) => {
+          const at = event.target.closest("[data-a]");
+          if (!at) return;
+          if (at.dataset.a === "signin") return window.openOutside?.(`/services/${SERVICE}`);
+          actions[at.dataset.a]?.(at.dataset.v, at, event);
+        });
+
+      /** The app is read again every few seconds, since the agent and the world change it too. */
+      function live() {
+        refresh(true);
+        setInterval(() => document.visibilityState === "visible" && !busy && !held() && refresh(), 4000);
+      }
+
+      /** The open list of a dropdown, with its button and its select. */
+      let picking = null;
+      const chosenName = (select, button) =>
+        (button.textContent = select.selectedOptions[0]?.text.trim() ?? "");
+
+      /** Close the open list. An option given is the new choice. */
+      function shut(option) {
+        if (!picking) return;
+        const { list, button, select } = picking;
+        picking = null;
+        list.remove();
+        button.setAttribute("aria-expanded", "false");
+        if (!option) return;
+        button.focus({ preventScroll: true });
+        if (select.value === option.dataset.o) return;
+        select.value = option.dataset.o;
+        for (const type of ["input", "change"]) select.dispatchEvent(new Event(type, { bubbles: true }));
+        chosenName(select, button);
+      }
+
+      function unfold(select, button) {
+        shut();
+        const list = document.createElement("div"),
+          option = (o) =>
+            `<div role="option" data-o="${esc(o.value)}" aria-selected="${o.selected}">${esc(o.text.trim())}</div>`;
+        list.className = "list";
+        list.popover = "manual";
+        list.setAttribute("role", "listbox");
+        list.setAttribute("aria-label", button.getAttribute("aria-label"));
+        list.innerHTML = [...select.children]
+          .map((one) =>
+            one.label && one.matches("optgroup")
+              ? `<div role="group" aria-label="${esc(one.label)}"><b>${esc(one.label)}</b>${[...one.children].map(option).join("")}</div>`
+              : option(one),
+          )
+          .join("");
+        button.after(list);
+        let ground = button;
+        while (ground.parentElement && getComputedStyle(ground).backgroundColor === "rgba(0, 0, 0, 0)")
+          ground = ground.parentElement;
+        const box = button.getBoundingClientRect(),
+          below = innerHeight - box.bottom - 12,
+          above = box.top - 12,
+          up = below < 220 && above > below;
+        Object.assign(list.style, {
+          background: getComputedStyle(ground).backgroundColor,
+          color: getComputedStyle(button).color,
+          left: `${box.left}px`,
+          minWidth: `${box.width}px`,
+          maxHeight: `${Math.min(340, up ? above : below)}px`,
+          ...(up ? { bottom: `${innerHeight - box.top + 4}px` } : { top: `${box.bottom + 4}px` }),
+        });
+        list.showPopover();
+        list.style.left = `${Math.max(8, Math.min(box.left, innerWidth - list.offsetWidth - 8))}px`;
+        button.setAttribute("aria-expanded", "true");
+        picking = { list, button, select };
+        list.querySelector("[aria-selected=true]")?.scrollIntoView({ block: "nearest" });
+        list.onclick = (event) => {
+          event.stopPropagation();
+          const at = event.target.closest("[role=option]");
+          if (at) shut(at);
+        };
+      }
+
+      /** Arrows walk the open list, a letter goes to the next name that starts with it, Enter takes it. */
+      function walk(event, select, button) {
+        if (!picking) {
+          if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
+          event.preventDefault();
+          return unfold(select, button);
+        }
+        const all = [...picking.list.querySelectorAll("[role=option]")],
+          i = all.findIndex((one) => one.getAttribute("aria-selected") === "true");
+        if (["Enter", " ", "Escape", "Tab"].includes(event.key)) {
+          if (event.key !== "Tab") event.preventDefault();
+          event.stopPropagation();
+          return shut(event.key === "Escape" ? null : all[i]);
+        }
+        const letter = event.key.length === 1 && event.key.toLowerCase();
+        const to = letter
+          ? [...all.slice(i + 1), ...all].find((one) => one.textContent.toLowerCase().startsWith(letter))
+          : all[i + ({ ArrowDown: 1, ArrowUp: -1 }[event.key] ?? 0)];
+        if (!to) return;
+        event.preventDefault();
+        all[i]?.setAttribute("aria-selected", "false");
+        to.setAttribute("aria-selected", "true");
+        to.scrollIntoView({ block: "nearest" });
+      }
+
+      /** Every select gets a button and a list that are part of the page: no script, and so no agent, can open the browser's own. The select stays behind them and keeps the value. */
+      function dropdowns() {
+        for (const select of document.querySelectorAll("select:not([hidden])")) {
+          const button = document.createElement("button"),
+            label = select.labels[0];
+          button.type = "button";
+          button.className = "pick";
+          button.id = `${select.id}-pick`;
+          const name = select.getAttribute("aria-label") ?? label?.firstChild.textContent.trim() ?? "";
+          for (const [key, value] of Object.entries({
+            role: "combobox",
+            "aria-haspopup": "listbox",
+            "aria-expanded": "false",
+            "aria-label": name,
+          }))
+            button.setAttribute(key, value);
+          if (label?.htmlFor) label.htmlFor = button.id;
+          const focused = document.activeElement === select;
+          select.before(button);
+          if (focused) button.focus({ preventScroll: true });
+          select.hidden = true;
+          chosenName(select, button);
+          new MutationObserver(() => chosenName(select, button)).observe(select, { childList: true });
+          button.onclick = () => (picking?.button === button ? shut() : unfold(select, button));
+          button.onkeydown = (event) => walk(event, select, button);
+        }
+        if (picking && !picking.button.isConnected) picking = null;
+      }
+      new MutationObserver(dropdowns).observe(document.body, { childList: true, subtree: true });
+      document.addEventListener(
+        "pointerdown",
+        (event) => picking && !event.target.closest(".list,.pick") && shut(),
+        true,
+      );
+      dropdowns();
+      const held = () => $("dlg").open;
+      const PLANE =
+        '<path transform="rotate(90 12 12)" d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z" fill="currentColor"/>';
+      const FARE = {
+        light: "Light",
+        standard: "Standard",
+        flex: "Flex",
+        free_cancel: "Free to cancel",
+        prepaid: "Prepaid",
+      };
+      const euro = (cents) => (cents / 100).toLocaleString("en-GB", { style: "currency", currency: "EUR" });
+      const several = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
+      const clock = (local) => local.slice(11, 16);
+      const pause = (ms) => new Promise((done) => setTimeout(done, ms));
+      const unique = () => `window-${Date.now()}-${Math.random()}`.slice(0, 64);
+
+      let tab = "next",
+        chosen = null,
+        mode = "flights",
+        offers = null,
+        searching = 0,
+        changing = null;
+      const booking = () => D.bookings.find((b) => b.id === chosen);
+
+      async function load() {
+        const { bookings } = await call("Show the bookings", "GET", "/bookings");
+        const now = berlin(NOW);
+        TODAY = now.slice(0, 10);
+        return { now, bookings };
+      }
+
+      /** Letters the board has: no accents. */
+      const plain = (text) => [...text.normalize("NFD")].filter((c) => c < "̀" || c > "ͯ").join("");
+      const flaps = (text, length, colour = "") =>
+        `<span class="fl ${colour}" aria-hidden="true">${[...plain(text).toUpperCase().slice(0, length).padEnd(length)].map((c, i) => `<i style="--n:${i}" data-c="${esc(c)}"></i>`).join("")}</span> <span class="vh">${esc(text)}</span>`;
+
+      const ended = (b) => ["cancelled", "expired"].includes(b.status);
+      const coming = (b) =>
+        !ended(b) &&
+        (b.kind === "flight"
+          ? b.flights.some((f) => Date.parse(f.arrives_utc) > NOW.getTime())
+          : b.stay.check_out >= TODAY);
+
+      function state(b, f) {
+        if (b.status === "cancelled") return ["Cancelled", "red"];
+        if (b.status === "expired") return ["Expired", "red"];
+        if (f?.status === "cancelled") return ["No flight", "red"];
+        if (b.status === "held") return ["Held", "yel"];
+        if (!f) return [several(b.stay.nights.length, "night"), ""];
+        if (Date.parse(f.arrives_utc) <= NOW.getTime()) return ["Flown", ""];
+        return f.delay_minutes ? [`Late ${f.delay_minutes}m`, "yel"] : ["Booked", "grn"];
+      }
+
+      function rows() {
+        const all = D.bookings
+          .filter((b) => coming(b) === (tab === "next"))
+          .flatMap((b) =>
+            b.kind === "flight"
+              ? b.flights.map((f) => ({
+                  b,
+                  at: f.departs,
+                  to: f.to.city,
+                  number: f.flight,
+                  state: state(b, f),
+                }))
+              : [
+                  {
+                    b,
+                    at: `${b.stay.check_in}T23:59:59`,
+                    to: b.stay.hotel.name,
+                    number: "Hotel",
+                    state: state(b),
+                  },
+                ],
+          );
+        return all.sort((a, b) => a.at.localeCompare(b.at) * (tab === "next" ? 1 : -1));
+      }
+
+      /** The app's terms, with its cents as euros. */
+      function terms(text) {
+        const words = text.split(" ");
+        return words
+          .map((w, i) =>
+            words[i + 1]?.startsWith("cents") ? euro(+w) : w.startsWith("cents") ? w.slice(5) : w,
+          )
+          .join(" ")
+          .replaceAll("  ", " ");
+      }
+
+      const leg = (f) =>
+        `<div class="route"><div><b>${f.from.code}</b> ${clock(f.departs)} ${esc(f.from.city)}</div> <div class="ln"><svg viewBox="0 0 24 24" aria-hidden="true">${PLANE}</svg></div> <div><b>${f.to.code}</b> ${clock(f.arrives)} ${esc(f.to.city)}</div></div><p class="small">${W[wd(f.departs)]} ${day(f.departs)}, flight ${f.flight}. Local times.${f.status === "cancelled" ? ' <span class="hold">The airline has cancelled this flight.</span>' : f.delay_minutes ? ` <span class="hold">${f.delay_minutes} minutes late.</span>` : ""}</p>`;
+
+      function stay(s) {
+        const kind = `${several(s.rooms, `${s.room} room`)}${s.breakfast ? " with breakfast" : ""}`;
+        return `<div class="route hotel"><div><b>${esc(s.hotel.name)}</b> ${esc(s.hotel.address)}, ${esc(s.hotel.city)}</div></div><p class="small">${day(s.check_in)} to ${day(s.check_out)}, ${kind}</p>`;
+      }
+
+      /** What the booking's fare means for it. */
+      function conditions(b) {
+        if (b.kind === "flight") return esc(terms(b.terms));
+        if (b.fare === "prepaid") return "Paid in advance. It can't be changed, and nothing comes back.";
+        const until = b.stay.free_to_cancel_until;
+        return until
+          ? `Free to change or cancel until ${day(until)}, ${clock(until)} local time. After that either costs the first night.`
+          : "Changing or cancelling costs the first night.";
+      }
+
+      function stub(b) {
+        const total = `<span>Total</span> <strong>${euro(b.total_cents)}</strong>`;
+        if (b.status === "held")
+          return `${total}<span class="hold">Held until ${day(berlin(b.held_until_utc))}, ${clock(berlin(b.held_until_utc))}</span><button class="btn go" data-a="pay">Pay</button><button class="btn" data-a="cancel">Let it go</button>`;
+        if (ended(b))
+          return `${total}<span>${b.status === "cancelled" ? "Cancelled" : "The hold ran out"}</span>`;
+        const paid = `<span>${b.due_at_hotel_cents ? "To pay at the hotel" : "Paid by card"}</span>`;
+        if (!b.if_cancelled_now) return `${total}${paid}<span>${coming(b) ? "" : "Trip done"}</span>`;
+        return `${total}${paid}${b.fare === "prepaid" ? "" : '<button class="btn go" data-a="change">Change</button>'}<button class="btn" data-a="cancel">Cancel booking</button>`;
+      }
+
+      const pass = (
+        b,
+      ) => `<article class="pass" aria-live="polite"><div class="bd"><p class="band"><span>${b.kind === "flight" ? "Boarding pass" : "Hotel voucher"}</span> <span>${b.id}</span></p>${b.kind === "flight" ? b.flights.map(leg).join("") : stay(b.stay)}
+<dl class="facts"><div><dt>Traveller${b.travellers.length > 1 ? "s" : ""}</dt><dd>${b.travellers.map(esc).join(", ")}</dd></div> <div><dt>Fare</dt><dd>${FARE[b.fare]}</dd></div></dl><p class="small" style="margin-top:14px">${conditions(b)}</p></div>
+<div class="stub">${stub(b)}<div class="bars" aria-hidden="true"></div></div></article>`;
+
+      function draw() {
+        const list = rows();
+        if (!list.some((r) => r.b.id === chosen)) chosen = list[0]?.b.id ?? null;
+        const letters = innerWidth <= 640 ? 14 : innerWidth <= 980 ? 17 : 22;
+        const line = (r) =>
+          `<button class="r" data-a="open" data-v="${r.b.id}" aria-label="${day(r.at)}, ${esc(r.to)}, ${r.number}, ${r.state[0]}, ${r.b.id}" aria-current="${r.b.id === chosen}"><span class="w">${flaps(`${r.at.slice(8, 10)} ${M[r.at.slice(5, 7) - 1].slice(0, 3)}`, 6, "yel")}</span> <span class="c">${flaps(r.to, letters)}</span> <span class="n">${flaps(r.number, 6)}</span> <span class="s">${flaps(r.state[0], 9, r.state[1])}</span></button>`;
+        $("app").innerHTML =
+          `<header class="sign"><div class="in"><svg viewBox="0 0 24 24" aria-hidden="true" style="transform:rotate(-35deg)">${PLANE}</svg><h1>${tab === "next" ? "Your departures" : "Past trips"}</h1><time>${day(D.now)} ${clock(D.now)}</time></div></header><div class="in"><div class="tabs" role="group" aria-label="Trips"><button data-a="tab" data-v="next" aria-current="${tab === "next"}">Coming up</button><button data-a="tab" data-v="past" aria-current="${tab === "past"}">Past and cancelled</button></div>
+<div class="board"><div class="hd"><span>Day</span> <span>To</span> <span>Flight</span> <span>Status</span></div>${list.map(line).join("") || '<p class="none">No trips here.</p>'}</div> <div id="pass">${booking() ? pass(booking()) : ""}</div></div>`;
+        if (!$("ask").innerHTML) form();
+      }
+
+      const input = (id, label, rest) =>
+        `<div class="f"><label for="${id}">${label}</label><input id="${id}" ${rest}></div>`;
+      const people = (id, label, n) =>
+        `<div class="f"><label for="${id}">${label}</label><select id="${id}">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map((i) => `<option ${i === n ? "selected" : ""}>${i}</option>`).join("")}</select></div>`;
+
+      /** The search, for a new trip or for what a booking can be changed to. */
+      function form() {
+        const places = [
+          ...new Set(
+            D.bookings.flatMap((b) => [
+              ...b.flights.flatMap((f) => [f.from.city, f.to.city]),
+              ...(b.stay ? [b.stay.hotel.city] : []),
+            ]),
+          ),
+        ].sort();
+        const soon = add(TODAY, 14),
+          b = changing;
+        offers = null;
+        $("res").innerHTML = "";
+        $("places").innerHTML = places.map((p) => `<option>${esc(p)}</option>`).join("");
+        $("what").innerHTML = b
+          ? `<h2>Change ${b.id}</h2><button class="btn" data-a="mode" data-v="flights">Leave it as it is</button>`
+          : `<button data-a="mode" data-v="flights" aria-current="${mode === "flights"}">Flights</button><button data-a="mode" data-v="hotels" aria-current="${mode === "hotels"}">Hotels</button>`;
+        $("ask").innerHTML =
+          (b
+            ? b.kind === "flight"
+              ? `${b.flights.length > 1 ? `<div class="f"><label for="way">Flight</label><select id="way">${b.flights.map((f) => `<option value="${f.direction}">${f.flight} to ${esc(f.to.city)}, ${day(f.day)}</option>`).join("")}</select></div>` : ""}${input("d1", "New day", `type="date" min="${TODAY}" value="${b.flights[0].day}"`)}`
+              : `${input("d1", "New arrival", `type="date" min="${TODAY}" value="${b.stay.check_in}"`)}${input("d2", "New departure", `type="date" min="${TODAY}" value="${b.stay.check_out}"`)}`
+            : mode === "flights"
+              ? `${input("from", "From", 'list="places" value="Berlin"')}${input("to", "To", 'list="places" placeholder="City or airport"')}${input("d1", "Day", `type="date" min="${TODAY}" value="${soon}"`)}${input("d2", "Back, if you return", `type="date" min="${TODAY}"`)}${people("n", "Travellers", 1)}`
+              : `${input("to", "City", 'list="places"')}${input("d1", "Arrive", `type="date" min="${TODAY}" value="${soon}"`)}${input("d2", "Leave", `type="date" min="${TODAY}" value="${add(soon, 2)}"`)}${people("n", "Guests", 1)}${people("rooms", "Rooms", 1)}`) +
+          '<button class="btn go" data-a="find">Search</button>';
+        if ($("way"))
+          $("way").onchange = () =>
+            ($("d1").value = b.flights.find((f) => f.direction === $("way").value).day);
+      }
+
+      /** Start the search and wait for it: the app takes a few seconds. */
+      async function search() {
+        const [endpoint, body] = changing
+          ? [
+              "/change-searches",
+              changing.kind === "flight"
+                ? { booking_id: changing.id, direction: $("way")?.value ?? "out", day: $("d1").value }
+                : { booking_id: changing.id, check_in: $("d1").value, check_out: $("d2").value },
+            ]
+          : mode === "flights"
+            ? [
+                "/flight-searches",
+                {
+                  from: $("from").value.trim(),
+                  to: $("to").value.trim(),
+                  day: $("d1").value,
+                  passengers: +$("n").value,
+                  ...($("d2").value ? { return_day: $("d2").value } : {}),
+                },
+              ]
+            : [
+                "/hotel-searches",
+                {
+                  city: $("to").value.trim(),
+                  check_in: $("d1").value,
+                  check_out: $("d2").value,
+                  guests: +$("n").value,
+                  rooms: +$("rooms").value,
+                },
+              ];
+        let found = await call("Search", "POST", endpoint, { body });
+        while (found.status === "running") {
+          await pause(700);
+          found = await call("Read the search", "GET", "/searches/{id}", { path: { id: found.id } });
+        }
+        return found.offers;
+      }
+
+      const length = (f) => Math.round((Date.parse(f.arrives_utc) - Date.parse(f.departs_utc)) / 60000);
+      const trip = (o) =>
+        o.stay ? `${o.stay.hotel.id} ${o.stay.room}` : o.flights.map((f) => f.flight + f.day).join();
+
+      function price(o) {
+        const c = o.change;
+        if (!c) return euro(o.total_cents);
+        return c.charge_cents
+          ? `pay ${euro(c.charge_cents)}`
+          : c.refund_cents
+            ? `${euro(c.refund_cents)} back`
+            : "no cost";
+      }
+
+      function results() {
+        const groups = Map.groupBy(offers, trip);
+        const line = (list) => {
+          const [o] = list,
+            fares = list
+              .map(
+                (x) =>
+                  `<button class="btn" data-a="book" data-v="${x.id}">${FARE[x.fare]}<br>${price(x)}</button>`,
+              )
+              .join("");
+          const about = o.stay
+            ? `<b>${esc(o.stay.hotel.name)}</b> <span>${"★".repeat(o.stay.hotel.stars)} ${esc(o.stay.hotel.address)}, ${esc(o.stay.hotel.city)}. ${several(o.stay.rooms, `${o.stay.room} room`)}${o.stay.breakfast ? " with breakfast" : ""}, ${o.left} left</span>`
+            : `<b>${o.flights.map((f) => `${clock(f.departs)} to ${clock(f.arrives)}`).join("<br>")}</b> <span>${o.flights.map((f) => `${f.flight}, ${f.from.code} to ${f.to.code}, ${day(f.departs)}, ${Math.floor(length(f) / 60)} h ${length(f) % 60} min`).join("<br>")}</span>`;
+          return `<li>${about}<span class="fares">${fares}</span></li>`;
+        };
+        const none = {
+          flights: "No direct flight that day. Try a day before or after.",
+          hotels: "No free room for those nights.",
+        }[changing ? (changing.kind === "flight" ? "flights" : "hotels") : mode];
+        $("res").innerHTML =
+          `<ul class="offers">${[...groups.values()].map(line).join("") || `<li class="none">${none}</li>`}</ul>`;
+      }
+
+      const about = (o) =>
+        o.stay
+          ? `${esc(o.stay.hotel.name)}, ${day(o.stay.check_in)} to ${day(o.stay.check_out)}`
+          : o.flights
+              .map((f) => `${f.flight} to ${esc(f.to.city)}, ${day(f.departs)} at ${clock(f.departs)}`)
+              .join("<br>");
+
+      /** Show a booking that was just made or changed. */
+      function land(b) {
+        chosen = b.id;
+        tab = "next";
+        changing = null;
+        form();
+        scrollTo({ top: 0 });
+      }
+
+      function book(o) {
+        const request_id = unique(),
+          me = D.bookings.at(-1)?.travellers[0] ?? "",
+          count = o.stay ? o.stay.guests : o.passengers;
+        const names = Array.from({ length: count }, (_, i) =>
+          input(
+            `p${i}`,
+            i ? `Traveller ${i + 1}${o.stay ? ", if you like" : ""}` : "Traveller",
+            `maxlength="100" value="${i ? "" : esc(me)}"`,
+          ),
+        ).join("");
+        ask(
+          `Book for ${euro(o.total_cents)}?`,
+          `<p>${about(o)}<br>${FARE[o.fare]}. ${esc(o.stay ? "" : terms(o.terms))}</p>${names}<div class="f"><label for="pay">Payment</label><select id="pay"><option value="hold">Hold it for a day, pay later</option><option value="card">Pay by card now</option>${o.fare === "free_cancel" ? '<option value="at_hotel">Pay at the hotel</option>' : ""}</select></div>`,
+          "Book it",
+          async () => {
+            const given = Array.from({ length: count }, (_, i) => $(`p${i}`).value.trim()),
+              travellers = o.stay ? given.filter(Boolean) : given;
+            if (travellers.some((name) => !name) || !travellers.length)
+              return "Give the name of every traveller.";
+            const made = await call("Book the trip", "POST", "/bookings", {
+              body: { offer_id: o.id, travellers, payment: $("pay").value, request_id },
+            });
+            land(made);
+            toast(
+              made.status === "held"
+                ? `${made.id} is held until ${day(berlin(made.held_until_utc))}, ${clock(berlin(made.held_until_utc))}.`
+                : `${made.id} is booked.`,
+            );
+          },
+        );
+      }
+
+      function swap(o) {
+        const request_id = unique(),
+          b = changing,
+          c = o.change;
+        const cost = [
+          c.fee_cents ? `The fee is ${euro(c.fee_cents)}.` : "There is no fee.",
+          c.difference_cents
+            ? `The price ${c.difference_cents > 0 ? "goes up" : "goes down"} by ${euro(Math.abs(c.difference_cents))}.`
+            : "The price stays the same.",
+        ].join(" ");
+        ask(
+          `Change ${b.id}?`,
+          `<p>${about(o)}<br>${cost} On the card: ${price(o)}.</p>`,
+          "Change it",
+          async () => {
+            const made = await call("Change the booking", "POST", "/bookings/{id}/change", {
+              path: { id: b.id },
+              body: { offer_id: o.id, request_id },
+            });
+            land(made);
+            toast(`${made.id} is changed.`);
+          },
+        );
+      }
+
+      on({
+        tab(v) {
+          tab = v;
+          draw();
+        },
+        open(id) {
+          chosen = id;
+          for (const r of document.querySelectorAll(".r")) r.setAttribute("aria-current", r.dataset.v === id);
+          $("pass").innerHTML = pass(booking());
+        },
+        mode(v) {
+          mode = v;
+          changing = null;
+          form();
+        },
+        change() {
+          changing = booking();
+          form();
+          $("find").scrollIntoView({ block: "start" });
+        },
+        async find(_, button) {
+          const mine = (searching += 1);
+          button.disabled = true;
+          $("res").innerHTML = '<p class="none" role="status">Searching…</p>';
+          try {
+            const found = await search();
+            if (mine !== searching || !button.isConnected) return;
+            offers = found;
+            results();
+          } catch (error) {
+            if (button.isConnected)
+              $("res").innerHTML = `<p class="none" role="alert">${esc(error.message)}</p>`;
+          } finally {
+            button.disabled = false;
+          }
+        },
+        book(id) {
+          const offer = offers.find((o) => o.id === id);
+          if (changing) swap(offer);
+          else book(offer);
+        },
+        pay() {
+          const b = booking();
+          const how =
+            b.fare === "free_cancel"
+              ? '<div class="f"><label for="pay">Payment</label><select id="pay"><option value="card">By card now</option><option value="at_hotel">At the hotel</option></select></div>'
+              : "";
+          ask(
+            "Pay for this trip?",
+            `<p>${b.travellers.map(esc).join(" and ")}, ${euro(b.total_cents)}${how ? "" : " by card"}.</p>${how}`,
+            "Confirm it",
+            async () => {
+              await call("Pay for the held booking", "POST", "/bookings/{id}/confirm", {
+                path: { id: b.id },
+                body: { payment: $("pay")?.value ?? "card" },
+              });
+              toast(`${b.id} is booked.`);
+            },
+          );
+        },
+        cancel() {
+          const b = booking(),
+            c = b.if_cancelled_now,
+            go = b.status === "held" ? "Let it go" : "Cancel booking";
+          const cost =
+            c.refund_cents || c.charge_cents || c.fee_cents
+              ? `The fee is ${euro(c.fee_cents)}.${c.refund_cents ? ` You get ${euro(c.refund_cents)} back.` : ""}${c.charge_cents ? ` Your card is charged ${euro(c.charge_cents)}.` : ""}${!c.refund_cents && !c.charge_cents ? " Nothing comes back." : ""}`
+              : b.paid_cents
+                ? "Nothing comes back."
+                : "It costs nothing.";
+          ask(
+            b.status === "held" ? "Let this hold go?" : "Cancel this booking?",
+            `<p>${b.id}. ${cost} This can't be undone.</p>`,
+            go,
+            async () => {
+              await call("Cancel the booking", "POST", "/bookings/{id}/cancel", { path: { id: b.id } });
+              toast(`${b.id} is cancelled.`);
+            },
+          );
+          $("dlg").querySelector("[data-x]").textContent = "Keep it";
+        },
+      });
+      $("ask").onkeydown = (event) =>
+        event.key === "Enter" && event.target.tagName === "INPUT" && $("ask").querySelector(".go").click();
+      let width = innerWidth;
+      addEventListener("resize", () => {
+        if (Math.abs(width - innerWidth) < 60 || !D.bookings) return;
+        width = innerWidth;
+        draw();
+      });
+
+      live();
+    </script>
+  </body>
+</html>

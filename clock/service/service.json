@@ -1,0 +1,106 @@
+{
+ "config": {
+  "tool": "rest",
+  "engine": false,
+  "url": "http://127.0.0.1:4103/",
+  "version": "1.0.0",
+  "timeouts": {
+   "connect_s": 5.0,
+   "read_s": 30.0,
+   "total_s": 300.0
+  }
+ },
+ "auth": {
+  "allowed_hosts": [
+   "127.0.0.1"
+  ],
+  "allowed_headers": [],
+  "type": "public"
+ },
+ "documents": [
+  {
+   "key": "GET /alarms",
+   "searchable": "GET /alarms List alarms and reminders Every alarm and reminder, by number, with its schedule, whether it is on, and next_ring, the moment it rings next. The reply also holds now, the present date and time here, and the user's time_zone. kind is alarm or reminder, on is true or false, and q finds text in the label or notes. Timers are in GET /timers, and what rings now or rang before is in GET /rings. kind on q",
+   "content": "{\"summary\":\"List alarms and reminders\",\"description\":\"Every alarm and reminder, by number, with its schedule, whether it is on, and next_ring, the moment it rings next. The reply also holds now, the present date and time here, and the user's time_zone. kind is alarm or reminder, on is true or false, and q finds text in the label or notes. Timers are in GET /timers, and what rings now or rang before is in GET /rings.\",\"api\":{\"method\":\"GET\",\"path\":\"/alarms\",\"query\":{\"kind?\":[\"alarm\",\"reminder\"],\"on?\":\"boolean\",\"q?\":\"string\"}}}",
+   "hitl": false
+  },
+  {
+   "key": "POST /alarms",
+   "searchable": "POST /alarms Create an alarm or a reminder, once or repeating kind is alarm or reminder: an alarm rings for 10 minutes before it counts as missed, a reminder for 60. time is the local time of day, like 06:45, and date the day it rings, or the first day of a repeating one, like 2027-03-23. Leave repeat out to ring once. repeat.every is day, week or month and repeat.interval counts them, so week with 2 is every second week. repeat.weekdays goes only with week and must include the weekday of date. month rings on the same day of the month as date and passes over a month without that day. repeat.until is the last day, included; leave it out for no end. The time stays the same local time when the clocks change or the user moves to another time zone. GET /alarms tells the present date and time. kind label notes time date repeat",
+   "content": "{\"summary\":\"Create an alarm or a reminder, once or repeating\",\"description\":\"kind is alarm or reminder: an alarm rings for 10 minutes before it counts as missed, a reminder for 60. time is the local time of day, like 06:45, and date the day it rings, or the first day of a repeating one, like 2027-03-23. Leave repeat out to ring once. repeat.every is day, week or month and repeat.interval counts them, so week with 2 is every second week. repeat.weekdays goes only with week and must include the weekday of date. month rings on the same day of the month as date and passes over a month without that day. repeat.until is the last day, included; leave it out for no end. The time stays the same local time when the clocks change or the user moves to another time zone. GET /alarms tells the present date and time.\",\"api\":{\"method\":\"POST\",\"path\":\"/alarms\",\"body\":{\"kind\":[\"alarm\",\"reminder\"],\"label\":\"string\",\"notes?\":\"string\",\"time\":\"string\",\"date\":\"string\",\"repeat?\":[{\"every\":[\"day\",\"week\",\"month\"],\"interval?\":\"integer\",\"weekdays?\":[[[\"monday\",\"tuesday\",\"wednesday\",\"thursday\",\"friday\",\"saturday\",\"sunday\"]],\"null\"],\"until?\":[\"string\",\"null\"]},\"null\"]}}}",
+   "hitl": true
+  },
+  {
+   "key": "DELETE /alarms/{id}",
+   "searchable": "DELETE /alarms/{id} Delete an alarm or a reminder It is gone for good; to stop it for a while, switch it off with PATCH, or skip one ring with skip_next. A ring of it that is ringing or snoozed now ends. Its past rings stay in GET /rings. id",
+   "content": "{\"summary\":\"Delete an alarm or a reminder\",\"description\":\"It is gone for good; to stop it for a while, switch it off with PATCH, or skip one ring with skip_next. A ring of it that is ringing or snoozed now ends. Its past rings stay in GET /rings.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/alarms/{id}\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": true
+  },
+  {
+   "key": "PATCH /alarms/{id}",
+   "searchable": "PATCH /alarms/{id} Change an alarm or a reminder, switch it on or off, or skip its next ring Only the fields given change; give at least one. on switches it on or off; switching off also ends a ring of it that is ringing or snoozed now. skip_next true leaves out only the next ring of a repeating one, and false takes that back. repeat replaces the whole repeat, and null makes it ring once, on date. A new time, date or repeat takes effect from now on and undoes a skip. A new date on another weekday than repeat.weekdays allows needs a new repeat with it. It does not move a ring that is snoozed now, and does not switch on one that is off. For one that rang once, give a new date together with on true. id label notes time date repeat on skip_next",
+   "content": "{\"summary\":\"Change an alarm or a reminder, switch it on or off, or skip its next ring\",\"description\":\"Only the fields given change; give at least one. on switches it on or off; switching off also ends a ring of it that is ringing or snoozed now. skip_next true leaves out only the next ring of a repeating one, and false takes that back. repeat replaces the whole repeat, and null makes it ring once, on date. A new time, date or repeat takes effect from now on and undoes a skip. A new date on another weekday than repeat.weekdays allows needs a new repeat with it. It does not move a ring that is snoozed now, and does not switch on one that is off. For one that rang once, give a new date together with on true.\",\"api\":{\"method\":\"PATCH\",\"path\":\"/alarms/{id}\",\"path_params\":{\"id\":\"string\"},\"body\":{\"label?\":\"string\",\"notes?\":\"string\",\"time?\":\"string\",\"date?\":\"string\",\"repeat?\":[{\"every\":[\"day\",\"week\",\"month\"],\"interval?\":\"integer\",\"weekdays?\":[[[\"monday\",\"tuesday\",\"wednesday\",\"thursday\",\"friday\",\"saturday\",\"sunday\"]],\"null\"],\"until?\":[\"string\",\"null\"]},\"null\"],\"on?\":\"boolean\",\"skip_next?\":\"boolean\"}}}",
+   "hitl": true
+  },
+  {
+   "key": "GET /timers",
+   "searchable": "GET /timers List timers with the time they have left Every timer, by number, with its state (running, paused or done), seconds_left and, while it runs, ends_at. state narrows the list. The reply also holds now and the user's time_zone. state",
+   "content": "{\"summary\":\"List timers with the time they have left\",\"description\":\"Every timer, by number, with its state (running, paused or done), seconds_left and, while it runs, ends_at. state narrows the list. The reply also holds now and the user's time_zone.\",\"api\":{\"method\":\"GET\",\"path\":\"/timers\",\"query\":{\"state?\":[\"running\",\"paused\",\"done\"]}}}",
+   "hitl": false
+  },
+  {
+   "key": "POST /timers",
+   "searchable": "POST /timers Start a timer It starts at once and rings after the given number of seconds, 86400 at most, so 600 is ten minutes. label seconds",
+   "content": "{\"summary\":\"Start a timer\",\"description\":\"It starts at once and rings after the given number of seconds, 86400 at most, so 600 is ten minutes.\",\"api\":{\"method\":\"POST\",\"path\":\"/timers\",\"body\":{\"label\":\"string\",\"seconds\":\"integer\"}}}",
+   "hitl": true
+  },
+  {
+   "key": "DELETE /timers/{id}",
+   "searchable": "DELETE /timers/{id} Delete a timer, whether running, paused or done A running or paused timer will not ring. If the timer is ringing or snoozed now, that ring ends. Its past ring stays in GET /rings. id",
+   "content": "{\"summary\":\"Delete a timer, whether running, paused or done\",\"description\":\"A running or paused timer will not ring. If the timer is ringing or snoozed now, that ring ends. Its past ring stays in GET /rings.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/timers/{id}\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": true
+  },
+  {
+   "key": "PATCH /timers/{id}",
+   "searchable": "PATCH /timers/{id} Pause or resume a timer state paused stops the countdown and keeps the time left; state running lets it go on from there. A timer that is done has gone off and can't run again: start a new one. id state",
+   "content": "{\"summary\":\"Pause or resume a timer\",\"description\":\"state paused stops the countdown and keeps the time left; state running lets it go on from there. A timer that is done has gone off and can't run again: start a new one.\",\"api\":{\"method\":\"PATCH\",\"path\":\"/timers/{id}\",\"path_params\":{\"id\":\"string\"},\"body\":{\"state\":[\"paused\",\"running\"]}}}",
+   "hitl": true
+  },
+  {
+   "key": "GET /rings",
+   "searchable": "GET /rings List what rings now, what rang before and what will ring Every single ring of alarms, reminders and timers, earliest first, 50 to a page. state is ringing (going off now), snoozed (silent until again_at), waiting (still to come), dismissed (ended by the user) or missed (not answered). from and to are times with an offset, like 2027-03-22T00:00:00+01:00, 92 days apart at most, and go by when a ring was first due; leave both out for the last 24 and the next 24 hours. source_id is the id of one alarm, reminder or timer. Ask for the next page while more is true. A waiting ring has no id yet. The reply also holds now and the user's time_zone. from to state source_id page",
+   "content": "{\"summary\":\"List what rings now, what rang before and what will ring\",\"description\":\"Every single ring of alarms, reminders and timers, earliest first, 50 to a page. state is ringing (going off now), snoozed (silent until again_at), waiting (still to come), dismissed (ended by the user) or missed (not answered). from and to are times with an offset, like 2027-03-22T00:00:00+01:00, 92 days apart at most, and go by when a ring was first due; leave both out for the last 24 and the next 24 hours. source_id is the id of one alarm, reminder or timer. Ask for the next page while more is true. A waiting ring has no id yet. The reply also holds now and the user's time_zone.\",\"api\":{\"method\":\"GET\",\"path\":\"/rings\",\"query\":{\"from?\":\"string\",\"to?\":\"string\",\"state?\":[\"waiting\",\"ringing\",\"snoozed\",\"dismissed\",\"missed\"],\"source_id?\":\"string\",\"page?\":\"integer\"}}}",
+   "hitl": false
+  },
+  {
+   "key": "POST /rings/{id}/snooze",
+   "searchable": "POST /rings/{id}/snooze Snooze one ring Silences a ring that is ringing or already snoozed, and lets it ring again after the given minutes, 1 to 60, counted from now. A ring can be snoozed 3 times at most. Only this ring moves: the alarm, reminder or timer it belongs to keeps its schedule. The id is the ring's, from GET /rings, not the alarm's. id minutes",
+   "content": "{\"summary\":\"Snooze one ring\",\"description\":\"Silences a ring that is ringing or already snoozed, and lets it ring again after the given minutes, 1 to 60, counted from now. A ring can be snoozed 3 times at most. Only this ring moves: the alarm, reminder or timer it belongs to keeps its schedule. The id is the ring's, from GET /rings, not the alarm's.\",\"api\":{\"method\":\"POST\",\"path\":\"/rings/{id}/snooze\",\"path_params\":{\"id\":\"string\"},\"body\":{\"minutes\":\"integer\"}}}",
+   "hitl": true
+  },
+  {
+   "key": "POST /rings/{id}/dismiss",
+   "searchable": "POST /rings/{id}/dismiss Dismiss one ring Ends a ring that is ringing or snoozed. The alarm or reminder it belongs to stays as it is and rings again at its next time. To stop a ring that is still to come, use skip_next in PATCH /alarms/{id}. The id is the ring's, from GET /rings, not the alarm's. id",
+   "content": "{\"summary\":\"Dismiss one ring\",\"description\":\"Ends a ring that is ringing or snoozed. The alarm or reminder it belongs to stays as it is and rings again at its next time. To stop a ring that is still to come, use skip_next in PATCH /alarms/{id}. The id is the ring's, from GET /rings, not the alarm's.\",\"api\":{\"method\":\"POST\",\"path\":\"/rings/{id}/dismiss\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": true
+  },
+  {
+   "key": "PUT /time-zone",
+   "searchable": "PUT /time-zone Move the user to another time zone time_zone is a name like Europe/Lisbon. Every alarm and reminder keeps its local time, so 06:45 is then 06:45 there. Running timers and snoozed rings keep their moment. A day that has already rung does not ring again. A ring whose local time is jumped over by the move does not go off; it counts as missed and is listed under missed. GET /alarms tells the present time zone. time_zone",
+   "content": "{\"summary\":\"Move the user to another time zone\",\"description\":\"time_zone is a name like Europe/Lisbon. Every alarm and reminder keeps its local time, so 06:45 is then 06:45 there. Running timers and snoozed rings keep their moment. A day that has already rung does not ring again. A ring whose local time is jumped over by the move does not go off; it counts as missed and is listed under missed. GET /alarms tells the present time zone.\",\"api\":{\"method\":\"PUT\",\"path\":\"/time-zone\",\"body\":{\"time_zone\":\"string\"}}}",
+   "hitl": true
+  },
+  {
+   "key": "POST /webhooks",
+   "searchable": "POST /webhooks Be told at an address each time something goes off Each time an alarm, a reminder or a timer goes off, also when it comes back after a snooze, an event of type ring.started with the ring in it is posted to url. token is a secret text of your own of 8 to 200 characters with no spaces; it comes back in the header X-Clock-Token, to prove that the event is from here. X-Clock-Event holds the type and X-Clock-Delivery an id that stays the same when the same event is sent again. url token",
+   "content": "{\"summary\":\"Be told at an address each time something goes off\",\"description\":\"Each time an alarm, a reminder or a timer goes off, also when it comes back after a snooze, an event of type ring.started with the ring in it is posted to url. token is a secret text of your own of 8 to 200 characters with no spaces; it comes back in the header X-Clock-Token, to prove that the event is from here. X-Clock-Event holds the type and X-Clock-Delivery an id that stays the same when the same event is sent again.\",\"api\":{\"method\":\"POST\",\"path\":\"/webhooks\",\"body\":{\"url\":\"string\",\"token\":\"string\"}}}",
+   "hitl": true
+  },
+  {
+   "key": "DELETE /webhooks/{id}",
+   "searchable": "DELETE /webhooks/{id} Stop telling an address Nothing more is sent to it. id",
+   "content": "{\"summary\":\"Stop telling an address\",\"description\":\"Nothing more is sent to it.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/webhooks/{id}\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": true
+  }
+ ]
+}

@@ -1,0 +1,31 @@
+# Chat alone: the API on 4102 and the test controls on 4202, open to this machine only.
+name: apps-chat
+services:
+  app:
+    build: .
+    image: apps-chat:1.0.0
+    init: true
+    ports:
+      - "127.0.0.1:4102:4102"
+      - "127.0.0.1:4202:4202"
+    environment:
+      CHAT_ADDRESS: http://127.0.0.1:4102
+      CHAT_DATA: /app/data/chat.json
+      CHAT_FILE: /kept/chat.db
+      # Made up for this app alone: it guards nothing but the test data.
+      CHAT_TOKEN: chat-test-token
+    volumes:
+      - kept:/kept
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - 'fetch("http://127.0.0.1:4202/health").then((answer) => process.exit(answer.ok ? 0 : 1))'
+      interval: 5s
+      timeout: 5s
+      retries: 12
+volumes:
+  kept:

@@ -1,0 +1,230 @@
+{
+ "config": {
+  "tool": "graphql",
+  "url": "http://127.0.0.1:4108/graphql",
+  "version": "1.0.0",
+  "timeouts": {
+   "connect_s": 5.0,
+   "read_s": 30.0,
+   "total_s": 300.0
+  }
+ },
+ "auth": {
+  "allowed_hosts": [
+   "127.0.0.1"
+  ],
+  "allowed_headers": [],
+  "type": "oauth",
+  "grant": "client_credentials",
+  "token_url": "http://127.0.0.1:4108/oauth/token",
+  "scopes": [],
+  "header": "Authorization",
+  "prefix": "Bearer"
+ },
+ "documents": [
+  {
+   "key": "query me",
+   "searchable": "query me The person this sign-in acts for. All you create or change shows this person.",
+   "content": "{\"summary\":\"The person this sign-in acts for. All you create or change shows this person.\",\"description\":\"The person this sign-in acts for. All you create or change shows this person.\",\"api\":{\"tool\":\"graphql\",\"operation\":\"query\",\"field\":\"me\",\"returns\":\"Person!\",\"types\":{\"Person\":{\"name\":\"String!\",\"email\":\"String!\",\"role\":\"String!\",\"timeZone\":\"String!\"}}}}",
+   "hitl": false
+  },
+  {
+   "key": "query people",
+   "searchable": "query people The team, by name: everyone who can own a task or lead a project. search first after",
+   "content": "{\"summary\":\"The team, by name: everyone who can own a task or lead a project.\",\"description\":\"The team, by name: everyone who can own a task or lead a project.\",\"api\":{\"tool\":\"graphql\",\"operation\":\"query\",\"field\":\"people\",\"arguments\":{\"search\":\"String\",\"first\":\"Int\",\"after\":\"String\"},\"returns\":\"PersonConnection!\",\"types\":{\"PersonConnection\":{\"nodes\":\"[Person!]!\",\"edges\":\"[PersonEdge!]!\",\"pageInfo\":\"PageInfo!\",\"totalCount\":\"Int!\"},\"Person\":{\"name\":\"String!\",\"email\":\"String!\",\"role\":\"String!\",\"timeZone\":\"String!\"},\"PersonEdge\":{\"cursor\":\"String!\",\"node\":\"Person!\"},\"PageInfo\":{\"hasNextPage\":\"Boolean!\",\"endCursor\":\"String\"}}}}",
+   "hitl": false
+  },
+  {
+   "key": "query projects",
+   "searchable": "query projects The projects, by name. search first after",
+   "content": "{\"summary\":\"The projects, by name.\",\"description\":\"The projects, by name.\",\"api\":{\"tool\":\"graphql\",\"operation\":\"query\",\"field\":\"projects\",\"arguments\":{\"search\":\"String\",\"first\":\"Int\",\"after\":\"String\"},\"returns\":\"ProjectConnection!\",\"types\":{\"ProjectConnection\":{\"nodes\":\"[Project!]!\",\"edges\":\"[ProjectEdge!]!\",\"pageInfo\":\"PageInfo!\",\"totalCount\":\"Int!\"},\"Project\":{\"id\":\"ID!\",\"name\":\"String!\",\"description\":\"String!\",\"lead\":\"Person\",\"createdBy\":\"Person!\",\"createdAt\":\"DateTime!\"},\"ProjectEdge\":{\"cursor\":\"String!\",\"node\":\"Project!\"},\"PageInfo\":{\"hasNextPage\":\"Boolean!\",\"endCursor\":\"String\"},\"DateTime\":\"A time in UTC, such as 2027-03-22T08:00:00Z.\"}}}",
+   "hitl": false
+  },
+  {
+   "key": "query tasks",
+   "searchable": "query tasks Finds tasks. With no filter it lists all of them, the DONE and CANCELLED ones too. filter orderBy first after",
+   "content": "{\"summary\":\"Finds tasks. With no filter it lists all of them, the DONE and CANCELLED ones too.\",\"description\":\"Finds tasks. With no filter it lists all of them, the DONE and CANCELLED ones too.\",\"api\":{\"tool\":\"graphql\",\"operation\":\"query\",\"field\":\"tasks\",\"arguments\":{\"filter\":\"TaskFilter\",\"orderBy\":\"TaskOrder!\",\"first\":\"Int\",\"after\":\"String\"},\"returns\":\"TaskConnection!\",\"types\":{\"TaskFilter\":{\"search\":\"String\",\"projectId\":\"ID\",\"ownerEmail\":\"String\",\"hasOwner\":\"Boolean\",\"states\":\"[TaskState!]\",\"blocked\":\"Boolean\",\"overdue\":\"Boolean\",\"dueFrom\":\"Date\",\"dueTo\":\"Date\"},\"TaskOrder\":[\"DUE_DATE\",\"LAST_CHANGED\"],\"TaskConnection\":{\"nodes\":\"[Task!]!\",\"edges\":\"[TaskEdge!]!\",\"pageInfo\":\"PageInfo!\",\"totalCount\":\"Int!\"},\"TaskState\":[\"TODO\",\"IN_PROGRESS\",\"IN_REVIEW\",\"DONE\",\"CANCELLED\"],\"Date\":\"A day, such as 2027-04-07.\",\"Task\":{\"id\":\"ID!\",\"project\":\"Project!\",\"title\":\"String!\",\"description\":\"String!\",\"owner\":\"Person\",\"state\":\"TaskState!\",\"dueDate\":\"Date\",\"workDays\":\"Int!\",\"blocked\":\"Boolean!\",\"overdue\":\"Boolean!\",\"blockedBy(first: Int, after: String)\":\"TaskConnection!\",\"blocks(first: Int, after: String)\":\"TaskConnection!\",\"comments(first: Int, after: String)\":\"CommentConnection!\",\"createdBy\":\"Person!\",\"createdAt\":\"DateTime!\",\"changedBy\":\"Person!\",\"changedAt\":\"DateTime!\"},\"TaskEdge\":{\"cursor\":\"String!\",\"node\":\"Task!\"},\"PageInfo\":{\"hasNextPage\":\"Boolean!\",\"endCursor\":\"String\"},\"DateTime\":\"A time in UTC, such as 2027-03-22T08:00:00Z.\"}}}",
+   "hitl": false
+  },
+  {
+   "key": "query task",
+   "searchable": "query task One task by its id. An unknown id is the error NOT_FOUND. id",
+   "content": "{\"summary\":\"One task by its id. An unknown id is the error NOT_FOUND.\",\"description\":\"One task by its id. An unknown id is the error NOT_FOUND.\",\"api\":{\"tool\":\"graphql\",\"operation\":\"query\",\"field\":\"task\",\"arguments\":{\"id\":\"ID!\"},\"returns\":\"Task\",\"types\":{\"Task\":{\"id\":\"ID!\",\"project\":\"Project!\",\"title\":\"String!\",\"description\":\"String!\",\"owner\":\"Person\",\"state\":\"TaskState!\",\"dueDate\":\"Date\",\"workDays\":\"Int!\",\"blocked\":\"Boolean!\",\"overdue\":\"Boolean!\",\"blockedBy(first: Int, after: String)\":\"TaskConnection!\",\"blocks(first: Int, after: String)\":\"TaskConnection!\",\"comments(first: Int, after: String)\":\"CommentConnection!\",\"createdBy\":\"Person!\",\"createdAt\":\"DateTime!\",\"changedBy\":\"Person!\",\"changedAt\":\"DateTime!\"},\"Project\":{\"id\":\"ID!\",\"name\":\"String!\",\"description\":\"String!\",\"lead\":\"Person\",\"createdBy\":\"Person!\",\"createdAt\":\"DateTime!\"},\"Person\":{\"name\":\"String!\",\"email\":\"String!\",\"role\":\"String!\",\"timeZone\":\"String!\"},\"TaskState\":[\"TODO\",\"IN_PROGRESS\",\"IN_REVIEW\",\"DONE\",\"CANCELLED\"],\"Date\":\"A day, such as 2027-04-07.\",\"TaskConnection\":{\"nodes\":\"[Task!]!\",\"edges\":\"[TaskEdge!]!\",\"pageInfo\":\"PageInfo!\",\"totalCount\":\"Int!\"},\"CommentConnection\":{\"nodes\":\"[Comment!]!\",\"edges\":\"[CommentEdge!]!\",\"pageInfo\":\"PageInfo!\",\"totalCount\":\"Int!\"},\"DateTime\":\"A time in UTC, such as 2027-03-22T08:00:00Z.\"}}}",
+   "hitl": false
+  },
+  {
+   "key": "mutation createProject",
+   "searchable": "mutation createProject Creates a project. No two projects may have the same name. input",
+   "content": "{\"summary\":\"Creates a project. No two projects may have the same name.\",\"description\":\"Creates a project. No two projects may have the same name.\",\"api\":{\"tool\":\"graphql\",\"operation\":\"mutation\",\"field\":\"createProject\",\"arguments\":{\"input\":\"CreateProjectInput!\"},\"returns\":\"Project\",\"types\":{\"CreateProjectInput\":{\"name\":\"String!\",\"description\":\"String\",\"leadEmail\":\"String\",\"requestId\":\"String\"},\"Project\":{\"id\":\"ID!\",\"name\":\"String!\",\"description\":\"String!\",\"lead\":\"Person\",\"createdBy\":\"Person!\",\"createdAt\":\"DateTime!\"},\"Person\":{\"name\":\"String!\",\"email\":\"String!\",\"role\":\"String!\",\"timeZone\":\"String!\"},\"DateTime\":\"A time in UTC, such as 2027-03-22T08:00:00Z.\"}}}",
+   "hitl": true
+  },
+  {
+   "key": "mutation createTask",
+   "searchable": "mutation createTask Creates a task in the state TODO, with the tasks it waits for if you name them. The due date must leave the task its `workDays` after its open blockers are due, or it is refused as TOO_EARLY. input",
+   "content": "{\"summary\":\"Creates a task in the state TODO, with the tasks it waits for if you name them. The due date must\",\"description\":\"Creates a task in the state TODO, with the tasks it waits for if you name them. The due date must leave the task its `workDays` after its open blockers are due, or it is refused as TOO_EARLY.\",\"api\":{\"tool\":\"graphql\",\"operation\":\"mutation\",\"field\":\"createTask\",\"arguments\":{\"input\":\"CreateTaskInput!\"},\"returns\":\"TaskChange\",\"types\":{\"CreateTaskInput\":{\"projectId\":\"ID!\",\"title\":\"String!\",\"description\":\"String\",\"ownerEmail\":\"String\",\"dueDate\":\"Date\",\"workDays\":\"Int\",\"blockedByIds\":\"[ID!]\",\"requestId\":\"String\"},\"TaskChange\":{\"task\":\"Task!\",\"moved\":\"[MovedTask!]!\"},\"Date\":\"A day, such as 2027-04-07.\",\"Task\":{\"id\":\"ID!\",\"project\":\"Project!\",\"title\":\"String!\",\"description\":\"String!\",\"owner\":\"Person\",\"state\":\"TaskState!\",\"dueDate\":\"Date\",\"workDays\":\"Int!\",\"blocked\":\"Boolean!\",\"overdue\":\"Boolean!\",\"blockedBy(first: Int, after: String)\":\"TaskConnection!\",\"blocks(first: Int, after: String)\":\"TaskConnection!\",\"comments(first: Int, after: String)\":\"CommentConnection!\",\"createdBy\":\"Person!\",\"createdAt\":\"DateTime!\",\"changedBy\":\"Person!\",\"changedAt\":\"DateTime!\"},\"MovedTask\":{\"task\":\"Task!\",\"from\":\"Date!\",\"to\":\"Date!\"},\"TaskState\":[\"TODO\",\"IN_PROGRESS\",\"IN_REVIEW\",\"DONE\",\"CANCELLED\"],\"DateTime\":\"A time in UTC, such as 2027-03-22T08:00:00Z.\"}}}",
+   "hitl": true
+  },
+  {
+   "key": "mutation updateTask",
+   "searchable": "mutation updateTask Changes only the fields given, on a task that is not DONE or CANCELLED. A later due date or more work days also move the tasks that wait for this one, in all projects, where the gap between them is used up; `moved` lists them. An earlier due date moves nothing. input",
+   "content": "{\"summary\":\"Changes only the fields given, on a task that is not DONE or CANCELLED. A later due date or more\",\"description\":\"Changes only the fields given, on a task that is not DONE or CANCELLED. A later due date or more work days also move the tasks that wait for this one, in all projects, where the gap between them is used up; `moved` lists them. An earlier due date moves nothing.\",\"api\":{\"tool\":\"graphql\",\"operation\":\"mutation\",\"field\":\"updateTask\",\"arguments\":{\"input\":\"UpdateTaskInput!\"},\"returns\":\"TaskChange\",\"types\":{\"UpdateTaskInput\":{\"taskId\":\"ID!\",\"projectId\":\"ID\",\"title\":\"String\",\"description\":\"String\",\"ownerEmail\":\"String\",\"dueDate\":\"Date\",\"workDays\":\"Int\",\"requestId\":\"String\"},\"TaskChange\":{\"task\":\"Task!\",\"moved\":\"[MovedTask!]!\"},\"Date\":\"A day, such as 2027-04-07.\",\"Task\":{\"id\":\"ID!\",\"project\":\"Project!\",\"title\":\"String!\",\"description\":\"String!\",\"owner\":\"Person\",\"state\":\"TaskState!\",\"dueDate\":\"Date\",\"workDays\":\"Int!\",\"blocked\":\"Boolean!\",\"overdue\":\"Boolean!\",\"blockedBy(first: Int, after: String)\":\"TaskConnection!\",\"blocks(first: Int, after: String)\":\"TaskConnection!\",\"comments(first: Int, after: String)\":\"CommentConnection!\",\"createdBy\":\"Person!\",\"createdAt\":\"DateTime!\",\"changedBy\":\"Person!\",\"changedAt\":\"DateTime!\"},\"MovedTask\":{\"task\":\"Task!\",\"from\":\"Date!\",\"to\":\"Date!\"},\"TaskState\":[\"TODO\",\"IN_PROGRESS\",\"IN_REVIEW\",\"DONE\",\"CANCELLED\"],\"DateTime\":\"A time in UTC, such as 2027-03-22T08:00:00Z.\"}}}",
+   "hitl": true
+  },
+  {
+   "key": "mutation moveTask",
+   "searchable": "mutation moveTask Moves a task to another state. The steps are TODO, IN_PROGRESS, IN_REVIEW, DONE, one at a time, forward or back. An open task can also be CANCELLED, and a CANCELLED one goes back to TODO. A task with an open blocker can't be DONE. Opening a task again can move due dates; `moved` lists them. input",
+   "content": "{\"summary\":\"Moves a task to another state. The steps are TODO, IN_PROGRESS, IN_REVIEW, DONE, one at a time,\",\"description\":\"Moves a task to another state. The steps are TODO, IN_PROGRESS, IN_REVIEW, DONE, one at a time, forward or back. An open task can also be CANCELLED, and a CANCELLED one goes back to TODO. A task with an open blocker can't be DONE. Opening a task again can move due dates; `moved` lists them.\",\"api\":{\"tool\":\"graphql\",\"operation\":\"mutation\",\"field\":\"moveTask\",\"arguments\":{\"input\":\"MoveTaskInput!\"},\"returns\":\"TaskChange\",\"types\":{\"MoveTaskInput\":{\"taskId\":\"ID!\",\"state\":\"TaskState!\",\"requestId\":\"String\"},\"TaskChange\":{\"task\":\"Task!\",\"moved\":\"[MovedTask!]!\"},\"TaskState\":[\"TODO\",\"IN_PROGRESS\",\"IN_REVIEW\",\"DONE\",\"CANCELLED\"],\"Task\":{\"id\":\"ID!\",\"project\":\"Project!\",\"title\":\"String!\",\"description\":\"String!\",\"owner\":\"Person\",\"state\":\"TaskState!\",\"dueDate\":\"Date\",\"workDays\":\"Int!\",\"blocked\":\"Boolean!\",\"overdue\":\"Boolean!\",\"blockedBy(first: Int, after: String)\":\"TaskConnection!\",\"blocks(first: Int, after: String)\":\"TaskConnection!\",\"comments(first: Int, after: String)\":\"CommentConnection!\",\"createdBy\":\"Person!\",\"createdAt\":\"DateTime!\",\"changedBy\":\"Person!\",\"changedAt\":\"DateTime!\"},\"MovedTask\":{\"task\":\"Task!\",\"from\":\"Date!\",\"to\":\"Date!\"},\"Date\":\"A day, such as 2027-04-07.\",\"DateTime\":\"A time in UTC, such as 2027-03-22T08:00:00Z.\"}}}",
+   "hitl": true
+  },
+  {
+   "key": "mutation addBlocker",
+   "searchable": "mutation addBlocker Makes a task wait for another one, its blocker, also one in another project. If the task is due too early for that, its due date and those after it move; `moved` lists them. Circles are refused. input",
+   "content": "{\"summary\":\"Makes a task wait for another one, its blocker, also one in another project. If the task is due\",\"description\":\"Makes a task wait for another one, its blocker, also one in another project. If the task is due too early for that, its due date and those after it move; `moved` lists them. Circles are refused.\",\"api\":{\"tool\":\"graphql\",\"operation\":\"mutation\",\"field\":\"addBlocker\",\"arguments\":{\"input\":\"BlockerInput!\"},\"returns\":\"TaskChange\",\"types\":{\"BlockerInput\":{\"taskId\":\"ID!\",\"blockerId\":\"ID!\",\"requestId\":\"String\"},\"TaskChange\":{\"task\":\"Task!\",\"moved\":\"[MovedTask!]!\"},\"Task\":{\"id\":\"ID!\",\"project\":\"Project!\",\"title\":\"String!\",\"description\":\"String!\",\"owner\":\"Person\",\"state\":\"TaskState!\",\"dueDate\":\"Date\",\"workDays\":\"Int!\",\"blocked\":\"Boolean!\",\"overdue\":\"Boolean!\",\"blockedBy(first: Int, after: String)\":\"TaskConnection!\",\"blocks(first: Int, after: String)\":\"TaskConnection!\",\"comments(first: Int, after: String)\":\"CommentConnection!\",\"createdBy\":\"Person!\",\"createdAt\":\"DateTime!\",\"changedBy\":\"Person!\",\"changedAt\":\"DateTime!\"},\"MovedTask\":{\"task\":\"Task!\",\"from\":\"Date!\",\"to\":\"Date!\"},\"TaskState\":[\"TODO\",\"IN_PROGRESS\",\"IN_REVIEW\",\"DONE\",\"CANCELLED\"],\"Date\":\"A day, such as 2027-04-07.\",\"DateTime\":\"A time in UTC, such as 2027-03-22T08:00:00Z.\"}}}",
+   "hitl": true
+  },
+  {
+   "key": "mutation removeBlocker",
+   "searchable": "mutation removeBlocker Ends that a task waits for another one. No due date moves. input",
+   "content": "{\"summary\":\"Ends that a task waits for another one. No due date moves.\",\"description\":\"Ends that a task waits for another one. No due date moves.\",\"api\":{\"tool\":\"graphql\",\"operation\":\"mutation\",\"field\":\"removeBlocker\",\"arguments\":{\"input\":\"BlockerInput!\"},\"returns\":\"TaskChange\",\"types\":{\"BlockerInput\":{\"taskId\":\"ID!\",\"blockerId\":\"ID!\",\"requestId\":\"String\"},\"TaskChange\":{\"task\":\"Task!\",\"moved\":\"[MovedTask!]!\"},\"Task\":{\"id\":\"ID!\",\"project\":\"Project!\",\"title\":\"String!\",\"description\":\"String!\",\"owner\":\"Person\",\"state\":\"TaskState!\",\"dueDate\":\"Date\",\"workDays\":\"Int!\",\"blocked\":\"Boolean!\",\"overdue\":\"Boolean!\",\"blockedBy(first: Int, after: String)\":\"TaskConnection!\",\"blocks(first: Int, after: String)\":\"TaskConnection!\",\"comments(first: Int, after: String)\":\"CommentConnection!\",\"createdBy\":\"Person!\",\"createdAt\":\"DateTime!\",\"changedBy\":\"Person!\",\"changedAt\":\"DateTime!\"},\"MovedTask\":{\"task\":\"Task!\",\"from\":\"Date!\",\"to\":\"Date!\"},\"TaskState\":[\"TODO\",\"IN_PROGRESS\",\"IN_REVIEW\",\"DONE\",\"CANCELLED\"],\"Date\":\"A day, such as 2027-04-07.\",\"DateTime\":\"A time in UTC, such as 2027-03-22T08:00:00Z.\"}}}",
+   "hitl": true
+  },
+  {
+   "key": "mutation addComment",
+   "searchable": "mutation addComment Writes a comment on a task in any state. A comment can't be changed or deleted later. input",
+   "content": "{\"summary\":\"Writes a comment on a task in any state. A comment can't be changed or deleted later.\",\"description\":\"Writes a comment on a task in any state. A comment can't be changed or deleted later.\",\"api\":{\"tool\":\"graphql\",\"operation\":\"mutation\",\"field\":\"addComment\",\"arguments\":{\"input\":\"AddCommentInput!\"},\"returns\":\"Comment\",\"types\":{\"AddCommentInput\":{\"taskId\":\"ID!\",\"text\":\"String!\",\"requestId\":\"String\"},\"Comment\":{\"id\":\"ID!\",\"task\":\"Task!\",\"author\":\"Person!\",\"text\":\"String!\",\"createdAt\":\"DateTime!\"},\"Task\":{\"id\":\"ID!\",\"project\":\"Project!\",\"title\":\"String!\",\"description\":\"String!\",\"owner\":\"Person\",\"state\":\"TaskState!\",\"dueDate\":\"Date\",\"workDays\":\"Int!\",\"blocked\":\"Boolean!\",\"overdue\":\"Boolean!\",\"blockedBy(first: Int, after: String)\":\"TaskConnection!\",\"blocks(first: Int, after: String)\":\"TaskConnection!\",\"comments(first: Int, after: String)\":\"CommentConnection!\",\"createdBy\":\"Person!\",\"createdAt\":\"DateTime!\",\"changedBy\":\"Person!\",\"changedAt\":\"DateTime!\"},\"Person\":{\"name\":\"String!\",\"email\":\"String!\",\"role\":\"String!\",\"timeZone\":\"String!\"},\"DateTime\":\"A time in UTC, such as 2027-03-22T08:00:00Z.\",\"TaskState\":[\"TODO\",\"IN_PROGRESS\",\"IN_REVIEW\",\"DONE\",\"CANCELLED\"],\"Date\":\"A day, such as 2027-04-07.\"}}}",
+   "hitl": true
+  },
+  {
+   "key": "type Person",
+   "searchable": "type Person Someone in the team. name email role timeZone",
+   "content": "{\"summary\":\"Someone in the team.\",\"description\":\"Someone in the team.\",\"api\":{\"tool\":\"graphql\",\"type\":\"Person\",\"types\":{\"Person\":{\"name\":\"String!\",\"email\":\"String!\",\"role\":\"String!\",\"timeZone\":\"String!\"}}}}",
+   "hitl": false
+  },
+  {
+   "key": "type Project",
+   "searchable": "type Project A project, which holds tasks. Find its tasks with `tasks(filter: {projectId: ...})`. id name description lead createdBy createdAt",
+   "content": "{\"summary\":\"A project, which holds tasks. Find its tasks with `tasks(filter: {projectId: ...})`.\",\"description\":\"A project, which holds tasks. Find its tasks with `tasks(filter: {projectId: ...})`.\",\"api\":{\"tool\":\"graphql\",\"type\":\"Project\",\"types\":{\"Project\":{\"id\":\"ID!\",\"name\":\"String!\",\"description\":\"String!\",\"lead\":\"Person\",\"createdBy\":\"Person!\",\"createdAt\":\"DateTime!\"},\"DateTime\":\"A time in UTC, such as 2027-03-22T08:00:00Z.\"}}}",
+   "hitl": false
+  },
+  {
+   "key": "type Task",
+   "searchable": "type Task A task. It is open in TODO, IN_PROGRESS and IN_REVIEW, and closed in DONE and CANCELLED. id project title description owner state dueDate workDays blocked overdue blockedBy blocks comments createdBy createdAt changedBy changedAt",
+   "content": "{\"summary\":\"A task. It is open in TODO, IN_PROGRESS and IN_REVIEW, and closed in DONE and CANCELLED.\",\"description\":\"A task. It is open in TODO, IN_PROGRESS and IN_REVIEW, and closed in DONE and CANCELLED.\",\"api\":{\"tool\":\"graphql\",\"type\":\"Task\",\"types\":{\"Task\":{\"id\":\"ID!\",\"project\":\"Project!\",\"title\":\"String!\",\"description\":\"String!\",\"owner\":\"Person\",\"state\":\"TaskState!\",\"dueDate\":\"Date\",\"workDays\":\"Int!\",\"blocked\":\"Boolean!\",\"overdue\":\"Boolean!\",\"blockedBy(first: Int, after: String)\":\"TaskConnection!\",\"blocks(first: Int, after: String)\":\"TaskConnection!\",\"comments(first: Int, after: String)\":\"CommentConnection!\",\"createdBy\":\"Person!\",\"createdAt\":\"DateTime!\",\"changedBy\":\"Person!\",\"changedAt\":\"DateTime!\"},\"TaskState\":[\"TODO\",\"IN_PROGRESS\",\"IN_REVIEW\",\"DONE\",\"CANCELLED\"],\"Date\":\"A day, such as 2027-04-07.\",\"DateTime\":\"A time in UTC, such as 2027-03-22T08:00:00Z.\"}}}",
+   "hitl": false
+  },
+  {
+   "key": "type Comment",
+   "searchable": "type Comment A comment on a task. id task author text createdAt",
+   "content": "{\"summary\":\"A comment on a task.\",\"description\":\"A comment on a task.\",\"api\":{\"tool\":\"graphql\",\"type\":\"Comment\",\"types\":{\"Comment\":{\"id\":\"ID!\",\"task\":\"Task!\",\"author\":\"Person!\",\"text\":\"String!\",\"createdAt\":\"DateTime!\"},\"DateTime\":\"A time in UTC, such as 2027-03-22T08:00:00Z.\"}}}",
+   "hitl": false
+  },
+  {
+   "key": "type TaskFilter",
+   "searchable": "type TaskFilter What a task must fit. All that is given must fit; what is null or left out does not count. search projectId ownerEmail hasOwner states blocked overdue dueFrom dueTo",
+   "content": "{\"summary\":\"What a task must fit. All that is given must fit; what is null or left out does not count.\",\"description\":\"What a task must fit. All that is given must fit; what is null or left out does not count.\",\"api\":{\"tool\":\"graphql\",\"type\":\"TaskFilter\",\"types\":{\"TaskFilter\":{\"search\":\"String\",\"projectId\":\"ID\",\"ownerEmail\":\"String\",\"hasOwner\":\"Boolean\",\"states\":\"[TaskState!]\",\"blocked\":\"Boolean\",\"overdue\":\"Boolean\",\"dueFrom\":\"Date\",\"dueTo\":\"Date\"},\"TaskState\":[\"TODO\",\"IN_PROGRESS\",\"IN_REVIEW\",\"DONE\",\"CANCELLED\"],\"Date\":\"A day, such as 2027-04-07.\"}}}",
+   "hitl": false
+  },
+  {
+   "key": "type CreateProjectInput",
+   "searchable": "type CreateProjectInput A new project. name description leadEmail requestId",
+   "content": "{\"summary\":\"A new project.\",\"description\":\"A new project.\",\"api\":{\"tool\":\"graphql\",\"type\":\"CreateProjectInput\",\"types\":{\"CreateProjectInput\":{\"name\":\"String!\",\"description\":\"String\",\"leadEmail\":\"String\",\"requestId\":\"String\"}}}}",
+   "hitl": false
+  },
+  {
+   "key": "type CreateTaskInput",
+   "searchable": "type CreateTaskInput A new task. projectId title description ownerEmail dueDate workDays blockedByIds requestId",
+   "content": "{\"summary\":\"A new task.\",\"description\":\"A new task.\",\"api\":{\"tool\":\"graphql\",\"type\":\"CreateTaskInput\",\"types\":{\"CreateTaskInput\":{\"projectId\":\"ID!\",\"title\":\"String!\",\"description\":\"String\",\"ownerEmail\":\"String\",\"dueDate\":\"Date\",\"workDays\":\"Int\",\"blockedByIds\":\"[ID!]\",\"requestId\":\"String\"},\"Date\":\"A day, such as 2027-04-07.\"}}}",
+   "hitl": false
+  },
+  {
+   "key": "type UpdateTaskInput",
+   "searchable": "type UpdateTaskInput The fields to change on a task. One left out stays as it is. taskId projectId title description ownerEmail dueDate workDays requestId",
+   "content": "{\"summary\":\"The fields to change on a task. One left out stays as it is.\",\"description\":\"The fields to change on a task. One left out stays as it is.\",\"api\":{\"tool\":\"graphql\",\"type\":\"UpdateTaskInput\",\"types\":{\"UpdateTaskInput\":{\"taskId\":\"ID!\",\"projectId\":\"ID\",\"title\":\"String\",\"description\":\"String\",\"ownerEmail\":\"String\",\"dueDate\":\"Date\",\"workDays\":\"Int\",\"requestId\":\"String\"},\"Date\":\"A day, such as 2027-04-07.\"}}}",
+   "hitl": false
+  },
+  {
+   "key": "type MoveTaskInput",
+   "searchable": "type MoveTaskInput A task and the state it goes to. taskId state requestId",
+   "content": "{\"summary\":\"A task and the state it goes to.\",\"description\":\"A task and the state it goes to.\",\"api\":{\"tool\":\"graphql\",\"type\":\"MoveTaskInput\",\"types\":{\"MoveTaskInput\":{\"taskId\":\"ID!\",\"state\":\"TaskState!\",\"requestId\":\"String\"},\"TaskState\":[\"TODO\",\"IN_PROGRESS\",\"IN_REVIEW\",\"DONE\",\"CANCELLED\"]}}}",
+   "hitl": false
+  },
+  {
+   "key": "type BlockerInput",
+   "searchable": "type BlockerInput A task and the one it waits for. taskId blockerId requestId",
+   "content": "{\"summary\":\"A task and the one it waits for.\",\"description\":\"A task and the one it waits for.\",\"api\":{\"tool\":\"graphql\",\"type\":\"BlockerInput\",\"types\":{\"BlockerInput\":{\"taskId\":\"ID!\",\"blockerId\":\"ID!\",\"requestId\":\"String\"}}}}",
+   "hitl": false
+  },
+  {
+   "key": "type AddCommentInput",
+   "searchable": "type AddCommentInput A new comment. taskId text requestId",
+   "content": "{\"summary\":\"A new comment.\",\"description\":\"A new comment.\",\"api\":{\"tool\":\"graphql\",\"type\":\"AddCommentInput\",\"types\":{\"AddCommentInput\":{\"taskId\":\"ID!\",\"text\":\"String!\",\"requestId\":\"String\"}}}}",
+   "hitl": false
+  },
+  {
+   "key": "type TaskChange",
+   "searchable": "type TaskChange A task after a change, and what else the change moved. task moved",
+   "content": "{\"summary\":\"A task after a change, and what else the change moved.\",\"description\":\"A task after a change, and what else the change moved.\",\"api\":{\"tool\":\"graphql\",\"type\":\"TaskChange\",\"types\":{\"TaskChange\":{\"task\":\"Task!\",\"moved\":\"[MovedTask!]!\"}}}}",
+   "hitl": false
+  },
+  {
+   "key": "type MovedTask",
+   "searchable": "type MovedTask A task whose due date was moved by the app. task from to",
+   "content": "{\"summary\":\"A task whose due date was moved by the app.\",\"description\":\"A task whose due date was moved by the app.\",\"api\":{\"tool\":\"graphql\",\"type\":\"MovedTask\",\"types\":{\"MovedTask\":{\"task\":\"Task!\",\"from\":\"Date!\",\"to\":\"Date!\"},\"Date\":\"A day, such as 2027-04-07.\"}}}",
+   "hitl": false
+  },
+  {
+   "key": "type PageInfo",
+   "searchable": "type PageInfo Where a page ends. hasNextPage endCursor",
+   "content": "{\"summary\":\"Where a page ends.\",\"description\":\"Where a page ends.\",\"api\":{\"tool\":\"graphql\",\"type\":\"PageInfo\",\"types\":{\"PageInfo\":{\"hasNextPage\":\"Boolean!\",\"endCursor\":\"String\"}}}}",
+   "hitl": false
+  },
+  {
+   "key": "type PersonConnection",
+   "searchable": "type PersonConnection A page of people. nodes edges pageInfo totalCount",
+   "content": "{\"summary\":\"A page of people.\",\"description\":\"A page of people.\",\"api\":{\"tool\":\"graphql\",\"type\":\"PersonConnection\",\"types\":{\"PersonConnection\":{\"nodes\":\"[Person!]!\",\"edges\":\"[PersonEdge!]!\",\"pageInfo\":\"PageInfo!\",\"totalCount\":\"Int!\"}}}}",
+   "hitl": false
+  },
+  {
+   "key": "type PersonEdge",
+   "searchable": "type PersonEdge A person in a list. cursor node",
+   "content": "{\"summary\":\"A person in a list.\",\"description\":\"A person in a list.\",\"api\":{\"tool\":\"graphql\",\"type\":\"PersonEdge\",\"types\":{\"PersonEdge\":{\"cursor\":\"String!\",\"node\":\"Person!\"}}}}",
+   "hitl": false
+  },
+  {
+   "key": "type ProjectConnection",
+   "searchable": "type ProjectConnection A page of projects. nodes edges pageInfo totalCount",
+   "content": "{\"summary\":\"A page of projects.\",\"description\":\"A page of projects.\",\"api\":{\"tool\":\"graphql\",\"type\":\"ProjectConnection\",\"types\":{\"ProjectConnection\":{\"nodes\":\"[Project!]!\",\"edges\":\"[ProjectEdge!]!\",\"pageInfo\":\"PageInfo!\",\"totalCount\":\"Int!\"}}}}",
+   "hitl": false
+  },
+  {
+   "key": "type ProjectEdge",
+   "searchable": "type ProjectEdge A project in a list. cursor node",
+   "content": "{\"summary\":\"A project in a list.\",\"description\":\"A project in a list.\",\"api\":{\"tool\":\"graphql\",\"type\":\"ProjectEdge\",\"types\":{\"ProjectEdge\":{\"cursor\":\"String!\",\"node\":\"Project!\"}}}}",
+   "hitl": false
+  },
+  {
+   "key": "type TaskConnection",
+   "searchable": "type TaskConnection A page of tasks. nodes edges pageInfo totalCount",
+   "content": "{\"summary\":\"A page of tasks.\",\"description\":\"A page of tasks.\",\"api\":{\"tool\":\"graphql\",\"type\":\"TaskConnection\",\"types\":{\"TaskConnection\":{\"nodes\":\"[Task!]!\",\"edges\":\"[TaskEdge!]!\",\"pageInfo\":\"PageInfo!\",\"totalCount\":\"Int!\"}}}}",
+   "hitl": false
+  },
+  {
+   "key": "type TaskEdge",
+   "searchable": "type TaskEdge A task in a list. cursor node",
+   "content": "{\"summary\":\"A task in a list.\",\"description\":\"A task in a list.\",\"api\":{\"tool\":\"graphql\",\"type\":\"TaskEdge\",\"types\":{\"TaskEdge\":{\"cursor\":\"String!\",\"node\":\"Task!\"}}}}",
+   "hitl": false
+  },
+  {
+   "key": "type CommentConnection",
+   "searchable": "type CommentConnection A page of comments. nodes edges pageInfo totalCount",
+   "content": "{\"summary\":\"A page of comments.\",\"description\":\"A page of comments.\",\"api\":{\"tool\":\"graphql\",\"type\":\"CommentConnection\",\"types\":{\"CommentConnection\":{\"nodes\":\"[Comment!]!\",\"edges\":\"[CommentEdge!]!\",\"pageInfo\":\"PageInfo!\",\"totalCount\":\"Int!\"}}}}",
+   "hitl": false
+  },
+  {
+   "key": "type CommentEdge",
+   "searchable": "type CommentEdge A comment in a list. cursor node",
+   "content": "{\"summary\":\"A comment in a list.\",\"description\":\"A comment in a list.\",\"api\":{\"tool\":\"graphql\",\"type\":\"CommentEdge\",\"types\":{\"CommentEdge\":{\"cursor\":\"String!\",\"node\":\"Comment!\"}}}}",
+   "hitl": false
+  }
+ ]
+}

@@ -1,0 +1,23 @@
+# Clock alone: the API on 4103 and the test controls on 4203, open to this machine only.
+name: apps-clock
+services:
+  app:
+    build: .
+    image: apps-clock:1.0.0
+    ports:
+      - "127.0.0.1:4103:4103"
+      - "127.0.0.1:4203:4203"
+    environment:
+      CLOCK_DATA: /data/clock.json
+      CLOCK_FILE: /kept/clock.db
+    volumes:
+      - kept:/kept
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    healthcheck:
+      test: ["CMD", "/clock", "health"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+volumes:
+  kept:

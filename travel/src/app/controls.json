@@ -1,0 +1,1023 @@
+{
+  "components": {
+    "schemas": {
+      "Time": {
+        "type": "object",
+        "properties": {
+          "now": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "now"
+        ],
+        "additionalProperties": false
+      },
+      "Happening": {
+        "type": "object",
+        "discriminator": {
+          "propertyName": "name",
+          "mapping": {
+            "flight_delayed": "#/components/schemas/FlightDelayed",
+            "flight_cancelled": "#/components/schemas/FlightCancelled",
+            "seats_sold": "#/components/schemas/SeatsSold",
+            "hotel_full": "#/components/schemas/HotelFull",
+            "webhook_repeat": "#/components/schemas/WebhookRepeat",
+            "webhook_delay": "#/components/schemas/WebhookDelay",
+            "webhook_false": "#/components/schemas/WebhookFalse"
+          }
+        }
+      },
+      "FlightDelayed": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "enum": [
+              "flight_delayed"
+            ]
+          },
+          "flight": {
+            "type": "string",
+            "minLength": 1
+          },
+          "day": {
+            "type": "string",
+            "format": "date"
+          },
+          "minutes": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1440
+          }
+        },
+        "required": [
+          "name",
+          "flight",
+          "day",
+          "minutes"
+        ],
+        "additionalProperties": false
+      },
+      "FlightCancelled": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "enum": [
+              "flight_cancelled"
+            ]
+          },
+          "flight": {
+            "type": "string",
+            "minLength": 1
+          },
+          "day": {
+            "type": "string",
+            "format": "date"
+          }
+        },
+        "required": [
+          "name",
+          "flight",
+          "day"
+        ],
+        "additionalProperties": false
+      },
+      "SeatsSold": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "enum": [
+              "seats_sold"
+            ]
+          },
+          "flight": {
+            "type": "string",
+            "minLength": 1
+          },
+          "day": {
+            "type": "string",
+            "format": "date"
+          },
+          "seats": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "required": [
+          "name",
+          "flight",
+          "day",
+          "seats"
+        ],
+        "additionalProperties": false
+      },
+      "HotelFull": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "enum": [
+              "hotel_full"
+            ]
+          },
+          "hotel": {
+            "type": "string",
+            "minLength": 1
+          },
+          "check_in": {
+            "type": "string",
+            "format": "date"
+          },
+          "check_out": {
+            "type": "string",
+            "format": "date"
+          }
+        },
+        "required": [
+          "name",
+          "hotel",
+          "check_in",
+          "check_out"
+        ],
+        "additionalProperties": false
+      },
+      "WebhookRepeat": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "enum": [
+              "webhook_repeat"
+            ]
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "additionalProperties": false
+      },
+      "WebhookDelay": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "enum": [
+              "webhook_delay"
+            ]
+          },
+          "release": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "additionalProperties": false
+      },
+      "WebhookFalse": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "enum": [
+              "webhook_false"
+            ]
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "additionalProperties": false
+      },
+      "Data": {
+        "type": "object",
+        "properties": {
+          "now": {
+            "type": "object",
+            "properties": {
+              "local": {
+                "type": "string",
+                "minLength": 1
+              },
+              "time_zone": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "local",
+              "time_zone"
+            ],
+            "additionalProperties": false
+          },
+          "user": {
+            "type": "string",
+            "minLength": 1
+          },
+          "cities": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "time_zone": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "name",
+                "time_zone"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "airports": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "name": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "city": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "code",
+                "name",
+                "city"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "busy_days": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "integer",
+              "minimum": -30,
+              "maximum": 200
+            }
+          },
+          "flights": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/FlightPattern"
+            }
+          },
+          "hotels": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Hotel"
+            }
+          },
+          "seats_sold_to_others": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "traveller": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "flight": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "day": {
+                  "type": "string",
+                  "format": "date"
+                },
+                "seats": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              },
+              "required": [
+                "traveller",
+                "flight",
+                "day",
+                "seats"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "rooms_sold_to_others": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "traveller": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "hotel": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "room": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "check_in": {
+                  "type": "string",
+                  "format": "date"
+                },
+                "check_out": {
+                  "type": "string",
+                  "format": "date"
+                },
+                "rooms": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              },
+              "required": [
+                "traveller",
+                "hotel",
+                "room",
+                "check_in",
+                "check_out",
+                "rooms"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "so_far": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "discriminator": {
+                "propertyName": "do",
+                "mapping": {
+                  "book": "#/components/schemas/Book",
+                  "confirm": "#/components/schemas/Confirm",
+                  "change": "#/components/schemas/Change",
+                  "cancel": "#/components/schemas/Cancel",
+                  "flight_delayed": "#/components/schemas/Delayed",
+                  "flight_cancelled": "#/components/schemas/Grounded"
+                }
+              }
+            }
+          }
+        },
+        "required": [
+          "now",
+          "user",
+          "cities",
+          "airports"
+        ],
+        "additionalProperties": false
+      },
+      "FlightPattern": {
+        "type": "object",
+        "properties": {
+          "flight": {
+            "type": "string",
+            "minLength": 1
+          },
+          "from": {
+            "type": "string",
+            "minLength": 1
+          },
+          "to": {
+            "type": "string",
+            "minLength": 1
+          },
+          "departs": {
+            "type": "string",
+            "minLength": 5,
+            "maxLength": 5
+          },
+          "minutes": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1440
+          },
+          "weekdays": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "monday",
+                "tuesday",
+                "wednesday",
+                "thursday",
+                "friday",
+                "saturday",
+                "sunday"
+              ]
+            },
+            "minItems": 1
+          },
+          "first_day": {
+            "type": "string",
+            "format": "date"
+          },
+          "last_day": {
+            "type": "string",
+            "format": "date"
+          },
+          "seats": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "cents": {
+            "type": "object",
+            "properties": {
+              "light": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "standard": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "flex": {
+                "type": "integer",
+                "minimum": 1
+              }
+            },
+            "required": [
+              "light",
+              "standard",
+              "flex"
+            ],
+            "additionalProperties": false
+          },
+          "percent": {
+            "type": "object",
+            "properties": {
+              "monday": {
+                "type": "integer",
+                "minimum": -50,
+                "maximum": 200
+              },
+              "tuesday": {
+                "type": "integer",
+                "minimum": -50,
+                "maximum": 200
+              },
+              "wednesday": {
+                "type": "integer",
+                "minimum": -50,
+                "maximum": 200
+              },
+              "thursday": {
+                "type": "integer",
+                "minimum": -50,
+                "maximum": 200
+              },
+              "friday": {
+                "type": "integer",
+                "minimum": -50,
+                "maximum": 200
+              },
+              "saturday": {
+                "type": "integer",
+                "minimum": -50,
+                "maximum": 200
+              },
+              "sunday": {
+                "type": "integer",
+                "minimum": -50,
+                "maximum": 200
+              }
+            },
+            "required": [],
+            "additionalProperties": false
+          },
+          "sold": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "minItems": 1
+          },
+          "sold_on": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        },
+        "required": [
+          "flight",
+          "from",
+          "to",
+          "departs",
+          "minutes",
+          "weekdays",
+          "first_day",
+          "last_day",
+          "seats",
+          "cents",
+          "sold"
+        ],
+        "additionalProperties": false
+      },
+      "Hotel": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "city": {
+            "type": "string",
+            "minLength": 1
+          },
+          "address": {
+            "type": "string",
+            "minLength": 1
+          },
+          "stars": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "free_days": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 60
+          },
+          "percent": {
+            "type": "object",
+            "properties": {
+              "monday": {
+                "type": "integer",
+                "minimum": -50,
+                "maximum": 200
+              },
+              "tuesday": {
+                "type": "integer",
+                "minimum": -50,
+                "maximum": 200
+              },
+              "wednesday": {
+                "type": "integer",
+                "minimum": -50,
+                "maximum": 200
+              },
+              "thursday": {
+                "type": "integer",
+                "minimum": -50,
+                "maximum": 200
+              },
+              "friday": {
+                "type": "integer",
+                "minimum": -50,
+                "maximum": 200
+              },
+              "saturday": {
+                "type": "integer",
+                "minimum": -50,
+                "maximum": 200
+              },
+              "sunday": {
+                "type": "integer",
+                "minimum": -50,
+                "maximum": 200
+              }
+            },
+            "required": [],
+            "additionalProperties": false
+          },
+          "rooms": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "sleeps": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "breakfast": {
+                  "type": "boolean"
+                },
+                "count": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "cents": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "sold": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "minItems": 1
+                },
+                "sold_on": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "integer",
+                    "minimum": 0
+                  }
+                }
+              },
+              "required": [
+                "type",
+                "sleeps",
+                "breakfast",
+                "count",
+                "cents",
+                "sold"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "city",
+          "address",
+          "stars",
+          "free_days",
+          "rooms"
+        ],
+        "additionalProperties": false
+      },
+      "Book": {
+        "type": "object",
+        "properties": {
+          "at": {
+            "type": "string",
+            "minLength": 1
+          },
+          "do": {
+            "type": "string",
+            "enum": [
+              "book"
+            ]
+          },
+          "booking": {
+            "type": "string",
+            "minLength": 1
+          },
+          "fare": {
+            "type": "string",
+            "enum": [
+              "light",
+              "standard",
+              "flex",
+              "free_cancel",
+              "prepaid"
+            ]
+          },
+          "travellers": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 1,
+            "maxItems": 9
+          },
+          "payment": {
+            "type": "string",
+            "enum": [
+              "card",
+              "at_hotel",
+              "hold"
+            ]
+          },
+          "total_cents": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "flights": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "flight": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "day": {
+                  "type": "string",
+                  "format": "date"
+                }
+              },
+              "required": [
+                "flight",
+                "day"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1,
+            "maxItems": 2
+          },
+          "stay": {
+            "type": "object",
+            "properties": {
+              "hotel": {
+                "type": "string",
+                "minLength": 1
+              },
+              "room": {
+                "type": "string",
+                "minLength": 1
+              },
+              "rooms": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 9
+              },
+              "guests": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 9
+              },
+              "check_in": {
+                "type": "string",
+                "format": "date"
+              },
+              "check_out": {
+                "type": "string",
+                "format": "date"
+              }
+            },
+            "required": [
+              "hotel",
+              "room",
+              "rooms",
+              "guests",
+              "check_in",
+              "check_out"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "at",
+          "do",
+          "booking",
+          "fare",
+          "travellers",
+          "payment"
+        ],
+        "additionalProperties": false
+      },
+      "Confirm": {
+        "type": "object",
+        "properties": {
+          "at": {
+            "type": "string",
+            "minLength": 1
+          },
+          "do": {
+            "type": "string",
+            "enum": [
+              "confirm"
+            ]
+          },
+          "booking": {
+            "type": "string",
+            "minLength": 1
+          },
+          "payment": {
+            "type": "string",
+            "enum": [
+              "card",
+              "at_hotel"
+            ]
+          }
+        },
+        "required": [
+          "at",
+          "do",
+          "booking",
+          "payment"
+        ],
+        "additionalProperties": false
+      },
+      "Change": {
+        "type": "object",
+        "properties": {
+          "at": {
+            "type": "string",
+            "minLength": 1
+          },
+          "do": {
+            "type": "string",
+            "enum": [
+              "change"
+            ]
+          },
+          "booking": {
+            "type": "string",
+            "minLength": 1
+          },
+          "direction": {
+            "type": "string",
+            "enum": [
+              "out",
+              "home"
+            ]
+          },
+          "flights": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "flight": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "day": {
+                  "type": "string",
+                  "format": "date"
+                }
+              },
+              "required": [
+                "flight",
+                "day"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1,
+            "maxItems": 1
+          },
+          "stay": {
+            "type": "object",
+            "properties": {
+              "check_in": {
+                "type": "string",
+                "format": "date"
+              },
+              "check_out": {
+                "type": "string",
+                "format": "date"
+              }
+            },
+            "required": [
+              "check_in",
+              "check_out"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "at",
+          "do",
+          "booking"
+        ],
+        "additionalProperties": false
+      },
+      "Cancel": {
+        "type": "object",
+        "properties": {
+          "at": {
+            "type": "string",
+            "minLength": 1
+          },
+          "do": {
+            "type": "string",
+            "enum": [
+              "cancel"
+            ]
+          },
+          "booking": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "at",
+          "do",
+          "booking"
+        ],
+        "additionalProperties": false
+      },
+      "Delayed": {
+        "type": "object",
+        "properties": {
+          "at": {
+            "type": "string",
+            "minLength": 1
+          },
+          "do": {
+            "type": "string",
+            "enum": [
+              "flight_delayed"
+            ]
+          },
+          "flights": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "flight": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "day": {
+                  "type": "string",
+                  "format": "date"
+                }
+              },
+              "required": [
+                "flight",
+                "day"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1,
+            "maxItems": 1
+          },
+          "minutes": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1440
+          }
+        },
+        "required": [
+          "at",
+          "do",
+          "flights",
+          "minutes"
+        ],
+        "additionalProperties": false
+      },
+      "Grounded": {
+        "type": "object",
+        "properties": {
+          "at": {
+            "type": "string",
+            "minLength": 1
+          },
+          "do": {
+            "type": "string",
+            "enum": [
+              "flight_cancelled"
+            ]
+          },
+          "flights": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "flight": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "day": {
+                  "type": "string",
+                  "format": "date"
+                }
+              },
+              "required": [
+                "flight",
+                "day"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1,
+            "maxItems": 1
+          }
+        },
+        "required": [
+          "at",
+          "do",
+          "flights"
+        ],
+        "additionalProperties": false
+      }
+    }
+  }
+}
