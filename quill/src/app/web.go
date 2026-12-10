@@ -202,6 +202,7 @@ func API(w *World, origins []string) http.Handler {
 	s := &server{w: w, origins: origins}
 	mux := http.NewServeMux()
 	mux.HandleFunc("GET /openapi.json", func(rw http.ResponseWriter, _ *http.Request) {
+		rw.Header().Set("Date", w.Now().Time().UTC().Format(http.TimeFormat))
 		rw.Header().Set("Content-Type", "application/json")
 		rw.Write(openapi)
 	})

@@ -6,6 +6,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"maps"
+	"math"
 	"slices"
 	"strings"
 	"unicode/utf8"
@@ -83,9 +84,12 @@ func (f *Fields) Text(name string, least, most int) *string {
 	})
 }
 
-// Word reads a text whose form the rules check.
+// Word reads a text whose form the rules check. A broken character is refused here, as in Text, so
+// that it is malformed and not an id that is not found (42).
 func (f *Fields) Word(name string) *string {
-	return maybe(f, name, "a text", func(string) bool { return true })
+	return maybe(f, name, "a text in UTF-8, none of its characters broken", func(text string) bool {
+		return !strings.ContainsRune(text, utf8.RuneError)
+	})
 }
 
 // OneOf reads one of a few words.
@@ -94,10 +98,18 @@ func (f *Fields) OneOf(name string, words ...string) *string {
 	return maybe(f, name, want, func(word string) bool { return slices.Contains(words, word) })
 }
 
-// Number reads a whole number within limits.
+// Number reads a whole number within limits. One written as 50.0 or 5e1 is whole too, as in the
+// OpenAPI file's integer.
 func (f *Fields) Number(name string, least, most int) *int {
 	want := fmt.Sprintf("a whole number from %d to %d", least, most)
-	return maybe(f, name, want, func(number int) bool { return number >= least && number <= most })
+	read := maybe(f, name, want, func(number float64) bool {
+		return number == math.Trunc(number) && number >= float64(least) && number <= float64(most)
+	})
+	if read == nil {
+		return nil
+	}
+	whole := int(*read)
+	return &whole
 }
 
 // Switch reads true or false.

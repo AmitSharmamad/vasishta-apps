@@ -967,6 +967,9 @@
           `<svg viewBox="0 0 1000 300" preserveAspectRatio="none" role="img" aria-label="${SYM} from ${money(ys[0])} to ${money(ys.at(-1))}"><polygon points="0,300 ${line} 1000,300" fill="${c}" opacity=".08"/><polyline points="${line}" fill="none" stroke="${c}" stroke-width="2" vector-effect="non-scaling-stroke"/></svg><span class="ax n" style="top:0">${money(hi)}</span><span class="ax n" style="bottom:22px">${money(lo)}</span><span class="when" style="left:0">${RANGE === "day" ? when(first) : day(berlin(first).slice(0, 10))}</span><span class="when" style="right:0">${RANGE === "day" ? berlin(last).slice(11, 16) : day(berlin(last).slice(0, 10))}</span>`;
       }
 
+      /** A price in euros plus a tenth, in cents rounded up, as the app holds it for a market buy. */
+      const tenthAbove = (euros) => Math.floor((Math.round(euros * 100) * 110 + 99) / 100);
+
       /** What the order will cost or bring, by the app's rules: fee €1 plus 0.1%. */
       function estimate() {
         if (!D.stocks) return;
@@ -977,7 +980,7 @@
           fee = n ? 100 + Math.floor((value + 500) / 1000) : 0;
         const name = stock(SYM)?.name ?? SYM;
         $("est").innerHTML = n
-          ? `${SIDE === "buy" ? "Costs about" : "Brings about"} <b class="n">${money((SIDE === "buy" ? value + fee : value - fee) / 100)}</b>, fee <span class="n">${money(fee / 100)}</span>${KIND === "market" && SIDE === "buy" ? `; holds <span class="n">${money((Math.ceil(n * Math.ceil(priceOf(SYM) * 110)) + 100 + Math.floor((n * Math.ceil(priceOf(SYM) * 110) + 500) / 1000)) / 100)}</span> till it fills` : ""}`
+          ? `${SIDE === "buy" ? "Costs about" : "Brings about"} <b class="n">${money((SIDE === "buy" ? value + fee : value - fee) / 100)}</b>, fee <span class="n">${money(fee / 100)}</span>${KIND === "market" && SIDE === "buy" ? `; holds <span class="n">${money((n * tenthAbove(priceOf(SYM)) + 100 + Math.floor((n * tenthAbove(priceOf(SYM)) + 500) / 1000)) / 100)}</span> till it fills` : ""}`
           : "";
         $("place").textContent =
           `${SIDE === "buy" ? "Buy" : "Sell"} ${n || ""} ${name}${ACC === "paper" ? " (practice)" : ""}`;
@@ -1077,7 +1080,7 @@
             orderID = crypto.randomUUID();
             return o.status === "filled"
               ? "Order filled."
-              : KIND === "market" && D.market.open
+              : KIND === "market" && D.market.open && !stock(body.symbol)?.halted_until
                 ? "Order placed: it fills at the next price."
                 : "Order placed: it waits in Open orders.";
           },

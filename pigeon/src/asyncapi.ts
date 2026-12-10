@@ -68,9 +68,9 @@ const EVENTS: { [One in News as One["type"]]: [string, Omit<One, "type">] } = {
   ],
   call_ringing: [
     "A call began to ring. When direction is incoming the contact calls the user: answer or " +
-      "decline it with its id. It rings for 30 seconds of real time unless rings_until is " +
-      "further from started_at. When direction is outgoing the user called, and the contact has " +
-      "to pick up.",
+      "decline it with its id. It rings for as many seconds of real time as rings_until is after " +
+      "started_at, 30 unless the caller chose otherwise. When direction is outgoing the user " +
+      "called, and the contact has to pick up.",
     { call: ringing },
   ],
   call_answered: ["The call was picked up and is connected now.", { call: connected }],

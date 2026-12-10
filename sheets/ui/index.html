@@ -1303,9 +1303,14 @@
           const last = undo.pop();
           [bookId, sheetId, at, filter] = [last.bookId, last.sheetId, last.cell, null];
           await refresh(true);
-          await change(() =>
-            alter("WriteCells", "Write", { cells: [{ cell: last.cell, input: last.text }] }),
-          );
+          await change(async () => {
+            try {
+              await alter("WriteCells", "Write", { cells: [{ cell: last.cell, input: last.text }] });
+            } catch (error) {
+              undo.push(last); // refused: the step stays, to try again
+              throw error;
+            }
+          });
           select(at, true);
         },
       });

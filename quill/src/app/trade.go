@@ -10,6 +10,7 @@ import (
 	"fmt"
 	"slices"
 	"strconv"
+	"unicode/utf8"
 )
 
 // Fault is an error the API answers as it is.
@@ -147,7 +148,7 @@ func checkOrder(o Asked) error {
 		return malformed("shares is a whole number from 1 to 100,000")
 	case o.Symbol == "":
 		return malformed("symbol is needed")
-	case len(o.ClientOrderID) < 1 || len(o.ClientOrderID) > 64:
+	case utf8.RuneCountInString(o.ClientOrderID) < 1 || utf8.RuneCountInString(o.ClientOrderID) > 64:
 		return malformed("client_order_id is 1 to 64 characters")
 	case o.Type == "market" && o.Limit != nil:
 		return malformed("a market order has no limit")

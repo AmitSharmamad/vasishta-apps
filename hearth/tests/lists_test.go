@@ -99,6 +99,9 @@ func TestRule42UnknownDoubleAndBrokenFields(t *testing.T) {
 		}
 		for _, name := range []string{`"a\ud83d"`, `"\ude00"`, `"\ud83d\ud83d"`, "\"\xff\"", "\"\xed\xa0\xbd\""} {
 			a.refused(400, "malformed", "POST", "/rules", `{"event":"opened","name":`+name+`}`)
+			// A broken id is malformed before it could be not found.
+			a.refused(400, "malformed", "POST", "/rules", `{"event":"opened","name":"x","device_id":`+name+`}`)
+			a.refusedControl(400, "malformed", "POST", "/happen", `{"name":"water","device":`+name+`}`)
 		}
 		a.refused(400, "malformed", "DELETE", "/rules/ru_1", record{"x": 1})
 		a.refused(400, "malformed", "DELETE", "/rules/ru_1?force=true", nil)
@@ -248,4 +251,9 @@ func TestNumbersWrittenAnotherWay(t *testing.T) {
 	expect(t, a.state(thermostat)["target"], 21.5)
 	a.call("POST", commandsOf(thermostat), json.RawMessage(`{"action":"set_target","target":22.00}`))
 	expect(t, a.state(thermostat)["target"], 22)
+	// A whole number written with a fraction of zero is whole, as an integer in the OpenAPI file.
+	a.call("POST", commandsOf(light), json.RawMessage(`{"action":"set_light","brightness":40.0}`))
+	expect(t, a.state(light)["brightness"], 40)
+	expect(t, a.call("POST", "/rules", json.RawMessage(`{"name":"x","measure":"temperature","above":30,"minutes":3e1}`))["minutes"], 30)
+	a.refused(400, "malformed", "POST", commandsOf(light), json.RawMessage(`{"action":"set_light","brightness":40.5}`))
 }

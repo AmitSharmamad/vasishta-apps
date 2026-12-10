@@ -6,6 +6,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"maps"
+	"math"
 	"slices"
 	"strings"
 	"unicode/utf8"
@@ -95,10 +96,18 @@ func (f *Fields) OneOf(name string, words ...string) *string {
 	return maybe(f, name, want, func(word string) bool { return slices.Contains(words, word) })
 }
 
-// Number reads a whole number within limits.
+// Number reads a whole number within limits. One written as 60.0 or 6e1 is whole too, as an
+// integer in the OpenAPI file.
 func (f *Fields) Number(name string, least, most int) *int {
 	want := fmt.Sprintf("a whole number from %d to %d", least, most)
-	return maybe(f, name, want, func(number int) bool { return number >= least && number <= most })
+	read := maybe(f, name, want, func(number float64) bool {
+		return number == math.Trunc(number) && number >= float64(least) && number <= float64(most)
+	})
+	if read == nil {
+		return nil
+	}
+	whole := int(*read)
+	return &whole
 }
 
 // Switch reads true or false.

@@ -115,6 +115,18 @@ func TestMalformedTimers(t *testing.T) {
 	}
 }
 
+// A whole number written with a fraction of zero or an exponent is whole, as an integer in the
+// OpenAPI file; one with a fraction is not.
+func TestWholeNumbersWrittenAnotherWay(t *testing.T) {
+	a := filled(t)
+	expect(t, a.call("POST", "/timers", `{"label": "x", "seconds": 600.0}`)["seconds"], 600)
+	expect(t, a.call("POST", "/timers", `{"label": "x", "seconds": 6e2}`)["seconds"], 600)
+	expect(t, a.call("POST", "/alarms", `{"kind": "alarm", "label": "x", "time": "10:00", "date": "2027-03-23", "repeat": {"every": "day", "interval": 2.0}}`)["repeat"].(record)["interval"], 2)
+	expect(t, a.call("POST", "/rings/rg_1/snooze", `{"minutes": 5.0}`)["again_at"], "2027-03-22T09:05:01+01:00")
+	a.unchanged(func() { a.refused(400, "malformed", "POST", "/timers", `{"label": "x", "seconds": 600.5}`) })
+	a.unchanged(func() { a.refused(400, "malformed", "POST", "/timers", `{"label": "x", "seconds": 1e100}`) })
+}
+
 func TestMalformedBodiesAndQueries(t *testing.T) {
 	a := filled(t)
 	for _, one := range [][2]string{

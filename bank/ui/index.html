@@ -1183,6 +1183,10 @@
       }
 
       $("fm").oninput = () => {
+        // A standing order starts later than today (25), so a repeat moves the day on from today.
+        const repeats = Boolean($("rp").value);
+        $("dd").min = repeats ? add(TODAY, 1) : TODAY;
+        if (repeats && $("dd").value <= TODAY) $("dd").value = add(TODAY, 1);
         const c = cents(),
           date = $("dd").value,
           from = $("to").value === "CURRENT" ? "SAVINGS" : "CURRENT";
@@ -1207,6 +1211,16 @@
       $("fm").onkeydown = (event) =>
         event.key === "Enter" && event.target.tagName === "INPUT" && $("go").click();
 
+      /** The payee last added from the form, so that sending again after a refusal does not add it twice (23). */
+      let added = null;
+
+      /** A new payee's id: the one added before for the same IBAN, or one added now. */
+      async function newPayee(name, iban) {
+        const key = iban.replace(/\s/g, "").toUpperCase();
+        if (added?.key !== key) added = { key, id: (await call("AddPayee", "NewPayee", "Payee", { name, iban })).id };
+        return added.id;
+      }
+
       /** Sends what the form holds; a person who is new becomes a payee first. */
       async function send(to, c, date) {
         const reference = $("rf").value.trim(),
@@ -1215,12 +1229,7 @@
           payee_id = own
             ? ""
             : to === "new"
-              ? (
-                  await call("AddPayee", "NewPayee", "Payee", {
-                    name: $("nn").value.trim(),
-                    iban: $("ni").value,
-                  })
-                ).id
+              ? await newPayee($("nn").value.trim(), $("ni").value)
               : to;
         if (frequency) {
           const made = await call("CreateStandingOrder", "NewOrder", "Order", {
@@ -1276,7 +1285,7 @@
           change(
             () =>
               call(order ? "CancelStandingOrder" : "CancelPayment", "Id", order ? "Order" : "Payment", {
-                id,
+                [order ? "order_id" : "payment_id"]: id,
               }),
             order ? "The standing order is stopped." : "The payment is stopped.",
           );

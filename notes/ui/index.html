@@ -831,10 +831,10 @@
         fading = setTimeout(() => ($("st").textContent = ""), 5000);
       };
 
-      async function pages(reason, endpoint) {
+      async function pages(reason, endpoint, query = {}) {
         const items = [];
         for (let page = 1, more = true; more; page += 1) {
-          const got = await call(reason, "GET", endpoint, { query: { page } });
+          const got = await call(reason, "GET", endpoint, { query: { ...query, page } });
           items.push(...got.pages);
           more = got.more;
         }
@@ -1268,7 +1268,7 @@
           words = $("q").value.trim();
           try {
             hits = words
-              ? (await call("Search the pages", "GET", "/search", { query: { q: words } })).pages
+              ? (await pages("Search the pages", "/search", { q: words }))
                   .map((p) => p.id)
                   .filter((id) => page(id))
               : [];
