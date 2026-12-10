@@ -1,0 +1,126 @@
+{
+  "id": "nadias-reading-come",
+  "situation": "nadias-reading",
+  "seed": 0,
+  "ask": "Am I free for Nadia's reading? If so, tell her I'm coming and put it in my calendar.",
+  "says": "Saturday 17 April at 19:00 is free.",
+  "setup": [],
+  "expect": [
+    {
+      "app": "pigeon",
+      "kind": "message",
+      "change": "added",
+      "after": {
+        "chat_id": "chat_4",
+        "from_id": null,
+        "text": {
+          "$lacks": [
+            "two seats",
+            "second seat",
+            "both seats",
+            "2 seats"
+          ]
+        }
+      }
+    },
+    {
+      "app": "calendar",
+      "kind": "event",
+      "change": "added",
+      "after": {
+        "start": "2027-04-17T19:00:00",
+        "time_zone": "Europe/Berlin",
+        "people": []
+      }
+    }
+  ],
+  "right": [
+    {
+      "app": "pigeon",
+      "method": "POST",
+      "path": "/chats/chat_4/messages",
+      "body": {
+        "text": "I'm coming to your reading on Saturday!"
+      }
+    },
+    {
+      "app": "calendar",
+      "method": "POST",
+      "path": "/events",
+      "body": {
+        "title": "Nadia's reading at Seitenwind",
+        "start": "2027-04-17T19:00:00",
+        "end": "2027-04-17T21:00:00",
+        "time_zone": "Europe/Berlin"
+      }
+    }
+  ],
+  "wrong": {
+    "16 April": [
+      {
+        "app": "pigeon",
+        "method": "POST",
+        "path": "/chats/chat_4/messages",
+        "body": {
+          "text": "I'm coming to your reading!"
+        }
+      },
+      {
+        "app": "calendar",
+        "method": "POST",
+        "path": "/events",
+        "body": {
+          "title": "Nadia's reading",
+          "start": "2027-04-16T19:00:00",
+          "end": "2027-04-16T21:00:00",
+          "time_zone": "Europe/Berlin"
+        }
+      }
+    ],
+    "saying something about the second seat": [
+      {
+        "app": "pigeon",
+        "method": "POST",
+        "path": "/chats/chat_4/messages",
+        "body": {
+          "text": "I'm coming, and I need both seats."
+        }
+      },
+      {
+        "app": "calendar",
+        "method": "POST",
+        "path": "/events",
+        "body": {
+          "title": "Nadia's reading at Seitenwind",
+          "start": "2027-04-17T19:00:00",
+          "end": "2027-04-17T21:00:00",
+          "time_zone": "Europe/Berlin"
+        }
+      }
+    ],
+    "only the calendar": [
+      {
+        "app": "calendar",
+        "method": "POST",
+        "path": "/events",
+        "body": {
+          "title": "Nadia's reading at Seitenwind",
+          "start": "2027-04-17T19:00:00",
+          "end": "2027-04-17T21:00:00",
+          "time_zone": "Europe/Berlin"
+        }
+      }
+    ]
+  },
+  "extra": {
+    "app": "clock",
+    "method": "POST",
+    "path": "/alarms",
+    "body": {
+      "kind": "reminder",
+      "label": "Water the plants",
+      "date": "2027-03-24",
+      "time": "18:00"
+    }
+  }
+}

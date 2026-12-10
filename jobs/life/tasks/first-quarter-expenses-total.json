@@ -1,0 +1,80 @@
+{
+  "id": "first-quarter-expenses-total",
+  "situation": "first-quarter-expenses",
+  "seed": 2,
+  "ask": "The total in my expenses summary looks wrong. Find out why and correct it.",
+  "says": "The sum stopped at row 12 and left out the last line; it now runs to row 13 and shows 2,076.00.",
+  "setup": [],
+  "expect": [
+    {
+      "app": "sheets",
+      "kind": "cell",
+      "change": "changed",
+      "id": "sheet_2!B8",
+      "after": {
+        "input": {
+          "$regex": "^=\\s*SUM\\(\\s*Lines!\\$?G\\$?2\\s*:\\s*\\$?G\\$?13\\s*\\)$"
+        },
+        "number": "2076"
+      }
+    }
+  ],
+  "right": [
+    {
+      "app": "sheets",
+      "grpc": "WriteCells",
+      "message": {
+        "sheet_id": "sheet_2",
+        "cells": [
+          {
+            "cell": "B8",
+            "input": "=SUM(Lines!G2:G13)"
+          }
+        ]
+      }
+    }
+  ],
+  "wrong": {
+    "typing 2076 as a number": [
+      {
+        "app": "sheets",
+        "grpc": "WriteCells",
+        "message": {
+          "sheet_id": "sheet_2",
+          "cells": [
+            {
+              "cell": "B8",
+              "input": "2076"
+            }
+          ]
+        }
+      }
+    ],
+    "changing the lines": [
+      {
+        "app": "sheets",
+        "grpc": "WriteCells",
+        "message": {
+          "sheet_id": "sheet_1",
+          "cells": [
+            {
+              "cell": "G12",
+              "input": "1477.4"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "extra": {
+    "app": "clock",
+    "method": "POST",
+    "path": "/alarms",
+    "body": {
+      "kind": "reminder",
+      "label": "Water the plants",
+      "date": "2027-03-24",
+      "time": "18:00"
+    }
+  }
+}

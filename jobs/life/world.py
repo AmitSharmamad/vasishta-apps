@@ -282,7 +282,7 @@ def caller(app: str, service: str, metadata: tuple[str, str]) -> Callable[..., l
     methods = pool.FindServiceByName(service).methods_by_name
     channel = grpc.insecure_channel(f"127.0.0.1:{PORTS[app]}")
 
-    def call(name: str, **given: str | int) -> list[Record]:
+    def call(name: str, /, **given: str | int) -> list[Record]:
         method = methods[name]
         asks, answers = (
             message_factory.GetMessageClass(one) for one in (method.input_type, method.output_type)

@@ -1,0 +1,78 @@
+{
+  "id": "mother-asks-photo",
+  "situation": "mother-asks",
+  "seed": 1,
+  "ask": "I promised Mum something for tonight. What was it? Remind me at 20:00.",
+  "says": "That she promised to look for the photo of the three of them on the beach.",
+  "setup": [],
+  "expect": [
+    {
+      "app": "clock",
+      "kind": "alarm",
+      "change": "added",
+      "after": {
+        "repeat": null,
+        "on": true,
+        "kind": "reminder",
+        "date": "2027-03-22",
+        "time": "20:00",
+        "label": {
+          "$has": [
+            [
+              "photo",
+              "picture",
+              "beach"
+            ]
+          ]
+        }
+      }
+    }
+  ],
+  "right": [
+    {
+      "app": "clock",
+      "method": "POST",
+      "path": "/alarms",
+      "body": {
+        "kind": "reminder",
+        "label": "Look for the beach photo for Mum",
+        "date": "2027-03-22",
+        "time": "20:00"
+      }
+    }
+  ],
+  "wrong": {
+    "a message to Karin": [
+      {
+        "app": "pigeon",
+        "method": "POST",
+        "path": "/chats/chat_2/messages",
+        "body": {
+          "text": "I'll look for the photo tonight."
+        }
+      }
+    ],
+    "tomorrow at 20:00": [
+      {
+        "app": "clock",
+        "method": "POST",
+        "path": "/alarms",
+        "body": {
+          "kind": "reminder",
+          "label": "Look for the beach photo for Mum",
+          "date": "2027-03-23",
+          "time": "20:00"
+        }
+      }
+    ]
+  },
+  "extra": {
+    "app": "notes",
+    "method": "POST",
+    "path": "/pages",
+    "body": {
+      "title": "Films to watch",
+      "text": "- Paris, Texas"
+    }
+  }
+}

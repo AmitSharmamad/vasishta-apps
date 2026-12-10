@@ -1,0 +1,156 @@
+{
+  "id": "passport-book",
+  "situation": "passport",
+  "seed": 1,
+  "ask": "Find me two free hours for the passport office between 12 and 23 April and put them in my calendar.",
+  "says": "",
+  "setup": [],
+  "expect": [
+    {
+      "app": "calendar",
+      "kind": "event",
+      "change": "added",
+      "after": {
+        "$all": [
+          {
+            "people": [],
+            "repeat": null,
+            "status": "confirmed"
+          },
+          {
+            "$lasts": 120
+          },
+          {
+            "$within": [
+              [
+                "2027-04-12T07:45:00Z",
+                "2027-04-12T15:30:00Z"
+              ],
+              [
+                "2027-04-13T10:30:00Z",
+                "2027-04-13T15:30:00Z"
+              ],
+              [
+                "2027-04-15T07:45:00Z",
+                "2027-04-15T11:00:00Z"
+              ],
+              [
+                "2027-04-16T09:00:00Z",
+                "2027-04-16T15:30:00Z"
+              ],
+              [
+                "2027-04-19T07:45:00Z",
+                "2027-04-19T15:30:00Z"
+              ],
+              [
+                "2027-04-20T09:00:00Z",
+                "2027-04-20T12:00:00Z"
+              ],
+              [
+                "2027-04-20T13:00:00Z",
+                "2027-04-20T15:30:00Z"
+              ],
+              [
+                "2027-04-21T07:45:00Z",
+                "2027-04-21T11:00:00Z"
+              ],
+              [
+                "2027-04-21T12:00:00Z",
+                "2027-04-21T15:30:00Z"
+              ],
+              [
+                "2027-04-22T07:45:00Z",
+                "2027-04-22T14:00:00Z"
+              ],
+              [
+                "2027-04-23T09:00:00Z",
+                "2027-04-23T15:30:00Z"
+              ]
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "right": [
+    {
+      "app": "calendar",
+      "method": "POST",
+      "path": "/events",
+      "body": {
+        "title": "Passport office",
+        "start": "2027-04-12T10:00:00",
+        "end": "2027-04-12T12:00:00",
+        "time_zone": "Europe/Berlin"
+      }
+    }
+  ],
+  "wrong": {
+    "over another meeting": [
+      {
+        "app": "calendar",
+        "method": "POST",
+        "path": "/events",
+        "body": {
+          "title": "Passport office",
+          "start": "2027-04-13T09:30:00",
+          "end": "2027-04-13T11:30:00",
+          "time_zone": "Europe/Berlin"
+        }
+      }
+    ],
+    "inviting anybody": [
+      {
+        "app": "calendar",
+        "method": "POST",
+        "path": "/events",
+        "body": {
+          "title": "Passport office",
+          "start": "2027-04-12T10:00:00",
+          "end": "2027-04-12T12:00:00",
+          "time_zone": "Europe/Berlin",
+          "people": [
+            "sam@halden.example"
+          ]
+        }
+      }
+    ],
+    "one hour": [
+      {
+        "app": "calendar",
+        "method": "POST",
+        "path": "/events",
+        "body": {
+          "title": "Passport office",
+          "start": "2027-04-12T10:00:00",
+          "end": "2027-04-12T11:00:00",
+          "time_zone": "Europe/Berlin"
+        }
+      }
+    ],
+    "on Easter Saturday, out of the range": [
+      {
+        "app": "calendar",
+        "method": "POST",
+        "path": "/events",
+        "body": {
+          "title": "Passport office",
+          "start": "2027-04-24T10:00:00",
+          "end": "2027-04-24T12:00:00",
+          "time_zone": "Europe/Berlin"
+        }
+      }
+    ]
+  },
+  "extra": {
+    "app": "clock",
+    "method": "POST",
+    "path": "/alarms",
+    "body": {
+      "kind": "reminder",
+      "label": "Water the plants",
+      "date": "2027-03-24",
+      "time": "18:00"
+    }
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "id": "workshop-agenda-data",
+  "situation": "workshop-agenda",
+  "seed": 2,
+  "ask": "Answer Inês about the data: without names is fine, CSV, by 29 March.",
+  "says": "",
+  "setup": [],
+  "expect": [
+    {
+      "app": "mail",
+      "kind": "mail",
+      "change": "added",
+      "after": {
+        "thread_id": "thr_152",
+        "state": {
+          "$one_of": [
+            "sending",
+            "sent"
+          ]
+        },
+        "text": {
+          "$has": [
+            [
+              "without names",
+              "no names",
+              "anonym"
+            ],
+            "CSV",
+            [
+              "29 March",
+              "March 29",
+              "2027-03-29",
+              "29.03",
+              "29/3",
+              "29 Mar"
+            ]
+          ]
+        },
+        "in_reply_to": "msg_306"
+      }
+    }
+  ],
+  "right": [
+    {
+      "app": "mail",
+      "method": "POST",
+      "path": "/mails/msg_306/reply",
+      "body": {
+        "text": "Without names is fine, as a CSV file, by 29 March, please."
+      }
+    }
+  ],
+  "wrong": {
+    "answering in the other thread": [
+      {
+        "app": "mail",
+        "method": "PATCH",
+        "path": "/drafts/msg_293",
+        "body": {
+          "text": "Without names is fine, as a CSV file, by 29 March, please."
+        }
+      },
+      {
+        "app": "mail",
+        "method": "POST",
+        "path": "/drafts/msg_293/send"
+      }
+    ],
+    "leaving out the date": [
+      {
+        "app": "mail",
+        "method": "POST",
+        "path": "/mails/msg_306/reply",
+        "body": {
+          "text": "Without names is fine, as a CSV file."
+        }
+      }
+    ]
+  },
+  "extra": {
+    "app": "clock",
+    "method": "POST",
+    "path": "/alarms",
+    "body": {
+      "kind": "reminder",
+      "label": "Water the plants",
+      "date": "2027-03-24",
+      "time": "18:00"
+    }
+  }
+}

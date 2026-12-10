@@ -221,3 +221,6 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# What jobs/life/tasks.py keeps between prepare and grade
+jobs/life/.start.json

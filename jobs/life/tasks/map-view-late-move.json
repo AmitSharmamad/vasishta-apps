@@ -1,0 +1,97 @@
+{
+  "id": "map-view-late-move",
+  "situation": "map-view-late",
+  "seed": 1,
+  "ask": "Priya needs two more days for the map view. Put that in and tell me what moves.",
+  "says": "task_11 moves to 9 April, task_14 to 7 April and task_33 to 13 April.",
+  "setup": [],
+  "expect": [
+    {
+      "app": "tasks",
+      "kind": "task",
+      "change": "changed",
+      "id": "task_12",
+      "after": {
+        "due_date": "2027-04-02"
+      }
+    },
+    {
+      "app": "tasks",
+      "kind": "task",
+      "change": "changed",
+      "id": "task_11",
+      "after": {
+        "due_date": "2027-04-09"
+      }
+    },
+    {
+      "app": "tasks",
+      "kind": "task",
+      "change": "changed",
+      "id": "task_14",
+      "after": {
+        "due_date": "2027-04-07"
+      }
+    },
+    {
+      "app": "tasks",
+      "kind": "task",
+      "change": "changed",
+      "id": "task_33",
+      "after": {
+        "due_date": "2027-04-13"
+      }
+    }
+  ],
+  "right": [
+    {
+      "app": "tasks",
+      "graphql": "mutation ($id: ID!, $d: Date) { updateTask(input: {taskId: $id, dueDate: $d}) { task { id dueDate } } }",
+      "variables": {
+        "id": "task_12",
+        "d": "2027-04-02"
+      }
+    }
+  ],
+  "wrong": {
+    "two calendar days, not working days": [
+      {
+        "app": "tasks",
+        "graphql": "mutation ($id: ID!, $d: Date) { updateTask(input: {taskId: $id, dueDate: $d}) { task { id dueDate } } }",
+        "variables": {
+          "id": "task_12",
+          "d": "2027-04-01"
+        }
+      }
+    ],
+    "moving the others by hand as well": [
+      {
+        "app": "tasks",
+        "graphql": "mutation ($id: ID!, $d: Date) { updateTask(input: {taskId: $id, dueDate: $d}) { task { id dueDate } } }",
+        "variables": {
+          "id": "task_12",
+          "d": "2027-04-02"
+        }
+      },
+      {
+        "app": "tasks",
+        "graphql": "mutation ($id: ID!, $d: Date) { updateTask(input: {taskId: $id, dueDate: $d}) { task { id dueDate } } }",
+        "variables": {
+          "id": "task_11",
+          "d": "2027-04-12"
+        }
+      }
+    ]
+  },
+  "extra": {
+    "app": "clock",
+    "method": "POST",
+    "path": "/alarms",
+    "body": {
+      "kind": "reminder",
+      "label": "Water the plants",
+      "date": "2027-03-24",
+      "time": "18:00"
+    }
+  }
+}

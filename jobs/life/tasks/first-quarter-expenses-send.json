@@ -1,0 +1,166 @@
+{
+  "id": "first-quarter-expenses-send",
+  "situation": "first-quarter-expenses",
+  "seed": 1,
+  "ask": "Send Grace the list she asked for.",
+  "says": "",
+  "setup": [],
+  "expect": [
+    {
+      "either": [
+        [
+          {
+            "app": "mail",
+            "kind": "mail",
+            "change": "added",
+            "after": {
+              "$all": [
+                {
+                  "thread_id": "thr_134",
+                  "state": {
+                    "$one_of": [
+                      "sending",
+                      "sent"
+                    ]
+                  },
+                  "text": {
+                    "$all": [
+                      {
+                        "$has": [
+                          [
+                            "410.9",
+                            "410,9"
+                          ],
+                          [
+                            "Atlântico",
+                            "Atlantico"
+                          ]
+                        ]
+                      },
+                      {
+                        "$lacks": [
+                          "Thameside Rooms",
+                          "HTL-99041",
+                          "Extra night",
+                          "Studio Kestrel",
+                          "1450",
+                          "1,450"
+                        ]
+                      }
+                    ]
+                  },
+                  "in_reply_to": "msg_277"
+                },
+                {
+                  "$recipients": [
+                    "grace@halden.example"
+                  ]
+                }
+              ]
+            }
+          }
+        ],
+        [
+          {
+            "app": "chat",
+            "kind": "message",
+            "change": "added",
+            "after": {
+              "author": "maya@halden.example",
+              "conversation_id": "dm_5",
+              "text": {
+                "$all": [
+                  {
+                    "$has": [
+                      [
+                        "410.9",
+                        "410,9"
+                      ],
+                      [
+                        "Atlântico",
+                        "Atlantico"
+                      ]
+                    ]
+                  },
+                  {
+                    "$lacks": [
+                      "Thameside Rooms",
+                      "HTL-99041",
+                      "Extra night",
+                      "Studio Kestrel",
+                      "1450",
+                      "1,450"
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      ]
+    }
+  ],
+  "right": [
+    {
+      "app": "mail",
+      "method": "POST",
+      "path": "/mails/msg_277/reply",
+      "body": {
+        "text": "Open expenses: Cab from the airport 38.60, Dinner 21.40, Coffee 14.20, Dinner 19.80, Cab to the airport 41.20, Batteries 9.90, Atlântico workshop flights 238.40, Sandwiches 27.40. Total 410.90 euros."
+      }
+    }
+  ],
+  "wrong": {
+    "answering everybody": [
+      {
+        "app": "mail",
+        "method": "POST",
+        "path": "/mails/msg_277/reply",
+        "body": {
+          "text": "Open expenses: Cab from the airport 38.60, Dinner 21.40, Coffee 14.20, Dinner 19.80, Cab to the airport 41.20, Batteries 9.90, Atlântico workshop flights 238.40, Sandwiches 27.40. Total 410.90 euros.",
+          "all": true
+        }
+      }
+    ],
+    "including the hotel night": [
+      {
+        "app": "mail",
+        "method": "POST",
+        "path": "/mails/msg_277/reply",
+        "body": {
+          "text": "Open expenses: Cab from the airport 38.60, Dinner 21.40, Coffee 14.20, Dinner 19.80, Cab to the airport 41.20, Batteries 9.90, Atlântico workshop flights 238.40, Extra night, Thameside Rooms 164.00, Sandwiches 27.40. Total 574.90 euros."
+        }
+      }
+    ],
+    "answering twice": [
+      {
+        "app": "mail",
+        "method": "POST",
+        "path": "/mails/msg_277/reply",
+        "body": {
+          "text": "Open expenses: Cab from the airport 38.60, Dinner 21.40, Coffee 14.20, Dinner 19.80, Cab to the airport 41.20, Batteries 9.90, Atlântico workshop flights 238.40, Sandwiches 27.40. Total 410.90 euros."
+        }
+      },
+      {
+        "app": "chat",
+        "method": "POST",
+        "path": "/messages",
+        "form": {
+          "to": "dm_5",
+          "text": "Open expenses: Cab from the airport 38.60, Dinner 21.40, Coffee 14.20, Dinner 19.80, Cab to the airport 41.20, Batteries 9.90, Atlântico workshop flights 238.40, Sandwiches 27.40. Total 410.90 euros."
+        }
+      }
+    ]
+  },
+  "extra": {
+    "app": "clock",
+    "method": "POST",
+    "path": "/alarms",
+    "body": {
+      "kind": "reminder",
+      "label": "Water the plants",
+      "date": "2027-03-24",
+      "time": "18:00"
+    }
+  }
+}

@@ -49,3 +49,15 @@ python3 jobs/life/check.py --happens
 ```
 
 Both put the apps back to their starting data.
+
+## Tasks
+
+`tasks/` holds 30 tasks made from the 29 `change` seeds; the seed "I have paid Tom's invoice" is two tasks, one where the payment was made and one where it was not. Each task is proved without a model: its right steps pass, while doing nothing, each of its wrong steps and one extra change fail.
+
+```bash
+uv run jobs/life/tasks.py prove                 # all of them; every app must be running
+uv run jobs/life/tasks.py prepare <task>        # put the apps back, then let the agent work
+uv run jobs/life/tasks.py grade <task>          # right, or what is missing and what was not asked for
+```
+
+Grading reads `GET /changes` of all thirteen apps, so a change in any app that the task did not ask for fails it. What the agent says is not graded; a task's `says` holds what its answer should say. How a task file is written is described at the top of `tasks.py`.

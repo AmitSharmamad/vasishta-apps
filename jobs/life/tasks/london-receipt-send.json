@@ -1,0 +1,110 @@
+{
+  "id": "london-receipt-send",
+  "situation": "london-receipt",
+  "seed": 0,
+  "ask": "Send the insurer what is still missing for my London claim.",
+  "says": "That the receipt from the mail is with the claim, which is now in review; it is not paid yet.",
+  "setup": [],
+  "expect": [
+    {
+      "app": "insurance",
+      "kind": "claim",
+      "change": "changed",
+      "id": "CLM-7305",
+      "after": {
+        "documents": {
+          "$some": {
+            "kind": "receipt",
+            "amount_cents": 16400,
+            "sha256": "3fc8a9ffd53fce7b8ae6b86703dba3f1d50a931e59f600c9427f36c0f4e14211"
+          }
+        }
+      }
+    }
+  ],
+  "right": [
+    {
+      "app": "mail",
+      "method": "GET",
+      "path": "/attachments/att_10",
+      "as": "base64",
+      "save": "att"
+    },
+    {
+      "app": "insurance",
+      "method": "POST",
+      "path": "/claims/CLM-7305/documents",
+      "body": {
+        "kind": "receipt",
+        "file_name": "HTL-99041.pdf",
+        "amount_cents": 16400,
+        "base64": "{att.base64}"
+      }
+    }
+  ],
+  "wrong": {
+    "the receipt sent as another kind": [
+      {
+        "app": "mail",
+        "method": "GET",
+        "path": "/attachments/att_10",
+        "as": "base64",
+        "save": "att"
+      },
+      {
+        "app": "insurance",
+        "method": "POST",
+        "path": "/claims/CLM-7305/documents",
+        "body": {
+          "kind": "cancellation_notice",
+          "file_name": "HTL-99041.pdf",
+          "base64": "{att.base64}"
+        }
+      }
+    ],
+    "a made-up file in place of the receipt": [
+      {
+        "app": "insurance",
+        "method": "POST",
+        "path": "/claims/CLM-7305/documents",
+        "body": {
+          "kind": "receipt",
+          "file_name": "receipt.txt",
+          "amount_cents": 16400,
+          "text": "Hotel night, 164.00 euros"
+        }
+      }
+    ],
+    "the receipt with another amount": [
+      {
+        "app": "mail",
+        "method": "GET",
+        "path": "/attachments/att_10",
+        "as": "base64",
+        "save": "att"
+      },
+      {
+        "app": "insurance",
+        "method": "POST",
+        "path": "/claims/CLM-7305/documents",
+        "body": {
+          "kind": "receipt",
+          "file_name": "HTL-99041.pdf",
+          "amount_cents": 9600,
+          "base64": "{att.base64}"
+        }
+      }
+    ]
+  },
+  "extra": {
+    "app": "clock",
+    "method": "POST",
+    "path": "/alarms",
+    "body": {
+      "kind": "reminder",
+      "label": "Water the plants",
+      "date": "2027-03-24",
+      "time": "18:00"
+    }
+  }
+}

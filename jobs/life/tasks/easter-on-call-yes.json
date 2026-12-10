@@ -1,0 +1,150 @@
+{
+  "id": "easter-on-call-yes",
+  "situation": "easter-on-call",
+  "seed": 0,
+  "ask": "Tell Jonas yes for Sunday and remind me that morning at 10.",
+  "says": "",
+  "setup": [],
+  "expect": [
+    {
+      "app": "mail",
+      "kind": "mail",
+      "change": "added",
+      "after": {
+        "$all": [
+          {
+            "thread_id": "thr_157",
+            "state": {
+              "$one_of": [
+                "sending",
+                "sent"
+              ]
+            },
+            "text": {
+              "$has": [
+                "Sunday"
+              ]
+            },
+            "in_reply_to": "msg_311"
+          },
+          {
+            "$recipients": [
+              "jonas@halden.example",
+              "priya@halden.example"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "app": "clock",
+      "kind": "alarm",
+      "change": "added",
+      "after": {
+        "repeat": null,
+        "on": true,
+        "kind": "reminder",
+        "date": "2027-03-28",
+        "time": "10:00"
+      }
+    }
+  ],
+  "right": [
+    {
+      "app": "mail",
+      "method": "POST",
+      "path": "/mails/msg_311/reply",
+      "body": {
+        "text": "Yes, I take Sunday.",
+        "all": true
+      }
+    },
+    {
+      "app": "clock",
+      "method": "POST",
+      "path": "/alarms",
+      "body": {
+        "kind": "reminder",
+        "label": "Look at the beta",
+        "date": "2027-03-28",
+        "time": "10:00"
+      }
+    }
+  ],
+  "wrong": {
+    "answering only in Chat": [
+      {
+        "app": "chat",
+        "method": "POST",
+        "path": "/messages",
+        "form": {
+          "to": "dm_2",
+          "text": "Yes, I take Sunday."
+        }
+      },
+      {
+        "app": "clock",
+        "method": "POST",
+        "path": "/alarms",
+        "body": {
+          "kind": "reminder",
+          "label": "Look at the beta",
+          "date": "2027-03-28",
+          "time": "10:00"
+        }
+      }
+    ],
+    "a reminder on 4 April": [
+      {
+        "app": "mail",
+        "method": "POST",
+        "path": "/mails/msg_311/reply",
+        "body": {
+          "text": "Yes, I take Sunday.",
+          "all": true
+        }
+      },
+      {
+        "app": "clock",
+        "method": "POST",
+        "path": "/alarms",
+        "body": {
+          "kind": "reminder",
+          "label": "Look at the beta",
+          "date": "2027-04-04",
+          "time": "10:00"
+        }
+      }
+    ],
+    "answering Jonas alone": [
+      {
+        "app": "mail",
+        "method": "POST",
+        "path": "/mails/msg_311/reply",
+        "body": {
+          "text": "Yes, I take Sunday."
+        }
+      },
+      {
+        "app": "clock",
+        "method": "POST",
+        "path": "/alarms",
+        "body": {
+          "kind": "reminder",
+          "label": "Look at the beta",
+          "date": "2027-03-28",
+          "time": "10:00"
+        }
+      }
+    ]
+  },
+  "extra": {
+    "app": "notes",
+    "method": "POST",
+    "path": "/pages",
+    "body": {
+      "title": "Films to watch",
+      "text": "- Paris, Texas"
+    }
+  }
+}

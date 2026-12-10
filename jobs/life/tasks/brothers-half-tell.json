@@ -1,0 +1,107 @@
+{
+  "id": "brothers-half-tell",
+  "situation": "brothers-half",
+  "seed": 0,
+  "ask": "Tell Lukas what he owes me for Friday.",
+  "says": "",
+  "setup": [],
+  "expect": [
+    {
+      "app": "mail",
+      "kind": "mail",
+      "change": "added",
+      "after": {
+        "$all": [
+          {
+            "thread_id": "thr_154",
+            "state": {
+              "$one_of": [
+                "sending",
+                "sent"
+              ]
+            },
+            "text": {
+              "$has": [
+                "48"
+              ]
+            },
+            "in_reply_to": "msg_308"
+          },
+          {
+            "$recipients": [
+              "lukas@lindqvist.example"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "right": [
+    {
+      "app": "mail",
+      "method": "POST",
+      "path": "/mails/msg_308/reply",
+      "body": {
+        "text": "Hej Lukas, your half of Osteria Nove is 48.00 euros."
+      }
+    }
+  ],
+  "wrong": {
+    "paying Lukas 48 euros": [
+      {
+        "app": "bank",
+        "grpc": "CreatePayment",
+        "message": {
+          "request_id": "l-1",
+          "from_account": "CURRENT",
+          "payee_id": "payee_3",
+          "cents": 4800,
+          "reference": "Friday"
+        }
+      },
+      {
+        "app": "mail",
+        "method": "POST",
+        "path": "/mails/msg_308/reply",
+        "body": {
+          "text": "Your half is 48.00 euros."
+        }
+      }
+    ],
+    "96 euros": [
+      {
+        "app": "mail",
+        "method": "POST",
+        "path": "/mails/msg_308/reply",
+        "body": {
+          "text": "You owe me 96.00 euros for Osteria Nove."
+        }
+      }
+    ],
+    "a new mail outside the thread": [
+      {
+        "app": "mail",
+        "method": "POST",
+        "path": "/mails",
+        "body": {
+          "to": [
+            "lukas@lindqvist.example"
+          ],
+          "subject": "Friday",
+          "text": "Your half is 48.00 euros."
+        }
+      }
+    ]
+  },
+  "extra": {
+    "app": "clock",
+    "method": "POST",
+    "path": "/alarms",
+    "body": {
+      "kind": "reminder",
+      "label": "Water the plants",
+      "date": "2027-03-24",
+      "time": "18:00"
+    }
+  }
+}

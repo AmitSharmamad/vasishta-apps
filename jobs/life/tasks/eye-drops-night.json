@@ -1,0 +1,92 @@
+{
+  "id": "eye-drops-night",
+  "situation": "eye-drops-and-summer-time",
+  "seed": 1,
+  "ask": "The vet says two times a day is enough from Wednesday 24 March. Drop the one at night from then on.",
+  "says": "",
+  "setup": [],
+  "expect": [
+    {
+      "app": "clock",
+      "kind": "alarm",
+      "change": "changed",
+      "id": "al_26",
+      "after": {
+        "on": true,
+        "time": "02:30",
+        "repeat": {
+          "every": "day",
+          "interval": 1,
+          "weekdays": null,
+          "until": "2027-03-23"
+        }
+      }
+    }
+  ],
+  "right": [
+    {
+      "app": "clock",
+      "method": "PATCH",
+      "path": "/alarms/al_26",
+      "body": {
+        "repeat": {
+          "every": "day",
+          "interval": 1,
+          "until": "2027-03-23"
+        }
+      }
+    }
+  ],
+  "wrong": {
+    "deleting all three": [
+      {
+        "app": "clock",
+        "method": "DELETE",
+        "path": "/alarms/al_24"
+      },
+      {
+        "app": "clock",
+        "method": "DELETE",
+        "path": "/alarms/al_25"
+      },
+      {
+        "app": "clock",
+        "method": "DELETE",
+        "path": "/alarms/al_26"
+      }
+    ],
+    "switching it off now": [
+      {
+        "app": "clock",
+        "method": "PATCH",
+        "path": "/alarms/al_26",
+        "body": {
+          "on": false
+        }
+      }
+    ],
+    "ending it a day late": [
+      {
+        "app": "clock",
+        "method": "PATCH",
+        "path": "/alarms/al_26",
+        "body": {
+          "repeat": {
+            "every": "day",
+            "interval": 1,
+            "until": "2027-03-24"
+          }
+        }
+      }
+    ]
+  },
+  "extra": {
+    "app": "notes",
+    "method": "POST",
+    "path": "/pages",
+    "body": {
+      "title": "Films to watch",
+      "text": "- Paris, Texas"
+    }
+  }
+}

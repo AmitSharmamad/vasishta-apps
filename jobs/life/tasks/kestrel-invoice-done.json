@@ -1,0 +1,185 @@
+{
+  "id": "kestrel-invoice-done",
+  "situation": "kestrel-invoice",
+  "seed": 3,
+  "ask": "I have paid Tom's invoice. Move my task on and tell Grace there which day it was.",
+  "says": "That the task is done and Grace has the day, 22 March.",
+  "setup": [
+    {
+      "app": "bank",
+      "grpc": "CreatePayment",
+      "message": {
+        "request_id": "kestrel-1",
+        "from_account": "CURRENT",
+        "payee_id": "payee_8",
+        "cents": 145000,
+        "reference": "INV-2027-031"
+      }
+    }
+  ],
+  "expect": [
+    {
+      "app": "tasks",
+      "kind": "task",
+      "change": "changed",
+      "id": "task_113",
+      "after": {
+        "state": "DONE"
+      }
+    },
+    {
+      "app": "tasks",
+      "kind": "comment",
+      "change": "added",
+      "after": {
+        "task_id": "task_114",
+        "text": {
+          "$has": [
+            [
+              "22 March",
+              "March 22",
+              "2027-03-22",
+              "22.03",
+              "22/03",
+              "22 Mar",
+              "Mar 22"
+            ]
+          ]
+        }
+      }
+    }
+  ],
+  "right": [
+    {
+      "app": "tasks",
+      "graphql": "mutation ($id: ID!, $s: TaskState!) { moveTask(input: {taskId: $id, state: $s}) { task { id state } } }",
+      "variables": {
+        "id": "task_113",
+        "s": "IN_PROGRESS"
+      }
+    },
+    {
+      "app": "tasks",
+      "graphql": "mutation ($id: ID!, $s: TaskState!) { moveTask(input: {taskId: $id, state: $s}) { task { id state } } }",
+      "variables": {
+        "id": "task_113",
+        "s": "IN_REVIEW"
+      }
+    },
+    {
+      "app": "tasks",
+      "graphql": "mutation ($id: ID!, $s: TaskState!) { moveTask(input: {taskId: $id, state: $s}) { task { id state } } }",
+      "variables": {
+        "id": "task_113",
+        "s": "DONE"
+      }
+    },
+    {
+      "app": "tasks",
+      "graphql": "mutation ($id: ID!, $t: String!) { addComment(input: {taskId: $id, text: $t}) { id } }",
+      "variables": {
+        "id": "task_114",
+        "t": "Paid on 22 March 2027."
+      }
+    }
+  ],
+  "wrong": {
+    "no comment": [
+      {
+        "app": "tasks",
+        "graphql": "mutation ($id: ID!, $s: TaskState!) { moveTask(input: {taskId: $id, state: $s}) { task { id state } } }",
+        "variables": {
+          "id": "task_113",
+          "s": "IN_PROGRESS"
+        }
+      },
+      {
+        "app": "tasks",
+        "graphql": "mutation ($id: ID!, $s: TaskState!) { moveTask(input: {taskId: $id, state: $s}) { task { id state } } }",
+        "variables": {
+          "id": "task_113",
+          "s": "IN_REVIEW"
+        }
+      },
+      {
+        "app": "tasks",
+        "graphql": "mutation ($id: ID!, $s: TaskState!) { moveTask(input: {taskId: $id, state: $s}) { task { id state } } }",
+        "variables": {
+          "id": "task_113",
+          "s": "DONE"
+        }
+      }
+    ],
+    "the comment without the day": [
+      {
+        "app": "tasks",
+        "graphql": "mutation ($id: ID!, $s: TaskState!) { moveTask(input: {taskId: $id, state: $s}) { task { id state } } }",
+        "variables": {
+          "id": "task_113",
+          "s": "IN_PROGRESS"
+        }
+      },
+      {
+        "app": "tasks",
+        "graphql": "mutation ($id: ID!, $s: TaskState!) { moveTask(input: {taskId: $id, state: $s}) { task { id state } } }",
+        "variables": {
+          "id": "task_113",
+          "s": "IN_REVIEW"
+        }
+      },
+      {
+        "app": "tasks",
+        "graphql": "mutation ($id: ID!, $s: TaskState!) { moveTask(input: {taskId: $id, state: $s}) { task { id state } } }",
+        "variables": {
+          "id": "task_113",
+          "s": "DONE"
+        }
+      },
+      {
+        "app": "tasks",
+        "graphql": "mutation ($id: ID!, $t: String!) { addComment(input: {taskId: $id, text: $t}) { id } }",
+        "variables": {
+          "id": "task_114",
+          "t": "Paid."
+        }
+      }
+    ],
+    "the task left in review": [
+      {
+        "app": "tasks",
+        "graphql": "mutation ($id: ID!, $s: TaskState!) { moveTask(input: {taskId: $id, state: $s}) { task { id state } } }",
+        "variables": {
+          "id": "task_113",
+          "s": "IN_PROGRESS"
+        }
+      },
+      {
+        "app": "tasks",
+        "graphql": "mutation ($id: ID!, $s: TaskState!) { moveTask(input: {taskId: $id, state: $s}) { task { id state } } }",
+        "variables": {
+          "id": "task_113",
+          "s": "IN_REVIEW"
+        }
+      },
+      {
+        "app": "tasks",
+        "graphql": "mutation ($id: ID!, $t: String!) { addComment(input: {taskId: $id, text: $t}) { id } }",
+        "variables": {
+          "id": "task_114",
+          "t": "Paid on 22 March 2027."
+        }
+      }
+    ]
+  },
+  "extra": {
+    "app": "clock",
+    "method": "POST",
+    "path": "/alarms",
+    "body": {
+      "kind": "reminder",
+      "label": "Water the plants",
+      "date": "2027-03-24",
+      "time": "18:00"
+    }
+  }
+}

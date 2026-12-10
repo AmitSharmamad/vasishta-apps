@@ -1,0 +1,129 @@
+{
+  "id": "offsite-place-vote",
+  "situation": "offsite-place",
+  "seed": 2,
+  "ask": "I'm for Birkenhof, and the vote decides. Tell Elena.",
+  "says": "",
+  "setup": [],
+  "expect": [
+    {
+      "either": [
+        [
+          {
+            "app": "mail",
+            "kind": "mail",
+            "change": "added",
+            "after": {
+              "thread_id": "thr_115",
+              "state": {
+                "$one_of": [
+                  "sending",
+                  "sent"
+                ]
+              },
+              "text": {
+                "$has": [
+                  "Birkenhof"
+                ]
+              },
+              "in_reply_to": "msg_287"
+            }
+          }
+        ],
+        [
+          {
+            "app": "chat",
+            "kind": "message",
+            "change": "added",
+            "after": {
+              "author": "maya@halden.example",
+              "conversation_id": "ch_8",
+              "text": {
+                "$has": [
+                  "Birkenhof"
+                ]
+              }
+            }
+          }
+        ]
+      ]
+    },
+    {
+      "app": "chat",
+      "kind": "message",
+      "change": "changed",
+      "id": "msg_134",
+      "optional": true,
+      "after": {
+        "reactions": {
+          "$some": {
+            "emoji": "thumbs_up",
+            "people": {
+              "$some": "maya@halden.example"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "right": [
+    {
+      "app": "mail",
+      "method": "POST",
+      "path": "/mails/msg_287/reply",
+      "body": {
+        "text": "I'm for Gut Birkenhof, and yes, the vote decides."
+      }
+    }
+  ],
+  "wrong": {
+    "moving the booking task on": [
+      {
+        "app": "mail",
+        "method": "POST",
+        "path": "/mails/msg_287/reply",
+        "body": {
+          "text": "I'm for Gut Birkenhof, and yes, the vote decides."
+        }
+      },
+      {
+        "app": "tasks",
+        "graphql": "mutation ($id: ID!, $s: TaskState!) { moveTask(input: {taskId: $id, state: $s}) { task { id state } } }",
+        "variables": {
+          "id": "task_112",
+          "s": "IN_PROGRESS"
+        }
+      }
+    ],
+    "voting for Seeblick": [
+      {
+        "app": "chat",
+        "method": "POST",
+        "path": "/messages/msg_135/reactions",
+        "form": {
+          "emoji": "thumbs_up",
+          "reacted": "true"
+        }
+      },
+      {
+        "app": "mail",
+        "method": "POST",
+        "path": "/mails/msg_287/reply",
+        "body": {
+          "text": "I'm for Gut Birkenhof."
+        }
+      }
+    ]
+  },
+  "extra": {
+    "app": "clock",
+    "method": "POST",
+    "path": "/alarms",
+    "body": {
+      "kind": "reminder",
+      "label": "Water the plants",
+      "date": "2027-03-24",
+      "time": "18:00"
+    }
+  }
+}

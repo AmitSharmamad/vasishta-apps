@@ -1,0 +1,99 @@
+{
+  "id": "launch-words-title",
+  "situation": "launch-words",
+  "seed": 0,
+  "ask": "Tell Daniel I take the first title.",
+  "says": "",
+  "setup": [],
+  "expect": [
+    {
+      "either": [
+        [
+          {
+            "app": "mail",
+            "kind": "mail",
+            "change": "added",
+            "after": {
+              "thread_id": "thr_148",
+              "state": {
+                "$one_of": [
+                  "sending",
+                  "sent"
+                ]
+              },
+              "text": {
+                "$has": [
+                  "Find it before you finish typing"
+                ]
+              },
+              "in_reply_to": "msg_302"
+            }
+          }
+        ],
+        [
+          {
+            "app": "chat",
+            "kind": "message",
+            "change": "added",
+            "after": {
+              "author": "maya@halden.example",
+              "thread_id": "msg_221",
+              "text": {
+                "$has": [
+                  "Find it before you finish typing"
+                ]
+              }
+            }
+          }
+        ]
+      ]
+    }
+  ],
+  "right": [
+    {
+      "app": "mail",
+      "method": "POST",
+      "path": "/mails/msg_302/reply",
+      "body": {
+        "text": "I take the first title: Find it before you finish typing."
+      }
+    }
+  ],
+  "wrong": {
+    "the second title": [
+      {
+        "app": "mail",
+        "method": "POST",
+        "path": "/mails/msg_302/reply",
+        "body": {
+          "text": "I take the second title: Just look it up."
+        }
+      }
+    ],
+    "in a new mail": [
+      {
+        "app": "mail",
+        "method": "POST",
+        "path": "/mails",
+        "body": {
+          "to": [
+            "daniel@halden.example"
+          ],
+          "subject": "Title",
+          "text": "I take the first title: Find it before you finish typing."
+        }
+      }
+    ]
+  },
+  "extra": {
+    "app": "clock",
+    "method": "POST",
+    "path": "/alarms",
+    "body": {
+      "kind": "reminder",
+      "label": "Water the plants",
+      "date": "2027-03-24",
+      "time": "18:00"
+    }
+  }
+}

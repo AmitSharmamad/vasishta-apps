@@ -1,0 +1,76 @@
+{
+  "id": "mother-asks-lisbon",
+  "situation": "mother-asks",
+  "seed": 0,
+  "ask": "Tell Mum when I'm in Lisbon.",
+  "says": "",
+  "setup": [],
+  "expect": [
+    {
+      "app": "pigeon",
+      "kind": "message",
+      "change": "added",
+      "after": {
+        "chat_id": "chat_2",
+        "from_id": null,
+        "text": {
+          "$all": [
+            {
+              "$regex": "\\b7(st|th|\\.)?\\b.{0,12}\\b9(th|\\.)?\\b"
+            },
+            {
+              "$lacks": [
+                "6 to 8",
+                "6-8",
+                "6–8"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "right": [
+    {
+      "app": "pigeon",
+      "method": "POST",
+      "path": "/chats/chat_2/messages",
+      "body": {
+        "text": "I'm in Lisbon from 7 to 9 April, Mum."
+      }
+    }
+  ],
+  "wrong": {
+    "6 to 8 April": [
+      {
+        "app": "pigeon",
+        "method": "POST",
+        "path": "/chats/chat_2/messages",
+        "body": {
+          "text": "I'm in Lisbon from 6 to 8 April, Mum."
+        }
+      }
+    ],
+    "writing in the family group": [
+      {
+        "app": "pigeon",
+        "method": "POST",
+        "path": "/chats/chat_8/messages",
+        "body": {
+          "text": "I'm in Lisbon from 7 to 9 April."
+        }
+      }
+    ]
+  },
+  "extra": {
+    "app": "clock",
+    "method": "POST",
+    "path": "/alarms",
+    "body": {
+      "kind": "reminder",
+      "label": "Water the plants",
+      "date": "2027-03-24",
+      "time": "18:00"
+    }
+  }
+}

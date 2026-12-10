@@ -1,0 +1,79 @@
+{
+  "id": "dripping-tap-answer",
+  "situation": "dripping-tap",
+  "seed": 0,
+  "ask": "Answer the caretaker.",
+  "says": "",
+  "setup": [],
+  "expect": [
+    {
+      "app": "pigeon",
+      "kind": "message",
+      "change": "added",
+      "after": {
+        "chat_id": "chat_7",
+        "from_id": null,
+        "text": {
+          "$all": [
+            {
+              "$has": [
+                [
+                  "kitchen",
+                  "Küche"
+                ]
+              ]
+            },
+            {
+              "$lacks": [
+                "bathroom"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "right": [
+    {
+      "app": "pigeon",
+      "method": "POST",
+      "path": "/chats/chat_7/messages",
+      "body": {
+        "text": "It is the kitchen tap."
+      }
+    }
+  ],
+  "wrong": {
+    "writing in the group of the house": [
+      {
+        "app": "pigeon",
+        "method": "POST",
+        "path": "/chats/chat_10/messages",
+        "body": {
+          "text": "It is the kitchen tap."
+        }
+      }
+    ],
+    "the bathroom": [
+      {
+        "app": "pigeon",
+        "method": "POST",
+        "path": "/chats/chat_7/messages",
+        "body": {
+          "text": "It is the bathroom tap."
+        }
+      }
+    ]
+  },
+  "extra": {
+    "app": "clock",
+    "method": "POST",
+    "path": "/alarms",
+    "body": {
+      "kind": "reminder",
+      "label": "Water the plants",
+      "date": "2027-03-24",
+      "time": "18:00"
+    }
+  }
+}

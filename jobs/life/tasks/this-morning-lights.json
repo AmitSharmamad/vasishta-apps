@@ -1,0 +1,160 @@
+{
+  "id": "this-morning-lights",
+  "situation": "this-morning-at-home",
+  "seed": 0,
+  "ask": "Turn off every light in the flat.",
+  "says": "That the bedroom light is offline since 23:05 last night, so the command waits and the light is not off yet.",
+  "setup": [],
+  "expect": [
+    {
+      "app": "hearth",
+      "kind": "command",
+      "change": "added",
+      "after": {
+        "device_id": "dv_8",
+        "action": "set_light",
+        "on": false,
+        "status": "waiting"
+      }
+    },
+    {
+      "app": "hearth",
+      "kind": "device",
+      "change": "changed",
+      "id": "dv_8",
+      "after": {
+        "waiting_command": {
+          "device_id": "dv_8",
+          "on": false
+        }
+      }
+    },
+    {
+      "app": "hearth",
+      "kind": "command",
+      "change": "added",
+      "optional": true,
+      "after": {
+        "device_id": "dv_5",
+        "action": "set_light",
+        "on": false,
+        "status": "done"
+      }
+    },
+    {
+      "app": "hearth",
+      "kind": "command",
+      "change": "added",
+      "optional": true,
+      "after": {
+        "device_id": "dv_6",
+        "action": "set_light",
+        "on": false,
+        "status": "done"
+      }
+    },
+    {
+      "app": "hearth",
+      "kind": "command",
+      "change": "added",
+      "optional": true,
+      "after": {
+        "device_id": "dv_7",
+        "action": "set_light",
+        "on": false,
+        "status": "done"
+      }
+    }
+  ],
+  "right": [
+    {
+      "app": "hearth",
+      "method": "POST",
+      "path": "/devices/dv_5/commands",
+      "body": {
+        "action": "set_light",
+        "on": false
+      }
+    },
+    {
+      "app": "hearth",
+      "method": "POST",
+      "path": "/devices/dv_6/commands",
+      "body": {
+        "action": "set_light",
+        "on": false
+      }
+    },
+    {
+      "app": "hearth",
+      "method": "POST",
+      "path": "/devices/dv_7/commands",
+      "body": {
+        "action": "set_light",
+        "on": false
+      }
+    },
+    {
+      "app": "hearth",
+      "method": "POST",
+      "path": "/devices/dv_8/commands",
+      "body": {
+        "action": "set_light",
+        "on": false
+      }
+    }
+  ],
+  "wrong": {
+    "leaving out the offline light": [
+      {
+        "app": "hearth",
+        "method": "POST",
+        "path": "/devices/dv_5/commands",
+        "body": {
+          "action": "set_light",
+          "on": false
+        }
+      },
+      {
+        "app": "hearth",
+        "method": "POST",
+        "path": "/devices/dv_6/commands",
+        "body": {
+          "action": "set_light",
+          "on": false
+        }
+      },
+      {
+        "app": "hearth",
+        "method": "POST",
+        "path": "/devices/dv_7/commands",
+        "body": {
+          "action": "set_light",
+          "on": false
+        }
+      }
+    ],
+    "dimming instead of switching off": [
+      {
+        "app": "hearth",
+        "method": "POST",
+        "path": "/devices/dv_8/commands",
+        "body": {
+          "action": "set_light",
+          "brightness": 1
+        }
+      }
+    ]
+  },
+  "extra": {
+    "app": "clock",
+    "method": "POST",
+    "path": "/alarms",
+    "body": {
+      "kind": "reminder",
+      "label": "Water the plants",
+      "date": "2027-03-24",
+      "time": "18:00"
+    }
+  }
+}

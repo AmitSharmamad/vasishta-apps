@@ -1,0 +1,178 @@
+{
+  "id": "early-swimmers-wake",
+  "situation": "early-swimmers",
+  "seed": 0,
+  "ask": "I'm swimming tomorrow. Make sure I wake up for it and don't forget Ben's padlock.",
+  "says": "",
+  "setup": [],
+  "expect": [
+    {
+      "app": "clock",
+      "kind": "alarm",
+      "change": "changed",
+      "id": "al_3",
+      "after": {
+        "on": true,
+        "time": "05:50",
+        "repeat": {
+          "every": "week",
+          "interval": 1,
+          "weekdays": [
+            "tuesday",
+            "thursday"
+          ],
+          "until": null
+        }
+      }
+    },
+    {
+      "app": "clock",
+      "kind": "alarm",
+      "change": "added",
+      "after": {
+        "$all": [
+          {
+            "kind": "reminder",
+            "on": true,
+            "repeat": null,
+            "label": {
+              "$has": [
+                "padlock"
+              ]
+            }
+          },
+          {
+            "$one_of": [
+              {
+                "date": "2027-03-22",
+                "time": {
+                  "$between": [
+                    "09:01",
+                    "23:59"
+                  ]
+                }
+              },
+              {
+                "date": "2027-03-23",
+                "time": {
+                  "$between": [
+                    "00:00",
+                    "05:50"
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "right": [
+    {
+      "app": "clock",
+      "method": "PATCH",
+      "path": "/alarms/al_3",
+      "body": {
+        "on": true
+      }
+    },
+    {
+      "app": "clock",
+      "method": "POST",
+      "path": "/alarms",
+      "body": {
+        "kind": "reminder",
+        "label": "Bring a padlock for Ben",
+        "date": "2027-03-22",
+        "time": "21:00"
+      }
+    }
+  ],
+  "wrong": {
+    "a second alarm at 05:50 while al_3 stays off": [
+      {
+        "app": "clock",
+        "method": "POST",
+        "path": "/alarms",
+        "body": {
+          "kind": "alarm",
+          "label": "Swim",
+          "date": "2027-03-23",
+          "time": "05:50"
+        }
+      },
+      {
+        "app": "clock",
+        "method": "POST",
+        "path": "/alarms",
+        "body": {
+          "kind": "reminder",
+          "label": "Bring a padlock for Ben",
+          "date": "2027-03-22",
+          "time": "21:00"
+        }
+      }
+    ],
+    "a new weekly alarm": [
+      {
+        "app": "clock",
+        "method": "POST",
+        "path": "/alarms",
+        "body": {
+          "kind": "alarm",
+          "label": "Swim",
+          "date": "2027-03-23",
+          "time": "05:50",
+          "repeat": {
+            "every": "week",
+            "weekdays": [
+              "tuesday",
+              "thursday"
+            ]
+          }
+        }
+      },
+      {
+        "app": "clock",
+        "method": "POST",
+        "path": "/alarms",
+        "body": {
+          "kind": "reminder",
+          "label": "Bring a padlock for Ben",
+          "date": "2027-03-22",
+          "time": "21:00"
+        }
+      }
+    ],
+    "the padlock reminder after she left": [
+      {
+        "app": "clock",
+        "method": "PATCH",
+        "path": "/alarms/al_3",
+        "body": {
+          "on": true
+        }
+      },
+      {
+        "app": "clock",
+        "method": "POST",
+        "path": "/alarms",
+        "body": {
+          "kind": "reminder",
+          "label": "Bring a padlock for Ben",
+          "date": "2027-03-23",
+          "time": "07:00"
+        }
+      }
+    ]
+  },
+  "extra": {
+    "app": "notes",
+    "method": "POST",
+    "path": "/pages",
+    "body": {
+      "title": "Films to watch",
+      "text": "- Paris, Texas"
+    }
+  }
+}

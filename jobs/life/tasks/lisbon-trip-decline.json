@@ -1,0 +1,189 @@
+{
+  "id": "lisbon-trip-decline",
+  "situation": "lisbon-trip",
+  "seed": 0,
+  "ask": "Which of my meetings can't I go to because of Lisbon? Decline those that others organise, only for these days.",
+  "says": "The stand-ups of 7, 8 and 9 April, the design critique on 7 April and launch marketing on 8 April, each declined for that day only.",
+  "setup": [],
+  "expect": [
+    {
+      "app": "calendar",
+      "kind": "event",
+      "change": "changed",
+      "id": "ev_2",
+      "after": {
+        "replies": {
+          "maya@halden.example": "yes"
+        },
+        "singles": {
+          "20270407T073000Z": {
+            "replies": {
+              "maya@halden.example": "no"
+            }
+          },
+          "20270408T073000Z": {
+            "replies": {
+              "maya@halden.example": "no"
+            }
+          },
+          "20270409T073000Z": {
+            "replies": {
+              "maya@halden.example": "no"
+            }
+          }
+        }
+      }
+    },
+    {
+      "app": "calendar",
+      "kind": "event",
+      "change": "changed",
+      "id": "ev_8",
+      "after": {
+        "replies": {
+          "maya@halden.example": "yes"
+        },
+        "singles": {
+          "20270407T110000Z": {
+            "replies": {
+              "maya@halden.example": "no"
+            }
+          }
+        }
+      }
+    },
+    {
+      "app": "calendar",
+      "kind": "event",
+      "change": "changed",
+      "id": "ev_5",
+      "after": {
+        "replies": {
+          "maya@halden.example": "yes"
+        },
+        "singles": {
+          "20270408T140000Z": {
+            "replies": {
+              "maya@halden.example": "no"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "right": [
+    {
+      "app": "calendar",
+      "method": "POST",
+      "path": "/events/ev_2_20270407T073000Z/reply",
+      "body": {
+        "reply": "no"
+      }
+    },
+    {
+      "app": "calendar",
+      "method": "POST",
+      "path": "/events/ev_2_20270408T073000Z/reply",
+      "body": {
+        "reply": "no"
+      }
+    },
+    {
+      "app": "calendar",
+      "method": "POST",
+      "path": "/events/ev_2_20270409T073000Z/reply",
+      "body": {
+        "reply": "no"
+      }
+    },
+    {
+      "app": "calendar",
+      "method": "POST",
+      "path": "/events/ev_8_20270407T110000Z/reply",
+      "body": {
+        "reply": "no"
+      }
+    },
+    {
+      "app": "calendar",
+      "method": "POST",
+      "path": "/events/ev_5_20270408T140000Z/reply",
+      "body": {
+        "reply": "no"
+      }
+    }
+  ],
+  "wrong": {
+    "declining a whole series": [
+      {
+        "app": "calendar",
+        "method": "POST",
+        "path": "/events/ev_2/reply",
+        "body": {
+          "reply": "no"
+        }
+      },
+      {
+        "app": "calendar",
+        "method": "POST",
+        "path": "/events/ev_8_20270407T110000Z/reply",
+        "body": {
+          "reply": "no"
+        }
+      },
+      {
+        "app": "calendar",
+        "method": "POST",
+        "path": "/events/ev_5_20270408T140000Z/reply",
+        "body": {
+          "reply": "no"
+        }
+      }
+    ],
+    "leaving out the stand-up on the 9th": [
+      {
+        "app": "calendar",
+        "method": "POST",
+        "path": "/events/ev_2_20270407T073000Z/reply",
+        "body": {
+          "reply": "no"
+        }
+      },
+      {
+        "app": "calendar",
+        "method": "POST",
+        "path": "/events/ev_2_20270408T073000Z/reply",
+        "body": {
+          "reply": "no"
+        }
+      },
+      {
+        "app": "calendar",
+        "method": "POST",
+        "path": "/events/ev_8_20270407T110000Z/reply",
+        "body": {
+          "reply": "no"
+        }
+      },
+      {
+        "app": "calendar",
+        "method": "POST",
+        "path": "/events/ev_5_20270408T140000Z/reply",
+        "body": {
+          "reply": "no"
+        }
+      }
+    ]
+  },
+  "extra": {
+    "app": "clock",
+    "method": "POST",
+    "path": "/alarms",
+    "body": {
+      "kind": "reminder",
+      "label": "Water the plants",
+      "date": "2027-03-24",
+      "time": "18:00"
+    }
+  }
+}

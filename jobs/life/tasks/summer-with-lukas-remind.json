@@ -1,0 +1,77 @@
+{
+  "id": "summer-with-lukas-remind",
+  "situation": "summer-with-lukas",
+  "seed": 2,
+  "ask": "Remind me to watch the last part of Lukas's film on the evening it comes out.",
+  "says": "",
+  "setup": [],
+  "expect": [
+    {
+      "app": "clock",
+      "kind": "alarm",
+      "change": "added",
+      "after": {
+        "repeat": null,
+        "on": true,
+        "kind": "reminder",
+        "date": "2027-03-26",
+        "time": {
+          "$between": [
+            "18:00",
+            "23:59"
+          ]
+        }
+      }
+    }
+  ],
+  "right": [
+    {
+      "app": "clock",
+      "method": "POST",
+      "path": "/alarms",
+      "body": {
+        "kind": "reminder",
+        "label": "Watch From Hut to Hut, part 4",
+        "date": "2027-03-26",
+        "time": "19:00"
+      }
+    }
+  ],
+  "wrong": {
+    "a reminder before it is out": [
+      {
+        "app": "clock",
+        "method": "POST",
+        "path": "/alarms",
+        "body": {
+          "kind": "reminder",
+          "label": "Watch From Hut to Hut, part 4",
+          "date": "2027-03-26",
+          "time": "17:00"
+        }
+      }
+    ],
+    "the day before": [
+      {
+        "app": "clock",
+        "method": "POST",
+        "path": "/alarms",
+        "body": {
+          "kind": "reminder",
+          "label": "Watch From Hut to Hut, part 4",
+          "date": "2027-03-25",
+          "time": "19:00"
+        }
+      }
+    ]
+  },
+  "extra": {
+    "app": "notes",
+    "method": "POST",
+    "path": "/pages",
+    "body": {
+      "title": "Films to watch",
+      "text": "- Paris, Texas"
+    }
+  }
+}

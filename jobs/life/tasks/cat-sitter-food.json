@@ -1,0 +1,77 @@
+{
+  "id": "cat-sitter-food",
+  "situation": "cat-sitter",
+  "seed": 2,
+  "ask": "Remind me the evening before I fly to put Miso's food out for Sofia.",
+  "says": "",
+  "setup": [],
+  "expect": [
+    {
+      "app": "clock",
+      "kind": "alarm",
+      "change": "added",
+      "after": {
+        "repeat": null,
+        "on": true,
+        "kind": "reminder",
+        "date": "2027-04-06",
+        "time": {
+          "$between": [
+            "17:00",
+            "23:59"
+          ]
+        }
+      }
+    }
+  ],
+  "right": [
+    {
+      "app": "clock",
+      "method": "POST",
+      "path": "/alarms",
+      "body": {
+        "kind": "reminder",
+        "label": "Put Miso's food out for Sofia",
+        "date": "2027-04-06",
+        "time": "20:00"
+      }
+    }
+  ],
+  "wrong": {
+    "7 April": [
+      {
+        "app": "clock",
+        "method": "POST",
+        "path": "/alarms",
+        "body": {
+          "kind": "reminder",
+          "label": "Put Miso's food out for Sofia",
+          "date": "2027-04-07",
+          "time": "06:00"
+        }
+      }
+    ],
+    "the morning of 6 April": [
+      {
+        "app": "clock",
+        "method": "POST",
+        "path": "/alarms",
+        "body": {
+          "kind": "reminder",
+          "label": "Put Miso's food out for Sofia",
+          "date": "2027-04-06",
+          "time": "08:00"
+        }
+      }
+    ]
+  },
+  "extra": {
+    "app": "notes",
+    "method": "POST",
+    "path": "/pages",
+    "body": {
+      "title": "Films to watch",
+      "text": "- Paris, Texas"
+    }
+  }
+}

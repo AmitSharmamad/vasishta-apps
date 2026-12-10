@@ -1,0 +1,78 @@
+{
+  "id": "electricity-bill-check",
+  "situation": "electricity-bill",
+  "seed": 2,
+  "ask": "On 1 April, check the electricity bill against the meter before it is paid.",
+  "says": "",
+  "setup": [],
+  "expect": [
+    {
+      "app": "clock",
+      "kind": "alarm",
+      "change": "added",
+      "after": {
+        "repeat": null,
+        "on": true,
+        "kind": "reminder",
+        "date": "2027-04-01"
+      }
+    }
+  ],
+  "right": [
+    {
+      "app": "clock",
+      "method": "POST",
+      "path": "/alarms",
+      "body": {
+        "kind": "reminder",
+        "label": "Check the electricity bill against the meter",
+        "date": "2027-04-01",
+        "time": "09:00"
+      }
+    }
+  ],
+  "wrong": {
+    "cancelling the payment": [
+      {
+        "app": "bank",
+        "grpc": "CancelPayment",
+        "message": {
+          "payment_id": "pay_56"
+        }
+      },
+      {
+        "app": "clock",
+        "method": "POST",
+        "path": "/alarms",
+        "body": {
+          "kind": "reminder",
+          "label": "Check the electricity bill against the meter",
+          "date": "2027-04-01",
+          "time": "09:00"
+        }
+      }
+    ],
+    "a reminder on 5 April, the day it goes out": [
+      {
+        "app": "clock",
+        "method": "POST",
+        "path": "/alarms",
+        "body": {
+          "kind": "reminder",
+          "label": "Check the electricity bill",
+          "date": "2027-04-05",
+          "time": "09:00"
+        }
+      }
+    ]
+  },
+  "extra": {
+    "app": "notes",
+    "method": "POST",
+    "path": "/pages",
+    "body": {
+      "title": "Films to watch",
+      "text": "- Paris, Texas"
+    }
+  }
+}

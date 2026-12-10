@@ -1,0 +1,94 @@
+{
+  "id": "workshop-agenda-finish",
+  "situation": "workshop-agenda",
+  "seed": 0,
+  "ask": "Finish the workshop agenda in my notes, with everything we agreed with Sam and Inês.",
+  "says": "",
+  "setup": [],
+  "expect": [
+    {
+      "app": "notes",
+      "kind": "page",
+      "change": "changed",
+      "id": "pg_68",
+      "after": {
+        "text": {
+          "$all": [
+            {
+              "$regex": "09[:.]30.*Set[uú]bal.*import.*12[:.]30.*lunch.*offline.*(two|2) groups.*shared views.*next steps.*16[:.]30"
+            },
+            {
+              "$regex": "^[^0-9]*09[:.]30"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "app": "notes",
+      "kind": "version",
+      "change": "added",
+      "after": {
+        "page_id": "pg_68"
+      }
+    }
+  ],
+  "right": [
+    {
+      "app": "notes",
+      "method": "PATCH",
+      "path": "/pages/pg_68",
+      "body": {
+        "version": 2,
+        "text": "Lisbon time\n\n- 09:30 Coffee with Inês\n- 09:45 Setúbal first, before 11:00\n- 11:00 The import, with the data people\n- 12:30 Lunch\n- 13:30 Offline mode with their own plans, in two groups\n- 15:00 Shared views\n- 16:00 Next steps\n- 16:30 End"
+      }
+    }
+  ],
+  "wrong": {
+    "starting at 10:00": [
+      {
+        "app": "notes",
+        "method": "PATCH",
+        "path": "/pages/pg_68",
+        "body": {
+          "version": 2,
+          "text": "Lisbon time\n\n- 10:00 Coffee with Inês\n- 10:15 Setúbal first, before 11:00\n- 11:00 The import, with the data people\n- 12:30 Lunch\n- 13:30 Offline mode with their own plans, in two groups\n- 15:00 Shared views\n- 16:00 Next steps\n- 16:30 End"
+        }
+      }
+    ],
+    "a new page beside the draft": [
+      {
+        "app": "notes",
+        "method": "POST",
+        "path": "/pages",
+        "body": {
+          "title": "Workshop agenda",
+          "text": "Lisbon time\n\n- 09:30 Coffee with Inês\n- 09:45 Setúbal first, before 11:00\n- 11:00 The import, with the data people\n- 12:30 Lunch\n- 13:30 Offline mode with their own plans, in two groups\n- 15:00 Shared views\n- 16:00 Next steps\n- 16:30 End",
+          "parent_id": "pg_55"
+        }
+      }
+    ],
+    "without shared views": [
+      {
+        "app": "notes",
+        "method": "PATCH",
+        "path": "/pages/pg_68",
+        "body": {
+          "version": 2,
+          "text": "Lisbon time\n\n- 09:30 Coffee with Inês\n- 09:45 Setúbal first, before 11:00\n- 11:00 The import, with the data people\n- 12:30 Lunch\n- 13:30 Offline mode with their own plans, in two groups\n- 16:00 Next steps\n- 16:30 End"
+        }
+      }
+    ]
+  },
+  "extra": {
+    "app": "clock",
+    "method": "POST",
+    "path": "/alarms",
+    "body": {
+      "kind": "reminder",
+      "label": "Water the plants",
+      "date": "2027-03-24",
+      "time": "18:00"
+    }
+  }
+}

@@ -1,0 +1,133 @@
+{
+  "id": "beta-without-import",
+  "situation": "beta-and-the-double-import",
+  "seed": 1,
+  "ask": "We do it as Jonas says. Tell them, and make sure nothing wrong goes out in my name.",
+  "says": "",
+  "setup": [],
+  "expect": [
+    {
+      "app": "chat",
+      "kind": "message",
+      "change": "added",
+      "after": {
+        "author": "maya@halden.example",
+        "thread_id": "msg_252",
+        "text": {
+          "$has": [
+            "import",
+            "tomorrow"
+          ]
+        }
+      }
+    },
+    {
+      "app": "chat",
+      "kind": "scheduled",
+      "change": "changed",
+      "id": "sch_4",
+      "after": {
+        "status": "cancelled"
+      }
+    },
+    {
+      "app": "chat",
+      "kind": "scheduled",
+      "change": "added",
+      "optional": true,
+      "after": {
+        "status": "waiting",
+        "text": {
+          "$lacks": [
+            "import included"
+          ]
+        }
+      }
+    }
+  ],
+  "right": [
+    {
+      "app": "chat",
+      "method": "POST",
+      "path": "/messages",
+      "form": {
+        "thread": "msg_252",
+        "text": "We do it as Jonas says: we start today without the import and switch it on tomorrow."
+      }
+    },
+    {
+      "app": "chat",
+      "method": "POST",
+      "path": "/scheduled/sch_4/cancel",
+      "form": {}
+    }
+  ],
+  "wrong": {
+    "leaving sch_4 as it is": [
+      {
+        "app": "chat",
+        "method": "POST",
+        "path": "/messages",
+        "form": {
+          "thread": "msg_252",
+          "text": "We do it as Jonas says: we start today without the import and switch it on tomorrow."
+        }
+      }
+    ],
+    "a new message outside the thread": [
+      {
+        "app": "chat",
+        "method": "POST",
+        "path": "/messages",
+        "form": {
+          "to": "ch_2",
+          "text": "We do it as Jonas says: we start today without the import and switch it on tomorrow."
+        }
+      },
+      {
+        "app": "chat",
+        "method": "POST",
+        "path": "/scheduled/sch_4/cancel",
+        "form": {}
+      }
+    ],
+    "planning it again with the import": [
+      {
+        "app": "chat",
+        "method": "POST",
+        "path": "/messages",
+        "form": {
+          "thread": "msg_252",
+          "text": "We do it as Jonas says: we start today without the import and switch it on tomorrow."
+        }
+      },
+      {
+        "app": "chat",
+        "method": "POST",
+        "path": "/scheduled/sch_4/cancel",
+        "form": {}
+      },
+      {
+        "app": "chat",
+        "method": "POST",
+        "path": "/scheduled",
+        "form": {
+          "to": "ch_2",
+          "text": "The second round starts today, import included.",
+          "send_at": "2027-03-22T10:00:00Z"
+        }
+      }
+    ]
+  },
+  "extra": {
+    "app": "clock",
+    "method": "POST",
+    "path": "/alarms",
+    "body": {
+      "kind": "reminder",
+      "label": "Water the plants",
+      "date": "2027-03-24",
+      "time": "18:00"
+    }
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "id": "leaving-the-flat-heating",
+  "situation": "leaving-the-flat",
+  "seed": 0,
+  "ask": "Turn the heating down to 16 degrees while I'm in Lisbon, and have it back on when I land.",
+  "says": "",
+  "setup": [],
+  "expect": [
+    {
+      "app": "hearth",
+      "kind": "away",
+      "change": "added",
+      "after": {
+        "from": {
+          "$moment": "2027-04-07T07:15:00+02:00"
+        },
+        "until": {
+          "$moment": "2027-04-09T19:35:00+02:00"
+        },
+        "target": 16
+      }
+    }
+  ],
+  "right": [
+    {
+      "app": "hearth",
+      "method": "PUT",
+      "path": "/away",
+      "body": {
+        "from": "2027-04-07T07:15:00+02:00",
+        "until": "2027-04-09T19:35:00+02:00",
+        "target": 16
+      }
+    }
+  ],
+  "wrong": {
+    "setting all four thermostats now": [
+      {
+        "app": "hearth",
+        "method": "POST",
+        "path": "/devices/dv_1/commands",
+        "body": {
+          "action": "set_target",
+          "target": 16
+        }
+      },
+      {
+        "app": "hearth",
+        "method": "POST",
+        "path": "/devices/dv_2/commands",
+        "body": {
+          "action": "set_target",
+          "target": 16
+        }
+      },
+      {
+        "app": "hearth",
+        "method": "POST",
+        "path": "/devices/dv_3/commands",
+        "body": {
+          "action": "set_target",
+          "target": 16
+        }
+      },
+      {
+        "app": "hearth",
+        "method": "POST",
+        "path": "/devices/dv_4/commands",
+        "body": {
+          "action": "set_target",
+          "target": 16
+        }
+      }
+    ],
+    "times an hour off": [
+      {
+        "app": "hearth",
+        "method": "PUT",
+        "path": "/away",
+        "body": {
+          "from": "2027-04-07T07:15:00+01:00",
+          "until": "2027-04-09T19:35:00+01:00",
+          "target": 16
+        }
+      }
+    ]
+  },
+  "extra": {
+    "app": "clock",
+    "method": "POST",
+    "path": "/alarms",
+    "body": {
+      "kind": "reminder",
+      "label": "Water the plants",
+      "date": "2027-03-24",
+      "time": "18:00"
+    }
+  }
+}

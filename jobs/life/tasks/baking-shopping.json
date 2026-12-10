@@ -1,0 +1,118 @@
+{
+  "id": "baking-shopping",
+  "situation": "baking",
+  "seed": 1,
+  "ask": "Put what the buns need on my shopping list, unless it is there already.",
+  "says": "",
+  "setup": [],
+  "expect": [
+    {
+      "app": "notes",
+      "kind": "page",
+      "change": "changed",
+      "id": "pg_29",
+      "after": {
+        "text": {
+          "$all": [
+            {
+              "$regex": "(^|\\n)\\s*[-*]\\s*(\\d+\\s*g\\s+)?(plain |wheat |white |all-purpose )?flour\\b"
+            },
+            {
+              "$regex": "(^|\\n)\\s*[-*][^\\n]*\\bmilk\\b"
+            },
+            {
+              "$regex": "(^|\\n)\\s*[-*][^\\n]*\\bsugar\\b"
+            },
+            {
+              "$regex": "(^|\\n)\\s*[-*][^\\n]*\\byeast\\b"
+            },
+            {
+              "$has": [
+                "Coffee",
+                "Rye flour",
+                "Kitchen paper"
+              ]
+            },
+            {
+              "$count": [
+                "butter",
+                1
+              ]
+            },
+            {
+              "$count": [
+                "cardamom",
+                1
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "app": "notes",
+      "kind": "version",
+      "change": "added",
+      "after": {
+        "page_id": "pg_29"
+      }
+    }
+  ],
+  "right": [
+    {
+      "app": "notes",
+      "method": "PATCH",
+      "path": "/pages/pg_29",
+      "body": {
+        "version": 3,
+        "text": "- Coffee\n- Cardamom, whole\n- Butter\n- Rye flour\n- Kitchen paper\n- Flour\n- Milk\n- Sugar\n- Fresh yeast"
+      }
+    }
+  ],
+  "wrong": {
+    "writing the list anew without the coffee": [
+      {
+        "app": "notes",
+        "method": "PATCH",
+        "path": "/pages/pg_29",
+        "body": {
+          "version": 3,
+          "text": "- Flour\n- Milk\n- Sugar\n- Fresh yeast\n- Butter\n- Cardamom\n- Rye flour\n- Kitchen paper"
+        }
+      }
+    ],
+    "butter twice": [
+      {
+        "app": "notes",
+        "method": "PATCH",
+        "path": "/pages/pg_29",
+        "body": {
+          "version": 3,
+          "text": "- Coffee\n- Cardamom, whole\n- Butter\n- Rye flour\n- Kitchen paper\n- Flour\n- Milk\n- Sugar\n- Fresh yeast\n- Butter"
+        }
+      }
+    ],
+    "leaving out the yeast": [
+      {
+        "app": "notes",
+        "method": "PATCH",
+        "path": "/pages/pg_29",
+        "body": {
+          "version": 3,
+          "text": "- Coffee\n- Cardamom, whole\n- Butter\n- Rye flour\n- Kitchen paper\n- Flour\n- Milk\n- Sugar"
+        }
+      }
+    ]
+  },
+  "extra": {
+    "app": "clock",
+    "method": "POST",
+    "path": "/alarms",
+    "body": {
+      "kind": "reminder",
+      "label": "Water the plants",
+      "date": "2027-03-24",
+      "time": "18:00"
+    }
+  }
+}

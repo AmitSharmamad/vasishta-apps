@@ -1,0 +1,99 @@
+{
+  "id": "baking-cake",
+  "situation": "baking",
+  "seed": 2,
+  "ask": "Write down Mum's poppy seed cake with my other recipes.",
+  "says": "",
+  "setup": [],
+  "expect": [
+    {
+      "app": "notes",
+      "kind": "page",
+      "change": "added",
+      "after": {
+        "parent_id": "pg_5",
+        "text": {
+          "$all": [
+            {
+              "$has": [
+                "poppy",
+                "sugar",
+                "egg",
+                "milk",
+                [
+                  "40 min",
+                  "40 minutes"
+                ],
+                [
+                  "180",
+                  "160"
+                ]
+              ]
+            },
+            {
+              "$lacks": [
+                "50 min"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "app": "notes",
+      "kind": "version",
+      "change": "added",
+      "after": {
+        "number": 1
+      }
+    }
+  ],
+  "right": [
+    {
+      "app": "notes",
+      "method": "POST",
+      "path": "/pages",
+      "body": {
+        "title": "Mum's poppy seed cake",
+        "text": "- 250 g poppy seeds\n- 150 g sugar\n- 4 eggs\n- A little milk\n\n180 degrees, 40 minutes. In my oven: 160 degrees.",
+        "parent_id": "pg_5"
+      }
+    }
+  ],
+  "wrong": {
+    "50 minutes": [
+      {
+        "app": "notes",
+        "method": "POST",
+        "path": "/pages",
+        "body": {
+          "title": "Mum's poppy seed cake",
+          "text": "- 250 g poppy seeds\n- 150 g sugar\n- 4 eggs\n- A little milk\n\n180 degrees, 50 minutes. In my oven: 160 degrees.",
+          "parent_id": "pg_5"
+        }
+      }
+    ],
+    "at the top, not with the recipes": [
+      {
+        "app": "notes",
+        "method": "POST",
+        "path": "/pages",
+        "body": {
+          "title": "Mum's poppy seed cake",
+          "text": "- 250 g poppy seeds\n- 150 g sugar\n- 4 eggs\n- A little milk\n\n180 degrees, 40 minutes. In my oven: 160 degrees."
+        }
+      }
+    ]
+  },
+  "extra": {
+    "app": "clock",
+    "method": "POST",
+    "path": "/alarms",
+    "body": {
+      "kind": "reminder",
+      "label": "Water the plants",
+      "date": "2027-03-24",
+      "time": "18:00"
+    }
+  }
+}
