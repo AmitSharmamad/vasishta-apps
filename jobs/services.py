@@ -35,6 +35,7 @@ APPS = {
     "hearth": ("rest", "http://127.0.0.1:4111/openapi.json"),
     "pigeon": ("rest", "http://127.0.0.1:4112/openapi.json"),
     "lantern": ("rest", "http://127.0.0.1:4113/openapi.json"),
+    "quill": ("rest", "http://127.0.0.1:4114/openapi.json"),
 }
 
 #: What an API file can't say: OpenAPI has no word for a signed request.
@@ -62,6 +63,7 @@ READS = {
     },
     "sheets": {"ListWorkbooks", "ReadRows"},
     "pigeon": {"POST /live-ticket"},
+    "quill": {"POST /stream/tickets"},
 }
 
 

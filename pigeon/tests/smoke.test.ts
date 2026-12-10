@@ -1,7 +1,11 @@
 /** The app from end to end, once: messages, ticks, calls, events, a restart and a reset. */
 
 import assert from "node:assert/strict";
+import { once } from "node:events";
+import type { IncomingMessage } from "node:http";
 import { after, before, beforeEach, test } from "node:test";
+
+import { WebSocket } from "ws";
 
 import type { Call, Calls, Chat, Message, Messages } from "../src/forms.ts";
 import { App, connect, good, NOW, refused } from "./app.ts";
@@ -122,4 +126,12 @@ test("the date of every answer is the app's own", async () => {
     const answer = await fetch(`${app.api}${path}`);
     assert.equal(answer.headers.get("date"), "Mon, 22 Mar 2027 09:00:00 GMT");
   }
+  // Also when the WebSocket is refused, and when it stands.
+  const turned = await connect(`${app.api.replace("http", "ws")}/live?ticket=wrong`);
+  assert.ok("status" in turned);
+  assert.equal(turned.headers.get("date"), "Mon, 22 Mar 2027 09:00:00 GMT");
+  const socket = new WebSocket(await app.liveUrl());
+  const [response] = (await once(socket, "upgrade")) as [IncomingMessage];
+  assert.equal(response.headers.date, "Mon, 22 Mar 2027 09:00:00 GMT");
+  socket.close();
 });

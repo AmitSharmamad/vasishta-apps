@@ -817,7 +817,7 @@
         const reply =
           answering === null
             ? ""
-            : `<section class="re"><p>Your answer to ${draft(thread) ? names(draft(thread).to) : own(mail) ? names(mail.to) : esc(name(mail.reply_to ?? mail.from))}</p><textarea id="rt" aria-label="Your answer">${esc(answering)}</textarea>${!draft(thread) && mail.to.length + mail.cc.length > 1 ? '<label class="all"><input type="checkbox" id="all"> Answer everyone</label>' : ""}<p class="er" id="er" role="alert"></p></section>`;
+            : `<section class="re"><p>Your answer to ${draft(thread) ? names(draft(thread).to) : own(mail) ? names(mail.to) : esc(name(mail.reply_to ?? mail.from))}</p><textarea id="rt" aria-label="Your answer to ${esc(thread.subject || "No subject")}">${esc(answering)}</textarea>${!draft(thread) && mail.to.length + mail.cc.length > 1 ? '<label class="all"><input type="checkbox" id="all"> Answer everyone</label>' : ""}<p class="er" id="er" role="alert"></p></section>`;
         return `<article class="lt"><div class="who"><span><b>${own(mail) ? "You" : esc(name(mail.from))}</b>${own(mail) || !mail.from.name ? "" : ` (${esc(mail.from.email)})`} to ${names(mail.to)}${mail.cc.length ? `, copy to ${names(mail.cc)}` : ""}</span> <time>${when(mail.date)}</time></div><h1>${esc(thread.subject || "No subject").replaceAll("-", "‑")}</h1>${back}<div class="tx">${esc(mail.text)}</div>${mail.attachments.map(file).join("")}<div id="file"></div>${reply}<div class="lb" role="group" aria-label="Labels">${labels}</div>${older.map((m) => `<details><summary><span><b>${own(m) ? "You" : esc(name(m.from))}</b> wrote before</span> <span>${day(berlin(m.date))}</span></summary><div class="tx">${esc(m.text)}</div>${m.attachments.map(file).join("")}</details>`).join("")}</article>`;
       }
 
@@ -957,9 +957,16 @@
           $("to").focus();
         },
         leave() {
+          const kept = view === "write" ? "" : (draft(D.letter)?.text ?? ""),
+            typed =
+              view === "write"
+                ? [$("to").value, $("cc").value, $("su").value, $("bo").value].some((one) => one.trim())
+                : (answering ?? "") !== kept;
           view = "letter";
           answering = null;
           draw();
+          // What was typed is not kept by itself: saying so is better than losing it unseen.
+          if (typed) say("Not sent, and what you wrote is not kept. Keep it as a draft next time to come back to it.");
         },
         move(to) {
           const { id, place: from } = D.letter,
@@ -1063,6 +1070,22 @@
           $("fl").innerHTML = places();
           $("rows").innerHTML = rows();
         }, 250);
+      });
+      /** The two forms, a new letter and an answer: Escape leaves them, Enter sends from a one-line field, and Ctrl or ⌘ with Enter from the text. */
+      document.addEventListener("keydown", (event) => {
+        if (event.isComposing || (view !== "write" && answering === null)) return;
+        const fromText = event.target.matches("textarea");
+        if (event.key === "Escape") {
+          event.preventDefault();
+          acts.leave();
+        } else if (
+          event.key === "Enter" &&
+          event.target.matches("input,textarea") &&
+          (!fromText || event.metaKey || event.ctrlKey)
+        ) {
+          event.preventDefault();
+          acts[view === "write" ? "post" : "send"]();
+        }
       });
       document.addEventListener("keydown", (event) => {
         if (event.target.matches("input,textarea")) return;

@@ -5,6 +5,11 @@ export function hasControl(text: string): boolean {
   return Array.from(text).some((one) => one < " " || (one >= "\u007f" && one < " "));
 }
 
+/** Whether a text is none (rule 12): only spaces and line breaks count as none, not tabs. */
+export function blank(text: string): boolean {
+  return /^[ \r\n]*$/.test(text);
+}
+
 /** Each run of spaces and line breaks as one space, and none at either end. */
 export function singleSpaced(text: string): string {
   let out = "";

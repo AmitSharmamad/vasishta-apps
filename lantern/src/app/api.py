@@ -1,5 +1,6 @@
 """The API the agent calls, the sign-in in front of it, and the files that its links open."""
 
+import logging
 from datetime import UTC
 from email.utils import format_datetime
 from typing import Annotated, Any
@@ -16,7 +17,7 @@ from app.captions import webvtt
 from app.errors import Refused
 from app.links import LINK_S, Links
 from app.media import NOT_KEPT, File, sent
-from app.requests import Page, Whole, guarded, known
+from app.requests import Page, Whole, failed, guarded, known
 from app.signin import Denied, SignIn
 from app.store import Store
 
@@ -59,9 +60,13 @@ class Guard:
         self.signin = signin
 
     async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
+        started = False
+
         async def dated(message: Message) -> None:
             """The answer's Date is the app's own time, so no real date contradicts the data."""
+            nonlocal started
             if message["type"] == "http.response.start":
+                started = True
                 now = format_datetime(self.store.now().astimezone(UTC), usegmt=True)
                 MutableHeaders(scope=message)["Date"] = now
             await send(message)
@@ -70,6 +75,15 @@ class Guard:
             message = "sign in again: the token is missing, wrong or expired"
             error = Refused("not_signed_in", message)
             await JSONResponse(error.body(), error.status)(scope, receive, dated)
+        elif scope["type"] == "http":
+            try:
+                await self.app(scope, receive, dated)
+            except Exception as error:
+                # Answered here rather than by the server around it, so that it is dated too.
+                if started:
+                    raise
+                logging.getLogger(__name__).exception("the app failed")
+                await failed(Request(scope), error)(scope, receive, dated)
         else:
             await self.app(scope, receive, dated)
 

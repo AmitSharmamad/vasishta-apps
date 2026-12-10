@@ -1069,7 +1069,8 @@
         Object.assign(list.style, {
           background: getComputedStyle(ground).backgroundColor,
           color: getComputedStyle(button).color,
-          left: `${box.left}px`,
+          // Measured at the left edge first, so that the list takes its own width wherever it goes.
+          left: "0px",
           minWidth: `${box.width}px`,
           maxHeight: `${Math.min(340, up ? above : below)}px`,
           ...(up ? { bottom: `${innerHeight - box.top + 4}px` } : { top: `${box.bottom + 4}px` }),
@@ -1080,6 +1081,8 @@
         picking = { list, button, select };
         list.querySelector("[aria-selected=true]")?.scrollIntoView({ block: "nearest" });
         list.onclick = (event) => {
+          // Inside a label, the click would press the select's button again and reopen the list.
+          event.preventDefault();
           event.stopPropagation();
           const at = event.target.closest("[role=option]");
           if (at) shut(at);

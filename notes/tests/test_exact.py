@@ -118,6 +118,13 @@ def test_a_version_in_the_address_is_written_in_plain_digits(
 def test_a_badly_written_time_is_a_bad_time(app: App) -> None:
     action = past("soon", "create_page", title="A")
     refused(app.time("2027-04-01T09:00:00"), "bad_time")
+    for written in (
+        "2027-04-01T09:00Z",
+        "2027-04-01 09:00:00Z",
+        "20270401T090000Z",
+        "2027-04-01T09:00:00.000Z",
+    ):
+        refused(app.time(written), "bad_time")
     refused(app.controls.post("/reset", json={"now": "soon", "history": []}), "bad_time")
     refused(app.controls.post("/reset", json={"now": NOW, "history": [action]}), "bad_time")
     refused(app.controls.put("/time", json={"now": 1}), "malformed")
@@ -147,6 +154,8 @@ def test_a_fault_of_the_app_has_the_shape_of_every_error(
         assert answer.status_code == 500
         assert answer.json()["error"]["code"] == "failed"
         assert KEY not in answer.text
+        if client is app.api:
+            assert answer.headers["date"].endswith(" 2027 08:00:00 GMT"), answer.headers.get("date")
     assert listed(app) == []
     good(delete(app, make(app)["id"]))
 

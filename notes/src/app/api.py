@@ -156,7 +156,11 @@ def api(store: Store, key: str, address: str) -> FastAPI:
     @app.middleware("http")
     async def dated(request: Request, go_on: Callable[[Request], Awaitable[Response]]) -> Response:
         """The answer's Date is the app's own time, so that no real date contradicts the data."""
-        answer = await go_on(request)
+        try:
+            answer = await go_on(request)
+        # Answered here rather than by the server around it, so that it is dated too.
+        except Exception as error:
+            answer = failed(request, error)
         now = await run_in_threadpool(store.read, lambda book: book.now)
         answer.headers["Date"] = format_datetime(now.astimezone(UTC), usegmt=True)
         return answer

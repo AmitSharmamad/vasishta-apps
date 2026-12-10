@@ -87,6 +87,8 @@ def test_a_webhook_is_made_and_removed(app: App) -> None:
     "wrong",
     [
         {"url": "ftp://a.test"},
+        {"url": "http://a b.test"},
+        {"url": "http://a.test/in\nout"},
         {"url": "a.test"},
         {"url": ""},
         {"url": None},

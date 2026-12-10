@@ -49,6 +49,14 @@ test("rule_12_what_is_missing_is_listed_in_order", async (t) => {
   assert.deepEqual(refused(reply, 422, "incomplete")["missing"], ["text"]);
 });
 
+test("rule_12_only_spaces_and_line_breaks_count_as_none", async (t) => {
+  const app = await started(t);
+  for (const text of ["\t", "\u00a0", " \u2003 "]) {
+    const sent = await app.send({ subject: "S", text });
+    assert.equal(sent.text, text);
+  }
+});
+
 test("rule_12_the_longest_subject_and_text", async (t) => {
   const app = await started(t);
   const subject = "é".repeat(200);

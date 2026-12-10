@@ -817,7 +817,8 @@
         Object.assign(list.style, {
           background: getComputedStyle(ground).backgroundColor,
           color: getComputedStyle(button).color,
-          left: `${box.left}px`,
+          // Measured at the left edge first, so that the list takes its own width wherever it goes.
+          left: "0px",
           minWidth: `${box.width}px`,
           maxHeight: `${Math.min(340, up ? above : below)}px`,
           ...(up ? { bottom: `${innerHeight - box.top + 4}px` } : { top: `${box.bottom + 4}px` }),
@@ -828,6 +829,8 @@
         picking = { list, button, select };
         list.querySelector("[aria-selected=true]")?.scrollIntoView({ block: "nearest" });
         list.onclick = (event) => {
+          // Inside a label, the click would press the select's button again and reopen the list.
+          event.preventDefault();
           event.stopPropagation();
           const at = event.target.closest("[role=option]");
           if (at) shut(at);
@@ -1210,12 +1213,15 @@
           if (!all.title) return ($("er").textContent = "Give it a name.");
           button.disabled = true;
           try {
-            if (e.id)
-              await call("Change the event", "PATCH", "/events/{event_id}", {
-                path: { event_id: e.id },
-                body: differing(e, all),
-              });
-            else {
+            if (e.id) {
+              // Nothing changed is nothing to send: the app refuses a change that names no field.
+              const body = differing(e, all);
+              if (Object.keys(body).length)
+                await call("Change the event", "PATCH", "/events/{event_id}", {
+                  path: { event_id: e.id },
+                  body,
+                });
+            } else {
               const every = $("every").value;
               await call("Add an event", "POST", "/events", {
                 body: { ...all, ...(every ? { repeat: { every, count: +$("count").value } } : {}) },

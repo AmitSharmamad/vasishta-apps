@@ -103,6 +103,8 @@ func TestFiveMinutesAreIncluded(t *testing.T) {
 	request, body := read(signed)
 	for apart, good := range map[time.Duration]bool{
 		5 * time.Minute: true, -5 * time.Minute: true,
+		// The stamp has whole seconds; the real time does not.
+		5*time.Minute + 900*time.Millisecond: true, -5*time.Minute + 900*time.Millisecond: true,
 		5*time.Minute + time.Second: false, -5*time.Minute - time.Second: false,
 	} {
 		if err := published.Check(request, body, then.Add(apart)); (err == nil) != good {

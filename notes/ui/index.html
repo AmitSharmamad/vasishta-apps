@@ -19,17 +19,14 @@
         color-scheme: dark;
       }
       :root {
-        --bg: light-dark(#f1f2f3, #101113);
-        --card: light-dark(#fff, #24262a);
-        --ink: light-dark(#17181b, #f0f1f3);
-        --dim: light-dark(#63666d, #a3a7af);
-        --rule: light-dark(#dfe1e4, #3a3d43);
-        --f2: light-dark(#d9d3f5, #2c2748);
-        --f3: light-dark(#ffd3bf, #4a2a1e);
-        --f4: light-dark(#bfe3ea, #173b44);
-        --f5: light-dark(#cfe8ae, #2b3d1a);
-        --f6: light-dark(#f8cbdd, #472336);
-        --f1: light-dark(#dcdee2, #2a2c31);
+        --bg: light-dark(#fbfaf7, #141413);
+        --side: light-dark(#f2f0ea, #1c1c1a);
+        --ink: light-dark(#22211e, #eeece6);
+        --dim: light-dark(#76736b, #a19e95);
+        --rule: light-dark(#e3e0d7, #33322e);
+        --hl: light-dark(#2f5d50, #8cc9b5);
+        --hlbg: light-dark(#e4efe9, #1f312b);
+        --tick: light-dark(#2f5d50, #8cc9b5);
       }
       * {
         box-sizing: border-box;
@@ -40,10 +37,9 @@
         background: var(--bg);
         color: var(--ink);
         font:
-          16px/1.45 Geist,
+          16px/1.55 Geist,
           system-ui,
           sans-serif;
-        overflow: hidden;
       }
       button,
       input,
@@ -63,435 +59,231 @@
         margin: 0;
       }
       :focus-visible {
-        outline: 2px solid var(--ink);
+        outline: 2px solid var(--hl);
         outline-offset: 2px;
       }
-      main {
-        height: 100dvh;
+      .nb {
         display: grid;
-        grid-template-rows: minmax(0, 1fr);
+        grid-template-columns: 290px minmax(0, 1fr) 270px;
+        min-height: 100dvh;
       }
-      .desk {
-        position: relative;
-        overflow: clip;
-        touch-action: none;
-        cursor: grab;
-        user-select: none;
-        -webkit-user-select: none;
-      }
-      .desk.drag {
-        cursor: grabbing;
-      }
-      .desk.drag * {
-        pointer-events: none;
-      }
-      .pl {
-        position: absolute;
-        left: 0;
+      .tree {
+        background: var(--side);
+        border-right: 1px solid var(--rule);
+        padding: 16px 10px 20px;
+        position: sticky;
         top: 0;
-        transform-origin: 0 0;
-      }
-      .pl svg {
-        position: absolute;
-        left: 0;
-        top: 0;
-        overflow: visible;
-        pointer-events: none;
-      }
-      .pl path {
-        fill: none;
-        stroke: var(--ink);
-        stroke-width: 1.5;
-        opacity: 0.2;
-      }
-      .pl path.on {
-        stroke-width: calc(2.4px / var(--c));
-        opacity: 1;
-      }
-      .sel path:not(.on) {
-        opacity: 0.07;
-      }
-      .fd,
-      .gr {
-        position: absolute;
-        border-radius: 26px;
-      }
-      .gr {
-        background: light-dark(#ffffff5c, #ffffff0b);
-        border-radius: 18px;
-      }
-      .fd > h2,
-      .gr > h2 {
-        position: absolute;
-        white-space: nowrap;
-        font-weight: 600;
-        letter-spacing: -0.03em;
-        line-height: 1;
-      }
-      .fd > h2 {
-        left: 30px;
-        top: 24px;
-        font-size: 38px;
-      }
-      .gr > h2 {
-        left: 22px;
-        top: 22px;
-        font-size: 25px;
-      }
-      .cd {
-        position: absolute;
-        width: 260px;
-        background: var(--card);
-        border-radius: 12px;
-        padding: 16px 18px 15px;
-        box-shadow: 0 1px 2px #0000001f;
-        overflow: hidden;
-        transition:
-          opacity 0.25s,
-          box-shadow 0.2s;
-        font-size: 15px;
-      }
-      .cd:hover {
-        box-shadow: 0 6px 20px #0002;
-      }
-      .cd h3 button {
-        padding: 0;
-        text-align: left;
-        font-size: 18px;
-        font-weight: 600;
-        line-height: 1.22;
-        letter-spacing: -0.015em;
-        width: 100%;
-        overflow-wrap: anywhere;
-      }
-      .bd {
-        margin-top: 8px;
-        overflow-wrap: anywhere;
-      }
-      .ln {
-        min-height: 9px;
-      }
-      .ln.h {
-        font-weight: 600;
-        margin-top: 4px;
-      }
-      .ln.li {
-        padding-left: 14px;
-        text-indent: -14px;
-      }
-      .ln label {
+        height: 100dvh;
+        overflow-y: auto;
         display: flex;
-        gap: 9px;
-        padding: 3px 0;
-      }
-      .ln input {
-        width: 17px;
-        height: 17px;
-        margin: 2px 0 0;
-        flex: none;
-        accent-color: var(--ink);
-      }
-      .done span {
-        color: var(--dim);
-        text-decoration: line-through;
-      }
-      .bd a {
-        color: inherit;
-        font-weight: 500;
-        text-decoration-thickness: 1px;
-        text-underline-offset: 3px;
-      }
-      .bd a:hover {
-        text-decoration-thickness: 2px;
-      }
-      .sel .cd:not(.me, .nb) {
-        opacity: 0.34;
-      }
-      .cd.me {
-        box-shadow:
-          0 0 0 calc(2.4px / var(--c)) var(--ink),
-          0 16px 44px #0003;
-        z-index: 3;
-      }
-      .cd.nb {
-        box-shadow: 0 0 0 calc(1.2px / var(--c)) var(--ink);
-      }
-      .cd.ed {
-        height: auto !important;
-        z-index: 6;
-        cursor: auto;
-        user-select: text;
-        -webkit-user-select: text;
-      }
-      .cd.ed input,
-      .cd.ed textarea {
-        width: 100%;
-        border: 0;
-        background: none;
-        padding: 0;
-        display: block;
-        font-size: 16px;
-      }
-      .cd.ed input {
-        font-size: 18px;
-        font-weight: 600;
-        padding-bottom: 8px;
-        margin-bottom: 8px;
-        border-bottom: 1px solid var(--rule);
-        border-radius: 0;
-      }
-      .cd.ed textarea {
-        min-height: 150px;
-        resize: none;
-        field-sizing: content;
-        max-height: 420px;
-      }
-      .cd.ed :is(input, textarea):focus {
-        outline: 0;
-      }
-      .er {
-        font-size: 14px;
-        color: light-dark(#b3261e, #ffa8a0);
-      }
-      .ro {
-        display: flex;
-        gap: 8px;
-        margin-top: 12px;
-      }
-      .k {
-        background: var(--ink);
-        color: var(--card);
-        border-radius: 8px;
-        min-height: 44px;
-        padding: 0 18px;
-        font-weight: 500;
-      }
-      .g {
-        min-height: 44px;
-        padding: 0 12px;
-        font-weight: 500;
-      }
-      [data-l="mid"] .bd,
-      [data-l="far"] .cd > * {
-        visibility: hidden;
-      }
-      [data-l="mid"] .cd h3 button {
-        font-size: min(calc(14.5px / var(--c)), 38px);
-        line-height: 1.1;
-      }
-      [data-l="far"] .gr > h2,
-      [data-l="far"] .fd.solo > h2 {
-        font-size: calc(var(--lf) / var(--c));
-        left: 0;
-        right: 0;
-        top: 50%;
-        transform: translateY(-50%);
-        text-align: center;
-        z-index: 5;
-        white-space: normal;
-        text-wrap: balance;
-        line-height: 1.05;
-        padding: 0 10px;
-      }
-      [data-l="far"] .fd:not(.solo) > h2 {
-        font-size: min(calc(22px / var(--c)), 84px);
-        top: 16px;
-      }
-      .lb {
-        position: absolute;
-        pointer-events: none;
-      }
-      [data-l="far"] .cd {
-        box-shadow: none;
-        opacity: 0.5;
-      }
-      [data-l="far"] .cd.nb,
-      [data-l="far"] .cd.me {
-        opacity: 0.9;
-      }
-      .top {
-        position: absolute;
-        left: 16px;
-        right: 16px;
-        top: 14px;
-        display: flex;
+        flex-direction: column;
         gap: 10px;
-        align-items: center;
-        pointer-events: none;
-        z-index: 8;
       }
-      .top > *,
-      .bot > * {
-        pointer-events: auto;
-      }
-      .pan {
-        background: var(--card);
-        border-radius: 12px;
-        box-shadow:
-          0 2px 14px #0000001c,
-          0 0 0 1px var(--rule);
+      .tree h1 {
+        font-size: 20px;
+        font-weight: 600;
+        letter-spacing: -0.02em;
+        padding: 0 8px;
       }
       .q {
-        width: 250px;
-        min-height: 46px;
-        border: 0;
-        padding: 0 16px;
-        flex: none;
+        width: 100%;
+        min-height: 40px;
+        border: 1px solid var(--rule);
+        border-radius: 8px;
+        background: var(--bg);
+        padding: 0 12px;
       }
       .q::placeholder {
         color: var(--dim);
         opacity: 1;
       }
-      .ar {
-        display: flex;
-        overflow-x: auto;
-        scrollbar-width: none;
-        padding: 0 4px;
-        touch-action: pan-x;
-      }
-      .ar button {
-        min-height: 46px;
-        padding: 0 11px;
-        font-weight: 500;
-        white-space: nowrap;
+      .tr {
         display: flex;
         align-items: center;
-        gap: 8px;
-        font-size: 15px;
+        gap: 2px;
+        padding-left: calc(var(--d) * 16px);
       }
-      .ar i {
-        width: 13px;
-        height: 13px;
-        border-radius: 4px;
+      .tr .tw {
+        width: 26px;
+        height: 30px;
         flex: none;
+        color: var(--dim);
+        border-radius: 6px;
+        font-size: 12px;
       }
-      .ar button:hover {
-        text-decoration: underline;
-        text-underline-offset: 4px;
+      .tr .tw:hover {
+        background: var(--rule);
       }
-      .bot {
-        position: absolute;
-        left: 16px;
-        right: 16px;
-        bottom: 14px;
-        display: flex;
-        gap: 10px;
-        justify-content: space-between;
-        align-items: end;
-        pointer-events: none;
-        z-index: 8;
-      }
-      .st {
-        display: flex;
-        align-items: center;
-        max-width: 860px;
-        padding: 0 6px 0 16px;
-        min-height: 50px;
-      }
-      .st:empty {
+      .tr .tw.no {
         visibility: hidden;
       }
-      .st p {
-        white-space: nowrap;
-        color: var(--dim);
-        font-size: 15px;
-        margin-right: 6px;
-      }
-      .ch {
-        display: flex;
-        overflow-x: auto;
-        scrollbar-width: none;
-        touch-action: pan-x;
+      .tr .nm {
         flex: 1;
-      }
-      .ch button,
-      .ar button {
-        flex: none;
-      }
-      .ch button {
-        min-height: 44px;
-        padding: 0 9px;
+        text-align: left;
+        padding: 4px 8px;
+        border-radius: 6px;
+        min-height: 32px;
         white-space: nowrap;
-        font-size: 15px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .tr .nm:hover {
+        background: var(--rule);
+      }
+      .tr .nm[aria-current="true"] {
+        background: var(--hlbg);
+        color: var(--hl);
+        font-weight: 600;
+      }
+      .lb {
+        font-size: 12.5px;
+        font-weight: 600;
+        color: var(--dim);
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        padding: 8px 8px 2px;
+      }
+      .foot {
+        margin-top: auto;
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+        padding: 8px 4px 0;
+        border-top: 1px solid var(--rule);
+      }
+      .foot button,
+      .g {
+        min-height: 38px;
+        padding: 0 12px;
+        border-radius: 8px;
+        color: var(--dim);
         font-weight: 500;
+      }
+      .foot button:hover,
+      .g:hover {
+        background: var(--rule);
+        color: var(--ink);
+      }
+      .k {
+        min-height: 40px;
+        padding: 0 16px;
+        border-radius: 8px;
+        background: var(--hl);
+        color: var(--bg);
+        font-weight: 600;
+      }
+      .page {
+        padding: 26px max(4vw, 20px) 60px;
+        max-width: 820px;
+        width: 100%;
+        margin: 0 auto;
+      }
+      .crumb {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 2px 6px;
+        align-items: center;
+        color: var(--dim);
+        font-size: 14px;
+        min-height: 24px;
+      }
+      .crumb button {
+        color: var(--dim);
+        padding: 0 2px;
+      }
+      .crumb button:hover {
+        color: var(--ink);
         text-decoration: underline;
-        text-decoration-color: var(--rule);
-        text-decoration-thickness: 2px;
-        text-underline-offset: 5px;
       }
-      .ch button:hover {
-        text-decoration-color: var(--ink);
+      .crumb i {
+        font-style: normal;
+        opacity: 0.6;
       }
-      .ac {
+      .page h2 {
+        font-size: 34px;
+        font-weight: 600;
+        letter-spacing: -0.03em;
+        line-height: 1.15;
+        margin: 8px 0 4px;
+        text-wrap: balance;
+      }
+      .when {
+        color: var(--dim);
+        font-size: 14px;
+      }
+      .acts {
         display: flex;
-        gap: 4px;
-        flex: none;
-        margin-left: 8px;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin: 14px 0 18px;
       }
-      .zo {
+      .bd {
+        border-top: 1px solid var(--rule);
+        padding-top: 14px;
+      }
+      .ln {
+        min-height: 1.55em;
+        overflow-wrap: anywhere;
+      }
+      .ln.h {
+        font-weight: 600;
+        font-size: 19px;
+        margin-top: 14px;
+      }
+      .ln.li {
+        padding-left: 6px;
+      }
+      .ln label {
         display: flex;
+        gap: 10px;
+        align-items: flex-start;
+        cursor: pointer;
+        min-height: 32px;
+        padding: 3px 0;
+      }
+      .ln input {
+        width: 19px;
+        height: 19px;
+        margin-top: 3px;
+        accent-color: var(--tick);
         flex: none;
       }
-      .zo button {
-        min-width: 46px;
-        min-height: 50px;
-        font-size: 20px;
-        font-weight: 500;
+      .ln.done span {
+        color: var(--dim);
+        text-decoration: line-through;
       }
-      .zo button:nth-child(2) {
-        font-size: 15px;
-        padding: 0 6px;
+      .bd a {
+        color: var(--hl);
+        text-decoration: underline;
+        text-decoration-color: color-mix(in srgb, var(--hl) 45%, transparent);
+        text-underline-offset: 3px;
       }
-      @media (max-width: 860px) {
-        .q {
-          width: 190px;
-        }
-        .ar i {
-          display: none;
-        }
+      .bd a:hover {
+        text-decoration-color: var(--hl);
       }
-      @media (max-width: 620px) {
-        .top {
-          flex-wrap: wrap;
-          left: 10px;
-          right: 10px;
-          top: 10px;
-          gap: 8px;
-        }
-        .q {
-          width: 100%;
-        }
-        .ar {
-          width: 100%;
-        }
-        .bot {
-          left: 10px;
-          right: 10px;
-          bottom: 10px;
-          flex-direction: column-reverse;
-          align-items: end;
-        }
-        .st {
-          width: 100%;
-          flex-wrap: wrap;
-          padding: 6px 6px 4px 14px;
-        }
-        .st p {
-          width: 100%;
-        }
-        .ch {
-          width: 100%;
-          flex: none;
-          margin-left: -9px;
-        }
-        .ac {
-          margin-left: -12px;
-        }
+      .ed input#et {
+        width: 100%;
+        font-size: 30px;
+        font-weight: 600;
+        letter-spacing: -0.02em;
+        border: 0;
+        border-bottom: 1px solid var(--rule);
+        background: none;
+        padding: 6px 0;
+        margin: 6px 0 12px;
       }
-      @media (prefers-reduced-motion: reduce) {
-        * {
-          transition: none !important;
-        }
+      .ed textarea {
+        width: 100%;
+        min-height: 340px;
+        border: 1px solid var(--rule);
+        border-radius: 10px;
+        background: var(--bg);
+        padding: 14px;
+        font:
+          15px/1.6 Geist,
+          system-ui,
+          sans-serif;
+        resize: vertical;
       }
       .se {
         display: flex;
@@ -499,19 +291,139 @@
         align-items: center;
         font-size: 14px;
         color: var(--dim);
-        margin-top: 8px;
+        margin-top: 10px;
       }
-      .se .pick {
+      .se .pick,
+      .se select {
         flex: 1;
         min-height: 40px;
         border: 1px solid var(--rule);
         border-radius: 8px;
-        background: var(--card);
+        background: var(--bg);
         color: var(--ink);
         font: inherit;
       }
-      .cd.ed .ro {
+      .er {
+        color: #c0392b;
+        font-size: 14px;
+        min-height: 1.4em;
+        margin-top: 8px;
+      }
+      .ro {
+        display: flex;
+        gap: 8px;
         flex-wrap: wrap;
+        margin-top: 8px;
+      }
+      .hint {
+        color: var(--dim);
+        font-size: 13.5px;
+        margin-top: 6px;
+      }
+      .side {
+        border-left: 1px solid var(--rule);
+        padding: 26px 18px;
+        position: sticky;
+        top: 0;
+        height: 100dvh;
+        overflow-y: auto;
+      }
+      .side h3 {
+        font-size: 12.5px;
+        font-weight: 600;
+        color: var(--dim);
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        margin: 0 0 6px;
+      }
+      .side section + section {
+        margin-top: 22px;
+      }
+      .side .go {
+        display: block;
+        width: 100%;
+        text-align: left;
+        padding: 6px 8px;
+        border-radius: 6px;
+        line-height: 1.35;
+      }
+      .side .go:hover {
+        background: var(--side);
+      }
+      .side p {
+        color: var(--dim);
+        font-size: 14px;
+        padding: 0 8px;
+      }
+      .map svg {
+        width: 100%;
+        height: auto;
+        display: block;
+      }
+      .map text {
+        font:
+          12px Geist,
+          sans-serif;
+        fill: var(--ink);
+      }
+      .map .me text {
+        font-weight: 600;
+      }
+      #st {
+        position: fixed;
+        left: 50%;
+        bottom: 18px;
+        transform: translateX(-50%);
+        background: var(--ink);
+        color: var(--bg);
+        border-radius: 10px;
+        padding: 10px 16px;
+        font-weight: 500;
+        z-index: 9;
+        max-width: calc(100vw - 24px);
+      }
+      #st:empty {
+        display: none;
+      }
+      @media (max-width: 1150px) {
+        .nb {
+          grid-template-columns: 260px minmax(0, 1fr);
+        }
+        .side {
+          grid-column: 2;
+          position: static;
+          height: auto;
+          border-left: 0;
+          border-top: 1px solid var(--rule);
+          padding: 20px max(4vw, 20px) 50px;
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+          gap: 20px;
+        }
+        .side section + section {
+          margin-top: 0;
+        }
+      }
+      @media (max-width: 720px) {
+        .nb {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .tree {
+          position: static;
+          height: auto;
+          max-height: 46vh;
+          border-right: 0;
+          border-bottom: 1px solid var(--rule);
+        }
+        .side {
+          grid-column: 1;
+        }
+        .page {
+          padding-top: 18px;
+        }
+        .page h2 {
+          font-size: 28px;
+        }
       }
       .pick {
         display: flex !important;
@@ -604,28 +516,19 @@
   <body>
     <div id="trouble" role="alert" hidden></div>
 
-    <main>
-      <section
-        class="desk"
-        id="dk"
-        tabindex="0"
-        aria-label="Desk. Arrow keys move, plus and minus zoom, 0 shows everything"
-      >
-        <div class="top">
-          <input class="q pan" id="q" type="search" placeholder="Find a card" aria-label="Find a card" />
-          <nav class="ar pan" id="ar" aria-label="Fields"></nav>
+    <main class="nb">
+      <aside class="tree" aria-label="Pages">
+        <h1>Notes</h1>
+        <input class="q" id="q" type="search" placeholder="Search the pages" aria-label="Search the pages" />
+        <nav id="tree" aria-label="Page tree"></nav>
+        <div class="foot">
+          <button data-a="top">New page</button><button data-a="removed" id="rm">Deleted</button>
         </div>
-        <div class="bot">
-          <div class="st pan" id="st" aria-live="polite"></div>
-          <div class="zo pan">
-            <button data-a="zoom" data-v="0.7" aria-label="Zoom out">−</button
-            ><button data-a="all">Everything</button
-            ><button data-a="zoom" data-v="1.43" aria-label="Zoom in">+</button>
-          </div>
-        </div>
-        <div class="pl" id="pl"></div>
-      </section>
+      </aside>
+      <article class="page" id="pg" aria-live="polite"></article>
+      <aside class="side" id="side" aria-label="Links"></aside>
     </main>
+    <div id="st" role="status"></div>
 
     <!-- bridge -->
     <script type="module">
@@ -756,7 +659,7 @@
         refresh(true);
         setInterval(() => document.visibilityState === "visible" && !busy && !held() && refresh(), 4000);
       }
-      const LONG = ".cd";
+      const LONG = ".tr";
 
       /** What is scrolled away is hidden until it comes near again, so whoever reads the page as words reads what is in view. What has the focus stays. */
       const sight = new IntersectionObserver(
@@ -828,7 +731,8 @@
         Object.assign(list.style, {
           background: getComputedStyle(ground).backgroundColor,
           color: getComputedStyle(button).color,
-          left: `${box.left}px`,
+          // Measured at the left edge first, so that the list takes its own width wherever it goes.
+          left: "0px",
           minWidth: `${box.width}px`,
           maxHeight: `${Math.min(340, up ? above : below)}px`,
           ...(up ? { bottom: `${innerHeight - box.top + 4}px` } : { top: `${box.bottom + 4}px` }),
@@ -839,6 +743,8 @@
         picking = { list, button, select };
         list.querySelector("[aria-selected=true]")?.scrollIntoView({ block: "nearest" });
         list.onclick = (event) => {
+          // Inside a label, the click would press the select's button again and reopen the list.
+          event.preventDefault();
           event.stopPropagation();
           const at = event.target.closest("[role=option]");
           if (at) shut(at);
@@ -905,41 +811,24 @@
         true,
       );
       dropdowns();
-      const CARD = 260,
-        STEP = 278,
-        PAD = 26,
-        EDGE = 48,
-        GAP = 26;
-      const desk = $("dk"),
-        plane = $("pl"),
-        still = matchMedia("(prefers-reduced-motion:reduce)").matches;
-      let place = {},
-        fields = {},
-        size = { w: 1, h: 1 },
-        chosen = null,
+      let chosen = null,
         editing = null,
         from = null,
         words = "",
         hits = [],
-        hit = 0,
-        camera = { x: 0, y: 0, z: 1 },
-        moving,
         removed = false,
         first = true,
         full = {},
-        told = "",
-        fading;
-      const pointers = new Map();
+        fading,
+        start = null,
+        restoring = null,
+        opened = new Set();
 
-      const held = () => editing !== null || pointers.size > 0;
+      const held = () => editing !== null;
       const toast = (text) => {
-        told = text;
+        $("st").textContent = text;
         clearTimeout(fading);
-        fading = setTimeout(() => {
-          told = "";
-          bar();
-        }, 5000);
-        bar();
+        fading = setTimeout(() => ($("st").textContent = ""), 5000);
       };
 
       async function pages(reason, endpoint) {
@@ -979,7 +868,7 @@
       const page = (id) => D.pages.find((p) => p.id === id);
       const under = (id) => D.pages.filter((p) => p.parent_id === id);
       const below = (id) => under(id).flatMap((p) => [p, ...below(p.id)]);
-      const title = (id) => page(id)?.title ?? "a removed card";
+      const title = (id) => page(id)?.title ?? "a deleted page";
 
       /** A text in pieces: plain ones, and what stands between [[ and ]]. */
       function pieces(text) {
@@ -992,22 +881,30 @@
         }
         return out;
       }
+      /** The one living page with this title, if there is exactly one. */
+      const only = (name) => {
+        const found = D.pages.filter((p) => p.id !== "new" && p.title === name);
+        return found.length === 1 ? found[0].id : null;
+      };
+      /** Whether a link can be shown by its title and still be read back as the same page. */
+      const plainly = (id) => {
+        const name = title(id);
+        return Boolean(page(id)) && only(name) === id && !/\[\[|\]\]|^pg_/.test(name);
+      };
       const links = (p) => [
         ...new Set(pieces(p.text).flatMap(({ link }) => (link && page(link) && link !== p.id ? [link] : []))),
       ];
       const titled = (text) =>
         pieces(text)
-          .map(({ text, link }) => (link ? `[[${page(link) ? title(link) : link}]]` : text))
+          .map(({ text, link }) => (link ? `[[${plainly(link) ? title(link) : link}]]` : text))
           .join("");
 
-      /** Titles in brackets back to ids: first among what the page linked to before, then any page. */
-      function linked(text, old) {
+      /** Titles in brackets back to ids, when exactly one page has that title. */
+      function linked(text) {
         return pieces(text)
           .map(({ text, link }) => {
             if (!link) return text;
-            const id = page(link)
-              ? link
-              : (old.find((i) => title(i) === link) ?? D.pages.find((p) => p.title === link)?.id);
+            const id = page(link) && link !== "new" ? link : only(link);
             return `[[${id ?? link}]]`;
           })
           .join("");
@@ -1027,7 +924,7 @@
               ? page(link)
                 ? `<a href="#" data-a="go" data-v="${link}">${esc(title(link))}</a>`
                 : link.startsWith("pg_")
-                  ? "<i>a removed card</i>"
+                  ? "<i>a deleted page</i>"
                   : `[[${esc(link)}]]`
               : bold(text),
           )
@@ -1049,310 +946,129 @@
           : `<div class="ln">${inline(text)}</div>`;
       }
 
-      function card(p) {
-        if (editing !== p.id)
-          return `<h3><button data-a="go" data-v="${p.id}">${esc(p.title)}</button></h3>${
-            p.text
-              ? `<div class="bd">${p.text
-                  .split("\n")
-                  .map((l, i) => line(l, i, p.id))
-                  .join("")}</div>`
-              : ""
+      const near = (id) => (id && page(id) ? [...new Set([...links(page(id)), ...from_(id)])] : []);
+      const from_ = (id) => D.pages.filter((o) => links(o).includes(id)).map((o) => o.id);
+      const ago = (moment) => `${W[wd(berlin(moment))]} ${day(berlin(moment))}, ${berlin(moment).slice(11)}`;
+
+      /** The tree: each page under its parent, those of the chosen page's path open. */
+      function tree() {
+        if (removed)
+          return `<p class="lb">Deleted, pick one to bring back</p>${
+            D.deleted
+              .filter((p) => p.deleted_with === p.id)
+              .map(
+                (p) =>
+                  `<div class="tr" style="--d:0"><span class="tw no"></span><button class="nm" data-a="restore" data-v="${p.id}" aria-label="Bring back ${esc(p.title)}">${esc(p.title)}</button></div>`,
+              )
+              .join("") || '<p class="lb">Nothing is deleted.</p>'
           }`;
+        if (words)
+          return `<p class="lb">${hits.length ? `${hits.length} page${hits.length > 1 ? "s" : ""} found` : "No page has that"}</p>${hits.map((id) => `<div class="tr" style="--d:0"><span class="tw no"></span><button class="nm" data-a="go" data-v="${id}" aria-current="${id === chosen}">${esc(title(id))}</button></div>`).join("")}`;
+        const row = (p, d) => {
+          const kids = under(p.id),
+            open = opened.has(p.id);
+          return `<div class="tr" style="--d:${d}"><button class="tw ${kids.length ? "" : "no"}" data-a="fold" data-v="${p.id}" aria-expanded="${open}" aria-label="${open ? "Close" : "Open"} ${esc(p.title)}, ${kids.length} inside" ${kids.length ? "" : 'tabindex="-1" aria-hidden="true"'}>${open ? "▾" : "▸"}</button><button class="nm" data-a="go" data-v="${p.id}" aria-current="${p.id === chosen}">${esc(p.title)}</button></div>${open ? kids.map((k) => row(k, d + 1)).join("") : ""}`;
+        };
+        return under(null)
+          .map((p) => row(p, 0))
+          .join("");
+      }
+
+      /** The small map: the page in the middle, the pages linked with it around. */
+      function map(id) {
+        const all = near(id).slice(0, 10);
+        if (!all.length) return "";
+        const W2 = 240,
+          H = 200,
+          cx = 120,
+          cy = 100,
+          r = 74,
+          cut = (t) => (t.length > 15 ? t.slice(0, 14) + "…" : t);
+        const at = all.map((o, i) => [
+          o,
+          cx + r * Math.cos((i / all.length) * 2 * Math.PI - Math.PI / 2),
+          cy + r * Math.sin((i / all.length) * 2 * Math.PI - Math.PI / 2),
+        ]);
+        return `<section class="map" aria-hidden="true"><h3>Map</h3><svg viewBox="0 0 ${W2} ${H}">${at.map(([, x, y]) => `<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="var(--rule)" stroke-width="1.5"/>`).join("")}${at.map(([o, x, y]) => `<g data-a="go" data-v="${o}" style="cursor:pointer"><circle cx="${x}" cy="${y}" r="6" fill="var(--side)" stroke="var(--hl)" stroke-width="2"/><text x="${x}" y="${y + (y > cy ? 18 : -10)}" text-anchor="middle">${esc(cut(title(o)))}</text></g>`).join("")}<g class="me"><circle cx="${cx}" cy="${cy}" r="9" fill="var(--hl)"/></g></svg></section>`;
+      }
+
+      function side() {
+        const p = page(chosen);
+        if (!p || editing) return ($("side").innerHTML = "");
+        const to = links(p),
+          by = from_(p.id),
+          list = (ids, none) =>
+            ids.length
+              ? ids
+                  .map((i) => `<button class="go" data-a="go" data-v="${i}">${esc(title(i))}</button>`)
+                  .join("")
+              : `<p>${none}</p>`;
+        $("side").innerHTML =
+          `<section><h3>Linked from</h3>${list(by, "No page links here.")}</section><section><h3>Links to</h3>${list(to, "This page links nowhere.")}</section>${map(p.id)}`;
+      }
+
+      function form(p) {
         const inside = new Set([p.id, ...below(p.id).map((o) => o.id)]);
         const parents = D.pages
           .filter((o) => !inside.has(o.id))
           .map(
             (o) =>
-              `<option value="${o.id}" ${o.id === p.parent_id ? "selected" : ""}>${" ".repeat(o.path.length)}${esc(o.title)}</option>`,
+              `<option value="${o.id}" ${o.id === p.parent_id ? "selected" : ""}>${" ".repeat(o.path.length)}${esc(o.title)}</option>`,
           )
           .join("");
         const own = p.id === "new" ? "" : `<button class="g" data-a="remove">Delete</button>`;
-        return `<input id="et" aria-label="Title" placeholder="Title" maxlength="200" value="${esc(p.title)}"><textarea id="ex" aria-label="Text" placeholder="Write here. “- [ ]” makes a box to tick, [[Title]] a link.">${esc(titled(p.text))}</textarea><label class="se">Under<select id="ep"><option value="">Nothing, on its own</option>${parents}</select></label>${p.version > 1 ? `<label class="se">Go back to<select id="ev"><option value="">This version</option></select></label>` : ""}<p class="er" id="er" role="alert"></p><div class="ro"><button class="k" data-a="save">Save</button><button class="g" data-a="stop">Cancel</button>${own}</div>`;
+        return `<div class="ed"><input id="et" aria-label="Title of ${esc(p.title || "the new page")}" placeholder="Title" value="${esc(p.title)}"><textarea id="ex" aria-label="Text of ${esc(p.title || "the new page")}" placeholder="Write here.">${esc(titled(p.text))}</textarea><p class="hint">“- [ ] ” makes a box to tick, [[Title]] links a page, ** makes bold.</p><label class="se">Under<select id="ep"><option value="">Nothing, at the top</option>${parents}</select></label>${p.version > 1 ? `<label class="se">Go back to<select id="ev"><option value="">This version</option></select></label>` : ""}<p class="er" id="er" role="alert"></p><div class="ro"><button class="k" data-a="save">Save</button><button class="g" data-a="stop">Cancel</button>${own}</div></div>`;
       }
 
-      /** The fields of the desk: the largest top page in groups, one for each page inside it that has some. */
-      function plan() {
-        const tops = under(null),
-          count = (p) => below(p.id).length + 1;
-        const main = tops.reduce((a, b) => (count(b) > count(a) ? b : a));
-        const groups = under(main.id).filter((p) => under(p.id).length > 2),
-          inGroup = new Set(groups.flatMap((p) => [p.id, ...below(p.id).map((o) => o.id)]));
-        const loose = [main, ...below(main.id)].filter((p) => !inGroup.has(p.id));
-        const wide = (cards) => Math.max(1, Math.min(4, Math.round(Math.sqrt(cards.length * 0.9))));
-        const field = (id, name, cards) => ({ id, name, cards, columns: wide(cards) });
-        const parts = [
-          field("loose", "Basics", loose),
-          ...groups.map((p) => field(p.id, p.title, [p, ...below(p.id)])),
-        ];
-        const half = Math.ceil(parts.length / 2),
-          rest = tops.filter((p) => p !== main).map((p) => field(p.id, p.title, [p, ...below(p.id)]));
-        const rows = [];
-        for (const f of rest) {
-          const last = rows.at(-1),
-            used = last?.reduce((sum, o) => sum + o.columns, 0);
-          if (last && used + f.columns <= 3) last.push(f);
-          else rows.push([f]);
-        }
-        return {
-          tops,
-          main,
-          left: [parts.slice(0, half), parts.slice(half)].filter((row) => row.length),
-          right: rows,
-        };
-      }
-      const colour = (id) => `var(--f${(under(null).findIndex((p) => p.id === id) % 6) + 1})`;
-
-      function layout() {
-        const { main, left, right } = plan(),
-          width = (columns) => columns * STEP + 34;
-        const all = [...left, ...right].flat().flatMap((f) => f.cards);
-        plane.innerHTML = `<div id="bk"></div><svg id="sv" width="1" height="1"></svg><div id="cs">${all.map((p) => `<article class="cd ${editing === p.id ? "ed" : ""}" data-c="${p.id}">${card(p)}</article>`).join("")}</div> <div id="lb"></div>`;
-        const cards = Object.fromEntries([...plane.querySelectorAll(".cd")].map((e) => [e.dataset.c, e]));
-        const box = (r) => `left:${r.x}px;top:${r.y}px;width:${r.w}px;height:${r.h}px`;
-        let back = "",
-          names = "";
-        place = {};
-        fields = {};
-        /** Cards in columns, each under the shortest; gives the height they take. */
-        const put = (f, x, y) => {
-          const ends = Array(f.columns).fill(y + 68);
-          for (const p of f.cards) {
-            const i = ends.indexOf(Math.min(...ends)),
-              h = Math.max(74, cards[p.id].offsetHeight);
-            place[p.id] = { x: x + PAD + i * STEP, y: ends[i], w: CARD, h };
-            cards[p.id].style.cssText = box(place[p.id]);
-            ends[i] += h + 18;
-          }
-          return Math.max(...ends) - y + 8;
-        };
-        let y = 92,
-          across = 0;
-        for (const row of left) {
-          let x = EDGE;
-          const set = row.map((f) => {
-            const at = { f, x, y, w: width(f.columns), h: put(f, x, y) };
-            x += at.w + GAP;
-            return at;
-          });
-          const h = Math.max(...set.map((at) => at.h));
-          for (const at of set) {
-            at.h = h;
-            fields[at.f.id] = at;
-            back += `<div class="gr" style="${box(at)}"></div>`;
-            names += `<div class="gr lb" style="background:none;${box(at)}"><h2>${esc(at.f.name)}</h2></div>`;
-          }
-          across = Math.max(across, x - GAP + EDGE);
-          y += h + GAP;
-        }
-        const tall = y - GAP + EDGE;
-        fields[main.id] = { x: 0, y: 0, w: across, h: tall };
-        back = `<div class="fd" style="${box(fields[main.id])};background:${colour(main.id)}"><h2>${esc(main.title)}</h2></div>${back}`;
-        const start = across + 20,
-          room = Math.max(0, ...right.map((row) => row.reduce((sum, f) => sum + width(f.columns) + 20, -20)));
-        y = 0;
-        for (const row of right) {
-          const extra = (room - row.reduce((sum, f) => sum + width(f.columns) + 20, -20)) / row.length;
-          let x = start;
-          const set = row.map((f) => {
-            const at = { f, x, y, w: width(f.columns) + extra, h: put(f, x + extra / 2, y) + 14 };
-            x += at.w + 20;
-            return at;
-          });
-          const h = Math.max(...set.map((at) => at.h));
-          for (const at of set) {
-            at.h = h;
-            fields[at.f.id] = at;
-            back += `<div class="fd" style="${box(at)};background:${colour(at.f.id)}"></div>`;
-            names += `<div class="fd solo lb" style="${box(at)}"><h2>${esc(at.f.name)}</h2></div>`;
-          }
-          y += h + 20;
-        }
-        size = { w: start + room, h: Math.max(tall, y - 20) };
-        $("bk").innerHTML = back;
-        $("lb").innerHTML = names;
-        paint();
-      }
-
-      const near = (id) =>
-        id && page(id)
-          ? [
-              ...new Set([
-                ...links(page(id)),
-                ...D.pages.filter((o) => links(o).includes(id)).map((o) => o.id),
-              ]),
-            ]
-          : [];
-
-      function curve(one, two) {
-        const a = place[one],
-          b = place[two],
-          ax = a.x + a.w / 2,
-          bx = b.x + b.w / 2,
-          ay = a.y + a.h / 2,
-          by = b.y + b.h / 2;
-        if (Math.abs(ax - bx) > a.w) {
-          const s = bx > ax ? 1 : -1,
-            x1 = ax + (s * a.w) / 2,
-            x2 = bx - (s * b.w) / 2,
-            d = Math.max(40, Math.abs(x2 - x1) / 2) * s;
-          return `M${x1} ${ay}C${x1 + d} ${ay} ${x2 - d} ${by} ${x2} ${by}`;
-        }
-        const s = by > ay ? 1 : -1,
-          y1 = ay + (s * a.h) / 2,
-          y2 = by - (s * b.h) / 2,
-          d = Math.max(20, Math.abs(y2 - y1) / 2) * s;
-        return `M${ax} ${y1}C${ax} ${y1 + d} ${bx} ${y2 - d} ${bx} ${y2}`;
-      }
-
-      function bar() {
-        const list = (ids) =>
-          `<div class="ch">${ids.map((i) => `<button data-a="go" data-v="${i}">${esc(title(i))}</button>`).join("")}</div>`;
-        const by = near(chosen);
-        if (told) $("st").innerHTML = `<p role="status">${esc(told)}</p>`;
-        else if (editing) $("st").innerHTML = "";
-        else if (removed)
-          $("st").innerHTML = `<p>Deleted, pick one to bring back</p><div class="ch">${D.deleted
-            .filter((p) => p.deleted_with === p.id)
-            .map((p) => `<button data-a="restore" data-v="${p.id}">${esc(p.title)}</button>`)
-            .join("")}</div> <div class="ac"><button class="g" data-a="removed">Close</button></div>`;
-        else if (words)
-          $("st").innerHTML =
-            `<p>${hits.length ? `${hits.length} card${hits.length > 1 ? "s" : ""}` : "No card has that"}</p>${list(hits)}`;
-        else
-          $("st").innerHTML = chosen
-            ? `<p>${by.length ? "Linked with" : "No links yet"}</p>${list(by)}<div class="ac"><button class="g" data-a="new">New card</button><button class="k" data-a="edit">Edit</button></div>`
-            : "";
+      function show() {
+        const p = page(chosen);
+        if (!p) return ($("pg").innerHTML = '<p class="when">Pick a page on the left.</p>');
+        const crumb = `<nav class="crumb" aria-label="Where it is">${
+          p.path.length
+            ? D.pages
+                .filter((o) => p.path.includes(o.title) && below(o.id).some((b) => b.id === p.id))
+                .sort((a, b) => a.path.length - b.path.length)
+                .map((o) => `<button data-a="go" data-v="${o.id}">${esc(o.title)}</button><i>/</i>`)
+                .join("")
+            : "<span>At the top</span>"
+        }</nav>`;
+        if (editing) return ($("pg").innerHTML = crumb + form(p));
+        $("pg").innerHTML =
+          `${crumb}<h2>${esc(p.title)}</h2><p class="when">Edited ${ago(p.edited_at)} · version ${p.version}</p><div class="acts"><button class="k" data-a="edit" aria-label="Edit ${esc(p.title)}">Edit</button><button class="g" data-a="new" aria-label="New page under ${esc(p.title)}">New page under it</button></div><div class="bd">${
+            p.text
+              ? p.text
+                  .split("\n")
+                  .map((l, i) => line(l, i, p.id))
+                  .join("")
+              : '<p class="when">This page is empty.</p>'
+          }</div>`;
       }
 
       function paint() {
-        const lit = words ? hits : near(chosen);
-        plane.classList.toggle("sel", Boolean(chosen || words));
-        for (const c of plane.querySelectorAll(".cd")) {
-          c.classList.toggle("me", c.dataset.c === chosen);
-          c.classList.toggle("nb", lit.includes(c.dataset.c));
-        }
-        // The chosen card and those it is linked with stand first in the page, for whoever reads it as words.
-        const focus = document.activeElement;
-        for (const id of [...lit, chosen]) {
-          const one = plane.querySelector(`[data-c="${id}"]`);
-          if (one) $("cs").prepend(one);
-        }
-        if (focus !== document.activeElement) focus.focus({ preventScroll: true });
-        $("sv").innerHTML = D.pages
-          .flatMap((p) =>
-            links(p).map(
-              (i) =>
-                `<path class="${!words && (p.id === chosen || i === chosen) ? "on" : ""}" d="${curve(p.id, i)}"/>`,
-            ),
-          )
-          .join("");
-        bar();
-        look();
-      }
-
-      const least = () =>
-        Math.max(
-          innerWidth < 620 ? 0.2 : 0.08,
-          Math.min(desk.clientWidth / (size.w + 80), (desk.clientHeight - 140) / (size.h + 40)),
-        );
-
-      function look() {
-        plane.style.transform = `translate(${camera.x}px,${camera.y}px) scale(${camera.z})`;
-        plane.style.setProperty("--c", camera.z);
-        plane.style.setProperty("--lf", innerWidth < 620 ? "13px" : "19px");
-        plane.dataset.l = camera.z < 0.36 ? "far" : camera.z < 0.6 ? "mid" : "near";
-      }
-
-      /** Keep the desk in sight. */
-      function hold() {
-        const w = desk.clientWidth,
-          h = desk.clientHeight;
-        camera.z = Math.max(least(), Math.min(1.8, camera.z));
-        camera.x = Math.min(w * 0.6, Math.max(w * 0.4 - size.w * camera.z, camera.x));
-        camera.y = Math.min(h * 0.6, Math.max(h * 0.4 - size.h * camera.z, camera.y));
-      }
-
-      function fly(to) {
-        cancelAnimationFrame(moving);
-        if (still) {
-          camera = to;
-          return look();
-        }
-        const start = { ...camera },
-          w = desk.clientWidth / 2,
-          h = desk.clientHeight / 2,
-          middle = (c) => [(w - c.x) / c.z, (h - c.y) / c.z];
-        const [ax, ay] = middle(start),
-          [bx, by] = middle(to),
-          began = performance.now(),
-          time = Math.min(800, 420 + Math.hypot(ax - bx, ay - by) * 0.2);
-        const step = (now) => {
-          const k = Math.max(0, Math.min(1, (now - began) / time)),
-            e = k < 0.5 ? 4 * k ** 3 : 1 - (2 - 2 * k) ** 3 / 2,
-            z = start.z * (to.z / start.z) ** e;
-          camera = { z, x: w - (ax + (bx - ax) * e) * z, y: h - (ay + (by - ay) * e) * z };
-          look();
-          if (k < 1) moving = requestAnimationFrame(step);
-        };
-        moving = requestAnimationFrame(step);
-      }
-
-      function fit(r, most = 1, pad = 40) {
-        const w = desk.clientWidth,
-          h = desk.clientHeight,
-          [top, bottom] = innerWidth < 620 ? [124, 150] : [76, 78];
-        const z = Math.max(least(), Math.min(most, (w - pad * 2) / r.w, (h - top - bottom) / r.h));
-        return {
-          z,
-          x: r.w * z > w - 20 ? 14 - r.x * z : w / 2 - (r.x + r.w / 2) * z,
-          y: top + (h - top - bottom) / 2 - (r.y + r.h / 2) * z,
-        };
-      }
-      function around(ids) {
-        const r = ids.map((i) => place[i]),
-          x = Math.min(...r.map((a) => a.x)),
-          y = Math.min(...r.map((a) => a.y));
-        return {
-          x,
-          y,
-          w: Math.max(...r.map((a) => a.x + a.w)) - x,
-          h: Math.max(...r.map((a) => a.y + a.h)) - y,
-        };
-      }
-      const show = (id, z = 1) => place[id] && fly(fit(place[id], z));
-
-      function zoom(by, x, y) {
-        const z = Math.max(least(), Math.min(1.8, camera.z * by)),
-          k = z / camera.z;
-        camera = { z, x: x - (x - camera.x) * k, y: y - (y - camera.y) * k };
-        hold();
-        look();
+        $("tree").innerHTML = tree();
+        $("rm").setAttribute("aria-pressed", String(removed));
+        $("rm").textContent = removed
+          ? "Back to the pages"
+          : `Deleted${D.deleted.length ? ` (${D.deleted.filter((p) => p.deleted_with === p.id).length})` : ""}`;
+        show();
+        side();
       }
 
       function choose(id) {
-        if (editing || !place[id]) return;
-        words = $("q").value = "";
-        removed = false;
+        if (editing || !page(id)) return;
         chosen = id;
+        removed = false;
+        for (let p = page(id); p; p = page(p.parent_id)) opened.add(p.parent_id ?? p.id);
         paint();
-        const r = place[id],
-          x = r.x * camera.z + camera.x,
-          y = r.y * camera.z + camera.y;
-        const seen =
-          camera.z >= 0.6 &&
-          x > 10 &&
-          y > 70 &&
-          x + r.w * camera.z < desk.clientWidth - 10 &&
-          y + r.h * camera.z < desk.clientHeight - 80;
-        if (!seen) show(id, Math.max(0.9, Math.min(camera.z, 1.1)));
+        document.querySelector(`#tree [data-v="${id}"]`)?.scrollIntoView({ block: "nearest" });
+        scrollTo({ top: 0 });
       }
 
       function edit(id) {
         editing = chosen = id;
-        words = $("q").value = "";
-        layout();
-        show(id);
+        paint();
+        start = { title: $("et").value, text: $("ex").value };
+        restoring = null;
         $("et").focus({ preventScroll: true });
         if ($("ev")) older(id);
       }
@@ -1379,44 +1095,35 @@
                 path: { page_id: id, number: pick.value },
               })
             : page(id);
+          if (editing !== id) return;
           $("et").value = old.title;
           $("ex").value = titled(old.text);
+          restoring = pick.value
+            ? { number: +pick.value, title: $("et").value, text: $("ex").value }
+            : null;
         };
       }
 
       function draw() {
-        if (chosen && !page(chosen)) chosen = null;
-        if (first)
+        if (chosen && chosen !== "new" && !page(chosen)) chosen = null;
+        if (first) {
           chosen =
             [...D.pages].sort((a, b) => Date.parse(b.edited_at) - Date.parse(a.edited_at))[0]?.id ?? null;
-        $("ar").innerHTML =
-          under(null)
-            .map(
-              (p) =>
-                `<button data-a="field" data-v="${p.id}"><i style="background:${colour(p.id)}"></i>${esc(p.title)}</button>`,
-            )
-            .join("") + (D.deleted.length ? '<button data-a="removed">Deleted</button>' : "");
-        layout();
-        if (first) home();
+          if (chosen) choose(chosen);
+        }
         first = false;
-      }
-
-      function home() {
-        const r = place[chosen],
-          narrow = innerWidth < 620,
-          z = narrow ? 0.92 : 0.74;
-        camera = {
-          z,
-          x: (narrow ? desk.clientWidth / 2 - 130 * z : desk.clientWidth * 0.3) - r.x * z,
-          y: (narrow ? 150 : 150) - r.y * z,
-        };
-        look();
+        if (!editing) paint();
       }
 
       on({
         go(id, _, event) {
           event.preventDefault();
           choose(id);
+        },
+        fold(id) {
+          opened.has(id) ? opened.delete(id) : opened.add(id);
+          $("tree").innerHTML = tree();
+          document.querySelector(`#tree [data-a=fold][data-v="${id}"]`)?.focus();
         },
         tick(v) {
           const [id, at] = v.split("|"),
@@ -1432,24 +1139,43 @@
         },
         edit: () => edit(chosen),
         new() {
-          const beside = page(chosen);
+          const parent = page(chosen);
           from = chosen;
-          const parent = beside.parent_id === null ? beside : page(beside.parent_id);
-          D.pages.splice(D.pages.indexOf(beside) + 1, 0, {
+          D.pages.push({
             id: "new",
             title: "",
             text: "",
-            parent_id: parent.id,
-            path: [...parent.path, parent.title],
+            parent_id: parent?.id ?? null,
+            path: parent ? [...parent.path, parent.title] : [],
             version: 0,
-            edited_at: beside.edited_at,
+            edited_at: new Date().toISOString(),
+          });
+          edit("new");
+        },
+        top() {
+          if (editing) return;
+          from = chosen;
+          D.pages.push({
+            id: "new",
+            title: "",
+            text: "",
+            parent_id: null,
+            path: [],
+            version: 0,
+            edited_at: new Date().toISOString(),
           });
           edit("new");
         },
         async save(_, button) {
           const p = page(editing),
             parent = $("ep").value || null,
-            body = { title: $("et").value, text: linked($("ex").value, links(p)) };
+            // The text is sent only when it was changed here: the box can't hold every text as it is.
+            written = p.id === "new" || $("ex").value !== start.text,
+            body = { title: $("et").value, ...(written ? { text: linked($("ex").value) } : {}) },
+            back =
+              restoring && $("et").value === restoring.title && $("ex").value === restoring.text
+                ? restoring.number
+                : null;
           button.disabled = true;
           busy += 1;
           try {
@@ -1461,7 +1187,12 @@
                 })
               ).id;
             else {
-              if (body.title !== p.title || body.text !== p.text)
+              if (back)
+                await call("Bring back an older version", "POST", "/pages/{page_id}/versions/{number}/restore", {
+                  path: { page_id: id, number: back },
+                  body: { version: p.version },
+                });
+              else if (body.title !== p.title || (written && body.text !== p.text))
                 await call("Change the page", "PATCH", "/pages/{page_id}", {
                   path: { page_id: id },
                   body: { version: p.version, ...body },
@@ -1482,7 +1213,8 @@
             busy -= 1;
           }
           await refresh(true);
-          show(chosen);
+          choose(chosen);
+          toast("Saved.");
         },
         stop() {
           if (editing === "new") {
@@ -1490,8 +1222,7 @@
             chosen = from;
           }
           editing = null;
-          layout();
-          show(chosen);
+          paint();
         },
         async remove(_, button) {
           const more = below(editing).length,
@@ -1512,7 +1243,8 @@
         removed() {
           if (editing) return;
           removed = !removed;
-          bar();
+          words = $("q").value = "";
+          paint();
         },
         async restore(id) {
           removed = false;
@@ -1524,32 +1256,9 @@
                 })
               ).id),
           );
-          show(chosen);
-        },
-        zoom(by) {
-          const w = desk.clientWidth / 2,
-            h = desk.clientHeight / 2,
-            z = Math.max(least(), Math.min(1.8, camera.z * by)),
-            k = z / camera.z;
-          fly({ z, x: w - (w - camera.x) * k, y: h - (h - camera.y) * k });
-        },
-        all: everything,
-        field(id) {
-          if (editing) return;
-          chosen = null;
-          words = $("q").value = "";
-          paint();
-          fly(fit(fields[id], 1, 24));
+          choose(chosen);
         },
       });
-
-      function everything() {
-        if (editing) return;
-        chosen = null;
-        words = $("q").value = "";
-        paint();
-        fly(fit({ x: 0, y: 0, ...size }));
-      }
 
       let typing;
       $("q").oninput = () => {
@@ -1557,149 +1266,36 @@
         typing = setTimeout(async () => {
           if (editing) return;
           words = $("q").value.trim();
-          hit = 0;
-          hits = words
-            ? (await call("Search the pages", "GET", "/search", { query: { q: words } })).pages
-                .map((p) => p.id)
-                .filter((id) => place[id])
-            : [];
-          paint();
-          if (hits.length) fly(fit(around(hits)));
+          try {
+            hits = words
+              ? (await call("Search the pages", "GET", "/search", { query: { q: words } })).pages
+                  .map((p) => p.id)
+                  .filter((id) => page(id))
+              : [];
+          } catch (error) {
+            hits = [];
+            toast(error.message);
+          }
+          $("tree").innerHTML = tree();
         }, 250);
       };
       $("q").onkeydown = (event) => {
-        if (event.key !== "Enter" || !hits.length) return;
-        show(hits[hit % hits.length]);
-        hit += 1;
+        if (event.key === "Enter" && hits.length) choose(hits[0]);
+        if (event.key === "Escape" && $("q").value) {
+          clearTimeout(typing);
+          words = $("q").value = "";
+          hits = [];
+          $("tree").innerHTML = tree();
+        }
       };
-
-      let moved = 0,
-        spread = 0,
-        dragged = false;
-      const outside = (event) => event.target.closest(".top,.bot,.cd.ed");
-      function spot(event) {
-        const r = desk.getBoundingClientRect();
-        return [event.clientX - r.x, event.clientY - r.y];
-      }
-      desk.addEventListener("pointerdown", (event) => {
-        if (outside(event) || event.button) return;
-        cancelAnimationFrame(moving);
-        pointers.set(event.pointerId, spot(event));
-        spread = 0;
-        if (pointers.size > 1) return;
-        moved = 0;
-        dragged = false;
-      });
-      desk.addEventListener("pointermove", (event) => {
-        const old = pointers.get(event.pointerId);
-        if (!old) return;
-        const now = spot(event);
-        if (pointers.size === 1) {
-          moved += Math.hypot(now[0] - old[0], now[1] - old[1]);
-          if (moved > 6 && !dragged) {
-            dragged = true;
-            desk.classList.add("drag");
-            if (event.isTrusted) desk.setPointerCapture(event.pointerId);
-          }
-          camera.x += now[0] - old[0];
-          camera.y += now[1] - old[1];
-          hold();
-          look();
-        }
-        pointers.set(event.pointerId, now);
-        if (pointers.size !== 2) return;
-        dragged = true;
-        const [a, b] = [...pointers.values()],
-          apart = Math.hypot(a[0] - b[0], a[1] - b[1]);
-        if (spread) zoom(apart / spread, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2);
-        spread = apart;
-      });
-      for (const end of ["pointerup", "pointercancel"]) {
-        addEventListener(end, (event) => {
-          pointers.delete(event.pointerId);
-          if (!pointers.size) desk.classList.remove("drag");
-        });
-      }
-      desk.addEventListener(
-        "click",
-        (event) => {
-          if (outside(event)) return;
-          if (dragged) {
-            event.stopPropagation();
-            event.preventDefault();
-            dragged = false;
-            return;
-          }
-          if (event.target.closest("a,button,label") || editing) return;
-          const card = event.target.closest(".cd"),
-            [x, y] = spot(event),
-            wx = (x - camera.x) / camera.z,
-            wy = (y - camera.y) / camera.z;
-          if (card) return choose(card.dataset.c);
-          const field =
-            camera.z < 0.36 &&
-            Object.values(fields).find(
-              (r) => r.f && wx > r.x && wx < r.x + r.w && wy > r.y && wy < r.y + r.h,
-            );
-          if (field) return fly(fit(field, 1, 24));
-          chosen = null;
-          paint();
-        },
-        true,
-      );
-      desk.addEventListener(
-        "wheel",
-        (event) => {
-          if (event.target.closest(".top,.bot,textarea")) return;
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && editing) return document.querySelector("[data-a=stop]")?.click();
+        if (event.key === "Enter" && editing && event.target.id === "et") {
           event.preventDefault();
-          cancelAnimationFrame(moving);
-          if (event.ctrlKey || event.metaKey) return zoom(Math.exp(-event.deltaY * 0.01), ...spot(event));
-          const unit = event.deltaMode ? 30 : 1;
-          camera.x -= (event.shiftKey ? event.deltaY : event.deltaX) * unit;
-          camera.y -= (event.shiftKey ? 0 : event.deltaY) * unit;
-          hold();
-          look();
-        },
-        { passive: false },
-      );
-      desk.addEventListener("keydown", (event) => {
-        if (event.target.matches("input:not([type=checkbox]),textarea,select")) {
-          if (event.key === "Escape" && editing) document.querySelector("[data-a=stop]").click();
-          return;
+          return document.querySelector("[data-a=save]")?.click();
         }
-        if (event.ctrlKey || event.metaKey || event.altKey) return;
-        const move = { ArrowLeft: [90, 0], ArrowRight: [-90, 0], ArrowUp: [0, 90], ArrowDown: [0, -90] }[
-            event.key
-          ],
-          middle = [desk.clientWidth / 2, desk.clientHeight / 2];
-        if (move) {
-          camera.x += move[0];
-          camera.y += move[1];
-          hold();
-          look();
-          event.preventDefault();
-        } else if (event.key === "+" || event.key === "=") zoom(1.2, ...middle);
-        else if (event.key === "-") zoom(0.83, ...middle);
-        else if (event.key === "0") everything();
-        else if (event.key === "Escape" && !editing) {
-          chosen = null;
-          paint();
-        }
-      });
-      desk.addEventListener("focusin", (event) => {
-        const card = event.target.closest(".cd");
-        if (!card || editing || !event.target.matches(":focus-visible")) return;
-        const r = place[card.dataset.c],
-          x = r.x * camera.z + camera.x,
-          y = r.y * camera.z + camera.y;
-        if (x < 0 || y < 60 || x + r.w * camera.z > desk.clientWidth || y > desk.clientHeight - 130)
-          show(card.dataset.c, Math.max(0.8, Math.min(1, camera.z)));
-      });
-      document.fonts.ready.then(() => !first && !editing && layout());
-      addEventListener("resize", () => {
-        if (first) return;
-        hold();
-        look();
+        if (event.key === "Enter" && (event.ctrlKey || event.metaKey) && editing)
+          document.querySelector("[data-a=save]")?.click();
       });
 
       live();

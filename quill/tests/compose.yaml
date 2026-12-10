@@ -1,0 +1,16 @@
+# MySQL and ClickHouse alone, for the tests, on ports that the app itself does not use:
+#   docker compose -f tests/compose.yaml up --wait
+#   docker compose -f tests/compose.yaml down --volumes
+name: apps-quill-dev
+services:
+  db:
+    extends: {file: ../compose.yaml, service: db}
+    ports:
+      - "127.0.0.1:4514:3306"
+  prices:
+    extends: {file: ../compose.yaml, service: prices}
+    ports: !override
+      - "127.0.0.1:4614:8123"
+volumes:
+  money:
+  ticks:

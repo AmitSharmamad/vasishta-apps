@@ -219,6 +219,8 @@ def test_the_waits_are_10_and_60_seconds() -> None:
     "fields",
     [
         {"url": "ftp://127.0.0.1/in"},
+        {"url": "http://a b/in"},
+        {"url": "http://127.0.0.1/in\tout"},
         {"url": ""},
         {"events": []},
         {"events": ["event.cancelled"]},

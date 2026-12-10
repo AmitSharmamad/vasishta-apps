@@ -1,0 +1,48 @@
+{
+  "start": "2027-03-22T09:00:00+01:00",
+  "seed": 20270322,
+  "history": {"days": 504, "minute_days": 22},
+  "stocks": [
+    {"symbol": "QRVN.QX", "name": "Quorvane Robotics", "sector": "Industry", "price": 84.10, "volatility": 0.28, "market": 0.60, "drift": 0.06},
+    {"symbol": "TSLF.QX", "name": "Tessaline Foods", "sector": "Food", "price": 28.35, "volatility": 0.16, "market": 0.30, "drift": 0.03},
+    {"symbol": "HVWP.QX", "name": "Halvenwind Power", "sector": "Energy", "price": 17.62, "volatility": 0.24, "market": 0.45, "drift": 0.04},
+    {"symbol": "PLMK.QX", "name": "Pellumark Pharma", "sector": "Health", "price": 141.80, "volatility": 0.22, "market": 0.40, "drift": 0.05},
+    {"symbol": "CVTS.QX", "name": "Corvantine Shipping", "sector": "Transport", "price": 36.90, "volatility": 0.26, "market": 0.55, "drift": 0.02},
+    {"symbol": "DRLS.QX", "name": "Drellis Software", "sector": "Technology", "price": 47.25, "volatility": 0.30, "market": 0.65, "drift": 0.06},
+    {"symbol": "FNWM.QX", "name": "Fenwhistle Mobility", "sector": "Transport", "price": 12.08, "volatility": 0.32, "market": 0.70, "drift": -0.02},
+    {"symbol": "BRNB.QX", "name": "Brannoch Bank", "sector": "Finance", "price": 22.40, "volatility": 0.20, "market": 0.50, "drift": 0.03},
+    {"symbol": "PMBT.QX", "name": "Pimberton Media", "sector": "Media", "price": 9.84, "volatility": 0.27, "market": 0.50, "drift": -0.01},
+    {"symbol": "VXLC.QX", "name": "Vexaline Chips", "sector": "Technology", "price": 203.50, "volatility": 0.30, "market": 0.70, "drift": 0.06},
+    {"symbol": "HRWI.QX", "name": "Harrowmere Insurance", "sector": "Finance", "price": 64.30, "volatility": 0.14, "market": 0.30, "drift": 0.03},
+    {"symbol": "GLDW.QX", "name": "Galdenwick Water", "sector": "Utilities", "price": 58.60, "volatility": 0.15, "market": 0.25, "drift": 0.02}
+  ],
+  "accounts": [
+    {"id": "depot", "name": "Depot of Maya Lindqvist", "cash": 2184.55,
+     "positions": [
+       {"symbol": "QRVN.QX", "shares": 12, "cost": 856.80},
+       {"symbol": "HVWP.QX", "shares": 40, "cost": 722.00},
+       {"symbol": "PLMK.QX", "shares": 6, "cost": 799.20},
+       {"symbol": "DRLS.QX", "shares": 25, "cost": 1072.50}
+     ]},
+    {"id": "paper", "name": "Paper, for practice", "cash": 10000.00, "positions": []}
+  ],
+  "orders": [
+    {"account": "depot", "client_order_id": "maya-2027-03-15-tslf", "side": "buy", "type": "limit", "symbol": "TSLF.QX", "shares": 10, "limit": 27.50, "until": "cancelled", "placed_at": "2027-03-15T18:12:00+01:00"},
+    {"account": "depot", "client_order_id": "maya-2027-03-18-hvwp-stop", "side": "sell", "type": "stop", "symbol": "HVWP.QX", "shares": 40, "limit": 16.80, "until": "cancelled", "placed_at": "2027-03-18T20:40:00+01:00"}
+  ],
+  "activity": [
+    {"account": "depot", "at": "2027-03-18T14:02:31+01:00", "kind": "sell", "symbol": "CVTS.QX", "shares": 10, "price": 37.12, "fee": 1.37, "cash_after": 1786.11},
+    {"account": "depot", "at": "2027-03-19T09:00:00+01:00", "kind": "dividend", "symbol": "BRNB.QX", "shares": 40, "price": 0.46, "fee": 0, "cash_after": 1804.51},
+    {"account": "depot", "at": "2027-03-19T16:47:05+01:00", "kind": "sell", "symbol": "BRNB.QX", "shares": 40, "price": 22.79, "fee": 1.91, "cash_after": 2714.20},
+    {"account": "depot", "at": "2027-03-19T17:05:44+01:00", "kind": "buy", "symbol": "PLMK.QX", "shares": 4, "price": 132.03, "fee": 1.53, "cash_after": 2184.55},
+    {"account": "paper", "at": "2027-03-01T10:00:00+01:00", "kind": "start", "symbol": null, "shares": 0, "price": 0, "fee": 0, "cash_after": 10000.00}
+  ],
+  "dividends": [
+    {"symbol": "HRWI.QX", "cents": 85, "on": "2027-03-24"},
+    {"symbol": "GLDW.QX", "cents": 62, "on": "2027-04-01"}
+  ],
+  "clients": [
+    {"id": "quill-test-client", "secret": "quill-test-secret", "scopes": ["read", "trade"]},
+    {"id": "quill-read-client", "secret": "quill-read-secret", "scopes": ["read"]}
+  ]
+}

@@ -97,7 +97,8 @@ class NewWebhook(Given):
             host = httpx.URL(url).host
         except httpx.InvalidURL:
             host = ""
-        if not host or not url.startswith(("http://", "https://")):
+        whole = url.isprintable() and " " not in url
+        if not whole or not host or not url.startswith(("http://", "https://")):
             message = "give a whole web address starting with http:// or https://"
             raise ValueError(message)
         return url

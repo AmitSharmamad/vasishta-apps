@@ -533,12 +533,10 @@
       let NOW = new Date(0);
 
       /*
-       * Protocol Buffers as the app's .proto has them. MESSAGE gives each message's fields in the order of
-       * their numbers, which run from 1: a name with its type, which is "string", "int", "bool", the names
-       * of an enum, or another message; "?" marks one that may be missing, and "*" one that repeats.
+       * The app's messages as its .proto has them. MESSAGE gives each message's fields: a name with its type,
+       * which is "string", "int", "bool", the names of an enum, or another message; "?" marks one that may be
+       * missing, and "*" one that repeats.
        */
-      const words = new TextEncoder(),
-        letters = new TextDecoder();
       const field = ([name, type]) => {
         const many = name.endsWith("*"),
           maybe = name.endsWith("?");
@@ -546,109 +544,42 @@
       };
       const blank = { string: "", int: 0, bool: false };
 
-      function varint(number) {
-        const bytes = [];
-        let rest = BigInt.asUintN(64, BigInt(number));
-        for (; rest > 127n; rest >>= 7n) bytes.push(Number(rest & 127n) | 128);
-        return [...bytes, Number(rest)];
-      }
-
-      function packed(message, value) {
-        const bytes = [];
-        MESSAGE[message].map(field).forEach(({ name, type, many }, i) => {
-          for (const one of many ? (value[name] ?? []) : value[name] ? [value[name]] : []) {
-            if (type === "string" || MESSAGE[type]) {
-              const inner = type === "string" ? words.encode(one) : packed(type, one);
-              bytes.push(...varint((i + 1) * 8 + 2), ...varint(inner.length));
-              for (const byte of inner) bytes.push(byte);
-            } else
-              bytes.push(
-                ...varint((i + 1) * 8),
-                ...varint(Array.isArray(type) ? type.indexOf(one) : Number(one)),
-              );
-          }
-        });
-        return bytes;
-      }
-
-      function unpacked(message, bytes) {
-        const fields = MESSAGE[message].map(field),
-          value = {};
-        for (const { name, type, many, maybe } of fields)
-          if (!maybe) value[name] = many ? [] : (blank[type] ?? null);
-        let at = 0;
-        const number = () => {
-          let all = 0n,
-            shift = 0n,
-            byte;
-          do {
-            byte = bytes[at];
-            at += 1;
-            all |= BigInt(byte & 127) << shift;
-            shift += 7n;
-          } while (byte > 127);
-          return Number(BigInt.asIntN(64, all));
-        };
-        while (at < bytes.length) {
-          const tag = number(),
-            { name, type, many } = fields[Math.floor(tag / 8) - 1];
-          let one = number();
-          if (tag % 8 === 2) {
-            at += one;
-            const inner = bytes.subarray(at - one, at);
-            one = type === "string" ? letters.decode(inner) : unpacked(type, inner);
-          } else if (type === "bool") one = one === 1;
-          else if (Array.isArray(type)) one = type[one];
-          if (many) value[name].push(one);
-          else value[name] = one;
+      /** A message as the grpc tool gives it, in Protocol Buffers' JSON, made whole: what is at zero is left out there. */
+      function whole(message, json) {
+        const value = {};
+        for (const { name, type, many, maybe } of MESSAGE[message].map(field)) {
+          const one = (got) => (MESSAGE[type] ? whole(type, got) : type === "int" ? Number(got) : got),
+            got = json?.[name];
+          if (many) value[name] = (got ?? []).map(one);
+          else if (got !== undefined && got !== null) value[name] = one(got);
+          else if (!maybe) value[name] = blank[type] ?? null;
         }
         return value;
       }
 
       /** A refusal of the app, sent as "CODE: what is wrong". */
-      function refusal(status, text) {
-        const message = decodeURIComponent(text ?? ""),
-          end = message.indexOf(": ");
+      function refusal(status, message) {
+        const end = (message ?? "").indexOf(": ");
         return end > 0 && message.slice(0, end) === message.slice(0, end).toUpperCase()
           ? new Refused(message.slice(end + 2), message.slice(0, end))
           : new Refused(message || `The app answered ${status}.`);
       }
 
-      /** One call with gRPC-Web, straight to the app; gives every message of the answer. */
+      /**
+       * One call, made with Vasishta's grpc tool, which adds the key: a window in Vasishta can reach the app
+       * no other way. Gives every message of the answer.
+       */
       async function stream(method, asked, reply, value = {}) {
-        const body = packed(asked, value),
-          frame = new Uint8Array(5 + body.length);
-        new DataView(frame.buffer).setUint32(1, body.length);
-        frame.set(body, 5);
-        const answer = await fetch(`${ADDRESS}/${GRPC}/${method}`, {
+        const answer = await fetch("/api/agent/tools/grpc", {
           method: "POST",
-          headers: { "content-type": "application/grpc-web+proto", "x-grpc-web": "1", ...(await signed()) },
-          body: frame,
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({ reason: `Sheets: ${method}`, service: SERVICE, method: `${GRPC}/${method}`, message: value }),
         });
-        if (answer.headers.get("date")) NOW = new Date(answer.headers.get("date"));
-        const early = answer.headers.get("grpc-status");
-        if (early && early !== "0") throw refusal(early, answer.headers.get("grpc-message"));
-        if (!answer.ok) throw new Refused(`The app answered ${answer.status}.`);
-        const bytes = new Uint8Array(await answer.arrayBuffer()),
-          view = new DataView(bytes.buffer),
-          messages = [];
-        for (let at = 0; at < bytes.length;) {
-          const end = at + 5 + view.getUint32(at + 1),
-            part = bytes.subarray(at + 5, end);
-          if (bytes[at] < 128) messages.push(unpacked(reply, part));
-          else {
-            const last = Object.fromEntries(
-              letters
-                .decode(part)
-                .split("\r\n")
-                .filter(Boolean)
-                .map((line) => [line.slice(0, line.indexOf(":")), line.slice(line.indexOf(":") + 1).trim()]),
-            );
-            if (last["grpc-status"] !== "0") throw refusal(last["grpc-status"], last["grpc-message"]);
-          }
-          at = end;
-        }
-        return messages;
+        const out = await answer.json();
+        if (out.refusal) throw new Refused(out.message, out.refusal);
+        if (out.headers?.date) NOW = new Date(out.headers.date);
+        if (out.status !== "OK") throw refusal(out.status, out.reason);
+        return (Array.isArray(out.body) ? out.body : [out.body]).map((one) => whole(reply, one));
       }
       let hide;
       const toast = (text) => {
@@ -841,7 +772,8 @@
         Object.assign(list.style, {
           background: getComputedStyle(ground).backgroundColor,
           color: getComputedStyle(button).color,
-          left: `${box.left}px`,
+          // Measured at the left edge first, so that the list takes its own width wherever it goes.
+          left: "0px",
           minWidth: `${box.width}px`,
           maxHeight: `${Math.min(340, up ? above : below)}px`,
           ...(up ? { bottom: `${innerHeight - box.top + 4}px` } : { top: `${box.bottom + 4}px` }),
@@ -852,6 +784,8 @@
         picking = { list, button, select };
         list.querySelector("[aria-selected=true]")?.scrollIntoView({ block: "nearest" });
         list.onclick = (event) => {
+          // Inside a label, the click would press the select's button again and reopen the list.
+          event.preventDefault();
           event.stopPropagation();
           const at = event.target.closest("[role=option]");
           if (at) shut(at);
@@ -918,8 +852,7 @@
         true,
       );
       dropdowns();
-      const ADDRESS = "http://127.0.0.1:4110",
-        GRPC = "gridline.sheets.v1.Sheets";
+      const GRPC = "gridline.sheets.v1.Sheets";
       const SEPARATOR = [null, "COMMA", "SEMICOLON", "TAB"],
         GUARD = [
           ["if_version", "int"],
@@ -995,8 +928,6 @@
         Drop: [["sheet_id", "string"], ...GUARD],
       };
 
-      /** The test key of compose.yaml; it guards only made-up data. */
-      const signed = () => ({ "x-api-key": "sheets-test-key" });
       const call = async (...asked) => (await stream(...asked))[0];
 
       const MOST = { rows: 5000, columns: 100 };
@@ -1139,7 +1070,7 @@
         await change(async () => {
           await alter("WriteCells", "Write", { cells: [{ cell, input: text }] });
           undo.push(entry);
-        });
+        }, `${cell} is changed.`);
       }
 
       function step(dx, dy) {
@@ -1161,20 +1092,33 @@
       const tick = (id, label) => `<label class="tick"><input id="${id}" type="checkbox">${label}</label>`;
 
       /** Rows and columns move, so earlier cells can't be put back by their names any more. */
-      async function shifted(work) {
+      async function shifted(work, done) {
         await change(async () => {
           await work();
           undo = [];
-        });
+        }, done);
       }
 
       const TOOLS = {
-        "Insert a row above": () => shifted(() => alter("Insert", "Lines", { lines: String(split(at)[1]) })),
-        "Delete this row": () => shifted(() => alter("Delete", "Lines", { lines: String(split(at)[1]) })),
-        "Insert a column before": () =>
-          shifted(() => alter("Insert", "Lines", { lines: letters26(split(at)[0]) })),
-        "Delete this column": () =>
-          shifted(() => alter("Delete", "Lines", { lines: letters26(split(at)[0]) })),
+        "Insert a row above": () => {
+          const row = String(split(at)[1]);
+          shifted(() => alter("Insert", "Lines", { lines: row }), `A row is inserted above row ${row}.`);
+        },
+        "Delete this row": () => {
+          const row = String(split(at)[1]);
+          shifted(() => alter("Delete", "Lines", { lines: row }), `Row ${row} is deleted.`);
+        },
+        "Insert a column before": () => {
+          const column = letters26(split(at)[0]);
+          shifted(
+            () => alter("Insert", "Lines", { lines: column }),
+            `A column is inserted before column ${column}.`,
+          );
+        },
+        "Delete this column": () => {
+          const column = letters26(split(at)[0]);
+          shifted(() => alter("Delete", "Lines", { lines: column }), `Column ${column} is deleted.`);
+        },
         "Sort by this column": () => {
           const { used } = size(),
             column = letters26(split(at)[0]);
@@ -1188,6 +1132,7 @@
                 by: [{ column, descending: $("down").checked }],
               });
               undo = [];
+              toast(`Rows ${$("range").value.trim()} are sorted by column ${column}.`);
             },
           );
         },
@@ -1205,6 +1150,7 @@
               const next = { column, criterion: $("criterion").value };
               await stream("ReadRows", "AskRows", "Row", { sheet_id: sheetId, filters: [next] });
               filter = next;
+              toast(`Showing only rows where column ${column} is ${next.criterion}.`);
             },
           );
         },
@@ -1237,6 +1183,7 @@
             "Rename",
             async () => {
               await alter("RenameSheet", "Rename", { name: $("name").value }, "Workbook");
+              toast(`The sheet is now called ${$("name").value}.`);
             },
           );
         },
@@ -1249,6 +1196,7 @@
             async () => {
               await alter("DeleteSheet", "Drop", {}, "Workbook");
               undo = [];
+              toast(`The sheet ${sheet.name} is deleted.`);
             },
           );
         },
@@ -1259,6 +1207,7 @@
               request_id: `window-${Date.now()}`,
             });
             [bookId, sheetId, at] = [made.id, made.sheets[0].id, "A1"];
+            toast(`The workbook ${made.name} is made.`);
           });
         },
       };
@@ -1343,6 +1292,7 @@
               if_version: book().version,
             });
             [sheetId, at] = [made.sheets.at(-1).id, "A1"];
+            toast(`The sheet ${made.sheets.at(-1).name} is added.`);
           });
         },
         clear() {

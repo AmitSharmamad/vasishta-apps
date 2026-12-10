@@ -179,7 +179,10 @@ export async function connect(url: string, origin?: string): Promise<Socket | Re
       response.on("data", (chunk: Buffer) => chunks.push(chunk));
       response.on("end", () => {
         const { statusCode: status = 0 } = response;
-        done({ status, headers: new Headers(), text: Buffer.concat(chunks).toString() });
+        const headers = new Headers(
+          Object.entries(response.headers).map(([name, value]) => [name, String(value)]),
+        );
+        done({ status, headers, text: Buffer.concat(chunks).toString() });
       });
     });
   });

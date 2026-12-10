@@ -49,7 +49,9 @@ func (k Key) Check(request *http.Request, body []byte, now time.Time) error {
 	if given.credential != k.ID+"/"+k.scope(at) {
 		return errors.New("the credential must be your access key id, then /" + k.scope(at))
 	}
-	if apart := now.Sub(at); apart > tolerance || apart < -tolerance {
+	// X-Amz-Date has whole seconds, so the real time is compared at whole seconds too: five minutes
+	// apart is still in.
+	if apart := now.Truncate(time.Second).Sub(at); apart > tolerance || apart < -tolerance {
 		return errors.New("X-Amz-Date is more than five minutes from the real time; sign again")
 	}
 	if err := covered(request.Header, given.signed); err != nil {

@@ -1,0 +1,1160 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Quill</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&family=Spline+Sans+Mono:wght@400;500;600&display=swap"
+    />
+    <style>
+      :root {
+        color-scheme: light dark;
+      }
+      :root[data-mode="light"] {
+        color-scheme: light;
+      }
+      :root[data-mode="dark"] {
+        color-scheme: dark;
+      }
+      :root {
+        --bg: light-dark(#ffffff, #0f1216);
+        --side: light-dark(#f5f6f8, #161a20);
+        --ink: light-dark(#12161c, #eef1f5);
+        --dim: light-dark(#5d6573, #9aa3b2);
+        --line: light-dark(#e2e5ea, #2a3039);
+        --blue: light-dark(#2446c9, #7d97ff);
+        --up: light-dark(#0b8a5f, #3fd49a);
+        --down: light-dark(#d23f29, #ff7a66);
+        --grid: light-dark(#d9e4f2, #1f2c3f);
+        --pg: light-dark(#f7faff, #0f1622);
+      }
+      * {
+        box-sizing: border-box;
+        min-width: 0;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          16px/1.5 "Hanken Grotesk",
+          system-ui,
+          sans-serif;
+        overflow-x: clip;
+      }
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0;
+      }
+      button,
+      input {
+        font: inherit;
+        color: inherit;
+      }
+      button {
+        cursor: pointer;
+      }
+      :focus-visible {
+        outline: 2px solid var(--blue);
+        outline-offset: 2px;
+      }
+      .n {
+        font-family: "Spline Sans Mono", ui-monospace, monospace;
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+      }
+      .app {
+        min-height: 100dvh;
+        transition: background-color 0.3s;
+      }
+      .app.paper {
+        background-color: var(--pg);
+        background-image:
+          linear-gradient(var(--grid) 1px, transparent 1px),
+          linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+        background-size: 22px 22px;
+      }
+      .bar {
+        display: flex;
+        align-items: center;
+        gap: 10px 18px;
+        flex-wrap: wrap;
+        padding: 12px max(2vw, 14px);
+        border-bottom: 1px solid var(--line);
+        background: color-mix(in srgb, var(--bg) 88%, transparent);
+        position: sticky;
+        top: 0;
+        z-index: 5;
+        backdrop-filter: blur(6px);
+      }
+      .logo {
+        font-weight: 800;
+        font-size: 22px;
+        letter-spacing: -0.02em;
+        display: flex;
+        gap: 8px;
+        align-items: center;
+      }
+      .logo svg {
+        width: 22px;
+        height: 22px;
+        color: var(--blue);
+      }
+      .sw {
+        display: flex;
+        border: 1px solid var(--line);
+        border-radius: 22px;
+        padding: 3px;
+        background: var(--bg);
+      }
+      .sw button {
+        min-height: 38px;
+        padding: 0 16px;
+        border: 0;
+        border-radius: 19px;
+        background: none;
+        font-weight: 600;
+      }
+      .sw [aria-pressed="true"] {
+        background: var(--ink);
+        color: var(--bg);
+      }
+      .mk {
+        color: var(--dim);
+        font-size: 14.5px;
+        display: flex;
+        gap: 8px;
+        align-items: center;
+      }
+      .mk i {
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: var(--dim);
+      }
+      .mk.open i {
+        background: var(--up);
+        box-shadow: 0 0 0 4px color-mix(in srgb, var(--up) 22%, transparent);
+      }
+      .stamp {
+        margin-left: auto;
+        font-weight: 800;
+        font-size: 13px;
+        color: var(--down);
+        border: 2px solid var(--down);
+        border-radius: 4px;
+        padding: 1px 8px;
+        transform: rotate(-3deg);
+      }
+      .app:not(.paper) .stamp {
+        visibility: hidden;
+      }
+      .tape {
+        overflow: hidden;
+        border-bottom: 1px solid var(--line);
+        white-space: nowrap;
+        font-size: 14px;
+        background: var(--bg);
+      }
+      .tape div {
+        display: inline-flex;
+        gap: 28px;
+        padding: 8px 0 8px 18px;
+        animation: roll 70s linear infinite;
+      }
+      .tape button {
+        border: 0;
+        background: none;
+        padding: 0;
+      }
+      .tape b {
+        font-weight: 600;
+        margin-right: 6px;
+      }
+      @keyframes roll {
+        to {
+          transform: translateX(-50%);
+        }
+      }
+      .up {
+        color: var(--up);
+      }
+      .down {
+        color: var(--down);
+      }
+      .body {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 380px;
+        align-items: start;
+      }
+      .main {
+        padding: 20px max(2vw, 14px) 40px;
+        border-right: 1px solid var(--line);
+        min-height: calc(100dvh - 100px);
+      }
+      .head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: 4px 16px;
+      }
+      .head h1 {
+        font-size: clamp(26px, 3vw, 34px);
+        font-weight: 800;
+        letter-spacing: -0.02em;
+      }
+      .head .sym {
+        color: var(--dim);
+        font-weight: 600;
+      }
+      .big {
+        font-size: clamp(30px, 4vw, 44px);
+        font-weight: 600;
+        letter-spacing: -0.02em;
+      }
+      .halt {
+        color: var(--down);
+        font-weight: 700;
+        font-size: 14px;
+        border: 1.5px solid var(--down);
+        border-radius: 6px;
+        padding: 1px 8px;
+      }
+      .ranges {
+        display: flex;
+        gap: 6px;
+        margin: 14px 0 6px;
+      }
+      .ranges button,
+      .chip {
+        min-height: 36px;
+        padding: 0 14px;
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        background: var(--bg);
+        font-weight: 600;
+        font-size: 14px;
+      }
+      .ranges [aria-pressed="true"] {
+        background: var(--blue);
+        border-color: var(--blue);
+        color: #fff;
+      }
+      .chart {
+        position: relative;
+        height: 300px;
+        border-bottom: 1px solid var(--line);
+      }
+      .chart svg {
+        width: 100%;
+        height: 100%;
+        display: block;
+        overflow: visible;
+      }
+      .chart .ax {
+        position: absolute;
+        right: 0;
+        font-size: 12px;
+        color: var(--dim);
+        background: var(--bg);
+        padding: 0 4px;
+      }
+      .chart .when {
+        position: absolute;
+        bottom: 4px;
+        font-size: 12px;
+        color: var(--dim);
+      }
+      h2 {
+        font-size: 15px;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+        text-transform: uppercase;
+        color: var(--dim);
+        margin: 26px 0 8px;
+      }
+      .list {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+        gap: 0 24px;
+      }
+      .st {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 0 10px;
+        align-items: center;
+        padding: 10px 8px;
+        border: 0;
+        border-top: 1px solid var(--line);
+        background: none;
+        text-align: left;
+        min-height: 58px;
+        border-radius: 0;
+      }
+      .st:hover {
+        background: color-mix(in srgb, var(--blue) 6%, transparent);
+      }
+      .st[aria-current="true"] {
+        box-shadow: inset 3px 0 var(--blue);
+        background: color-mix(in srgb, var(--blue) 8%, transparent);
+      }
+      .st b {
+        font-weight: 700;
+      }
+      .st small {
+        display: block;
+        color: var(--dim);
+        font-size: 13px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .st .r {
+        text-align: right;
+      }
+      aside {
+        background: color-mix(in srgb, var(--side) 92%, transparent);
+        padding: 18px 18px 40px;
+        min-height: calc(100dvh - 100px);
+      }
+      .sum {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px 16px;
+      }
+      .sum div {
+        font-size: 13.5px;
+        color: var(--dim);
+      }
+      .sum b {
+        display: block;
+        color: var(--ink);
+        font-size: 20px;
+        font-weight: 600;
+      }
+      .sum .tot {
+        grid-column: span 2;
+      }
+      .sum .tot b {
+        font-size: 30px;
+      }
+      form {
+        display: grid;
+        gap: 10px;
+        margin-top: 4px;
+      }
+      .row {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .row .sw {
+        flex: 1;
+      }
+      .row .sw button {
+        flex: 1;
+      }
+      .sw.side [data-v="buy"][aria-pressed="true"] {
+        background: var(--up);
+        color: #fff;
+      }
+      .sw.side [data-v="sell"][aria-pressed="true"] {
+        background: var(--down);
+        color: #fff;
+      }
+      label {
+        display: grid;
+        gap: 4px;
+        font-size: 13.5px;
+        color: var(--dim);
+        font-weight: 600;
+        flex: 1;
+      }
+      input {
+        min-height: 44px;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        background: var(--bg);
+        padding: 0 12px;
+        font-size: 16px;
+        width: 100%;
+      }
+      .go {
+        min-height: 48px;
+        border: 0;
+        border-radius: 24px;
+        background: var(--blue);
+        color: #fff;
+        font-weight: 700;
+        font-size: 16px;
+      }
+      .go:disabled {
+        opacity: 0.55;
+        cursor: default;
+      }
+      .est {
+        font-size: 14px;
+        color: var(--dim);
+      }
+      .est b {
+        color: var(--ink);
+      }
+      .it {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 2px 10px;
+        align-items: center;
+        padding: 9px 0;
+        border-top: 1px solid var(--line);
+        font-size: 14.5px;
+      }
+      .it small {
+        color: var(--dim);
+        font-size: 13px;
+        display: block;
+      }
+      .it .r {
+        text-align: right;
+      }
+      .x {
+        min-height: 36px;
+        padding: 0 12px;
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        background: var(--bg);
+        font-size: 13.5px;
+        font-weight: 600;
+      }
+      .none {
+        color: var(--dim);
+        font-size: 14.5px;
+        padding: 8px 0;
+      }
+      .toast {
+        position: fixed;
+        left: 50%;
+        bottom: 22px;
+        transform: translateX(-50%) translateY(120px);
+        background: var(--ink);
+        color: var(--bg);
+        border-radius: 22px;
+        padding: 11px 20px;
+        font-weight: 600;
+        transition: transform 0.25s;
+        z-index: 30;
+        max-width: calc(100vw - 24px);
+      }
+      .toast.on {
+        transform: translateX(-50%);
+      }
+      .mode {
+        min-height: 38px;
+        width: 38px;
+        border: 1px solid var(--line);
+        border-radius: 19px;
+        background: var(--bg);
+      }
+      [hidden] {
+        display: none !important;
+      }
+      @media (max-width: 980px) {
+        .body {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .main {
+          border-right: 0;
+          min-height: 0;
+        }
+        aside {
+          min-height: 0;
+          border-top: 1px solid var(--line);
+        }
+        .stamp {
+          margin-left: 0;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .tape div {
+          animation: none;
+        }
+        .toast {
+          transition: none;
+        }
+      }
+
+      #trouble {
+        position: fixed;
+        left: 50%;
+        top: 16px;
+        transform: translateX(-50%);
+        z-index: 99;
+        background: #1a1a1a;
+        color: #fff;
+        border-radius: 10px;
+        padding: 12px 18px;
+        display: flex;
+        gap: 16px;
+        align-items: center;
+        max-width: calc(100vw - 24px);
+        font-size: 16px;
+      }
+      #trouble[hidden] {
+        display: none;
+      }
+      #trouble p {
+        margin: 0;
+      }
+      #trouble button {
+        background: #fff;
+        color: #1a1a1a;
+        border: 0;
+        border-radius: 7px;
+        min-height: 40px;
+        padding: 0 16px;
+        font-weight: 600;
+        flex: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="trouble" role="alert" hidden></div>
+
+    <div class="app" id="app">
+      <header class="bar">
+        <span class="logo"
+          ><svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M20 3C11 4 6 10 5 20" />
+            <path d="M20 3c-1 6-5 10-11 11" />
+            <path d="M5 20l3-3" /></svg
+          >Quill</span
+        >
+        <div class="sw" role="group" aria-label="Account">
+          <button data-a="acct" data-v="depot" aria-pressed="true">Depot</button
+          ><button data-a="acct" data-v="paper" aria-pressed="false">Paper</button>
+        </div>
+        <span class="mk" id="mk"><i></i><span></span></span><span class="stamp">PRACTICE</span>
+        <button class="mode" data-a="mode" aria-label="Light or dark">◐</button>
+      </header>
+      <div class="tape" id="tape" aria-label="Prices"></div>
+      <div class="body">
+        <main class="main">
+          <div class="head" id="head"></div>
+          <div class="ranges" role="group" aria-label="Time span">
+            <button data-a="range" data-v="day" aria-pressed="true">1 day</button
+            ><button data-a="range" data-v="month" aria-pressed="false">1 month</button
+            ><button data-a="range" data-v="year" aria-pressed="false">1 year</button>
+          </div>
+          <div class="chart" id="chart"></div>
+          <h2>Stocks</h2>
+          <div class="list" id="list"></div>
+        </main>
+        <aside>
+          <div class="sum" id="sum"></div>
+          <h2>Order</h2>
+          <form id="ticket" autocomplete="off">
+            <div class="row">
+              <div class="sw side" role="group" aria-label="Buy or sell">
+                <button type="button" data-a="side" data-v="buy" aria-pressed="true">Buy</button
+                ><button type="button" data-a="side" data-v="sell" aria-pressed="false">Sell</button>
+              </div>
+            </div>
+            <div class="row">
+              <div class="sw" role="group" aria-label="Kind of order">
+                <button type="button" data-a="kind" data-v="market" aria-pressed="true">Market</button
+                ><button type="button" data-a="kind" data-v="limit" aria-pressed="false">Limit</button
+                ><button type="button" data-a="kind" data-v="stop" aria-pressed="false">Stop</button>
+              </div>
+            </div>
+            <div class="row">
+              <label
+                >Shares<input
+                  id="shares"
+                  type="number"
+                  inputmode="numeric"
+                  min="1"
+                  max="100000"
+                  step="1"
+                  value="1" /></label
+              ><label id="limitbox" hidden
+                ><span id="limitname">Limit, €</span
+                ><input id="limit" type="number" inputmode="decimal" min="0.01" step="0.01"
+              /></label>
+            </div>
+            <div class="row">
+              <div class="sw" role="group" aria-label="How long">
+                <button type="button" data-a="until" data-v="day" aria-pressed="true">Today only</button
+                ><button type="button" data-a="until" data-v="cancelled" aria-pressed="false">
+                  Until cancelled
+                </button>
+              </div>
+            </div>
+            <p class="est" id="est"></p>
+            <button class="go" id="place" type="submit">Buy</button>
+          </form>
+          <h2>Shares held</h2>
+          <div id="pos"></div>
+          <h2>Open orders</h2>
+          <div id="open"></div>
+          <h2>Alerts</h2>
+          <div id="alerts"></div>
+          <form id="alertform" class="row" autocomplete="off">
+            <label
+              >Tell me when <span id="alertsym"></span> is above, €<input
+                id="above"
+                type="number"
+                inputmode="decimal"
+                min="0.01"
+                step="0.01" /></label
+            ><label
+              >or below, €<input id="below" type="number" inputmode="decimal" min="0.01" step="0.01" /></label
+            ><button class="x" type="submit" style="align-self: end; min-height: 44px">Add alert</button>
+          </form>
+          <h2>Activity</h2>
+          <div id="act"></div>
+          <div id="paperbox" hidden>
+            <h2>Start practice over</h2>
+            <form id="paperform" class="row" autocomplete="off">
+              <label
+                >New cash, €<input
+                  id="papercash"
+                  type="number"
+                  inputmode="decimal"
+                  min="100"
+                  max="1000000"
+                  step="0.01"
+                  value="10000" /></label
+              ><button class="x" type="submit" style="align-self: end; min-height: 44px">Start over</button>
+            </form>
+          </div>
+        </aside>
+      </div>
+    </div>
+    <div class="toast" id="toast" role="status"></div>
+
+    <!-- bridge -->
+    <script type="module">
+      const SERVICE = "quill";
+      const $ = (id) => document.getElementById(id);
+      const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => "&#" + c.charCodeAt(0) + ";");
+      const M = "January February March April May June July August September October November December".split(
+        " ",
+      );
+      const W = "Sunday Monday Tuesday Wednesday Thursday Friday Saturday".split(" ");
+      const wd = (d) => new Date(d.slice(0, 10)).getUTCDay();
+      const add = (d, n) => new Date(Date.parse(d.slice(0, 10)) + n * 864e5).toISOString().slice(0, 10);
+      const day = (d) =>
+        `${+d.slice(8, 10)} ${M[d.slice(5, 7) - 1].slice(0, 3)}${d.slice(0, 4) === TODAY.slice(0, 4) ? "" : " " + d.slice(0, 4)}`;
+
+      /** A moment as it stands in Berlin: 2027-03-22T09:00. */
+      const berlin = (moment) =>
+        new Intl.DateTimeFormat("sv-SE", {
+          timeZone: "Europe/Berlin",
+          dateStyle: "short",
+          timeStyle: "short",
+        })
+          .format(new Date(moment))
+          .replace(" ", "T");
+
+      /** What the page shows, as the app last said it, and the app's own day. */
+      let D = {};
+      let TODAY = "2027-03-22";
+
+      /** The app said no: its own words, and its code where it has one. */
+      class Refused extends Error {
+        constructor(message, code) {
+          super(message);
+          this.code = code;
+        }
+      }
+      /** The app's own time, as its last answer gave it. */
+      let NOW = new Date(0);
+
+      /** One call of the app's API. The window makes it with Vasishta's rest tool, which adds the sign-in. */
+      async function call(reason, method, endpoint, { path = {}, query = {}, body, headers = {} } = {}) {
+        const answer = await fetch("/api/agent/tools/rest", {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({
+            reason,
+            service: SERVICE,
+            method,
+            endpoint,
+            path_params: path,
+            query_params: query,
+            headers,
+            ...(body ? { body } : {}),
+          }),
+        });
+        const out = await answer.json();
+        if (out.refusal) throw new Refused(out.message, out.refusal);
+        if (!out.status) throw new Refused(out.message ?? "Vasishta did not make the call.");
+        if (out.headers?.date) NOW = new Date(out.headers.date);
+        const error = out.body?.error;
+        if (out.body?.ok === false) throw new Refused(out.body.message, error);
+        if (out.status >= 400)
+          throw new Refused(
+            error?.message ?? `${SERVICE} answered ${out.status}.`,
+            error?.code ?? String(out.status),
+          );
+        return out.body;
+      }
+      /** Refusals that the user's sign-in in Vasishta settles. */
+      const SIGN_IN = [
+        "auth_missing",
+        "credential_missing",
+        "sign_in_required",
+        "credential_expired",
+        "credential_rejected",
+      ];
+      let shown = "";
+      let busy = 0;
+
+      /** Read everything again and draw it when something changed. */
+      async function refresh(force) {
+        const before = busy;
+        try {
+          const next = await load();
+          if (!force && (before !== busy || busy || held())) return;
+          const text = JSON.stringify(next);
+          $("trouble").hidden = true;
+          if (text === shown && !force) return;
+          shown = text;
+          D = next;
+          draw();
+        } catch (error) {
+          const signIn = SIGN_IN.includes(error.code);
+          $("trouble").hidden = false;
+          $("trouble").innerHTML =
+            `<p>${signIn ? "Vasishta is not signed in to this app yet." : `Can't read the app: ${esc(error.message)}`}</p>${signIn ? '<button data-a="signin">Sign in</button>' : ""}`;
+          if (!(error instanceof Refused)) console.error(error);
+        }
+      }
+
+      /** Do a change, then show what the app made of it. What it refuses is said in its own words. */
+      async function change(work, done) {
+        busy += 1;
+        let said = "";
+        try {
+          const result = await work();
+          said = typeof done === "function" ? done(result) : done;
+        } catch (error) {
+          said = error.message;
+          if (!(error instanceof Refused)) console.error(error);
+        }
+        busy -= 1;
+        await refresh(true);
+        if (said) toast(said);
+      }
+
+      /** A click on anything with data-a runs the action of that name with its data-v. */
+      const on = (actions) =>
+        document.addEventListener("click", (event) => {
+          const at = event.target.closest("[data-a]");
+          if (!at) return;
+          if (at.dataset.a === "signin") return window.openOutside?.(`/services/${SERVICE}`);
+          actions[at.dataset.a]?.(at.dataset.v, at, event);
+        });
+
+      /** The app is read again every few seconds, since the agent and the world change it too. */
+      function live() {
+        refresh(true);
+        setInterval(() => document.visibilityState === "visible" && !busy && !held() && refresh(), 4000);
+      }
+      const held = () => false;
+      /** Which account, which stock, which span, and the order being written. */
+      let ACC = "depot",
+        SYM = "QRVN.QX",
+        RANGE = "day",
+        SIDE = "buy",
+        KIND = "market",
+        UNTIL = "day";
+      let orderID = crypto.randomUUID();
+      /** Prices as they came in over the stream, newer than the last read. */
+      const LIVE = {};
+      /** The chart's points, read when the stock or span changes and once a minute, with the stream's seconds added between. */
+      let CHART = { key: "", at: 0, points: [] };
+      /** The chart being read, and when a read last failed and for which chart. */
+      let reading = "",
+        failed = { key: "", at: 0 };
+
+      const money = (n) =>
+        (n < 0 ? "−" : "") +
+        "€" +
+        Math.abs(n).toLocaleString("en-GB", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      const signed = (n) => (n > 0 ? "+" : "") + money(n);
+      const tone = (n) => (n > 0 ? "up" : n < 0 ? "down" : "");
+      const when = (m) => {
+        const b = berlin(m);
+        return `${day(b.slice(0, 10))} ${b.slice(11, 16)}`;
+      };
+      const stock = (s) => D.stocks.find((x) => x.symbol === s);
+      const priceOf = (s) => LIVE[s]?.price ?? stock(s)?.price ?? 0;
+
+      async function load() {
+        const asked = ACC;
+        const acc = { path: { account: asked } };
+        const [market, stocks, account, positions, open, activity, alerts] = await Promise.all([
+          call("Is the market open", "GET", "/market"),
+          call("Read the prices", "GET", "/stocks"),
+          call("Read the account", "GET", "/accounts/{account}", acc),
+          call("Read the shares held", "GET", "/accounts/{account}/positions", acc),
+          call("Read the open orders", "GET", "/accounts/{account}/orders", {
+            ...acc,
+            query: { status: "open" },
+          }),
+          call("Read the activity", "GET", "/accounts/{account}/activity", acc),
+          call("Read the alerts", "GET", "/alerts"),
+        ]);
+        // The account was switched while these were read: read the one shown now.
+        if (ACC !== asked) return load();
+        TODAY = berlin(market.now).slice(0, 10);
+        for (const s of stocks.stocks)
+          if (LIVE[s.symbol] && LIVE[s.symbol].at <= Date.parse(stocks.now)) delete LIVE[s.symbol];
+        return {
+          market,
+          stocks: stocks.stocks,
+          account,
+          positions: positions.positions,
+          open: open.orders,
+          activity: activity.activity,
+          alerts: alerts.alerts,
+        };
+      }
+
+      function draw() {
+        $("app").classList.toggle("paper", ACC === "paper");
+        for (const b of document.querySelectorAll("[data-a=acct]"))
+          b.setAttribute("aria-pressed", b.dataset.v === ACC);
+        const m = D.market;
+        $("mk").className = "mk" + (m.open ? " open" : "");
+        $("mk").lastChild.textContent =
+          `${m.open ? "Open" : "Closed"} · ${when(m.now)}${m.open ? "" : " · opens " + when(m.next_open)}`;
+        const a = D.account;
+        $("sum").innerHTML =
+          `<div class="tot">${ACC === "paper" ? "Practice worth" : "Worth"}<b class="n">${money(a.total)}</b></div><div>Cash<b class="n">${money(a.cash)}</b></div><div>Free to use<b class="n">${money(a.free)}</b></div><div>Shares<b class="n">${money(a.shares_value)}</b></div><div>Held by orders<b class="n">${money(a.held)}</b></div>`;
+        const tape = D.stocks
+          .map(
+            (s) =>
+              `<button data-a="pick" data-v="${s.symbol}"><b>${s.symbol.replace(".QX", "")}</b><span class="n" data-p="${s.symbol}">${priceOf(s.symbol).toFixed(2)}</span> <span class="n ${tone(s.change)}">${s.change_percent > 0 ? "+" : ""}${s.change_percent.toFixed(2)}%</span></button>`,
+          )
+          .join("");
+        $("tape").innerHTML =
+          `<div>${tape}${tape.replaceAll("<button", '<button tabindex="-1" aria-hidden="true"')}</div>`;
+        $("list").innerHTML = D.stocks
+          .map(
+            (s) =>
+              `<button class="st" data-a="pick" data-v="${s.symbol}" aria-current="${s.symbol === SYM}"><span><b>${esc(s.name)}</b><small>${s.symbol} · ${esc(s.sector)}</small></span><span class="r"><span class="n" data-p="${s.symbol}">${money(priceOf(s.symbol))}</span><small class="n ${tone(s.change)}">${signed(s.change)} · ${s.change_percent.toFixed(2)}%</small></span></button>`,
+          )
+          .join("");
+        drawHead();
+        drawChart();
+        $("pos").innerHTML = D.positions.length
+          ? D.positions
+              .map(
+                (p) =>
+                  `<div class="it"><span><b>${esc(p.name)}</b><small>${p.shares} shares at ${money(p.average_price)}${p.held_by_orders ? ` · ${p.held_by_orders} in a sell order` : ""}</small></span><span class="r"><span class="n">${money(p.value)}</span><small class="n ${tone(p.gain)}">${signed(p.gain)}</small></span></div>`,
+              )
+              .join("")
+          : `<p class="none">No shares in ${ACC === "paper" ? "practice" : "the depot"} yet.</p>`;
+        $("open").innerHTML = D.open.length
+          ? D.open
+              .map(
+                (o) =>
+                  `<div class="it"><span><b>${o.side === "buy" ? "Buy" : "Sell"} ${o.shares} ${o.symbol.replace(".QX", "")}</b><small>${o.type === "market" ? "at the next price" : `${o.type} ${money(o.limit)}`} · ${o.until === "day" ? "today only" : "until cancelled"}</small></span><button class="x" data-a="cancel" data-v="${o.id}" aria-label="Cancel order ${o.id}">Cancel</button></div>`,
+              )
+              .join("")
+          : `<p class="none">None.</p>`;
+        $("alerts").innerHTML = D.alerts.length
+          ? D.alerts
+              .slice(0, 8)
+              .map(
+                (x) =>
+                  `<div class="it"><span><b>${x.symbol.replace(".QX", "")} ${x.above !== null ? "above " + money(x.above) : "below " + money(x.below)}</b><small>${x.went_off_at ? `went off ${when(x.went_off_at)} at ${money(x.price)}` : "waiting"}</small></span><button class="x" data-a="unalert" data-v="${x.id}" aria-label="Delete alert ${x.id}">Delete</button></div>`,
+              )
+              .join("")
+          : `<p class="none">None.</p>`;
+        $("act").innerHTML = D.activity.length
+          ? D.activity
+              .slice(0, 12)
+              .map(
+                (x) =>
+                  `<div class="it"><span><b>${{ buy: "Bought", sell: "Sold", dividend: "Dividend", split: "Split", start: "Started with" }[x.kind]} ${x.symbol ? `${x.shares} ${x.symbol.replace(".QX", "")}` : ""}</b><small>${when(x.at)}${x.kind === "buy" || x.kind === "sell" ? ` · at ${money(x.price)} · fee ${money(x.fee)}` : ""}</small></span><span class="r"><span class="n ${tone(x.amount)}">${x.kind === "split" ? "" : signed(x.amount)}</span><small class="n">${money(x.cash_after)}</small></span></div>`,
+              )
+              .join("")
+          : `<p class="none">Nothing yet.</p>`;
+        $("paperbox").hidden = ACC !== "paper";
+        $("alertsym").textContent = SYM.replace(".QX", "");
+        estimate();
+      }
+
+      function drawHead() {
+        const s = stock(SYM);
+        if (!s) return;
+        const p = priceOf(SYM),
+          ch = p - s.previous_close;
+        $("head").innerHTML =
+          `<h1>${esc(s.name)}</h1><span class="sym">${s.symbol}</span><span class="big n" data-p="${SYM}">${money(p)}</span><span class="n ${tone(ch)}" id="headch">${signed(ch)} (${((ch / s.previous_close) * 100).toFixed(2)}%) today</span>${s.halted_until ? `<span class="halt">Halted until ${berlin(s.halted_until).slice(11, 16)}</span>` : ""}`;
+      }
+
+      /** The chart: a line of closes, with the last live price at its end. */
+      function readChart() {
+        const key = SYM + RANGE;
+        if (reading === key || (failed.key === key && Date.now() - failed.at < 30000)) return;
+        reading = key;
+        readPoints(SYM, RANGE)
+          .then((points) => {
+            if (SYM + RANGE !== key) return;
+            CHART = { key, at: Date.now(), points };
+            drawChart();
+          })
+          .catch((error) => {
+            failed = { key, at: Date.now() };
+            toast(error.message);
+          })
+          .finally(() => {
+            if (reading === key) reading = "";
+          });
+      }
+
+      async function readPoints(SYM, RANGE) {
+        const now = Date.parse(D.market?.now ?? NOW);
+        const back = { day: 6, month: 31, year: 366 }[RANGE] * 864e5;
+        const iso = (t) => new Date(t).toISOString().replace(".000Z", "Z");
+        const out = await call("Read the price history", "GET", "/stocks/{symbol}/candles", {
+          path: { symbol: SYM },
+          query: { per: RANGE === "day" ? "minute" : "day", from: iso(now - back), to: iso(now) },
+        });
+        let points = out.candles.map((c) => [Date.parse(c.at), c.close]);
+        if (RANGE === "day" && points.length) {
+          // The last trading day; just after the opening, the one before it too.
+          const date = (t) => berlin(new Date(t).toISOString()).slice(0, 10);
+          const days = [...new Set(points.map(([t]) => date(t)))];
+          const keep = days.slice(points.filter(([t]) => date(t) === days.at(-1)).length < 30 ? -2 : -1);
+          points = points.filter(([t]) => keep.includes(date(t)));
+        }
+        return points;
+      }
+
+      function drawChart() {
+        if (CHART.key !== SYM + RANGE || Date.now() - CHART.at > 60000) readChart();
+        if (CHART.key !== SYM + RANGE) return;
+        const pts = CHART.points;
+        if (pts.length < 2)
+          return void ($("chart").innerHTML = `<p class="none">No prices in this span yet.</p>`);
+        const ys = pts.map((p) => p[1]),
+          lo = Math.min(...ys),
+          hi = Math.max(...ys),
+          pad = (hi - lo) * 0.08 || 1;
+        const x = (i) => (i / (pts.length - 1)) * 1000,
+          y = (v) => 300 - ((v - lo + pad) / (hi - lo + 2 * pad)) * 300;
+        const line = pts.map((p, i) => `${x(i).toFixed(1)},${y(p[1]).toFixed(1)}`).join(" ");
+        const c = ys.at(-1) >= ys[0] ? "var(--up)" : "var(--down)";
+        const first = new Date(pts[0][0]).toISOString(),
+          last = new Date(pts.at(-1)[0]).toISOString();
+        $("chart").innerHTML =
+          `<svg viewBox="0 0 1000 300" preserveAspectRatio="none" role="img" aria-label="${SYM} from ${money(ys[0])} to ${money(ys.at(-1))}"><polygon points="0,300 ${line} 1000,300" fill="${c}" opacity=".08"/><polyline points="${line}" fill="none" stroke="${c}" stroke-width="2" vector-effect="non-scaling-stroke"/></svg><span class="ax n" style="top:0">${money(hi)}</span><span class="ax n" style="bottom:22px">${money(lo)}</span><span class="when" style="left:0">${RANGE === "day" ? when(first) : day(berlin(first).slice(0, 10))}</span><span class="when" style="right:0">${RANGE === "day" ? berlin(last).slice(11, 16) : day(berlin(last).slice(0, 10))}</span>`;
+      }
+
+      /** What the order will cost or bring, by the app's rules: fee €1 plus 0.1%. */
+      function estimate() {
+        if (!D.stocks) return;
+        const n = Math.floor(+$("shares").value) || 0;
+        const lim = +$("limit").value;
+        const each = KIND === "market" || !lim ? priceOf(SYM) : lim;
+        const value = Math.round(n * each * 100),
+          fee = n ? 100 + Math.floor((value + 500) / 1000) : 0;
+        const name = stock(SYM)?.name ?? SYM;
+        $("est").innerHTML = n
+          ? `${SIDE === "buy" ? "Costs about" : "Brings about"} <b class="n">${money((SIDE === "buy" ? value + fee : value - fee) / 100)}</b>, fee <span class="n">${money(fee / 100)}</span>${KIND === "market" && SIDE === "buy" ? `; holds <span class="n">${money((Math.ceil(n * Math.ceil(priceOf(SYM) * 110)) + 100 + Math.floor((n * Math.ceil(priceOf(SYM) * 110) + 500) / 1000)) / 100)}</span> till it fills` : ""}`
+          : "";
+        $("place").textContent =
+          `${SIDE === "buy" ? "Buy" : "Sell"} ${n || ""} ${name}${ACC === "paper" ? " (practice)" : ""}`;
+        $("limitbox").hidden = KIND === "market";
+        $("limitname").textContent = KIND === "stop" ? "Sell when at or below, €" : "Limit, €";
+        for (const [a, v] of [
+          ["side", SIDE],
+          ["kind", KIND],
+          ["until", UNTIL],
+        ])
+          for (const b of document.querySelectorAll(`[data-a=${a}]`))
+            b.setAttribute("aria-pressed", b.dataset.v === v);
+        for (const b of document.querySelectorAll("[data-a=range]"))
+          b.setAttribute("aria-pressed", b.dataset.v === RANGE);
+      }
+
+      function toast(text) {
+        $("toast").textContent = text;
+        $("toast").classList.add("on");
+        clearTimeout(toast.t);
+        toast.t = setTimeout(() => $("toast").classList.remove("on"), 4200);
+      }
+
+      on({
+        acct: (v) => {
+          ACC = v;
+          shown = "";
+          refresh(true);
+        },
+        pick: (v) => {
+          SYM = v;
+          draw();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        },
+        range: (v) => {
+          RANGE = v;
+          draw();
+        },
+        side: (v) => {
+          SIDE = v;
+          if (v === "buy" && KIND === "stop") KIND = "market";
+          estimate();
+        },
+        kind: (v) => {
+          KIND = v;
+          if (v === "stop") SIDE = "sell";
+          estimate();
+        },
+        until: (v) => {
+          UNTIL = v;
+          estimate();
+        },
+        cancel: (v) =>
+          change(
+            () => call("Cancel an order", "DELETE", "/orders/{id}", { path: { id: v } }),
+            "Order cancelled.",
+          ),
+        unalert: (v) =>
+          change(
+            () => call("Delete an alert", "DELETE", "/alerts/{id}", { path: { id: v } }),
+            "Alert deleted.",
+          ),
+        mode: () => {
+          const r = document.documentElement;
+          r.dataset.mode =
+            r.dataset.mode === "dark"
+              ? "light"
+              : r.dataset.mode === "light"
+                ? ""
+                : matchMedia("(prefers-color-scheme: dark)").matches
+                  ? "light"
+                  : "dark";
+        },
+      });
+      for (const id of ["shares", "limit"]) $(id).addEventListener("input", estimate);
+
+      $("ticket").addEventListener("submit", (event) => {
+        event.preventDefault();
+        const body = {
+          side: SIDE,
+          type: KIND,
+          symbol: SYM,
+          shares: Math.floor(+$("shares").value),
+          until: UNTIL,
+          client_order_id: orderID,
+        };
+        if (KIND !== "market") body.limit = +$("limit").value;
+        change(
+          () =>
+            call(
+              `${SIDE === "buy" ? "Buy" : "Sell"} ${body.shares} ${SYM}`,
+              "POST",
+              "/accounts/{account}/orders",
+              { path: { account: ACC }, body },
+            ),
+          (o) => {
+            orderID = crypto.randomUUID();
+            return o.status === "filled"
+              ? "Order filled."
+              : KIND === "market" && D.market.open
+                ? "Order placed: it fills at the next price."
+                : "Order placed: it waits in Open orders.";
+          },
+        );
+      });
+      $("alertform").addEventListener("submit", (event) => {
+        event.preventDefault();
+        const body = { symbol: SYM };
+        if ($("above").value) body.above = +$("above").value;
+        if ($("below").value) body.below = +$("below").value;
+        change(
+          () => call(`Set an alert on ${SYM}`, "POST", "/alerts", { body }),
+          () => {
+            $("above").value = $("below").value = "";
+            return "Alert set.";
+          },
+        );
+      });
+      $("paperform").addEventListener("submit", (event) => {
+        event.preventDefault();
+        change(
+          () =>
+            call("Start the practice account over", "POST", "/accounts/paper/reset", {
+              body: { cash: +$("papercash").value },
+            }),
+          "Practice started over.",
+        );
+      });
+
+      /** The stream: a ticket through Vasishta, then the prices straight from the app, each second. */
+      let stream = null;
+      async function follow() {
+        try {
+          const { url } = await call("Follow the prices", "POST", "/stream/tickets");
+          stream = new EventSource(url);
+          stream.addEventListener("prices", (event) => {
+            const data = JSON.parse(event.data),
+              at = Date.parse(data.at);
+            for (const p of data.prices) LIVE[p.symbol] = { price: p.price, at };
+            const mine = LIVE[SYM];
+            if (
+              RANGE === "day" &&
+              CHART.key === SYM + RANGE &&
+              mine?.at === at &&
+              CHART.points.length &&
+              at > CHART.points.at(-1)[0]
+            )
+              CHART.points.push([at, mine.price]);
+            if (!D.stocks) return;
+            for (const el of document.querySelectorAll("[data-p]")) {
+              const v = LIVE[el.dataset.p]?.price;
+              if (v !== undefined) el.textContent = el.closest(".tape") ? v.toFixed(2) : money(v);
+            }
+            const s = stock(SYM),
+              ch = priceOf(SYM) - (s?.previous_close ?? 0);
+            if (s && $("headch")) {
+              $("headch").className = "n " + tone(ch);
+              $("headch").textContent =
+                `${signed(ch)} (${((ch / s.previous_close) * 100).toFixed(2)}%) today`;
+            }
+            if (RANGE === "day" && LIVE[SYM]?.at === at) drawChart();
+            estimate();
+          });
+          stream.addEventListener("market", () => refresh(true));
+          stream.onerror = () => {
+            if (stream.readyState === EventSource.CLOSED) {
+              stream = null;
+              setTimeout(follow, 5000);
+            }
+          };
+        } catch (error) {
+          setTimeout(follow, 10000);
+        }
+      }
+      follow();
+
+      live();
+    </script>
+  </body>
+</html>

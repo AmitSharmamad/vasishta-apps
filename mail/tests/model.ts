@@ -390,6 +390,8 @@ export class Model {
   }
 
   private missing(to: string[], subject: string, text: string): string | null {
-    return to.length > 0 && subject.trim() !== "" && text.trim() !== "" ? null : "incomplete";
+    return to.length > 0 && !/^[ \r\n]*$/.test(subject) && !/^[ \r\n]*$/.test(text)
+      ? null
+      : "incomplete";
   }
 }

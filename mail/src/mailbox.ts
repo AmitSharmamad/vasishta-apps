@@ -4,7 +4,7 @@ import { address, recipients, replySubject } from "./addresses.ts";
 import { file, type File } from "./attachments.ts";
 import { Refused } from "./errors.ts";
 import type * as shapes from "./shapes.ts";
-import { byLabel, byText, numberOf } from "./text.ts";
+import { blank, byLabel, byText, numberOf } from "./text.ts";
 import { later } from "./times.ts";
 
 const UNDO_S = 60;
@@ -413,8 +413,8 @@ export class Mailbox {
   private leave(mail: Mail): shapes.Mail {
     const missing = [
       ...(mail.to.length === 0 ? ["to"] : []),
-      ...(mail.subject.trim() === "" ? ["subject"] : []),
-      ...(mail.text.trim() === "" ? ["text"] : []),
+      ...(blank(mail.subject) ? ["subject"] : []),
+      ...(blank(mail.text) ? ["text"] : []),
     ];
     if (missing.length > 0) {
       const message = `a mail can't be sent without: ${missing.join(", ")}`;

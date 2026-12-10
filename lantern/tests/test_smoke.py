@@ -3,7 +3,11 @@
 import copy
 from pathlib import Path
 
+import pytest
 from conftest import BYTES, SMALL, App, started
+from fastapi.testclient import TestClient
+
+from app.book import Book
 
 
 def test_a_moment_is_found_and_its_link_opens(app: App) -> None:
@@ -39,3 +43,16 @@ def test_the_date_of_an_answer_is_the_apps_own_time(app: App) -> None:
     app.controls.put("/time", json={"now": "2027-03-23T09:00:00+01:00"}).raise_for_status()
     for client in (app.api, app.bare):
         assert client.get("/titles").headers.get_list("date") == ["Tue, 23 Mar 2027 08:00:00 GMT"]
+
+
+def test_a_fault_of_the_app_is_dated_too(app: App, monkeypatch: pytest.MonkeyPatch) -> None:
+    def broken(*given: object) -> None:
+        raise OSError("the disk is away")
+
+    monkeypatch.setattr(Book, "all_series", broken)
+    answer = TestClient(app.served, raise_server_exceptions=False).get(
+        "/series", headers=app.api.headers
+    )
+    assert answer.status_code == 500
+    assert answer.json()["error"]["code"] == "failed"
+    assert answer.headers.get_list("date") == ["Mon, 22 Mar 2027 08:00:00 GMT"]

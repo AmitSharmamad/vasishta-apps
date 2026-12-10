@@ -1,0 +1,12 @@
+{
+  "name": "quill",
+  "version": "1.0.0",
+  "description": "Quill: a made-up stock exchange of twelve stocks, your depot and a practice account at it, as a service the agent can call and a trading desk that follows the prices as they come.",
+  "service": "service/service.json",
+  "app": {
+    "entry": "app/index.html",
+    "opens": [
+      "quill.example"
+    ]
+  }
+}

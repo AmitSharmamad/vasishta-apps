@@ -1,0 +1,1954 @@
+{
+ "openapi": "3.1.0",
+ "info": {
+  "title": "Quill",
+  "version": "1.0.0",
+  "description": "A made-up stock exchange of twelve stocks, and two accounts at it: depot, with real money, and paper, for practice. Read prices now and back in time, follow them as they come, buy and sell, set alerts and webhooks. Every company here is made up. Money is in euros; times are written as Berlin shows them, with their offset. The prices are also in ClickHouse, read-only, on port 4314 as quill_reader: table ticks (symbol, at, price in cents, volume)."
+ },
+ "servers": [
+  {
+   "url": "http://127.0.0.1:4114"
+  }
+ ],
+ "paths": {
+  "/market": {
+   "get": {
+    "operationId": "get_market",
+    "summary": "Is the market open, and the time now",
+    "description": "The app's time now, whether the market trades, and when it next opens and closes. It trades 09:00:00 to 17:29:59 Berlin time on trading days; weekends, Good Friday, Easter Monday, 1 May and 24, 25, 26 and 31 December are closed.",
+    "security": [
+     {
+      "oauth": [
+       "read"
+      ]
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "The market",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Market"
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "The request is malformed",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "No token, or one that is unknown or expired",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/stocks": {
+   "get": {
+    "operationId": "list_stocks",
+    "summary": "Every stock with its price now",
+    "description": "All twelve stocks of the exchange, symbols ending in .QX, with the price, today's open, high, low and volume, the change since the close before, and a halt if there is one.",
+    "security": [
+     {
+      "oauth": [
+       "read"
+      ]
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "The stocks",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "now": {
+           "type": "string",
+           "format": "date-time",
+           "description": "Berlin time with its offset"
+          },
+          "stocks": {
+           "type": "array",
+           "items": {
+            "$ref": "#/components/schemas/Stock"
+           }
+          }
+         },
+         "required": [
+          "now",
+          "stocks"
+         ]
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "The request is malformed",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "No token, or one that is unknown or expired",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/stocks/{symbol}/candles": {
+   "get": {
+    "operationId": "get_candles",
+    "summary": "Price history: minute or day candles",
+    "description": "Open, high, low, close and volume for each minute or day from from to to, both included. Minute candles reach back 22 trading days before the start, at most 7 days at once; day candles reach back two years, at most 800 days at once.",
+    "security": [
+     {
+      "oauth": [
+       "read"
+      ]
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "The candles",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "symbol": {
+           "type": "string"
+          },
+          "per": {
+           "type": "string"
+          },
+          "candles": {
+           "type": "array",
+           "items": {
+            "$ref": "#/components/schemas/Candle"
+           }
+          }
+         },
+         "required": [
+          "symbol",
+          "per",
+          "candles"
+         ]
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "The request is malformed",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "No token, or one that is unknown or expired",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "There is no such thing",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "It can't be done with these values",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "parameters": [
+     {
+      "name": "symbol",
+      "in": "path",
+      "required": true,
+      "description": "Like QRVN.QX",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "per",
+      "in": "query",
+      "required": true,
+      "description": "minute or day",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "minute",
+        "day"
+       ]
+      }
+     },
+     {
+      "name": "from",
+      "in": "query",
+      "required": true,
+      "description": "A time with its offset",
+      "schema": {
+       "type": "string",
+       "format": "date-time",
+       "description": "Berlin time with its offset"
+      }
+     },
+     {
+      "name": "to",
+      "in": "query",
+      "required": true,
+      "description": "A time with its offset",
+      "schema": {
+       "type": "string",
+       "format": "date-time",
+       "description": "Berlin time with its offset"
+      }
+     }
+    ]
+   }
+  },
+  "/stream/tickets": {
+   "post": {
+    "operationId": "make_stream_ticket",
+    "summary": "A ticket to follow prices as they come",
+    "description": "The prices are also sent as they come, as server-sent events: open url, adding &symbols=QRVN.QX,TSLF.QX if you like, within 60 seconds, once (symbols left out: every stock). It sends event prices each second the market trades, with id the app's Unix second and data {at, prices: [{symbol, price, volume}]}, event market when it opens, closes or a stock is halted or resumed, and a comment every 15 seconds. Send Last-Event-ID to get what was missed, up to a day back.",
+    "security": [
+     {
+      "oauth": [
+       "read"
+      ]
+     }
+    ],
+    "responses": {
+     "201": {
+      "description": "The ticket",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "ticket": {
+           "type": "string"
+          },
+          "url": {
+           "type": "string",
+           "description": "The stream with this ticket; add &symbols= to choose stocks"
+          },
+          "expires_in": {
+           "type": "integer"
+          }
+         },
+         "required": [
+          "ticket",
+          "url",
+          "expires_in"
+         ]
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "No token, or one that is unknown or expired",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/accounts/{account}": {
+   "get": {
+    "operationId": "get_account",
+    "summary": "Cash and worth of an account",
+    "description": "Cash, cash held by open buys, what is free, the shares at today's prices, and the total.",
+    "security": [
+     {
+      "oauth": [
+       "read"
+      ]
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "The account",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Account"
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "The request is malformed",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "No token, or one that is unknown or expired",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "There is no such thing",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "parameters": [
+     {
+      "name": "account",
+      "in": "path",
+      "required": true,
+      "description": "depot, the real money, or paper, the practice account",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  },
+  "/accounts/{account}/positions": {
+   "get": {
+    "operationId": "list_positions",
+    "summary": "Shares held, with gain and loss",
+    "description": "Each stock held, with shares, shares held by open sells, the price paid (cost and average), value now, gain since bought and change today.",
+    "security": [
+     {
+      "oauth": [
+       "read"
+      ]
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "The positions",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "now": {
+           "type": "string",
+           "format": "date-time",
+           "description": "Berlin time with its offset"
+          },
+          "account": {
+           "type": "string"
+          },
+          "positions": {
+           "type": "array",
+           "items": {
+            "$ref": "#/components/schemas/Position"
+           }
+          }
+         },
+         "required": [
+          "now",
+          "account",
+          "positions"
+         ]
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "The request is malformed",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "No token, or one that is unknown or expired",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "There is no such thing",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "parameters": [
+     {
+      "name": "account",
+      "in": "path",
+      "required": true,
+      "description": "depot, the real money, or paper, the practice account",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  },
+  "/accounts/{account}/orders": {
+   "post": {
+    "operationId": "place_order",
+    "summary": "Buy or sell shares",
+    "description": "side buy or sell; type market (fills at the next price), limit (a buy at or below limit, a sell at or above) or stop (sells when the price is at or below limit). until day (ends at 17:29:59) or cancelled. An order fills whole or not at all. Fee: 1 euro plus 0.1% of the value. A buy holds cash until it is done: shares times limit, or for market the last price plus 10%, plus the fee; a market buy that would cost more than it holds is refused. Sending the same client_order_id again with the same order gives the same order back with 200; with another order it is 409. While the market is closed or the stock halted the order waits.",
+    "security": [
+     {
+      "oauth": [
+       "trade"
+      ]
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "The order placed before with the same client_order_id and the same order; nothing new is placed",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Order"
+        }
+       }
+      }
+     },
+     "201": {
+      "description": "The order, placed",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Order"
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "The request is malformed",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "No token, or one that is unknown or expired",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "The token may not trade",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "There is no such thing",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "409": {
+      "description": "It can't be done as things are",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "It can't be done with these values",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "parameters": [
+     {
+      "name": "account",
+      "in": "path",
+      "required": true,
+      "description": "depot, the real money, or paper, the practice account",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+         "side",
+         "type",
+         "symbol",
+         "shares",
+         "client_order_id"
+        ],
+        "properties": {
+         "side": {
+          "type": "string",
+          "enum": [
+           "buy",
+           "sell"
+          ]
+         },
+         "type": {
+          "type": "string",
+          "enum": [
+           "market",
+           "limit",
+           "stop"
+          ]
+         },
+         "symbol": {
+          "type": "string"
+         },
+         "shares": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100000
+         },
+         "limit": {
+          "type": "number",
+          "description": "Euros, with at most two decimals"
+         },
+         "until": {
+          "type": "string",
+          "enum": [
+           "day",
+           "cancelled"
+          ],
+          "default": "day"
+         },
+         "client_order_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "Your own id for this order, so that sending it twice places it once"
+         }
+        }
+       }
+      }
+     }
+    }
+   },
+   "get": {
+    "operationId": "list_orders",
+    "summary": "Orders of an account, newest first",
+    "description": "Every order with its status: open, filled, cancelled, expired or refused, with the fill price, fee and total.",
+    "security": [
+     {
+      "oauth": [
+       "read"
+      ]
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "A page of orders",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "orders": {
+           "type": "array",
+           "items": {
+            "$ref": "#/components/schemas/Order"
+           }
+          },
+          "page": {
+           "type": "integer"
+          },
+          "more": {
+           "type": "boolean"
+          }
+         },
+         "required": [
+          "orders",
+          "page",
+          "more"
+         ]
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "The request is malformed",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "No token, or one that is unknown or expired",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "There is no such thing",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "parameters": [
+     {
+      "name": "account",
+      "in": "path",
+      "required": true,
+      "description": "depot, the real money, or paper, the practice account",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "status",
+      "in": "query",
+      "required": false,
+      "description": "Only these",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "open",
+        "filled",
+        "cancelled",
+        "expired",
+        "refused"
+       ]
+      }
+     },
+     {
+      "name": "page",
+      "in": "query",
+      "required": false,
+      "description": "Page, from 1; 50 to a page, newest first",
+      "schema": {
+       "type": "integer",
+       "minimum": 1
+      }
+     }
+    ]
+   }
+  },
+  "/orders/{id}": {
+   "delete": {
+    "operationId": "cancel_order",
+    "summary": "Cancel an open order",
+    "description": "What it held is free again. Only an open order can be cancelled.",
+    "security": [
+     {
+      "oauth": [
+       "trade"
+      ]
+     }
+    ],
+    "responses": {
+     "204": {
+      "description": "Cancelled"
+     },
+     "401": {
+      "description": "No token, or one that is unknown or expired",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "The token may not trade",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "There is no such thing",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "409": {
+      "description": "It can't be done as things are",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "description": "Like or_3",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  },
+  "/accounts/{account}/activity": {
+   "get": {
+    "operationId": "list_activity",
+    "summary": "What happened to the cash and shares",
+    "description": "Every buy, sell, dividend, split and paper start, newest first, with the cash after it.",
+    "security": [
+     {
+      "oauth": [
+       "read"
+      ]
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "A page of activity",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "activity": {
+           "type": "array",
+           "items": {
+            "$ref": "#/components/schemas/Activity"
+           }
+          },
+          "page": {
+           "type": "integer"
+          },
+          "more": {
+           "type": "boolean"
+          }
+         },
+         "required": [
+          "activity",
+          "page",
+          "more"
+         ]
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "The request is malformed",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "No token, or one that is unknown or expired",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "There is no such thing",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "parameters": [
+     {
+      "name": "account",
+      "in": "path",
+      "required": true,
+      "description": "depot, the real money, or paper, the practice account",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "page",
+      "in": "query",
+      "required": false,
+      "description": "Page, from 1; 50 to a page, newest first",
+      "schema": {
+       "type": "integer",
+       "minimum": 1
+      }
+     }
+    ]
+   }
+  },
+  "/accounts/paper/reset": {
+   "post": {
+    "operationId": "reset_paper",
+    "summary": "Start the paper account over",
+    "description": "Cancels its open orders, drops its shares and activity, and gives it this cash, 100 to 1,000,000 euros. The depot is never touched.",
+    "security": [
+     {
+      "oauth": [
+       "trade"
+      ]
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "The paper account",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Account"
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "The request is malformed",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "No token, or one that is unknown or expired",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "The token may not trade",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+         "cash"
+        ],
+        "properties": {
+         "cash": {
+          "type": "number",
+          "description": "Euros, with at most two decimals"
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/alerts": {
+   "get": {
+    "operationId": "list_alerts",
+    "summary": "Price alerts, newest first",
+    "description": "Each alert with when it went off and at what price, or null while it waits.",
+    "security": [
+     {
+      "oauth": [
+       "read"
+      ]
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "A page of alerts",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "alerts": {
+           "type": "array",
+           "items": {
+            "$ref": "#/components/schemas/Alert"
+           }
+          },
+          "page": {
+           "type": "integer"
+          },
+          "more": {
+           "type": "boolean"
+          }
+         },
+         "required": [
+          "alerts",
+          "page",
+          "more"
+         ]
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "The request is malformed",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "No token, or one that is unknown or expired",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "parameters": [
+     {
+      "name": "page",
+      "in": "query",
+      "required": false,
+      "description": "Page, from 1; 50 to a page, newest first",
+      "schema": {
+       "type": "integer",
+       "minimum": 1
+      }
+     }
+    ]
+   },
+   "post": {
+    "operationId": "add_alert",
+    "summary": "Be told when a price crosses a level",
+    "description": "symbol and above or below, one of them. It goes off once, at the first price that crosses it; webhooks get alert.went_off.",
+    "security": [
+     {
+      "oauth": [
+       "trade"
+      ]
+     }
+    ],
+    "responses": {
+     "201": {
+      "description": "The alert",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Alert"
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "The request is malformed",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "No token, or one that is unknown or expired",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "The token may not trade",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "There is no such thing",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+         "symbol"
+        ],
+        "properties": {
+         "symbol": {
+          "type": "string"
+         },
+         "above": {
+          "type": "number",
+          "description": "Euros, with at most two decimals"
+         },
+         "below": {
+          "type": "number",
+          "description": "Euros, with at most two decimals"
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/alerts/{id}": {
+   "delete": {
+    "operationId": "delete_alert",
+    "summary": "Delete an alert",
+    "description": "Deletes it, gone off or not.",
+    "security": [
+     {
+      "oauth": [
+       "trade"
+      ]
+     }
+    ],
+    "responses": {
+     "204": {
+      "description": "Deleted"
+     },
+     "401": {
+      "description": "No token, or one that is unknown or expired",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "The token may not trade",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "There is no such thing",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "description": "Like al_2",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  },
+  "/webhooks": {
+   "post": {
+    "operationId": "add_webhook",
+    "summary": "Send events to an address",
+    "description": "It gets order.filled, order.expired, order.refused and alert.went_off as JSON {id, type, at, data}, signed in Quill-Signature: t=<unix seconds>,v1=<hex HMAC-SHA256 of t.body with the secret>. The secret is shown only here. Without a 2xx it is sent again after 10 and 60 seconds.",
+    "security": [
+     {
+      "oauth": [
+       "trade"
+      ]
+     }
+    ],
+    "responses": {
+     "201": {
+      "description": "The webhook with its secret",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Webhook"
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "The request is malformed",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "No token, or one that is unknown or expired",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "The token may not trade",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+         "url"
+        ],
+        "properties": {
+         "url": {
+          "type": "string",
+          "format": "uri"
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/webhooks/{id}": {
+   "delete": {
+    "operationId": "delete_webhook",
+    "summary": "Stop sending events to an address",
+    "description": "Deletes it; nothing more is sent there.",
+    "security": [
+     {
+      "oauth": [
+       "trade"
+      ]
+     }
+    ],
+    "responses": {
+     "204": {
+      "description": "Deleted"
+     },
+     "401": {
+      "description": "No token, or one that is unknown or expired",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "The token may not trade",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "There is no such thing",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "description": "Like wh_1",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  }
+ },
+ "components": {
+  "securitySchemes": {
+   "oauth": {
+    "type": "oauth2",
+    "flows": {
+     "clientCredentials": {
+      "tokenUrl": "http://127.0.0.1:4114/oauth/token",
+      "scopes": {
+       "read": "Read prices, accounts, orders and alerts",
+       "trade": "Place and cancel orders, reset paper, alerts and webhooks"
+      }
+     }
+    }
+   }
+  },
+  "schemas": {
+   "Error": {
+    "type": "object",
+    "properties": {
+     "error": {
+      "type": "object",
+      "properties": {
+       "code": {
+        "type": "string"
+       },
+       "message": {
+        "type": "string"
+       },
+       "details": {
+        "type": "object"
+       }
+      },
+      "required": [
+       "code",
+       "message",
+       "details"
+      ]
+     }
+    },
+    "required": [
+     "error"
+    ]
+   },
+   "Market": {
+    "type": "object",
+    "properties": {
+     "now": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Berlin time with its offset"
+     },
+     "open": {
+      "type": "boolean"
+     },
+     "trading_day": {
+      "type": "boolean"
+     },
+     "next_open": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Berlin time with its offset"
+     },
+     "closes_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Berlin time with its offset"
+     },
+     "hours": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "now",
+     "open",
+     "trading_day",
+     "next_open",
+     "closes_at",
+     "hours"
+    ]
+   },
+   "Stock": {
+    "type": "object",
+    "properties": {
+     "symbol": {
+      "type": "string"
+     },
+     "name": {
+      "type": "string"
+     },
+     "sector": {
+      "type": "string"
+     },
+     "price": {
+      "type": "number",
+      "description": "Euros, with at most two decimals"
+     },
+     "open": {
+      "type": "number",
+      "description": "Euros, with at most two decimals"
+     },
+     "high": {
+      "type": "number",
+      "description": "Euros, with at most two decimals"
+     },
+     "low": {
+      "type": "number",
+      "description": "Euros, with at most two decimals"
+     },
+     "previous_close": {
+      "type": "number",
+      "description": "Euros, with at most two decimals"
+     },
+     "change": {
+      "type": "number",
+      "description": "Euros, with at most two decimals"
+     },
+     "change_percent": {
+      "type": "number"
+     },
+     "volume": {
+      "type": "integer"
+     },
+     "halted_until": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "date-time",
+        "description": "Berlin time with its offset"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     }
+    },
+    "required": [
+     "symbol",
+     "name",
+     "sector",
+     "price",
+     "open",
+     "high",
+     "low",
+     "previous_close",
+     "change",
+     "change_percent",
+     "volume",
+     "halted_until"
+    ]
+   },
+   "Candle": {
+    "type": "object",
+    "properties": {
+     "at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Berlin time with its offset"
+     },
+     "open": {
+      "type": "number",
+      "description": "Euros, with at most two decimals"
+     },
+     "high": {
+      "type": "number",
+      "description": "Euros, with at most two decimals"
+     },
+     "low": {
+      "type": "number",
+      "description": "Euros, with at most two decimals"
+     },
+     "close": {
+      "type": "number",
+      "description": "Euros, with at most two decimals"
+     },
+     "volume": {
+      "type": "integer"
+     }
+    },
+    "required": [
+     "at",
+     "open",
+     "high",
+     "low",
+     "close",
+     "volume"
+    ]
+   },
+   "Account": {
+    "type": "object",
+    "properties": {
+     "account": {
+      "type": "string"
+     },
+     "name": {
+      "type": "string"
+     },
+     "cash": {
+      "type": "number",
+      "description": "Euros, with at most two decimals"
+     },
+     "held": {
+      "type": "number",
+      "description": "Euros, with at most two decimals"
+     },
+     "free": {
+      "type": "number",
+      "description": "Euros, with at most two decimals"
+     },
+     "shares_value": {
+      "type": "number",
+      "description": "Euros, with at most two decimals"
+     },
+     "total": {
+      "type": "number",
+      "description": "Euros, with at most two decimals"
+     },
+     "now": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Berlin time with its offset"
+     }
+    },
+    "required": [
+     "account",
+     "name",
+     "cash",
+     "held",
+     "free",
+     "shares_value",
+     "total",
+     "now"
+    ]
+   },
+   "Position": {
+    "type": "object",
+    "properties": {
+     "symbol": {
+      "type": "string"
+     },
+     "name": {
+      "type": "string"
+     },
+     "shares": {
+      "type": "integer"
+     },
+     "held_by_orders": {
+      "type": "integer"
+     },
+     "cost": {
+      "type": "number",
+      "description": "Euros, with at most two decimals"
+     },
+     "average_price": {
+      "type": "number",
+      "description": "Euros, with at most two decimals"
+     },
+     "price": {
+      "type": "number",
+      "description": "Euros, with at most two decimals"
+     },
+     "value": {
+      "type": "number",
+      "description": "Euros, with at most two decimals"
+     },
+     "gain": {
+      "type": "number",
+      "description": "Euros, with at most two decimals"
+     },
+     "change_today": {
+      "type": "number",
+      "description": "Euros, with at most two decimals"
+     }
+    },
+    "required": [
+     "symbol",
+     "name",
+     "shares",
+     "held_by_orders",
+     "cost",
+     "average_price",
+     "price",
+     "value",
+     "gain",
+     "change_today"
+    ]
+   },
+   "Order": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "account": {
+      "type": "string"
+     },
+     "client_order_id": {
+      "type": "string"
+     },
+     "side": {
+      "type": "string"
+     },
+     "type": {
+      "type": "string"
+     },
+     "symbol": {
+      "type": "string"
+     },
+     "shares": {
+      "type": "integer"
+     },
+     "limit": {
+      "anyOf": [
+       {
+        "type": "number",
+        "description": "Euros, with at most two decimals"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "until": {
+      "type": "string"
+     },
+     "status": {
+      "type": "string",
+      "enum": [
+       "open",
+       "filled",
+       "cancelled",
+       "expired",
+       "refused"
+      ]
+     },
+     "reason": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "held": {
+      "type": "number",
+      "description": "Euros, with at most two decimals"
+     },
+     "placed_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Berlin time with its offset"
+     },
+     "expires_at": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "date-time",
+        "description": "Berlin time with its offset"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "done_at": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "date-time",
+        "description": "Berlin time with its offset"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "price": {
+      "anyOf": [
+       {
+        "type": "number",
+        "description": "Euros, with at most two decimals"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "fee": {
+      "anyOf": [
+       {
+        "type": "number",
+        "description": "Euros, with at most two decimals"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "total": {
+      "anyOf": [
+       {
+        "type": "number",
+        "description": "Euros, with at most two decimals"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     }
+    },
+    "required": [
+     "id",
+     "account",
+     "client_order_id",
+     "side",
+     "type",
+     "symbol",
+     "shares",
+     "limit",
+     "until",
+     "status",
+     "reason",
+     "held",
+     "placed_at",
+     "expires_at",
+     "done_at",
+     "price",
+     "fee",
+     "total"
+    ]
+   },
+   "Activity": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "account": {
+      "type": "string"
+     },
+     "at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Berlin time with its offset"
+     },
+     "kind": {
+      "type": "string",
+      "enum": [
+       "buy",
+       "sell",
+       "dividend",
+       "split",
+       "start"
+      ]
+     },
+     "symbol": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "shares": {
+      "type": "integer"
+     },
+     "price": {
+      "type": "number",
+      "description": "Euros, with at most two decimals"
+     },
+     "amount": {
+      "type": "number",
+      "description": "Euros, with at most two decimals"
+     },
+     "fee": {
+      "type": "number",
+      "description": "Euros, with at most two decimals"
+     },
+     "cash_after": {
+      "type": "number",
+      "description": "Euros, with at most two decimals"
+     },
+     "order_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     }
+    },
+    "required": [
+     "id",
+     "account",
+     "at",
+     "kind",
+     "symbol",
+     "shares",
+     "price",
+     "amount",
+     "fee",
+     "cash_after",
+     "order_id"
+    ]
+   },
+   "Alert": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "symbol": {
+      "type": "string"
+     },
+     "above": {
+      "anyOf": [
+       {
+        "type": "number",
+        "description": "Euros, with at most two decimals"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "below": {
+      "anyOf": [
+       {
+        "type": "number",
+        "description": "Euros, with at most two decimals"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "made_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Berlin time with its offset"
+     },
+     "went_off_at": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "date-time",
+        "description": "Berlin time with its offset"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "price": {
+      "anyOf": [
+       {
+        "type": "number",
+        "description": "Euros, with at most two decimals"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     }
+    },
+    "required": [
+     "id",
+     "symbol",
+     "above",
+     "below",
+     "made_at",
+     "went_off_at",
+     "price"
+    ]
+   },
+   "Webhook": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "url": {
+      "type": "string"
+     },
+     "secret": {
+      "type": "string"
+     },
+     "made_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Berlin time with its offset"
+     }
+    },
+    "required": [
+     "id",
+     "url",
+     "secret",
+     "made_at"
+    ]
+   }
+  }
+ }
+}

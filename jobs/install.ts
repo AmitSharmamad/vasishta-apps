@@ -30,7 +30,10 @@ const KEYS: Record<string, string> = {
   travel: "skylark-test-key:skylark-test-secret",
 };
 const SIGNED_IN = ["bank", "calendar", "lantern", "mail"];
-const TOKEN: Record<string, string> = { tasks: "http://127.0.0.1:4108/oauth/token" };
+const TOKEN: Record<string, string> = {
+  tasks: "http://127.0.0.1:4108/oauth/token",
+  quill: "http://127.0.0.1:4114/oauth/token",
+};
 const TYPES: Record<string, string> = {
   bank: "http://127.0.0.1:4106/spec.json",
   sheets: "http://127.0.0.1:4110/spec.json",
@@ -83,9 +86,10 @@ async function signIn(app: string): Promise<void> {
 
 async function token(app: string, url: string): Promise<void> {
   const form = new URLSearchParams({ grant_type: "client_credentials", ...client(app) });
-  const given = (await (await fetch(url, { method: "POST", body: form })).json()) as {
-    access_token: string;
-  };
+  const answer = await fetch(url, { method: "POST", body: form });
+  if (!answer.ok) throw new Error(`${app} gave no token: ${await answer.text()}`);
+  const given = (await answer.json()) as { access_token?: string };
+  if (!given.access_token) throw new Error(`${app} gave no token: ${JSON.stringify(given)}`);
   await ask("PUT", `/credentials/${app}`, { value: given.access_token });
 }
 

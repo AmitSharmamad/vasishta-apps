@@ -1,0 +1,123 @@
+{
+ "config": {
+  "tool": "rest",
+  "engine": false,
+  "url": "http://127.0.0.1:4114/",
+  "version": "1.0.0",
+  "timeouts": {
+   "connect_s": 5.0,
+   "read_s": 30.0,
+   "total_s": 300.0
+  }
+ },
+ "auth": {
+  "allowed_hosts": [
+   "127.0.0.1"
+  ],
+  "allowed_headers": [],
+  "type": "oauth",
+  "grant": "client_credentials",
+  "token_url": "http://127.0.0.1:4114/oauth/token",
+  "scopes": [],
+  "header": "Authorization",
+  "prefix": "Bearer"
+ },
+ "documents": [
+  {
+   "key": "GET /market",
+   "searchable": "GET /market Is the market open, and the time now The app's time now, whether the market trades, and when it next opens and closes. It trades 09:00:00 to 17:29:59 Berlin time on trading days; weekends, Good Friday, Easter Monday, 1 May and 24, 25, 26 and 31 December are closed.",
+   "content": "{\"summary\":\"Is the market open, and the time now\",\"description\":\"The app's time now, whether the market trades, and when it next opens and closes. It trades 09:00:00 to 17:29:59 Berlin time on trading days; weekends, Good Friday, Easter Monday, 1 May and 24, 25, 26 and 31 December are closed.\",\"api\":{\"method\":\"GET\",\"path\":\"/market\"}}",
+   "hitl": false
+  },
+  {
+   "key": "GET /stocks",
+   "searchable": "GET /stocks Every stock with its price now All twelve stocks of the exchange, symbols ending in .QX, with the price, today's open, high, low and volume, the change since the close before, and a halt if there is one.",
+   "content": "{\"summary\":\"Every stock with its price now\",\"description\":\"All twelve stocks of the exchange, symbols ending in .QX, with the price, today's open, high, low and volume, the change since the close before, and a halt if there is one.\",\"api\":{\"method\":\"GET\",\"path\":\"/stocks\"}}",
+   "hitl": false
+  },
+  {
+   "key": "GET /stocks/{symbol}/candles",
+   "searchable": "GET /stocks/{symbol}/candles Price history: minute or day candles Open, high, low, close and volume for each minute or day from from to to, both included. Minute candles reach back 22 trading days before the start, at most 7 days at once; day candles reach back two years, at most 800 days at once. symbol per from to",
+   "content": "{\"summary\":\"Price history: minute or day candles\",\"description\":\"Open, high, low, close and volume for each minute or day from from to to, both included. Minute candles reach back 22 trading days before the start, at most 7 days at once; day candles reach back two years, at most 800 days at once.\",\"api\":{\"method\":\"GET\",\"path\":\"/stocks/{symbol}/candles\",\"path_params\":{\"symbol\":\"string\"},\"query\":{\"per\":[\"minute\",\"day\"],\"from\":\"string\",\"to\":\"string\"}}}",
+   "hitl": false
+  },
+  {
+   "key": "POST /stream/tickets",
+   "searchable": "POST /stream/tickets A ticket to follow prices as they come The prices are also sent as they come, as server-sent events: open http://127.0.0.1:4114/stream?ticket=<ticket>&symbols=QRVN.QX,TSLF.QX within 60 seconds, once (symbols left out: every stock). It sends event prices each second the market trades, with id the app's Unix second and data {at, prices: [{symbol, price, volume}]}, event market when it opens, closes or a stock is halted or resumed, and a comment every 15 seconds. Send Last-Event-ID to get what was missed, up to a day back.",
+   "content": "{\"summary\":\"A ticket to follow prices as they come\",\"description\":\"The prices are also sent as they come, as server-sent events: open http://127.0.0.1:4114/stream?ticket=<ticket>&symbols=QRVN.QX,TSLF.QX within 60 seconds, once (symbols left out: every stock). It sends event prices each second the market trades, with id the app's Unix second and data {at, prices: [{symbol, price, volume}]}, event market when it opens, closes or a stock is halted or resumed, and a comment every 15 seconds. Send Last-Event-ID to get what was missed, up to a day back.\",\"api\":{\"method\":\"POST\",\"path\":\"/stream/tickets\"}}",
+   "hitl": false
+  },
+  {
+   "key": "GET /accounts/{account}",
+   "searchable": "GET /accounts/{account} Cash and worth of an account Cash, cash held by open buys, what is free, the shares at today's prices, and the total. account",
+   "content": "{\"summary\":\"Cash and worth of an account\",\"description\":\"Cash, cash held by open buys, what is free, the shares at today's prices, and the total.\",\"api\":{\"method\":\"GET\",\"path\":\"/accounts/{account}\",\"path_params\":{\"account\":\"string\"}}}",
+   "hitl": false
+  },
+  {
+   "key": "GET /accounts/{account}/positions",
+   "searchable": "GET /accounts/{account}/positions Shares held, with gain and loss Each stock held, with shares, shares held by open sells, the price paid (cost and average), value now, gain since bought and change today. account",
+   "content": "{\"summary\":\"Shares held, with gain and loss\",\"description\":\"Each stock held, with shares, shares held by open sells, the price paid (cost and average), value now, gain since bought and change today.\",\"api\":{\"method\":\"GET\",\"path\":\"/accounts/{account}/positions\",\"path_params\":{\"account\":\"string\"}}}",
+   "hitl": false
+  },
+  {
+   "key": "GET /accounts/{account}/orders",
+   "searchable": "GET /accounts/{account}/orders Orders of an account, newest first Every order with its status: open, filled, cancelled, expired or refused, with the fill price, fee and total. account status page",
+   "content": "{\"summary\":\"Orders of an account, newest first\",\"description\":\"Every order with its status: open, filled, cancelled, expired or refused, with the fill price, fee and total.\",\"api\":{\"method\":\"GET\",\"path\":\"/accounts/{account}/orders\",\"path_params\":{\"account\":\"string\"},\"query\":{\"status?\":[\"open\",\"filled\",\"cancelled\",\"expired\",\"refused\"],\"page?\":\"integer\"}}}",
+   "hitl": false
+  },
+  {
+   "key": "POST /accounts/{account}/orders",
+   "searchable": "POST /accounts/{account}/orders Buy or sell shares side buy or sell; type market (fills at the next price), limit (a buy at or below limit, a sell at or above) or stop (sells when the price is at or below limit). until day (ends at 17:29:59) or cancelled. An order fills whole or not at all. Fee: 1 euro plus 0.1% of the value. A buy holds cash until it is done: shares times limit, or for market the last price plus 10%, plus the fee; a market buy that would cost more than it holds is refused. Sending the same client_order_id again with the same order gives the same order back with 200; with another order it is 409. While the market is closed or the stock halted the order waits. account side type symbol shares limit until client_order_id",
+   "content": "{\"summary\":\"Buy or sell shares\",\"description\":\"side buy or sell; type market (fills at the next price), limit (a buy at or below limit, a sell at or above) or stop (sells when the price is at or below limit). until day (ends at 17:29:59) or cancelled. An order fills whole or not at all. Fee: 1 euro plus 0.1% of the value. A buy holds cash until it is done: shares times limit, or for market the last price plus 10%, plus the fee; a market buy that would cost more than it holds is refused. Sending the same client_order_id again with the same order gives the same order back with 200; with another order it is 409. While the market is closed or the stock halted the order waits.\",\"api\":{\"method\":\"POST\",\"path\":\"/accounts/{account}/orders\",\"path_params\":{\"account\":\"string\"},\"body\":{\"side\":[\"buy\",\"sell\"],\"type\":[\"market\",\"limit\",\"stop\"],\"symbol\":\"string\",\"shares\":\"integer\",\"limit?\":\"number\",\"until?\":[\"day\",\"cancelled\"],\"client_order_id\":\"string\"}}}",
+   "hitl": true
+  },
+  {
+   "key": "DELETE /orders/{id}",
+   "searchable": "DELETE /orders/{id} Cancel an open order What it held is free again. Only an open order can be cancelled. id",
+   "content": "{\"summary\":\"Cancel an open order\",\"description\":\"What it held is free again. Only an open order can be cancelled.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/orders/{id}\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": true
+  },
+  {
+   "key": "GET /accounts/{account}/activity",
+   "searchable": "GET /accounts/{account}/activity What happened to the cash and shares Every buy, sell, dividend, split and paper start, newest first, with the cash after it. account page",
+   "content": "{\"summary\":\"What happened to the cash and shares\",\"description\":\"Every buy, sell, dividend, split and paper start, newest first, with the cash after it.\",\"api\":{\"method\":\"GET\",\"path\":\"/accounts/{account}/activity\",\"path_params\":{\"account\":\"string\"},\"query\":{\"page?\":\"integer\"}}}",
+   "hitl": false
+  },
+  {
+   "key": "POST /accounts/paper/reset",
+   "searchable": "POST /accounts/paper/reset Start the paper account over Cancels its open orders, drops its shares and activity, and gives it this cash, 100 to 1,000,000 euros. The depot is never touched. cash",
+   "content": "{\"summary\":\"Start the paper account over\",\"description\":\"Cancels its open orders, drops its shares and activity, and gives it this cash, 100 to 1,000,000 euros. The depot is never touched.\",\"api\":{\"method\":\"POST\",\"path\":\"/accounts/paper/reset\",\"body\":{\"cash\":\"number\"}}}",
+   "hitl": true
+  },
+  {
+   "key": "GET /alerts",
+   "searchable": "GET /alerts Price alerts, newest first Each alert with when it went off and at what price, or null while it waits. page",
+   "content": "{\"summary\":\"Price alerts, newest first\",\"description\":\"Each alert with when it went off and at what price, or null while it waits.\",\"api\":{\"method\":\"GET\",\"path\":\"/alerts\",\"query\":{\"page?\":\"integer\"}}}",
+   "hitl": false
+  },
+  {
+   "key": "POST /alerts",
+   "searchable": "POST /alerts Be told when a price crosses a level symbol and above or below, one of them. It goes off once, at the first price that crosses it; webhooks get alert.went_off. symbol above below",
+   "content": "{\"summary\":\"Be told when a price crosses a level\",\"description\":\"symbol and above or below, one of them. It goes off once, at the first price that crosses it; webhooks get alert.went_off.\",\"api\":{\"method\":\"POST\",\"path\":\"/alerts\",\"body\":{\"symbol\":\"string\",\"above?\":\"number\",\"below?\":\"number\"}}}",
+   "hitl": true
+  },
+  {
+   "key": "DELETE /alerts/{id}",
+   "searchable": "DELETE /alerts/{id} Delete an alert Deletes it, gone off or not. id",
+   "content": "{\"summary\":\"Delete an alert\",\"description\":\"Deletes it, gone off or not.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/alerts/{id}\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": true
+  },
+  {
+   "key": "POST /webhooks",
+   "searchable": "POST /webhooks Send events to an address It gets order.filled, order.expired, order.refused and alert.went_off as JSON {id, type, at, data}, signed in Quill-Signature: t=<unix seconds>,v1=<hex HMAC-SHA256 of t.body with the secret>. The secret is shown only here. Without a 2xx it is sent again after 10 and 60 seconds. url",
+   "content": "{\"summary\":\"Send events to an address\",\"description\":\"It gets order.filled, order.expired, order.refused and alert.went_off as JSON {id, type, at, data}, signed in Quill-Signature: t=<unix seconds>,v1=<hex HMAC-SHA256 of t.body with the secret>. The secret is shown only here. Without a 2xx it is sent again after 10 and 60 seconds.\",\"api\":{\"method\":\"POST\",\"path\":\"/webhooks\",\"body\":{\"url\":\"string\"}}}",
+   "hitl": true
+  },
+  {
+   "key": "DELETE /webhooks/{id}",
+   "searchable": "DELETE /webhooks/{id} Stop sending events to an address Deletes it; nothing more is sent there. id",
+   "content": "{\"summary\":\"Stop sending events to an address\",\"description\":\"Deletes it; nothing more is sent there.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/webhooks/{id}\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": true
+  }
+ ]
+}

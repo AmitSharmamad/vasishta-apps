@@ -186,10 +186,11 @@ function answer(routes: Route[], request: IncomingMessage, body: Buffer | null):
   return json(one.status, one.act({ id, query: asked, body: given }));
 }
 
-/** An answer written by hand, where Node gives only the connection. */
-function raw({ status, headers, body }: Answer): string {
+/** An answer written by hand, where Node gives only the connection; with a Date when one is given. */
+function raw({ status, headers, body }: Answer, date?: string): string {
   const all = {
     ...headers,
+    ...(date === undefined ? {} : { Date: date }),
     "Content-Length": String(Buffer.byteLength(body)),
     Connection: "close",
   };
@@ -254,9 +255,17 @@ export function server({ routes, doors, origins, now, pingMilliseconds }: Servin
     }
   });
 
+  /** The app's own time for an answer that was read as HTTP, as the Date header wants it. */
+  const date = (): string | undefined => (now ? new Date(now()).toUTCString() : undefined);
   const sockets = new WebSocketServer({ noServer: true, maxPayload: MOST_IN_TEXT });
   sockets.on("wsClientError", (_, connection) => {
-    connection.end(raw(failed(NO_HANDSHAKE)));
+    connection.end(raw(failed(NO_HANDSHAKE), date()));
+  });
+  sockets.on("headers", (headers) => {
+    const given = date();
+    if (given !== undefined) {
+      headers.push(`Date: ${given}`);
+    }
   });
   const clients = new Set<Client>();
   made.on("upgrade", (request: IncomingMessage, connection: Duplex, head: Buffer) => {
@@ -279,7 +288,7 @@ export function server({ routes, doors, origins, now, pingMilliseconds }: Servin
         });
       }
     } catch (error) {
-      connection.end(raw(failed(error)));
+      connection.end(raw(failed(error), date()));
     }
   });
   const pings = setInterval(() => {

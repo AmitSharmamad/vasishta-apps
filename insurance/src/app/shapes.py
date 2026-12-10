@@ -41,7 +41,8 @@ def filled(text: str) -> str:
 
 
 def web(url: str) -> str:
-    if not url.startswith(("http://", "https://")) or not urlsplit(url).hostname:
+    whole = url.isprintable() and " " not in url
+    if not whole or not url.startswith(("http://", "https://")) or not urlsplit(url).hostname:
         message = "give a web address starting with http:// or https://"
         raise ValueError(message)
     return url

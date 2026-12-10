@@ -1,0 +1,71 @@
+# Quill alone: the API on 4114, the test controls on 4214 and ClickHouse on 4314, open to this
+# machine only. The money and the orders are in MySQL; the prices are in ClickHouse, which the agent
+# may read as quill_reader, never as quill.
+name: apps-quill
+services:
+  app:
+    build: .
+    image: apps-quill:1.0.0
+    depends_on:
+      db:
+        condition: service_healthy
+      prices:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:4114:4114"
+      - "127.0.0.1:4214:4214"
+    environment:
+      QUILL_DATA: /data/quill.json
+      # Made up for this app alone: they guard nothing but the test data.
+      QUILL_MYSQL: quill:quill-test-owner@tcp(db:3306)/quill
+      QUILL_CLICKHOUSE: http://prices:8123
+      QUILL_CLICKHOUSE_USER: quill
+      QUILL_CLICKHOUSE_PASSWORD: quill-test-writer
+      QUILL_ORIGINS: "null"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    healthcheck:
+      test: ["CMD", "/quill", "health"]
+      interval: 5s
+      timeout: 5s
+      retries: 36
+  db:
+    image: mysql:8.4@sha256:c36050afdca850f23cef85703f84c7531a5ae155a11b5ee1c60acb09937c4084
+    environment:
+      MYSQL_DATABASE: quill
+      MYSQL_USER: quill
+      # Made up for this app alone: they guard nothing but the test data.
+      MYSQL_PASSWORD: quill-test-owner
+      MYSQL_ROOT_PASSWORD: quill-test-root
+    command: ["--skip-log-bin", "--innodb-buffer-pool-size=64M", "--performance-schema=OFF"]
+    volumes:
+      - money:/var/lib/mysql
+    healthcheck:
+      # Over TCP, since the server that first fills the volume listens only on its socket.
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-u", "quill", "-pquill-test-owner"]
+      interval: 2s
+      timeout: 5s
+      retries: 60
+  prices:
+    image: clickhouse/clickhouse-server:24@sha256:2113951827761e37c386b37f716dbdf8522b9172488a44b97a96fe6059e172a8
+    environment:
+      CLICKHOUSE_USER: quill
+      # Made up for this app alone: it guards nothing but the test data.
+      CLICKHOUSE_PASSWORD: quill-test-writer
+      CLICKHOUSE_DEFAULT_ACCESS_MANAGEMENT: "0"
+    ports:
+      - "127.0.0.1:4314:8123"
+    volumes:
+      - ticks:/var/lib/clickhouse
+      - ./clickhouse/reader.xml:/etc/clickhouse-server/users.d/reader.xml:ro
+      - ./clickhouse/small.xml:/etc/clickhouse-server/config.d/small.xml:ro
+    ulimits:
+      nofile: {soft: 262144, hard: 262144}
+    healthcheck:
+      test: ["CMD", "clickhouse-client", "--user", "quill", "--password", "quill-test-writer", "-q", "SELECT 1"]
+      interval: 2s
+      timeout: 5s
+      retries: 60
+volumes:
+  money:
+  ticks:

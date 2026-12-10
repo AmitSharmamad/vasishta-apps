@@ -6,7 +6,7 @@
     <title>Tasks</title>
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Hammersmith+One&family=Cabin:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&display=swap"
     />
     <style>
       :root {
@@ -113,233 +113,300 @@
         }
       }
       :root {
-        --bg: light-dark(#fff, #0d1230);
-        --ink: light-dark(#141b5c, #edf0ff);
-        --dim: light-dark(#4b5185, #b3b9e0);
-        --pale: light-dark(#eef1f8, #1a2149);
-        --thin: light-dark(#c9cee3, #39417a);
-        --st: light-dark(#fff, #0d1230);
+        --bg: light-dark(#fff, #111);
+        --ink: light-dark(#111, #f2f2f2);
+        --dim: light-dark(#5b5b5b, #a9a9a9);
+        --col: light-dark(#f1f1f1, #1c1c1c);
+        --card: light-dark(#fff, #242424);
+        --thin: light-dark(#d9d9d9, #383838);
+        --red: light-dark(#e4002b, #ff5a6e);
+        --redbg: light-dark(#ffe5ea, #3a1219);
       }
       body {
         background: var(--bg);
         color: var(--ink);
         font:
-          17px/1.4 Cabin,
-          "Gill Sans",
+          16px/1.4 Archivo,
+          "Helvetica Neue",
           sans-serif;
+        border-top: 6px solid var(--ink);
       }
       :focus-visible {
-        outline: 3px solid var(--ink);
-        outline-offset: 3px;
+        outline: 3px solid var(--red);
+        outline-offset: 2px;
       }
       h1,
       h2,
       h3 {
-        font-family: "Hammersmith One", "Gill Sans", sans-serif;
-        font-weight: 400;
+        font-weight: 800;
+        letter-spacing: -0.01em;
       }
       .in {
-        max-width: 1280px;
-        margin: auto;
         padding: 14px max(2vw, 14px) 30px;
       }
       .top {
         display: flex;
         flex-wrap: wrap;
-        gap: 8px 18px;
+        gap: 10px 18px;
         align-items: center;
       }
       h1 {
         font-size: 34px;
-        margin-right: auto;
+        margin-right: 6px;
       }
-      .key {
+      .proj {
         display: flex;
-        gap: 16px;
+        gap: 4px;
         flex-wrap: wrap;
-        font-size: 15px;
+        flex: 1;
+      }
+      .proj button {
+        border: 0;
+        background: none;
+        min-height: 40px;
+        padding: 0 14px;
+        border-radius: 20px;
+        font-weight: 600;
         color: var(--dim);
       }
-      .key span {
-        display: flex;
-        gap: 6px;
-        align-items: center;
+      .proj button:hover {
+        color: var(--ink);
       }
-      .key svg {
-        width: 20px;
-        height: 20px;
-      }
-      .map {
-        overflow-x: auto;
-        margin: 4px 0 10px;
-      }
-      .map svg {
-        display: block;
-        width: 100%;
-        min-width: 860px;
-      }
-      .map .ln {
-        fill: none;
-        stroke-width: 11;
-        stroke-linejoin: round;
-        stroke-linecap: round;
-        cursor: pointer;
-      }
-      .map .fade {
-        opacity: 0.28;
-      }
-      .map text {
-        font: 400 17px "Hammersmith One";
-        fill: var(--ink);
-      }
-      .map .s {
-        cursor: pointer;
-      }
-      .map .s:hover circle {
-        stroke-width: 5;
-      }
-      .lines {
-        display: flex;
-        gap: 8px;
-        overflow-x: auto;
-        padding: 2px 0 14px;
-      }
-      .lines button {
-        flex: none;
-        border: 0;
-        min-height: 44px;
-        padding: 0 16px;
-        font: 400 17px "Hammersmith One";
-        background: var(--pale);
-      }
-      .lines [aria-current="true"] {
-        background: var(--c);
-        color: var(--t);
-      }
-      .two {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) minmax(0, 440px);
-        gap: 40px;
-        align-items: start;
-      }
-      .lh {
-        padding: 14px 18px;
-        background: var(--c);
-        color: var(--t);
-      }
-      .lh h2 {
-        font-size: 30px;
-        line-height: 1.1;
-      }
-      .lh p {
-        margin-top: 3px;
+      .proj [aria-current="true"] {
+        background: var(--ink);
+        color: var(--bg);
       }
       .chk {
         display: flex;
-        gap: 10px;
+        gap: 8px;
         align-items: center;
-        min-height: 48px;
-        margin-top: 6px;
+        min-height: 44px;
+        font-weight: 600;
       }
       .chk input {
         width: 20px;
         height: 20px;
-        accent-color: #141b5c;
+        accent-color: var(--ink);
       }
-      .strip {
-        position: relative;
-        padding-bottom: 20px;
+      .sum {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px 18px;
+        align-items: baseline;
+        margin: 10px 0 2px;
       }
-      .strip li {
-        position: relative;
-        padding-left: 58px;
+      .sum h2 {
+        font-size: 21px;
       }
-      .strip li::before {
-        content: "";
-        position: absolute;
-        left: 20px;
-        top: 0;
-        bottom: 0;
-        width: 11px;
-        background: var(--c);
-      }
-      .strip li:first-child::before {
-        top: 28px;
-      }
-      .strip li:last-child::before {
-        bottom: calc(100% - 28px);
-      }
-      .strip li.past::before {
-        background: var(--thin);
-      }
-      .strip .b {
-        width: 100%;
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) auto;
-        gap: 0 12px;
-        text-align: left;
-        border: 0;
-        background: none;
-        min-height: 56px;
-        padding: 7px 10px;
-        align-content: center;
-      }
-      .strip .b:hover {
-        background: var(--pale);
-      }
-      .strip [aria-current="true"] {
-        background: var(--pale);
-      }
-      .strip b {
-        font-weight: 600;
-        line-height: 1.25;
-      }
-      .strip small {
-        font-size: 15px;
+      .sum span {
         color: var(--dim);
-        grid-column: 1;
       }
-      .strip time {
-        grid-area: 1/2;
-        white-space: nowrap;
-      }
-      .strip .late {
-        color: light-dark(#b8121b, #ff9c94);
+      .sum .r {
+        color: var(--red);
         font-weight: 700;
       }
-      .dot {
+      .rail {
+        position: relative;
+        height: 54px;
+        margin: 16px 10px 10px;
+      }
+      .rail::before {
+        content: "";
         position: absolute;
-        left: 11px;
-        top: 14px;
-        width: 29px;
-        height: 29px;
-        pointer-events: none;
-        z-index: 1;
+        left: 0;
+        right: 0;
+        top: 12px;
+        height: 3px;
+        background: var(--ink);
+      }
+      .rail .past {
+        position: absolute;
+        left: 0;
+        top: 12px;
+        height: 3px;
+        background: var(--red);
+      }
+      .tick {
+        position: absolute;
+        top: 7px;
+        width: 13px;
+        height: 13px;
+        margin-left: -6px;
+        border-radius: 50%;
+        background: var(--bg);
+        border: 3px solid var(--ink);
+      }
+      .tick.late {
+        border-color: var(--red);
+        background: var(--red);
+      }
+      .now {
+        position: absolute;
+        top: 2px;
+        width: 22px;
+        height: 22px;
+        margin-left: -11px;
+        border-radius: 50%;
+        background: var(--red);
+      }
+      .rail small {
+        position: absolute;
+        top: 30px;
+        font-size: 13px;
+        color: var(--dim);
+        white-space: nowrap;
+      }
+      .rail .nl {
+        color: var(--red);
+        font-weight: 700;
+        transform: translateX(-50%);
+      }
+      .two {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 400px);
+        gap: 20px;
+        align-items: start;
+      }
+      .two.solo {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .board {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 12px;
+        align-items: start;
+      }
+      .colm {
+        background: var(--col);
+        border-radius: 8px;
+        padding: 10px 10px 12px;
+        min-height: 120px;
+      }
+      .colm h3 {
+        font-size: 17px;
+        margin: 2px 4px 10px;
+        display: flex;
+        gap: 8px;
+        align-items: baseline;
+      }
+      .colm h3 span {
+        color: var(--dim);
+        font-weight: 600;
+      }
+      .cards {
+        display: grid;
+        gap: 8px;
+      }
+      .card {
+        display: grid;
+        gap: 6px;
+        width: 100%;
+        text-align: left;
+        background: var(--card);
+        border: 1px solid var(--thin);
+        border-radius: 6px;
+        padding: 10px 12px;
+        color: inherit;
+      }
+      .card:hover {
+        border-color: var(--ink);
+      }
+      .card.wait {
+        border-left: 4px solid var(--red);
+      }
+      .card[aria-current="true"] {
+        border: 2px solid var(--ink);
+        box-shadow: 0 2px 0 var(--ink);
+      }
+      .card.gone b {
+        color: var(--dim);
+        text-decoration: line-through;
+      }
+      .card.ok b {
+        color: var(--dim);
+      }
+      .card b {
+        font-weight: 600;
+        line-height: 1.3;
+      }
+      .meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px 10px;
+        align-items: center;
+        font-size: 13.5px;
+        color: var(--dim);
+      }
+      .ini {
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        color: #fff;
+        font-size: 11px;
+        font-weight: 700;
+      }
+      .ini.none {
+        background: var(--thin);
+        color: var(--dim);
+      }
+      .late {
+        color: var(--red);
+        font-weight: 700;
+      }
+      .wt {
+        background: var(--redbg);
+        color: var(--red);
+        font-weight: 600;
+        border-radius: 10px;
+        padding: 0 8px;
+      }
+      .tabs {
+        display: none;
+        gap: 6px;
+        margin-bottom: 10px;
+      }
+      .tabs button {
+        flex: 1;
+        min-height: 42px;
+        border: 1px solid var(--thin);
+        background: var(--bg);
+        border-radius: 6px;
+        font-weight: 700;
+        padding: 0 6px;
+      }
+      .tabs [aria-current="true"] {
+        background: var(--ink);
+        color: var(--bg);
+        border-color: var(--ink);
       }
       .sta {
-        border: 4px solid var(--c);
-        padding: 0 20px 20px;
+        border: 2px solid var(--ink);
+        border-radius: 8px;
+        padding: 0 18px 18px;
         position: sticky;
-        top: 14px;
-        max-height: calc(100vh - 28px);
+        top: 12px;
+        max-height: calc(100vh - 24px);
         overflow-y: auto;
         background: var(--bg);
       }
       .sta h2 {
-        background: #141b5c;
-        color: #fff;
-        margin: 0 -20px;
-        padding: 14px 20px;
-        font-size: 25px;
+        font-size: 24px;
         line-height: 1.15;
+        margin: 16px 0 4px;
         text-wrap: balance;
       }
+      .sta .pn {
+        color: var(--dim);
+        font-size: 14px;
+      }
       .sta h3 {
-        font-size: 18px;
-        margin: 18px 0 4px;
+        font-size: 16px;
+        margin: 18px 0 6px;
       }
       .sta p {
-        margin-top: 12px;
+        margin-top: 10px;
         overflow-wrap: anywhere;
       }
       .sta dl {
@@ -358,14 +425,15 @@
         display: flex;
         flex-wrap: wrap;
         gap: 6px;
-        margin-top: 16px;
+        margin-top: 14px;
       }
       .btn,
       .seg button {
-        min-height: 44px;
+        min-height: 42px;
         border: 2px solid var(--ink);
         background: none;
-        padding: 0 13px;
+        border-radius: 6px;
+        padding: 0 12px;
         font-weight: 700;
       }
       .seg [aria-current="true"],
@@ -374,7 +442,7 @@
         color: var(--bg);
       }
       .seg button:disabled {
-        opacity: 0.4;
+        opacity: 0.35;
         cursor: not-allowed;
       }
       .go2 {
@@ -382,25 +450,34 @@
         gap: 10px;
         align-items: center;
         width: 100%;
-        border: 0;
-        border-top: 1px solid var(--thin);
+        border: 1px solid var(--thin);
+        border-radius: 6px;
         background: none;
-        min-height: 46px;
+        min-height: 44px;
         text-align: left;
-        padding: 6px 0;
+        padding: 6px 10px;
       }
       .go2:hover {
-        text-decoration: underline;
+        border-color: var(--ink);
       }
-      .go2 i {
-        width: 18px;
-        height: 18px;
-        border-radius: 50%;
-        border: 4px solid var(--k);
+      .go2 .st {
+        font-size: 12.5px;
+        font-weight: 700;
+        color: var(--red);
+        background: var(--redbg);
+        border-radius: 4px;
+        padding: 1px 6px;
         flex: none;
       }
-      .go2.ok {
+      .go2.ok .st {
         color: var(--dim);
+        background: var(--col);
+      }
+      .lk {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        margin-top: 6px;
       }
       .cm {
         border-top: 1px solid var(--thin);
@@ -417,84 +494,18 @@
       }
       .say input {
         flex: 1;
-        min-height: 46px;
+        min-height: 44px;
         border: 2px solid var(--ink);
+        border-radius: 6px;
         background: var(--bg);
         padding: 0 12px;
         font-size: 16px;
-      }
-      .note {
-        color: var(--dim);
-        font-size: 15px;
-        margin-top: 24px;
-      }
-      dialog {
-        border: 4px solid #141b5c;
-        background: var(--bg);
-        color: var(--ink);
-      }
-      .toast {
-        background: #141b5c;
-        color: #fff;
-        border: 2px solid #fff;
-        font-weight: 600;
-      }
-      @media (max-width: 700px) {
-        .two {
-          grid-template-columns: minmax(0, 1fr);
-        }
-        .two > .sta {
-          display: none;
-        }
-        .sta {
-          position: static;
-          max-height: none;
-          margin: 4px 0 14px;
-        }
-        h1 {
-          width: 100%;
-        }
-        .key {
-          gap: 6px 14px;
-        }
-      }
-      @media (min-width: 701px) and (max-width: 900px) {
-        .two {
-          grid-template-columns: minmax(0, 1fr) minmax(0, 320px);
-          gap: 20px;
-        }
-      }
-      .bar {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 8px 16px;
-        justify-content: space-between;
-        align-items: center;
-        padding: 8px 0;
-      }
-      .bar .chk {
-        margin: 0;
-      }
-      .strip .none {
-        padding: 14px 0;
-      }
-      .strip .none::before {
-        display: none;
-      }
-      .lk {
-        display: flex;
-        gap: 10px;
-        align-items: center;
-        border-top: 1px solid var(--thin);
-      }
-      .lk .go2 {
-        border-top: 0;
       }
       .cut,
       .more button {
         border: 0;
         background: none;
-        min-height: 44px;
+        min-height: 42px;
         padding: 0;
         color: var(--dim);
         text-decoration: underline;
@@ -516,6 +527,27 @@
         white-space: pre-line;
         overflow-wrap: anywhere;
       }
+      .none {
+        color: var(--dim);
+        font-size: 14px;
+        padding: 6px 4px;
+      }
+      .note {
+        color: var(--dim);
+        font-size: 15px;
+        margin-top: 24px;
+      }
+      dialog {
+        border: 2px solid var(--ink);
+        border-radius: 8px;
+        background: var(--bg);
+        color: var(--ink);
+      }
+      .toast {
+        background: var(--ink);
+        color: var(--bg);
+        font-weight: 600;
+      }
       .f input,
       .f .pick,
       .f textarea {
@@ -524,6 +556,63 @@
       }
       dialog p {
         margin-top: 8px;
+      }
+      @media (max-width: 1100px) {
+        .two {
+          grid-template-columns: minmax(0, 1fr) minmax(0, 330px);
+        }
+      }
+      @media (max-width: 860px) {
+        .two {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .two > .sta {
+          display: none;
+        }
+        .board {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .board .colm:not(.on) {
+          display: none;
+        }
+        .tabs {
+          display: flex;
+        }
+        .sta {
+          position: static;
+          max-height: none;
+          margin: 8px 0 6px;
+        }
+        h1 {
+          width: auto;
+        }
+        .proj {
+          order: 3;
+          flex: none;
+          width: 100%;
+          flex-wrap: nowrap;
+          overflow-x: auto;
+        }
+        .proj button {
+          flex: none;
+        }
+        .chk {
+          margin-left: auto;
+        }
+        .rail small:not(.nl):not(.end) {
+          display: none;
+        }
+        .tick {
+          width: 9px;
+          height: 9px;
+          margin-left: -4px;
+          top: 9px;
+          border-width: 2px;
+        }
+        .tabs button {
+          font-size: 14px;
+          padding: 0 2px;
+        }
       }
       .pick {
         display: flex !important;
@@ -657,38 +746,22 @@
       /** The app's own time, as its last answer gave it. */
       let NOW = new Date(0);
 
-      /*
-       * The window signs in by itself, with the test client of compose.yaml: it guards only made-up data.
+      /**
+       * One GraphQL document, made with Vasishta's graphql tool, which adds the sign-in: a window in Vasishta can
+       * reach the app no other way. The tool takes one top-level field a call.
        */
-      let token = null;
-      async function signIn() {
-        const answer = await fetch(`${ADDRESS}/oauth/token`, {
+      async function call(query, variables = {}) {
+        const answer = await fetch("/api/agent/tools/graphql", {
           method: "POST",
-          body: new URLSearchParams({
-            grant_type: "client_credentials",
-            client_id: CLIENT.id,
-            client_secret: CLIENT.secret,
-          }),
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({ reason: "Tasks: show or change the work", service: SERVICE, query, variables }),
         });
-        return (await answer.json()).access_token;
-      }
-
-      /** One GraphQL document, straight to the app; a token that has run out is replaced once. */
-      async function call(query, variables = {}, again = true) {
-        token ??= await signIn();
-        const answer = await fetch(`${ADDRESS}/graphql`, {
-          method: "POST",
-          headers: { authorization: `Bearer ${token}`, "content-type": "application/json" },
-          body: JSON.stringify({ query, variables }),
-        });
-        if (answer.headers.get("date")) NOW = new Date(answer.headers.get("date"));
-        if (answer.status === 401 && again) {
-          token = null;
-          return call(query, variables, false);
-        }
-        const { data, errors } = await answer.json();
-        if (errors) throw new Refused(errors[0].message, errors[0].extensions?.code);
-        return data;
+        const out = await answer.json();
+        if (out.refusal) throw new Refused(out.message, out.refusal);
+        if (out.headers?.date) NOW = new Date(out.headers.date);
+        if (out.errors?.length) throw new Refused(out.errors[0].message, out.errors[0].extensions?.code);
+        if (!out.data) throw new Refused(`${SERVICE} answered ${out.status}.`);
+        return out.data;
       }
       let hide;
       const toast = (text) => {
@@ -793,7 +866,7 @@
         refresh(true);
         setInterval(() => document.visibilityState === "visible" && !busy && !held() && refresh(), 4000);
       }
-      const LONG = ".strip li";
+      const LONG = ".card";
 
       /** What is scrolled away is hidden until it comes near again, so whoever reads the page as words reads what is in view. What has the focus stays. */
       const sight = new IntersectionObserver(
@@ -865,7 +938,8 @@
         Object.assign(list.style, {
           background: getComputedStyle(ground).backgroundColor,
           color: getComputedStyle(button).color,
-          left: `${box.left}px`,
+          // Measured at the left edge first, so that the list takes its own width wherever it goes.
+          left: "0px",
           minWidth: `${box.width}px`,
           maxHeight: `${Math.min(340, up ? above : below)}px`,
           ...(up ? { bottom: `${innerHeight - box.top + 4}px` } : { top: `${box.bottom + 4}px` }),
@@ -876,6 +950,8 @@
         picking = { list, button, select };
         list.querySelector("[aria-selected=true]")?.scrollIntoView({ block: "nearest" });
         list.onclick = (event) => {
+          // Inside a label, the click would press the select's button again and reopen the list.
+          event.preventDefault();
           event.stopPropagation();
           const at = event.target.closest("[role=option]");
           if (at) shut(at);
@@ -942,88 +1018,17 @@
         true,
       );
       dropdowns();
-      const ADDRESS = "http://127.0.0.1:4108",
-        CLIENT = { id: "tasks-test-client", secret: "tasks-test-secret" };
 
-      /** The first five projects have lines drawn for them; a later one gets a straight line below. */
-      const LINES = [
-        {
-          colour: "#e1251b",
-          text: "#fff",
-          name: [40, 195],
-          way: [
-            [40, 215],
-            [300, 215],
-            [385, 130],
-            [700, 130],
-            [800, 230],
-            [1010, 230],
-            [1070, 290],
-            [1230, 290],
-          ],
-        },
-        {
-          colour: "#0072ce",
-          text: "#fff",
-          name: [40, 40],
-          way: [
-            [40, 60],
-            [430, 60],
-            [630, 260],
-            [880, 260],
-            [1000, 140],
-            [1230, 140],
-          ],
-        },
-        {
-          colour: "#00843d",
-          text: "#fff",
-          name: [40, 418],
-          way: [
-            [40, 385],
-            [230, 385],
-            [330, 285],
-            [540, 285],
-            [640, 385],
-            [760, 385],
-          ],
-        },
-        {
-          colour: "#ffb81c",
-          text: "#141b5c",
-          name: [700, 34],
-          way: [
-            [860, 30],
-            [860, 330],
-            [790, 400],
-            [480, 400],
-            [400, 320],
-          ],
-        },
-        {
-          colour: "#9b26b6",
-          text: "#fff",
-          name: [1112, 24],
-          way: [
-            [1230, 40],
-            [1010, 40],
-            [940, 110],
-            [940, 330],
-            [1010, 400],
-            [1230, 400],
-          ],
-        },
-      ];
-      const MORE = ["#00a3ad", "#a45a2a", "#6b7280", "#e0007a"],
-        HEIGHT = 430;
-      const STEPS = { TODO: "Not started", IN_PROGRESS: "In progress", IN_REVIEW: "In review", DONE: "Done" },
+      const STEPS = { TODO: "To do", IN_PROGRESS: "In progress", IN_REVIEW: "In review", DONE: "Done" },
         STATE = { ...STEPS, CANCELLED: "Cancelled" };
+      const HUES = ["#d6336c", "#1971c2", "#2b8a3e", "#e8590c", "#7048e8", "#0c8599", "#a61e4d", "#5c940d"];
 
       let line = null,
         at = null,
         mine = false,
         draft = "",
-        drawn = null;
+        drawn = null,
+        column = "TODO";
       const held = () => $("dlg").open || (document.activeElement.classList.contains("ci") && draft !== "");
 
       const TASK =
@@ -1039,8 +1044,9 @@
       }
 
       async function load() {
-        const [{ me, people }, projects, tasks] = await Promise.all([
-          call("{ me { email } people(first: 100) { nodes { name email } } }"),
+        const [{ me }, { people }, projects, tasks] = await Promise.all([
+          call("{ me { email } }"),
+          call("{ people(first: 100) { nodes { name email } } }"),
           pages(
             "query ($after: String) { projects(first: 100, after: $after) { nodes { id name description lead { email } } pageInfo { hasNextPage endCursor } } }",
             (d) => d.projects,
@@ -1078,6 +1084,8 @@
       const open = (t) => !["DONE", "CANCELLED"].includes(t.state);
       const task = (id) => D.tasks.find((t) => t.id === id);
       const blockers = (t) => t.waits.map(task).filter(open);
+      /** The open blockers that hold a task up: a closed task waits for nothing (rule 8). */
+      const holding = (t) => (open(t) ? blockers(t) : []);
       const person = (email) =>
         email === D.me ? "You" : (D.people.find((p) => p.email === email)?.name ?? "Nobody");
 
@@ -1087,117 +1095,87 @@
         return (own.find((t) => open(t) && !t.blocked) ?? own[0])?.id ?? null;
       }
 
-      /** The look and the way of a project's line. */
-      function track(id) {
-        const i = D.projects.findIndex((p) => p.id === id),
-          y = HEIGHT + 40 + (i - LINES.length) * 60;
-        return (
-          LINES[i] ?? {
-            colour: MORE[(i - LINES.length) % MORE.length],
-            text: "#fff",
-            name: [40, y - 18],
-            way: [
-              [40, y],
-              [1230, y],
-            ],
-          }
-        );
+      /** The colour of a person, the same everywhere. */
+      const hue = (email) => HUES[[...(email ?? "")].reduce((a, c) => a + c.charCodeAt(0), 0) % HUES.length];
+      const initials = (email) =>
+        (D.people.find((p) => p.email === email)?.name ?? "?")
+          .split(" ")
+          .map((w) => w[0])
+          .slice(0, 2)
+          .join("");
+      const face = (email) =>
+        email
+          ? `<span class="ini" style="background:${hue(email)}" aria-hidden="true">${esc(initials(email))}</span>`
+          : '<span class="ini none" aria-hidden="true">–</span>';
+
+      /** The project's days, from the first due date to the last, with today on it and a mark for every open task. */
+      function rail(own) {
+        const dated = own.filter((t) => t.dueDate && open(t)),
+          days = [...dated.map((t) => t.dueDate), D.today].sort();
+        if (dated.length < 2) return "";
+        const from = Date.parse(days[0]),
+          to = Date.parse(days.at(-1)),
+          x = (d) => (((Date.parse(d) - from) / (to - from || 1)) * 100).toFixed(2);
+        return `<div class="rail" aria-hidden="true"><span class="past" style="width:${x(D.today)}%"></span>${dated.map((t) => `<i class="tick ${t.overdue ? "late" : ""}" style="left:${x(t.dueDate)}%"></i>`).join("")}<i class="now" style="left:${x(D.today)}%"></i><small style="left:0">${day(days[0])}</small><small class="nl" style="left:${x(D.today)}%">Today</small><small class="end" style="right:0">${day(days.at(-1))}</small></div>`;
       }
 
-      /** A line's stations: what is behind, then what is ahead, each by its day. */
-      function stations(project) {
-        const own = D.tasks.filter((t) => t.project === project);
-        return [...own.filter((t) => !open(t)), ...own.filter(open)];
-      }
-
-      function dot(state, blocked, x = 14.5, y = 14.5, r = 9) {
-        if (!open({ state }))
-          return `<circle cx="${x}" cy="${y}" r="${r * 0.62}" fill="var(--thin)" stroke="var(--st)" stroke-width="2"/>`;
-        if (blocked)
-          return `<circle cx="${x}" cy="${y}" r="${r}" fill="var(--st)" stroke="var(--dim)" stroke-width="2.5"/><path d="M${x - r * 0.45} ${y - r * 0.45}l${r * 0.9} ${r * 0.9}m0 ${-r * 0.9}l${-r * 0.9} ${r * 0.9}" stroke="var(--dim)" stroke-width="2.5"/>`;
-        return `<circle cx="${x}" cy="${y}" r="${r}" fill="${state === "TODO" ? "var(--st)" : "var(--ink)"}" stroke="var(--ink)" stroke-width="3.5"/>`;
-      }
-
-      /** Even places for `count` stations along a way. */
-      function places(way, count) {
-        const parts = way.slice(1).map((p, i) => Math.hypot(p[0] - way[i][0], p[1] - way[i][1])),
-          all = parts.reduce((a, b) => a + b);
-        return Array.from({ length: count }, (_, k) => {
-          let left = count === 1 ? 0 : (all * k) / (count - 1),
-            i = 0;
-          while (left > parts[i] && i < parts.length - 1) {
-            left -= parts[i];
-            i += 1;
-          }
-          return [0, 1].map((axis) => way[i][axis] + ((way[i + 1][axis] - way[i][axis]) * left) / parts[i]);
-        });
-      }
-
-      function map() {
-        const place = {};
-        for (const p of D.projects) {
-          const all = stations(p.id),
-            shown = [...all.filter((t) => t.state === "DONE").slice(-2), ...all.filter(open)];
-          places(track(p.id).way, shown.length).forEach((spot, i) => (place[shown[i].id] = spot));
-        }
-        const now = task(at),
-          links = place[at]
-            ? [...blockers(now), ...D.tasks.filter((t) => open(t) && t.waits.includes(at))].filter(
-                (t) => t.project !== now.project && place[t.id],
-              )
-            : [];
-        const high = HEIGHT + Math.max(0, D.projects.length - LINES.length) * 60;
-        return `<svg viewBox="0 0 1270 ${high}" role="group" aria-label="Map of the projects">${D.projects.map((p) => `<polyline class="ln" style="opacity:${p.id === line ? 1 : 0.75}" points="${track(p.id).way.join(" ")}" stroke="${track(p.id).colour}" data-a="line" data-v="${p.id}"/>`).join("")}${links.map((t) => `<path d="M${place[at]}L${place[t.id]}" stroke="var(--ink)" stroke-width="3" stroke-dasharray="2 7" stroke-linecap="round"/>`).join("")}${D.projects.map((p) => `<text x="${track(p.id).name[0]}" y="${track(p.id).name[1]}">${esc(p.name)}</text>`).join("")}${Object.entries(
-          place,
-        )
-          .map(
-            ([id, [x, y]]) =>
-              `<g class="s" data-a="go" data-v="${id}"><title>${esc(task(id).title)}</title><circle cx="${x}" cy="${y}" r="15" fill="transparent" stroke="none"/>${dot(task(id).state, task(id).blocked, x, y, 8)}${id === at ? `<circle cx="${x}" cy="${y}" r="16" fill="none" stroke="var(--ink)" stroke-width="4"/>` : ""}</g>`,
-          )
-          .join("")}</svg>`;
+      function card(t) {
+        const waiting = holding(t),
+          state = t.state === "CANCELLED" ? "cancelled" : STATE[t.state].toLowerCase();
+        const label = `${t.title}, ${person(t.owner)}, ${state}${t.dueDate ? `, due ${day(t.dueDate)}` : ""}${t.overdue ? ", late" : ""}${waiting.length ? `, waits for ${waiting.length}` : ""}`;
+        return `<button class="card ${waiting.length ? "wait" : ""} ${t.state === "CANCELLED" ? "gone" : t.state === "DONE" ? "ok" : ""}" data-a="go" data-v="${t.id}" aria-current="${t.id === at}" aria-label="${esc(label)}"><b>${esc(t.title)}</b><span class="meta">${face(t.owner)}${t.dueDate ? `<span class="${t.overdue ? "late" : ""}">${t.overdue ? "Late, " : ""}${day(t.dueDate)}</span>` : ""}<span>${t.workDays} d</span>${waiting.length ? `<span class="wt">Waits for ${waiting.length}</span>` : ""}${t.state === "CANCELLED" ? "<span>Cancelled</span>" : ""}</span></button>${innerWidth <= 860 && t.id === at ? detail() : ""}`;
       }
 
       const link = (t, cut) =>
-        `<div class="lk"><button class="go2 ${open(t) ? "" : "ok"}" style="--k:${track(t.project).colour}" data-a="go" data-v="${t.id}"><i></i> <span>${esc(t.title)}${open(t) ? "" : ` (${STATE[t.state].toLowerCase()})`}</span></button>${cut ? `<button class="cut" data-a="unblock" data-v="${t.id}" aria-label="No longer wait for ${esc(t.title)}">Remove</button>` : ""}</div>`;
+        `<div class="lk"><button class="go2 ${open(t) ? "" : "ok"}" data-a="go" data-v="${t.id}" aria-label="Open ${esc(t.title)}, ${STATE[t.state]}"><span class="st">${STATE[t.state]}</span><span>${esc(t.title)}</span></button>${cut ? `<button class="cut" data-a="unblock" data-v="${t.id}" aria-label="No longer wait for ${esc(t.title)}">Remove</button>` : ""}</div>`;
 
       function detail() {
         const t = task(at);
         if (!t) return "";
         const steps = Object.keys(STEPS),
           here = steps.indexOf(t.state),
-          waiting = blockers(t),
+          waiting = holding(t),
           after = D.tasks.filter((x) => x.waits.includes(at));
         const can = (step, i) =>
           here < 0 ? step === "TODO" : Math.abs(i - here) === 1 && !(step === "DONE" && waiting.length);
-        return `<section class="sta" style="--c:${track(t.project).colour}"><h2>${esc(t.title)}</h2>${t.description ? `<p class="txt">${esc(t.description)}</p>` : ""}<dl><dt>Owner</dt><dd>${esc(person(t.owner))}</dd><dt>Due</dt><dd>${t.dueDate ? `${W[wd(t.dueDate)]} ${day(t.dueDate)}` : "No day set"}</dd><dt>Work</dt><dd>${t.workDays} day${t.workDays > 1 ? "s" : ""}</dd></dl><div class="seg" role="group" aria-label="State">${steps.map((step, i) => `<button data-a="state" data-v="${step}" aria-current="${t.state === step}" ${can(step, i) ? "" : "disabled"}>${STEPS[step]}</button>`).join("")}</div>${open(t) ? '<div class="more"><button data-a="edit">Edit</button><button data-a="block">Add what it waits for</button><button data-a="cancel">Cancel task</button></div>' : ""}${t.state === "CANCELLED" ? "<p>This task is cancelled.</p>" : ""}${t.waits.length ? `<h3>${waiting.length ? "Closed until these are done" : "Was waiting for"}</h3>${t.waits.map((id) => link(task(id), open(t))).join("")}` : ""}${after.length ? `<h3>Opens the way to</h3>${after.map((x) => link(x)).join("")}` : ""}<h3>Comments</h3>${D.comments.map((c) => `<div class="cm"><small>${esc(person(c.author.email))}, ${day(berlin(c.createdAt))}</small><br>${esc(c.text)}</div>`).join("")}<div class="say"><input class="ci" aria-label="Write a comment" placeholder="Write a comment" maxlength="5000" value="${esc(draft)}"><button class="btn go" data-a="say">Post</button></div></section>`;
-      }
-
-      const KEY = [
-        ["Open", "TODO"],
-        ["Under way", "IN_PROGRESS"],
-        ["Closed", "TODO", true],
-        ["Done", "DONE"],
-      ];
-      function strip(t) {
-        return `<li class="${open(t) ? "" : "past"}"><svg class="dot" viewBox="0 0 29 29" aria-hidden="true">${dot(t.state, t.blocked)}</svg><button class="b" data-a="go" data-v="${t.id}" aria-current="${t.id === at}"><b>${esc(t.title)}</b> <small>${esc(person(t.owner))}, ${t.blocked && t.state === "TODO" ? "closed" : STATE[t.state].toLowerCase()}</small> ${t.dueDate ? `<time class="${t.overdue ? "late" : ""}">${day(t.dueDate)}</time>` : ""}</button>${innerWidth <= 700 && t.id === at ? detail() : ""}</li>`;
+        const project = D.projects.find((p) => p.id === t.project);
+        return `<section class="sta" aria-label="Task ${esc(t.title)}"><h2>${esc(t.title)}</h2><span class="pn">${esc(project?.name ?? "")}</span><div class="seg" role="group" aria-label="State of ${esc(t.title)}">${steps.map((step, i) => `<button data-a="state" data-v="${step}" aria-current="${t.state === step}" aria-label="${STEPS[step]}: ${esc(t.title)}${t.state === step ? ", now" : ""}" ${can(step, i) ? "" : "disabled"}>${STEPS[step]}</button>`).join("")}</div>${t.state === "CANCELLED" ? "<p>This task is cancelled.</p>" : ""}<dl><dt>Owner</dt><dd>${esc(person(t.owner))}</dd><dt>Due</dt><dd${t.overdue ? ' class="late"' : ""}>${t.dueDate ? `${W[wd(t.dueDate)]} ${day(t.dueDate)}${t.overdue ? ", late" : ""}` : "No day set"}</dd><dt>Work</dt><dd>${t.workDays} working day${t.workDays > 1 ? "s" : ""}</dd></dl>${t.description ? `<p class="txt">${esc(t.description)}</p>` : ""}${open(t) ? `<div class="more"><button data-a="edit" aria-label="Edit ${esc(t.title)}">Edit</button><button data-a="block" aria-label="Add what ${esc(t.title)} waits for">Add what it waits for</button><button data-a="cancel" aria-label="Cancel task ${esc(t.title)}">Cancel task</button></div>` : ""}${t.waits.length ? `<h3>${waiting.length ? `Waits for ${waiting.length}` : "Was waiting for"}</h3>${t.waits.map((id) => link(task(id), open(t))).join("")}` : ""}${after.length ? `<h3>Then these can start</h3>${after.map((x) => link(x)).join("")}` : ""}<h3>Comments ${D.comments.length || ""}</h3>${D.comments.map((c) => `<div class="cm"><small>${esc(person(c.author.email))}, ${day(berlin(c.createdAt))}</small><br>${esc(c.text)}</div>`).join("")}<div class="say"><input class="ci" aria-label="Write a comment on ${esc(t.title)}" placeholder="Write a comment" maxlength="5000" value="${esc(draft)}"><button class="btn go" data-a="say" aria-label="Post the comment on ${esc(t.title)}">Post</button></div></section>`;
       }
 
       function draw() {
         TODAY = D.today;
-        const across = document.querySelector(".map")?.scrollLeft,
-          down = document.querySelector(".sta")?.scrollTop,
+        const down = document.querySelector(".two > .sta")?.scrollTop,
           project = D.projects.find((p) => p.id === line);
+        const tabs = `<div class="proj" role="group" aria-label="Projects">${D.projects.map((p) => `<button data-a="line" data-v="${p.id}" aria-current="${p.id === line}">${esc(p.name)}</button>`).join("")}<button data-a="project">New project</button></div>`;
         if (!project)
           return ($("app").innerHTML =
-            '<div class="top"><h1>No lines yet</h1><button class="btn" data-a="project">New line</button></div>');
-        const all = stations(line),
-          ahead = all.filter(open),
-          shown = all.filter((t) => !mine || t.owner === D.me),
-          look = track(line);
+            `<div class="top"><h1>Tasks</h1>${tabs}</div><p class="note">No projects yet.</p>`);
+        const own = D.tasks.filter((t) => t.project === line),
+          shown = own.filter((t) => !mine || t.owner === D.me);
+        const done = own.filter((t) => t.state === "DONE").length,
+          late = own.filter((t) => open(t) && t.overdue).length,
+          waiting = own.filter((t) => open(t) && blockers(t).length).length;
+        const in_ = (state) =>
+          shown.filter((t) =>
+            state === "DONE" ? ["DONE", "CANCELLED"].includes(t.state) : t.state === state,
+          );
+        const solo = !task(at) || task(at).project !== line;
         $("app").innerHTML =
-          `<div class="top"><h1>All lines</h1><div class="key">${KEY.map(([name, state, blocked]) => `<span><svg viewBox="3 3 23 23" aria-hidden="true">${dot(state, blocked)}</svg>${name}</span>`).join("")}</div></div> <div class="map">${map()}</div> <div class="lines" role="group" aria-label="Lines">${D.projects.map((p) => `<button style="--c:${track(p.id).colour};--t:${track(p.id).text}" data-a="line" data-v="${p.id}" aria-current="${p.id === line}">${esc(p.name)}</button>`).join("")}<button data-a="project">New line</button></div>
-<div class="two" style="--c:${look.colour};--t:${look.text}"><section><div class="lh"><h2>${esc(project.name)}</h2><p>${ahead.length} stop${ahead.length === 1 ? "" : "s"} to go, ${ahead.filter((t) => t.blocked).length} closed.${project.lead ? ` Led by ${project.lead.email === D.me ? "you" : esc(person(project.lead.email))}.` : ""}</p></div> <div class="bar"><label class="chk"><input type="checkbox" data-a="mine" ${mine ? "checked" : ""}>Only my stations</label><button class="btn" data-a="add">Add a task</button></div><ol class="strip">${shown.map(strip).join("") || `<li class="none">${mine ? "No station on this line is yours." : "No station on this line yet."}</li>`}</ol></section>${detail()}</div>`;
-        if (across !== undefined) document.querySelector(".map").scrollLeft = across;
+          `<div class="top"><h1>Tasks</h1>${tabs}<label class="chk"><input type="checkbox" data-a="mine" ${mine ? "checked" : ""}>Only mine</label></div>
+<div class="sum"><h2>${esc(project.name)}</h2><span>${done} of ${own.length} done</span>${project.lead ? `<span>Led by ${project.lead.email === D.me ? "you" : esc(person(project.lead.email))}</span>` : ""}${late ? `<span class="r">${late} late</span>` : ""}${waiting ? `<span class="r">${waiting} waiting on another task</span>` : ""}<button class="btn" data-a="add">Add a task</button></div>${rail(own)}
+<div class="two ${solo ? "solo" : ""}"><div><div class="tabs" role="group" aria-label="Columns">${Object.keys(
+            STEPS,
+          )
+            .map(
+              (s) =>
+                `<button data-a="col" data-v="${s}" aria-current="${column === s}">${STEPS[s]} ${in_(s).length}</button>`,
+            )
+            .join("")}</div><div class="board">${Object.keys(STEPS)
+            .map(
+              (s) =>
+                `<section class="colm ${column === s ? "on" : ""}" aria-label="${STEPS[s]}, ${in_(s).length} tasks"><h3>${STEPS[s]} <span>${in_(s).length}</span></h3><div class="cards">${in_(s).map(card).join("") || `<p class="none">${mine ? "None of yours." : "Nothing here."}</p>`}</div></section>`,
+            )
+            .join("")}</div></div>${solo ? "" : detail()}</div>`;
         if (drawn === at && down) document.querySelector(".two > .sta").scrollTop = down;
         drawn = at;
       }
@@ -1214,7 +1192,7 @@
       const fields = (t) =>
         `${field("title", "What has to be done", `<input id="title" maxlength="200" value="${esc(t.title)}">`)}${field("text", "More about it", `<textarea id="text" maxlength="10000">${esc(t.description)}</textarea>`)}${field(
           "project",
-          "Line",
+          "Project",
           `<select id="project">${options(
             D.projects.map((p) => [p.id, p.name]),
             t.project,
@@ -1286,12 +1264,18 @@
         async go(id, button) {
           show(id);
           if (mine && task(id).owner !== D.me) mine = false;
-          const fromList = button.classList.contains("b");
+          const t = task(id);
+          if (t) column = t.state === "CANCELLED" ? "DONE" : t.state;
+          const fromCard = button.classList.contains("card");
           await refresh(true);
-          const row = document.querySelector(`.strip [data-v="${id}"]`);
-          if (row && !fromList && (innerWidth <= 700 || row.getBoundingClientRect().top > innerHeight))
-            row.scrollIntoView({ block: innerWidth <= 700 ? "start" : "center", behavior: "smooth" });
-          row?.focus({ preventScroll: true });
+          const card = document.querySelector(`.board [data-v="${id}"]`);
+          if (card && (!fromCard || innerWidth <= 860))
+            card.scrollIntoView({ block: innerWidth <= 860 ? "start" : "center", behavior: "smooth" });
+          card?.focus({ preventScroll: true });
+        },
+        col(state) {
+          column = state;
+          draw();
         },
         mine() {
           mine = !mine;
@@ -1304,7 +1288,7 @@
             ({ said }) => {
               const opened = state === "DONE" ? closed.filter((t) => blockers(t).length === 1) : [];
               return opened.length
-                ? `${said} ${opened.length === 1 ? `${opened[0].title} is` : `${opened.length} stations are`} now open.`
+                ? `${said} ${opened.length === 1 ? `${opened[0].title} can` : `${opened.length} tasks can`} start now.`
                 : said;
             },
           );
@@ -1393,7 +1377,7 @@
           ),
         project() {
           ask(
-            "New line",
+            "New project",
             `${field("name", "Project", '<input id="name" maxlength="100">')}${field("text", "What it is about", '<textarea id="text" maxlength="10000"></textarea>')}${field(
               "owner",
               "Led by",
@@ -1429,10 +1413,10 @@
           });
         },
       });
-      let wide = innerWidth > 700;
+      let wide = innerWidth > 860;
       addEventListener("resize", () => {
-        if (wide === innerWidth > 700) return;
-        wide = innerWidth > 700;
+        if (wide === innerWidth > 860) return;
+        wide = innerWidth > 860;
         if (D.projects) draw();
       });
 
