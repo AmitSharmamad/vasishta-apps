@@ -1,0 +1,270 @@
+{
+  "packages": [
+    {
+      "name": "bank",
+      "version": "1.0.0",
+      "description": "Linden Bank: accounts, statements, payments, standing orders and the card, as a service the agent can call and a window that shows your balance as a line through time.",
+      "service": {
+        "auth": "oauth",
+        "documents": 12,
+        "sha256": "sha256:78f042d6064878592ce747ee4cc39adf2d8be54c52f502dfddc46d5784fa592f"
+      },
+      "app": {
+        "opens": [
+          "bank.example"
+        ],
+        "default_for": []
+      },
+      "file": "bank-1.0.0.agent",
+      "bytes": 132827,
+      "sha256": "sha256:cdf27258dff42eec095736ef51e5d0c66d4be2ee20d4c732f05539fba529e48d"
+    },
+    {
+      "name": "calendar",
+      "version": "1.0.0",
+      "description": "Calendar: events, invitations, rooms and free times, as a service the agent can call and a window that shows your free time first.",
+      "service": {
+        "auth": "oauth",
+        "documents": 11,
+        "sha256": "sha256:baade57271a87470c9da6fb54ecdbb629b1591693f12a277c45386048fa765c6"
+      },
+      "app": {
+        "opens": [
+          "calendar.example"
+        ],
+        "default_for": []
+      },
+      "file": "calendar-1.0.0.agent",
+      "bytes": 119424,
+      "sha256": "sha256:afee7919f6ac9b317566b4bcb6b6697e5904fe3abc527b22b64b5ff7e1883cd7"
+    },
+    {
+      "name": "chat",
+      "version": "1.0.0",
+      "description": "Chat: channels, direct messages, threads, reactions, search and scheduled messages, as a service the agent can call and a window of rooms, their topics and threads, beside a desk of what is asked of you.",
+      "service": {
+        "auth": "key",
+        "documents": 15,
+        "sha256": "sha256:b066b341994830d4851ca1c30855b47bb23a2ceaedecc6feb15732f127ea2d72"
+      },
+      "app": {
+        "opens": [
+          "chat.example"
+        ],
+        "default_for": []
+      },
+      "file": "chat-1.0.0.agent",
+      "bytes": 139334,
+      "sha256": "sha256:f5177778d14aecb59babb141371aa8dc6e9a79dbeed8710b735eec15ac46db59"
+    },
+    {
+      "name": "clock",
+      "version": "1.0.0",
+      "description": "Clock: alarms, reminders and timers, as a service the agent can call and a window with one big kitchen timer.",
+      "service": {
+        "auth": "public",
+        "documents": 14,
+        "sha256": "sha256:8c9e679f3e14bc332049627b4b66263aea589566a2082e216bc530e07aad4b8e"
+      },
+      "app": {
+        "opens": [
+          "clock.example"
+        ],
+        "default_for": []
+      },
+      "file": "clock-1.0.0.agent",
+      "bytes": 523219,
+      "sha256": "sha256:21d1ad6adcd0df8bef322220d29042f867442275478b3e0ef51dfd344521cbef"
+    },
+    {
+      "name": "hearth",
+      "version": "1.0.0",
+      "description": "Hearth: your flat's heating, lights, lock, sensors and power, as a service the agent can call and a doll's house you can look into.",
+      "service": {
+        "auth": "key",
+        "documents": 14,
+        "sha256": "sha256:4b68a5c69bd0dcfc6365631d8d990e8ab1385b917222cb007b6ae230a0b8dbb6"
+      },
+      "app": {
+        "opens": [
+          "hearth.example"
+        ],
+        "default_for": []
+      },
+      "file": "hearth-1.0.0.agent",
+      "bytes": 176568,
+      "sha256": "sha256:d3409dcbb163bfc308b88452f248025470ba31ed7391314164932059d21133b3"
+    },
+    {
+      "name": "insurance",
+      "version": "1.0.0",
+      "description": "Harbour Insurance: policies, claims with their documents, decisions and appeals, as a service the agent can call and a signal board of your claims.",
+      "service": {
+        "auth": "basic",
+        "documents": 11,
+        "sha256": "sha256:de3b5c55f47640e2f83d4b01f688bf4bac22214b75e813b1d8729f501a730bb1"
+      },
+      "app": {
+        "opens": [
+          "insurance.example"
+        ],
+        "default_for": []
+      },
+      "file": "insurance-1.0.0.agent",
+      "bytes": 142221,
+      "sha256": "sha256:2e7d34c605cd115a2901978608e2d38772ce557291199bcb971dca2de3d8e0b7"
+    },
+    {
+      "name": "lantern",
+      "version": "1.0.0",
+      "description": "Lantern: your films and talks, what is said in them and where you stopped, as a service the agent can call and a small cinema that plays them.",
+      "service": {
+        "auth": "oauth",
+        "documents": 7,
+        "sha256": "sha256:6f612795aa8f1abffbb0acbdecc46038b9482343921b11f8af34c7d54b498fd5"
+      },
+      "app": {
+        "opens": [
+          "lantern.example"
+        ],
+        "default_for": []
+      },
+      "file": "lantern-1.0.0.agent",
+      "bytes": 13437544,
+      "sha256": "sha256:84123838344f36539413fd65ac6bfc015e8e30c26e81fbee21ba9e432c9a3dbe"
+    },
+    {
+      "name": "mail",
+      "version": "1.0.0",
+      "description": "Mail: threads, drafts, labels, attachments and search, as a service the agent can call and a window that shows one letter at a time.",
+      "service": {
+        "auth": "oauth",
+        "documents": 15,
+        "sha256": "sha256:02b305a20aca3737f094faf96a18e8601da538e15b490e54bffc146162a4e3aa"
+      },
+      "app": {
+        "opens": [
+          "mail.example"
+        ],
+        "default_for": []
+      },
+      "file": "mail-1.0.0.agent",
+      "bytes": 157847,
+      "sha256": "sha256:3be92008f6a65312a92294fdbcb3e59092cb048ef36102459305718e9464a3ea"
+    },
+    {
+      "name": "notes",
+      "version": "1.0.0",
+      "description": "Notes: pages with subpages, links, versions and search, as a service the agent can call and one big desk where every page is a card.",
+      "service": {
+        "auth": "key",
+        "documents": 12,
+        "sha256": "sha256:5d9997870f7f66fc6ef32827cdf8634057b42707994462f55ea0b9598460a73b"
+      },
+      "app": {
+        "opens": [
+          "notes.example"
+        ],
+        "default_for": []
+      },
+      "file": "notes-1.0.0.agent",
+      "bytes": 128626,
+      "sha256": "sha256:9bbc15879a3162a91e3140bc0c09c0fa73eaf4710d3e9a6be88ff03eeb326353"
+    },
+    {
+      "name": "pigeon",
+      "version": "1.0.0",
+      "description": "Pigeon: private messages and calls with family and friends, as a service the agent can call and a window where whoever waits for you comes first, and where calls ring.",
+      "service": {
+        "auth": "key",
+        "documents": 11,
+        "sha256": "sha256:38894f0358ae8319632f70b7fd820defc6659f1bf555439db3613026cd8eaac7"
+      },
+      "app": {
+        "opens": [
+          "pigeon.example"
+        ],
+        "default_for": []
+      },
+      "file": "pigeon-1.0.0.agent",
+      "bytes": 164204,
+      "sha256": "sha256:7ed1697557e3e26ceaadfaa3fa13ade04ecb103ce2691dfa9e8854be0c8db0ba"
+    },
+    {
+      "name": "quill",
+      "version": "1.0.0",
+      "description": "Quill: a made-up stock exchange of twelve stocks, your depot and a practice account at it, as a service the agent can call and a trading desk that follows the prices as they come.",
+      "service": {
+        "auth": "oauth",
+        "documents": 16,
+        "sha256": "sha256:056bfac39e0b372b081bc8a4962d00d337717ca7739da2c555c9543b6c90faa2"
+      },
+      "app": {
+        "opens": [
+          "quill.example"
+        ],
+        "default_for": []
+      },
+      "file": "quill-1.0.0.agent",
+      "bytes": 97397,
+      "sha256": "sha256:45c98f0e03ad174836894bfd0b8df2a4553aa3a1c1a31cff268dde9051874ad3"
+    },
+    {
+      "name": "sheets",
+      "version": "1.0.0",
+      "description": "Gridline Sheets: workbooks with formulas, sorting, filters and CSV import, as a service the agent can call and a window of endless green-bar paper.",
+      "service": {
+        "auth": "key",
+        "documents": 11,
+        "sha256": "sha256:fc90fcc2b8d7ebd8814ec976d86ff2a9011235474488137dc5747aa10ffee57d"
+      },
+      "app": {
+        "opens": [
+          "sheets.example"
+        ],
+        "default_for": []
+      },
+      "file": "sheets-1.0.0.agent",
+      "bytes": 171367,
+      "sha256": "sha256:b05f0a52e37058fc077953e147fb9373b27012fcf1c507154f9e4e3126bdb353"
+    },
+    {
+      "name": "tasks",
+      "version": "1.0.0",
+      "description": "Halden Tasks: projects, tasks with owners and due dates, and what waits for what, as a service the agent can call and a window that shows each project as a line on a transport map.",
+      "service": {
+        "auth": "oauth",
+        "documents": 34,
+        "sha256": "sha256:a55bf429b27ecb43407ba6c71c1167e014e4682e1340e39b555332d95964544e"
+      },
+      "app": {
+        "opens": [
+          "tasks.example"
+        ],
+        "default_for": []
+      },
+      "file": "tasks-1.0.0.agent",
+      "bytes": 161671,
+      "sha256": "sha256:e5fbfb4e515a92c2c7bbe1faa219d345a1d31e11a2a53d6ed596a980f123e8ca"
+    },
+    {
+      "name": "travel",
+      "version": "1.0.0",
+      "description": "Skylark Travel: search, hold, book, change and cancel flights and hotels, as a service the agent can call and a departure board of your trips.",
+      "service": {
+        "auth": "signed",
+        "documents": 12,
+        "sha256": "sha256:336e9dc2d52305209c3ed7829abbc79a0d30767f4a87dfdaae1a4e012d5c4484"
+      },
+      "app": {
+        "opens": [
+          "travel.example"
+        ],
+        "default_for": []
+      },
+      "file": "travel-1.0.0.agent",
+      "bytes": 164161,
+      "sha256": "sha256:20fd9fb7e14942af14b283a47f72dc742ce2e3e4df7d167976e4d425c6080044"
+    }
+  ]
+}

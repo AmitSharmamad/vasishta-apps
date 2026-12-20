@@ -3,6 +3,10 @@
   "version": "1.0.0",
   "description": "Skylark Travel: search, hold, book, change and cancel flights and hotels, as a service the agent can call and a departure board of your trips.",
   "service": "service/service.json",
+  "backend": {
+    "run": "docker compose up --build --wait",
+    "stop": "docker compose down --volumes"
+  },
   "app": {
     "entry": "app/index.html",
     "opens": [

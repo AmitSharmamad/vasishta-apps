@@ -14,7 +14,7 @@ from pathlib import Path
 from urllib.request import urlopen
 
 from vasishta.world.core.described import Document
-from vasishta.world.services.registry import PLUGS
+from vasishta.world.services.publish import describe
 
 HERE = Path(__file__).parent
 ROOT = HERE.parent
@@ -68,8 +68,14 @@ READS = {
 
 
 def spec(app: str) -> str:
-    """The text Vasishta installs the app from."""
-    _, address = APPS[app]
+    """The text Vasishta installs the app from; a gRPC app's with its .proto file as text."""
+    tool, address = APPS[app]
+    if tool == "grpc" and address is not None:
+        with urlopen(address) as answer:
+            served = json.loads(answer.read())
+        proto = (ROOT / app / "proto" / f"{app}.proto").read_text()
+        kept = {name: served[name] for name in ("url", "version", "auth")}
+        return json.dumps({**kept, "proto": proto})
     if address is not None:
         with urlopen(address) as answer:
             return answer.read().decode()
@@ -92,7 +98,7 @@ def asks(app: str, document: Document) -> bool:
 
 def written(app: str) -> int:
     """The service file, and how many operations it holds."""
-    described = PLUGS[APPS[app][0]].describe(spec(app))
+    described = describe(APPS[app][0], spec(app))
     auth = AUTH.get(app) or described.auth.model_dump(mode="json", exclude_none=True)
     documents = [
         {**one.model_dump(exclude_none=True), "hitl": asks(app, one)} for one in described.documents

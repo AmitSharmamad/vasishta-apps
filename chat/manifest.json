@@ -3,6 +3,10 @@
   "version": "1.0.0",
   "description": "Chat: channels, direct messages, threads, reactions, search and scheduled messages, as a service the agent can call and a window of rooms, their topics and threads, beside a desk of what is asked of you.",
   "service": "service/service.json",
+  "backend": {
+    "run": "docker compose up --build --wait",
+    "stop": "docker compose down --volumes"
+  },
   "app": {
     "entry": "app/index.html",
     "opens": ["chat.example"]

@@ -224,3 +224,6 @@ __marimo__/
 
 # What jobs/life/tasks.py keeps between prepare and grade
 jobs/life/.start.json
+
+# The packed apps and their catalog are published from here: Vasishta's Store reads them.
+!/dist/

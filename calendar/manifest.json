@@ -3,6 +3,10 @@
   "version": "1.0.0",
   "description": "Calendar: events, invitations, rooms and free times, as a service the agent can call and a window that shows your free time first.",
   "service": "service/service.json",
+  "backend": {
+    "run": "docker compose up --build --wait",
+    "stop": "docker compose down --volumes"
+  },
   "app": {
     "entry": "app/index.html",
     "opens": ["calendar.example"]

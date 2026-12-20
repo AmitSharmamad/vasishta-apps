@@ -2,9 +2,11 @@
 //
 //   bun jobs/pack.ts <vasishta>
 //
-// A package holds the app's manifest.json, its service file and its page. The page is the app's
-// own ui/index.html with Vasishta's bridge put in front of its script: the bridge is how any
-// page speaks to its window there. Everything goes to dist/, where catalog.json lists it.
+// A package holds the app's manifest.json, its service file, its page and its backend. The page
+// is the app's own ui/index.html with Vasishta's bridge put in front of its script: the bridge is
+// how any page speaks to its window there. The backend is the app's code as git keeps it, under
+// backend/, where Vasishta runs the manifest's own command as it installs the package.
+// Everything goes to dist/, where catalog.json lists it.
 import { createHash } from "node:crypto";
 import { mkdir, mkdtemp, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -20,6 +22,7 @@ type Manifest = {
   description: string;
   service?: string;
   app: { entry: string; opens: string[]; default_for?: string[] };
+  backend?: { run: string; stop: string };
 };
 
 const sha = (data: Uint8Array) => `sha256:${createHash("sha256").update(data).digest("hex")}`;
@@ -56,6 +59,21 @@ async function bridge(vasishta: string): Promise<string> {
   return (await script.text()).replaceAll("</script", "<\\/script");
 }
 
+/** What the package carries apart from the backend: its manifest, its service file and its page's source. */
+const APART = ["manifest.json", "service/", "ui/"];
+
+/** The app's code as git keeps it, each file under backend/. */
+async function backend(folder: string): Promise<Record<string, Buffer>> {
+  const listed = Bun.spawnSync(["git", "ls-files", "-z"], { cwd: folder });
+  if (listed.exitCode !== 0) throw new Error(`${folder}: ${listed.stderr.toString()}`);
+  const held: Record<string, Buffer> = {};
+  for (const path of listed.stdout.toString().split("\0")) {
+    if (path === "" || APART.some((apart) => path.startsWith(apart))) continue;
+    held[`backend/${path}`] = await readFile(join(folder, path));
+  }
+  return held;
+}
+
 /** One app's package in dist/, and its line in the catalog. */
 async function packed(app: string, script: string) {
   const folder = join(ROOT, app);
@@ -66,6 +84,7 @@ async function packed(app: string, script: string) {
     [manifest.app.entry]: Buffer.from(page.replace(PLACE, () => `<script>${script}</script>`)),
   };
   if (manifest.service) held[manifest.service] = await readFile(join(folder, manifest.service));
+  if (manifest.backend) Object.assign(held, await backend(folder));
   const files = Object.fromEntries(Object.entries(held).map(([path, data]) => [path, sha(data)]));
   held["manifest.json"] = Buffer.from(`${JSON.stringify({ ...manifest, files }, null, 2)}\n`);
 

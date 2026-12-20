@@ -3,6 +3,10 @@
   "version": "1.0.0",
   "description": "Harbour Insurance: policies, claims with their documents, decisions and appeals, as a service the agent can call and a signal board of your claims.",
   "service": "service/service.json",
+  "backend": {
+    "run": "docker compose up --build --wait",
+    "stop": "docker compose down --volumes"
+  },
   "app": {
     "entry": "app/index.html",
     "opens": [
