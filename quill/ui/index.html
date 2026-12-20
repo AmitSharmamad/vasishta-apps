@@ -4,6 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Quill</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%232446c9%22/%3E%3Ctext x=%2216%22 y=%2222.5%22 font-family=%22Arial,sans-serif%22 font-size=%2219%22 font-weight=%22700%22 text-anchor=%22middle%22 fill=%22%23fff%22%3EQ%3C/text%3E%3C/svg%3E" />
     <link
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&family=Spline+Sans+Mono:wght@400;500;600&display=swap"
@@ -25,8 +26,9 @@
         --dim: light-dark(#5d6573, #9aa3b2);
         --line: light-dark(#e2e5ea, #2a3039);
         --blue: light-dark(#2446c9, #7d97ff);
-        --up: light-dark(#0b8a5f, #3fd49a);
-        --down: light-dark(#d23f29, #ff7a66);
+        --up: light-dark(#087a54, #3fd49a);
+        --down: light-dark(#c3361f, #ff7a66);
+        --on: light-dark(#fff, #0f1216);
         --grid: light-dark(#d9e4f2, #1f2c3f);
         --pg: light-dark(#f7faff, #0f1622);
       }
@@ -163,13 +165,14 @@
       .tape div {
         display: inline-flex;
         gap: 28px;
-        padding: 8px 0 8px 18px;
+        padding: 6px 0 6px 18px;
         animation: roll 70s linear infinite;
       }
       .tape button {
         border: 0;
         background: none;
         padding: 0;
+        min-height: 26px;
       }
       .tape b {
         font-weight: 600;
@@ -242,7 +245,7 @@
       .ranges [aria-pressed="true"] {
         background: var(--blue);
         border-color: var(--blue);
-        color: #fff;
+        color: var(--on);
       }
       .chart {
         position: relative;
@@ -360,11 +363,11 @@
       }
       .sw.side [data-v="buy"][aria-pressed="true"] {
         background: var(--up);
-        color: #fff;
+        color: var(--on);
       }
       .sw.side [data-v="sell"][aria-pressed="true"] {
         background: var(--down);
-        color: #fff;
+        color: var(--on);
       }
       label {
         display: grid;
@@ -388,7 +391,7 @@
         border: 0;
         border-radius: 24px;
         background: var(--blue);
-        color: #fff;
+        color: var(--on);
         font-weight: 700;
         font-size: 16px;
       }

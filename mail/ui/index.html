@@ -4,6 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Mail</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%23dc3d14%22/%3E%3Ctext x=%2216%22 y=%2222.5%22 font-family=%22Arial,sans-serif%22 font-size=%2219%22 font-weight=%22700%22 text-anchor=%22middle%22 fill=%22%23fff%22%3EM%3C/text%3E%3C/svg%3E" />
     <link
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Hanken+Grotesk:wght@400;500;600&display=swap"
@@ -76,11 +77,13 @@
         display: flex;
         height: 44px;
         align-items: center;
-        max-width: 620px;
+        max-width: 760px;
         margin-right: auto;
+        overflow-x: auto;
+        scrollbar-width: none;
       }
       .marks button {
-        flex: 1;
+        flex: 1 0 24px;
         height: 44px;
         padding: 0 1.5px;
         display: flex;

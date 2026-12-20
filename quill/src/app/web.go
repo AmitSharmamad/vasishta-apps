@@ -462,7 +462,14 @@ func (s *server) ticket(a asked) (any, error) {
 		return true
 	})
 	s.tickets.Store(t, realNow().Add(60*time.Second))
-	return map[string]any{"ticket": t, "url": "http://" + a.Host + "/stream?ticket=" + t, "expires_in": 60}, nil
+	// The page opens this address itself, so it keeps the scheme the request came on: a page served
+	// over https may not open an http stream. Behind a proxy that ends TLS, the proxy says so.
+	scheme := "http"
+	forwarded, _, _ := strings.Cut(a.Header.Get("X-Forwarded-Proto"), ",")
+	if a.TLS != nil || strings.EqualFold(strings.TrimSpace(forwarded), "https") {
+		scheme = "https"
+	}
+	return map[string]any{"ticket": t, "url": scheme + "://" + a.Host + "/stream?ticket=" + t, "expires_in": 60}, nil
 }
 
 func (s *server) showAccount(a asked) (any, error) {

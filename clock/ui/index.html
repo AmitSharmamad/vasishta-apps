@@ -4,6 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Clock</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%23ff6a1a%22/%3E%3Ctext x=%2216%22 y=%2222.5%22 font-family=%22Arial,sans-serif%22 font-size=%2219%22 font-weight=%22700%22 text-anchor=%22middle%22 fill=%22%231a0d06%22%3EC%3C/text%3E%3C/svg%3E" />
     <link
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&display=swap"
@@ -943,7 +944,7 @@
         const alarms = [...D.alarms].sort((a, b) => b.on - a.on || (a.time < b.time ? -1 : 1));
         $("app").innerHTML =
           `<section class="hero"><div><div class="tabs" role="group" aria-label="Timers">${tabs}</div> <div class="dial" id="dial" tabindex="0" role="slider" aria-label="Turn to set a new timer" aria-valuemin="0" aria-valuemax="60" aria-valuenow="${Math.round(s / 60)}" aria-valuetext="${mmss(s)}">${dial(s)}</div> <div class="under"><label class="mins">Minutes<input id="mins" inputmode="numeric" maxlength="2" value="${set ? set / 60 : ""}"></label>${under}</div></div>
-<div><p class="now">${W[wd(TODAY)]} ${day(TODAY)}, ${at(D.now)} in ${esc(D.zone.split("/").pop().replaceAll("_", " "))}</p><h1 id="big">${mmss(s)}</h1><p class="sub">${line}</p><div class="next"><h2>Rings next</h2><ul>${nexts().map(ringing).join("") || "<li>Nothing in the next week.</li>"}</ul></div></div></section>
+<div><p class="now">${W[wd(TODAY)]} ${day(TODAY)}, ${at(D.now)} in ${esc(D.zone.split("/").pop().replaceAll("_", " "))}</p><span class="vh" id="what" aria-hidden="true">${t ? `${esc(t.label)} timer` : "New timer"}</span><h1 id="big" aria-labelledby="what big">${mmss(s)}</h1><p class="sub">${line}</p><div class="next"><h2>Rings next</h2><ul>${nexts().map(ringing).join("") || "<li>Nothing in the next week.</li>"}</ul></div></div></section>
 <section><div class="head"><h2>Alarms and reminders</h2><button class="btn go" data-a="add">Add</button></div> <div class="als">${alarms.map((a) => `<div class="al ${a.on ? "" : "no"}"><time>${a.time}</time><button class="nm" data-a="edit" data-v="${a.id}"><b>${esc(a.label)}</b> <small>${repeats(a)}${a.skipped ? `, skips ${day(a.skipped)}` : ""}</small></button><button class="sw" role="switch" aria-checked="${a.on}" aria-label="${esc(a.label)}" data-a="switch" data-v="${a.id}"></button></div>`).join("")}</div></section>`;
         $("mins").oninput = () => {
           const minutes = Math.min(60, Number($("mins").value) || 0);
@@ -952,8 +953,9 @@
           $("mins").focus();
           $("mins").setSelectionRange(2, 2);
         };
-        $("mins").onkeydown = (event) =>
-          event.key === "Enter" && set && document.querySelector("[data-a=start]").click();
+        $("mins").onkeydown = (event) => {
+          if (event.key === "Enter" && set) document.querySelector("[data-a=start]").click();
+        };
         const el = $("dial");
         const turn = (event) => {
           const r = el.getBoundingClientRect(),

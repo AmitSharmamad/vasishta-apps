@@ -4,11 +4,18 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Calendar</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%23ffe45e%22/%3E%3Ctext x=%2216%22 y=%2222.5%22 font-family=%22Arial,sans-serif%22 font-size=%2219%22 font-weight=%22700%22 text-anchor=%22middle%22 fill=%22%23141416%22%3EC%3C/text%3E%3C/svg%3E" />
     <link
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap"
     />
     <style>
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          animation: none !important;
+          transition: none !important;
+        }
+      }
       :root {
         color-scheme: light dark;
       }
@@ -221,7 +228,10 @@
       }
       .gone .ev,
       .gone .dh {
-        opacity: 0.55;
+        color: var(--dim);
+      }
+      .gone .ev::before {
+        background: var(--dim);
       }
       .dy,
       .hrs {
@@ -1004,14 +1014,15 @@
       const y = (m) => (Math.max(OPEN, Math.min(SHUT, m)) - OPEN) * px;
 
       function block(d, list, [a, z]) {
-        const top = Math.max(y(a), ...list.filter((e) => e.to === a).map((e) => y(e.from) + 21)),
-          height = y(z) - top - 4;
+        const top = Math.max(y(a), ...list.filter((e) => e.to === a).map((e) => y(e.from) + 24)),
+          room = y(z) - top,
+          height = Math.min(room - 1, Math.max(24, room - 4));
         if (height <= 14) return "";
-        return `<button class="fr ${height < 38 ? "s" : ""}" style="top:${top + 2}px;height:${height}px" data-a="add" data-v="${d}|${a}|${z}" aria-label="Free ${day(d)}, ${hm(a)} to ${hm(z)}, plan something">${len(z - a)}<span>Plan</span></button>`;
+        return `<button class="fr ${height < 38 ? "s" : ""}" style="top:${top + Math.min(2, Math.max(0, room - height - 1))}px;height:${height}px" data-a="add" data-v="${d}|${a}|${z}" aria-label="Free ${day(d)}, ${hm(a)} to ${hm(z)}, plan something">${len(z - a)}<span>Plan</span></button>`;
       }
 
       function event(d, e, [lane, of]) {
-        const height = Math.max(21, (e.to - e.from) * px),
+        const height = Math.max(24, (e.to - e.from) * px),
           look = waits(e) ? "ask" : answer(e) === "no" ? "no" : "";
         return `<button class="ev ${look}" data-a="show" data-v="${e.id}" aria-label="${esc(e.title)}, ${W[wd(d)].slice(0, 3)} ${day(d)}, ${hm(e.from)} to ${hm(e.to % 1440)}${{ ask: ", to answer", no: ", declined" }[look] ?? ""}" style="top:${Math.min(y(e.from), (SHUT - OPEN) * px - 21)}px;height:${height}px;left:${(lane / of) * 100}%;width:${100 / of}%"><b>${esc(e.title)}</b> ${height > 36 ? `<small>${hm(e.from)} to ${hm(e.to % 1440)}</small>` : ""}</button>`;
       }
@@ -1039,7 +1050,8 @@
           left = at.scrollLeft,
           top = at.scrollTop,
           narrow = innerWidth < 560;
-        px = Math.max(0.74, (at.clientHeight - 62) / (SHUT - OPEN));
+        // At least 0.84 px a minute, so that half an hour is a target 24 px high (WCAG 2.5.8).
+        px = Math.max(0.84, (at.clientHeight - 62) / (SHUT - OPEN));
         const wide = at.clientWidth - 52;
         at.style.setProperty(
           "--w",

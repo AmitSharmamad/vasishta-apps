@@ -4,6 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Chat</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%232347b8%22/%3E%3Ctext x=%2216%22 y=%2222.5%22 font-family=%22Arial,sans-serif%22 font-size=%2219%22 font-weight=%22700%22 text-anchor=%22middle%22 fill=%22%23fff%22%3EC%3C/text%3E%3C/svg%3E" />
     <link
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap"
@@ -116,7 +117,8 @@
         --bg: light-dark(#f4f1ea, #16171a);
         --paper: light-dark(#fffdf8, #1f2024);
         --ink: light-dark(#1d2430, #e9e7e1);
-        --dim: light-dark(#6b6f78, #9a9ca3);
+        --dim: light-dark(#62666f, #9a9ca3);
+        --on: light-dark(#fff, #16171a);
         --line: light-dark(#e2ddd1, #2f3036);
         --blue: light-dark(#2347b8, #8ea7ff);
         --amber: light-dark(#9a5000, #ffb14d);
@@ -280,12 +282,12 @@
       .btn.go {
         background: var(--blue);
         border-color: var(--blue);
-        color: #fff;
+        color: var(--on);
       }
       .btn.warn {
         background: var(--amber);
         border-color: var(--amber);
-        color: #fff;
+        color: var(--on);
       }
       .small {
         min-height: 36px;
@@ -828,7 +830,7 @@
       sighted();
       const FORM = { "content-type": "application/x-www-form-urlencoded" };
       const COLOURS = [
-        "#c4561d",
+        "#b44c15",
         "#6a45c0",
         "#1f7a62",
         "#2347b8",
