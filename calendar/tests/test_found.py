@@ -124,6 +124,14 @@ def test_an_address_or_a_body_not_in_utf_8_is_malformed(app: App) -> None:
     refused(app.api.post("/events", content=text, headers=JSON), "malformed")
 
 
+@pytest.mark.parametrize("encoding", ["utf-16-le", "utf-16-be", "utf-32-le"])
+def test_a_body_in_utf_16_without_its_mark_is_malformed(app: App, encoding: str) -> None:
+    """Rule 36: its bytes are UTF-8 too, with zeros between the letters, and it was taken."""
+    text = json.dumps(body(*WHEN)).encode(encoding)
+    refused(app.api.post("/events", content=text, headers=JSON), "malformed")
+    assert app.changes() == []
+
+
 def test_the_same_last_day_written_another_way_is_no_change(app: App) -> None:
     """Rule 13: it undid the single changes."""
     made = make(app, *WHEN, repeat={"every": "day", "until": "20270327"})

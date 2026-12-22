@@ -102,6 +102,20 @@ func everyCount(t *testing.T) []int {
 	return counts
 }
 
+// A null inside a list is refused too (42), and not read as 0 or as an empty text.
+func TestANullInAListIsMalformed(t *testing.T) {
+	a := start(t)
+	a.unchanged(func() {
+		for _, name := range []string{"days", "devices", "acts"} {
+			data := small()
+			data["start"] = "2027-03-22T00:00:00+01:00"
+			data[name] = []any{nil}
+			a.refusedControl(400, "malformed", "POST", "/reset", data)
+		}
+		a.refusedControl(400, "malformed", "POST", "/happen", record{"name": "webhook_delay", "release": []any{nil}})
+	})
+}
+
 // The changes name exactly what is different, and a reset with other data starts them anew.
 func TestChangesNameWhatIsDifferent(t *testing.T) {
 	a := start(t)

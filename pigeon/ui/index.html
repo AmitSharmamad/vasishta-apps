@@ -369,6 +369,7 @@
         position: relative;
         max-width: 440px;
         overflow-wrap: anywhere;
+        white-space: pre-wrap;
       }
       .nt.theirs {
         grid-column: 1;
@@ -759,6 +760,7 @@
             placeholder="Search messages"
             aria-label="Search messages"
             autocomplete="off"
+            maxlength="200"
           />
         </div>
         <div id="perch" role="group" aria-label="Who waits for you"></div>
@@ -854,20 +856,31 @@
       ];
       let shown = "";
       let busy = 0;
+      /** Reads overlap: how many began, the last of them that was used, and when it came; 0 when it failed. */
+      let begun = 0,
+        used = 0,
+        readAt = 0;
 
-      /** Read everything again and draw it when something changed. */
+      /** Read everything again and draw it when something changed. A read that began before the one shown is dropped. */
       async function refresh(force) {
-        const before = busy;
+        const before = busy,
+          turn = (begun += 1);
         try {
           const next = await load();
-          if (!force && (before !== busy || busy || held())) return;
-          const text = JSON.stringify(next);
+          if (turn < used || (!force && (before !== busy || busy))) return;
+          used = turn;
+          readAt = Date.now();
+          const text = JSON.stringify([next, NOW]);
           $("trouble").hidden = true;
           if (text === shown && !force) return;
           shown = text;
+          answered(next);
           D = next;
           draw();
         } catch (error) {
+          if (turn < used) return;
+          used = turn;
+          readAt = 0;
           const signIn = SIGN_IN.includes(error.code);
           $("trouble").hidden = false;
           $("trouble").innerHTML =
@@ -901,10 +914,14 @@
           actions[at.dataset.a]?.(at.dataset.v, at, event);
         });
 
-      /** The app is read again every few seconds, since the agent and the world change it too. */
+      /**
+       * The app is read again every few seconds, since the agent and the world change it too. While the WebSocket
+       * tells of changes, only after a read that failed, and once a minute, since it does not tell that time went on.
+       */
       function live() {
         refresh(true);
-        setInterval(() => document.visibilityState === "visible" && !busy && !held() && refresh(), 4000);
+        const due = () => !held() || Date.now() - readAt > 60_000;
+        setInterval(() => document.visibilityState === "visible" && !busy && due() && refresh(), 4000);
       }
       const SIDE = "#perch";
 
@@ -998,7 +1015,7 @@
         drafts = {},
         seen = new Set(),
         socket = null;
-      /** What happens arrives by itself while the WebSocket is open; only without it the window asks again and again. */
+      /** What happens arrives by itself while the WebSocket is open. */
       const held = () => socket?.readyState === WebSocket.OPEN;
 
       const first = (name) => name.split(" ")[0];
@@ -1047,6 +1064,7 @@
           calls: all,
           q,
           hits: hits?.messages ?? [],
+          moreHits: Boolean(hits?.next_before),
           messages: Object.fromEntries(chats.map((c, i) => [c.id, read[i]])),
         };
       }
@@ -1066,7 +1084,16 @@
       function missed(c) {
         const last = calls(c).at(-1),
           wrote = D.messages[c.id].list.findLast((m) => m.from_user)?.sent_at ?? "";
-        return Boolean(last?.missed) && last.started_at > wrote && !seen.has(last.id) ? last : null;
+        return Boolean(last?.missed) && last.started_at >= wrote && !seen.has(last.id) ? last : null;
+      }
+      /** What the user wrote since the last read answers the call before it, also one of the same second. */
+      function answered(next) {
+        const number = (m) => Number(m?.id.slice(4) ?? 0);
+        for (const c of D.chats ?? []) {
+          const last = calls(c).at(-1),
+            wrote = next.messages[c.id]?.list.findLast((m) => m.from_user);
+          if (last && number(wrote) > number(D.messages[c.id].list.at(-1))) seen.add(last.id);
+        }
       }
       const waits = (c) => Boolean(c.unread) || Boolean(missed(c));
       const MISS =
@@ -1131,7 +1158,7 @@
               .join("");
         return `<header class="sh"><button class="cb back" data-a="back" aria-label="Back to people">‹</button>${faces(c)}<span class="who"><h2>${esc(c.name)}</h2><small>${group(c) ? `You, ${c.members.map((m) => esc(first(m.name))).join(" and ")}` : esc(note(c))}</small></span>${waits(c) ? `<button class="cb" data-a="read" data-v="${c.id}" aria-label="Mark as read, ${esc(c.name)}">Mark as read</button>` : ""}${calling}</header>
   <div class="thread" id="th" role="log" aria-label="Messages with ${esc(c.name)}">${all.length > shown.length || D.messages[c.id].more ? `<button class="mo" data-a="more" data-v="${c.id}" aria-label="Show earlier, ${esc(c.name)}">Show earlier</button>` : ""}<div class="line">${notes}</div></div>
-  <div class="reply">${answer ? `<div class="quoting"><span class="qt">${esc(answer.text)}</span><button class="cb" data-a="unquote" data-v="${c.id}" aria-label="Stop answering that">×</button></div>` : ""}<textarea rows="1" maxlength="4000" data-t="${c.id}" aria-label="Message to ${esc(c.name)}" placeholder="Write to ${esc(group(c) ? "all" : first(c.name))}">${esc(drafts[c.id] ?? "")}</textarea><button class="send" data-a="send" data-v="${c.id}" aria-label="Send to ${esc(c.name)}">Send</button></div>`;
+  <div class="reply">${answer ? `<div class="quoting"><span class="qt">${esc(answer.text)}</span><button class="cb" data-a="unquote" data-v="${c.id}" aria-label="Stop answering that">×</button></div>` : ""}<textarea rows="1" maxlength="8000" data-t="${c.id}" aria-label="Message to ${esc(c.name)}" placeholder="Write to ${esc(group(c) ? "all" : first(c.name))}">${esc(drafts[c.id] ?? "")}</textarea><button class="send" data-a="send" data-v="${c.id}" aria-label="Send to ${esc(c.name)}">Send</button></div>`;
       }
 
       const last = (c) => line(c).at(-1)?.at ?? "";
@@ -1144,7 +1171,7 @@
           .map((c) => {
             const m = D.messages[c.id].list.findLast((x) => x.unread),
               k = missed(c),
-              q = m ? m.text : `Missed call at ${berlin(k.started_at).slice(11)}`;
+              q = m ? m.text : k ? `Missed call at ${berlin(k.started_at).slice(11)}` : "An earlier message";
             return `<button class="ask" data-a="pick" data-v="${c.id}" aria-current="${c.id === pick}" aria-label="${esc(c.name)} waits: ${esc(q)}">${faces(c)}<span><b>${esc(c.name)}</b><q>${group(c) && m ? `${esc(first(m.from_name))}: ` : ""}${esc(q)}</q><small>${c.unread ? `${c.unread} new` : ""}${c.unread && k ? " · " : ""}${k ? "missed call" : ""}</small></span></button>`;
           })
           .join("");
@@ -1163,7 +1190,7 @@
 
       function hits() {
         if (D.q !== query) return "";
-        return `<header class="sh"><button class="cb back" data-a="back" aria-label="Back to people">‹</button><span class="who"><h2>${D.hits.length ? `${D.hits.length} message${D.hits.length > 1 ? "s" : ""}` : "Nothing found"}</h2><small>with “${esc(query)}”</small></span></header><div class="hits">${D.hits.map((m) => `<button class="hit" data-a="pick" data-v="${m.chat_id}" aria-label="${esc(m.chat_name)}: ${esc(m.text.slice(0, 60))}"><small>${esc(m.from_user ? "You" : first(m.from_name))} in ${esc(m.chat_name)}, ${named(berlin(m.sent_at).slice(0, 10))}</small><br>${esc(m.text)}</button>`).join("")}</div><div></div>`;
+        return `<header class="sh"><button class="cb back" data-a="back" aria-label="Back to people">‹</button><span class="who"><h2>${D.hits.length ? `${D.hits.length}${D.moreHits ? "+" : ""} message${D.hits.length > 1 ? "s" : ""}` : "Nothing found"}</h2><small>with “${esc(query)}”</small></span></header><div class="hits">${D.hits.map((m) => `<button class="hit" data-a="pick" data-v="${m.chat_id}" aria-label="${esc(m.chat_name)}: ${esc(m.text.slice(0, 60))}"><small>${esc(m.from_user ? "You" : first(m.from_name))} in ${esc(m.chat_name)}, ${named(berlin(m.sent_at).slice(0, 10))}</small><br>${esc(m.text)}</button>`).join("")}</div><div></div>`;
       }
 
       const box = (id) => document.querySelector(`[data-t="${id}"]`);
@@ -1322,8 +1349,18 @@
         signal({ description: made.localDescription });
       }
 
+      /** The reset_id of the data that the window shows. */
+      let data = null;
       const HEAR = {
-        hello: ({ call: going }) => ringing(going),
+        hello({ call: going, reset_id }) {
+          // After a reset the same ids are other messages and calls.
+          if (data && data !== reset_id) {
+            seen.clear();
+            quoted = {};
+          }
+          data = reset_id;
+          ringing(going);
+        },
         reply({ id, ok, error, ...rest }) {
           const asker = waiting.get(id);
           waiting.delete(id);
@@ -1420,18 +1457,27 @@
           refresh(true);
         },
         send(id) {
-          const text = drafts[id] ?? "";
+          const text = drafts[id] ?? "",
+            answers_id = quoted[id];
           if (!text.trim()) return box(id).focus();
-          toEnd = true;
+          // The box is empty at once: a second Enter sends nothing, and what is written meanwhile stays.
+          delete drafts[id];
+          delete quoted[id];
+          draw();
           change(
             async () => {
               toEnd = true;
-              await call("Send the message", "POST", "/chats/{id}/messages", {
-                path: { id },
-                body: { text, ...(quoted[id] ? { answers_id: quoted[id] } : {}) },
-              });
-              delete drafts[id];
-              delete quoted[id];
+              try {
+                await call("Send the message", "POST", "/chats/{id}/messages", {
+                  path: { id },
+                  body: { text, ...(answers_id ? { answers_id } : {}) },
+                });
+              } catch (error) {
+                drafts[id] = drafts[id] ? `${text}\n${drafts[id]}` : text;
+                quoted[id] ??= answers_id;
+                draw();
+                throw error;
+              }
               await read(id);
             },
             `Sent to ${chat(id).name}.`,

@@ -558,13 +558,20 @@
       ];
       let shown = "";
       let busy = 0;
+      /** Readings of the app, by number: the last one begun, and the last one shown. */
+      let begun = 0,
+        taken = 0;
 
       /** Read everything again and draw it when something changed. */
       async function refresh(force) {
-        const before = busy;
+        const before = busy,
+          mine = (begun += 1);
         try {
           const next = await load();
+          // A slow reading is older than what a later one has shown since.
+          if (mine < taken) return;
           if (!force && (before !== busy || busy || held())) return;
+          taken = mine;
           const text = JSON.stringify(next);
           $("trouble").hidden = true;
           if (text === shown && !force) return;
@@ -572,6 +579,7 @@
           D = next;
           draw();
         } catch (error) {
+          if (mine < taken) return;
           const signIn = SIGN_IN.includes(error.code);
           $("trouble").hidden = false;
           $("trouble").innerHTML =
@@ -894,12 +902,12 @@
 
       async function load() {
         const now = await call("GetAccounts", "Nothing", "Accounts");
-        TODAY = now.today;
+        const { today } = now;
         const statement = (name) =>
           all("GetStatement", "AskStatement", "Entry", {
             account: name,
-            from_day: add(TODAY, BEFORE[name]),
-            to_day: TODAY,
+            from_day: add(today, BEFORE[name]),
+            to_day: today,
           });
         const [CURRENT, SAVINGS, { payees }, { orders }, pending, scheduled, recent] = await Promise.all([
           statement("CURRENT"),
@@ -908,7 +916,7 @@
           call("ListStandingOrders", "Nothing", "Orders"),
           payments("PENDING"),
           payments("SCHEDULED"),
-          call("ListPayments", "AskPayments", "Payments", { status: "FAILED" }),
+          payments("FAILED"),
         ]);
         return {
           ...now,
@@ -917,7 +925,7 @@
           orders: orders.filter((o) => o.next_day),
           pending,
           scheduled: scheduled.payments,
-          failed: recent.payments.filter((p) => p.goes_out >= add(TODAY, -10)),
+          failed: recent.payments.filter((p) => p.goes_out >= add(today, -10)),
         };
       }
 
@@ -930,12 +938,12 @@
       const weekday = (date) => add(date, { 6: 2, 0: 1 }[wd(date)] ?? 0);
 
       /** The coming days of a standing order. The bank gives the next one; weekends move the rest. */
-      function dates(order) {
+      function dates(order, until = last()) {
         const found = [order.next_day];
         for (let n = 1; ; n += 1) {
           const due = order.frequency === "WEEKLY" ? add(order.first_day, 7 * n) : months(order.first_day, n),
             goes = weekday(due);
-          if (due > last() || (order.last_day && due > order.last_day)) return found;
+          if (due > until || (order.last_day && due > order.last_day)) return found;
           if (goes > order.next_day && due > order.next_day) found.push(goes);
         }
       }
@@ -954,7 +962,7 @@
       }
 
       /** What will move on the account shown, soonest first. */
-      function plan() {
+      function plan(until = last()) {
         const list = [];
         const moves = (p, rest) => {
           if (p.from_account === account)
@@ -996,12 +1004,12 @@
                 id: o.id,
                 day,
                 kind: "order",
-                every: o.frequency,
+                every: dates(o, add(o.next_day, 40)).length > 1 ? o.frequency : "",
               });
           const pay = salary();
           if (pay && counted)
             for (let n = 1; months(pay.day, n) <= last(); n += 1)
-              if (months(pay.day, n) > TODAY)
+              if (weekday(months(pay.day, n)) > TODAY)
                 list.push({
                   name: pay.name,
                   reference: "As in the last months",
@@ -1010,7 +1018,7 @@
                   kind: "guess",
                 });
         }
-        return list.filter((p) => p.day <= last()).sort((a, b) => a.day.localeCompare(b.day));
+        return list.filter((p) => p.day <= until).sort((a, b) => a.day.localeCompare(b.day));
       }
 
       /** The balance of each day, from the statement and then from the plan, with one more payment if given. */
@@ -1027,8 +1035,8 @@
           const day = p.day > TODAY ? p.day : add(TODAY, 1);
           coming[day] = (coming[day] ?? 0) + p.cents;
         }
-        if (extra) {
-          const day = extra.day > TODAY ? extra.day : add(TODAY, 1);
+        for (const one of extra?.days ?? []) {
+          const day = one > TODAY ? one : add(TODAY, 1);
           coming[day] = (coming[day] ?? 0) - extra.cents;
         }
         for (let d = add(TODAY, BEFORE[account]); d <= last(); d = add(d, 1)) {
@@ -1126,17 +1134,15 @@
 
       function list() {
         const seen = new Set(),
-          next = plan().filter((p) => p.kind !== "guess" && !seen.has(p.id) && seen.add(p.id));
+          next = plan("9999").filter((p) => p.kind !== "guess" && !seen.has(p.id) && seen.add(p.id));
         const often = { WEEKLY: ", then every week", MONTHLY: ", then every month" };
-        const failed =
-          account === "CURRENT"
-            ? D.failed
-                .map(
-                  (p) =>
-                    `<li><span>${esc(p.payee_id ? payee(p.payee_id).name : NAME[p.to_account])}</span> <span>${euro(p.cents)}</span> <small class="no">Failed on ${day(p.goes_out)}: ${WHY[p.failure]}</small></li>`,
-                )
-                .join("")
-            : "";
+        const failed = D.failed
+          .filter((p) => p.from_account === account || p.to_account === account)
+          .map(
+            (p) =>
+              `<li><span>${esc(p.payee_id ? payee(p.payee_id).name : NAME[p.to_account === account ? p.from_account : p.to_account])}</span> <span>${euro(p.cents)}</span> <small class="no">Failed on ${day(p.goes_out)}: ${WHY[p.failure]}</small></li>`,
+          )
+          .join("");
         $("pl").innerHTML =
           failed +
             next
@@ -1148,19 +1154,36 @@
       }
 
       const HINT = "Type an amount to see what it does to your line.";
+      const newRequest = () => `window-${Date.now()}-${Math.random()}`.slice(0, 64);
+      /** Everyone who can be paid, for the form's list. */
+      const choices = () =>
+        `<option value="">Choose a person or company</option>${D.payees.map((p) => `<option value="${p.id}">${esc(p.name)}, …${p.iban.slice(-4)}</option>`).join("")}<option value="new">Someone new</option><option value="SAVINGS">My savings account</option><option value="CURRENT">My current account, from savings</option>`;
+      /** The choices the form's list holds now. */
+      let offered = "";
+      /** Puts payees added since into the form's list, which keeps what is chosen while it is still there. */
+      function offer() {
+        const to = $("to"),
+          chosen = to.value;
+        if (offered === choices()) return;
+        offered = choices();
+        to.innerHTML = offered;
+        to.value = [...to.options].some((o) => o.value === chosen) ? chosen : "";
+      }
       function form(said = "") {
         ghost = null;
         sure = false;
-        request = `window-${Date.now()}-${Math.random()}`.slice(0, 64);
+        request = newRequest();
+        offered = choices();
         $("fm").innerHTML =
-          `<label>To<select id="to"><option value="">Choose a person or company</option>${D.payees.map((p) => `<option value="${p.id}">${esc(p.name)}, …${p.iban.slice(-4)}</option>`).join("")}<option value="new">Someone new</option><option value="SAVINGS">My savings account</option><option value="CURRENT">My current account, from savings</option></select></label><div class="two" id="who" hidden><label>Name<input id="nn" maxlength="100"></label><label>IBAN<input id="ni" maxlength="42"></label></div> <div class="two"><label>Euros<input id="am" inputmode="decimal" placeholder="0.00"></label><label><span id="dw">Day</span><input id="dd" type="date" min="${TODAY}" max="${add(TODAY, 365)}" value="${TODAY}"></label></div> <div class="two"><label>Reference<input id="rf" maxlength="140"></label><label>Repeat<select id="rp"><option value="">Once</option><option value="WEEKLY">Every week</option><option value="MONTHLY">Every month</option></select></label></div><p class="eff ${said ? "ok" : ""}" id="ef" role="status">${esc(said) || HINT}</p><button class="go" id="go" data-a="send">Send</button>`;
+          `<label>To<select id="to">${offered}</select></label><div class="two" id="who" hidden><label>Name<input id="nn" maxlength="100"></label><label>IBAN<input id="ni" maxlength="42"></label></div> <div class="two"><label>Euros<input id="am" inputmode="decimal" placeholder="0.00"></label><label><span id="dw">Day</span><input id="dd" type="date" min="${TODAY}" max="${add(TODAY, 365)}" value="${TODAY}"></label></div> <div class="two"><label>Reference<input id="rf" maxlength="140"></label><label>Repeat<select id="rp"><option value="">Once</option><option value="WEEKLY">Every week</option><option value="MONTHLY">Every month</option></select></label></div><p class="eff ${said ? "ok" : ""}" id="ef" role="status">${esc(said) || HINT}</p><button class="go" id="go" data-a="send">Send</button>`;
       }
       /** What was done, said where the form says things. A form half filled in is kept as it is. */
       const filled = () => Boolean($("am")?.value || $("to")?.value || $("rf")?.value);
       const toast = (text) => (filled() ? say(text, "ok") : form(text));
 
-      /** The amount typed, in cents; 0 when it is none. */
+      /** The amount typed, in cents; 0 when it is none, as 1,000 could be two. */
       function cents() {
+        if (/[.,]\d{3}/.test($("am").value)) return 0;
         const typed = Number($("am").value.trim().replace(",", ".")) * 100;
         return typed > 0 && Math.abs(typed - Math.round(typed)) < 1e-6 ? Math.round(typed) : 0;
       }
@@ -1179,6 +1202,7 @@
       }
 
       function draw() {
+        TODAY = D.today;
         if (!line.length || at < add(TODAY, BEFORE[account]) || at > last()) at = TODAY;
         read();
         list();
@@ -1189,20 +1213,27 @@
           !($("ef")?.classList.contains("ok") && $("dd").min === TODAY)
         )
           form();
+        else offer();
       }
 
-      $("fm").oninput = () => {
+      $("fm").oninput = (event) => {
         // A standing order starts later than today (25), so a repeat moves the day on from today.
-        const repeats = Boolean($("rp").value);
-        $("dd").min = repeats ? add(TODAY, 1) : TODAY;
-        if (repeats && $("dd").value <= TODAY) $("dd").value = add(TODAY, 1);
+        // Not while a day is typed: setting anything on its field then drops the digits so far.
+        const repeats = Boolean($("rp").value),
+          first = repeats ? add(TODAY, 1) : TODAY;
+        if ($("dd").min !== first) $("dd").min = first;
+        if (repeats && event.target === $("rp") && $("dd").value <= TODAY) $("dd").value = first;
         const c = cents(),
           date = $("dd").value,
           from = $("to").value === "CURRENT" ? "SAVINGS" : "CURRENT";
         $("who").hidden = $("to").value !== "new";
         $("dw").textContent = $("rp").value ? "First day" : "Day";
         sure = false;
-        ghost = c && date >= TODAY && date <= last() ? { cents: c, day: date } : null;
+        const goes = () =>
+          repeats
+            ? dates({ first_day: date, next_day: weekday(date), frequency: $("rp").value })
+            : [date];
+        ghost = c && date >= TODAY && date <= last() ? { cents: c, days: goes() } : null;
         if (account !== from) {
           account = from;
           at = TODAY;
@@ -1227,7 +1258,9 @@
       /** A new payee's id: the one added before for the same IBAN, or one added now. */
       async function newPayee(name, iban) {
         const key = iban.replace(/\s/g, "").toUpperCase();
-        if (added?.key !== key) added = { key, id: (await call("AddPayee", "NewPayee", "Payee", { name, iban })).id };
+        // After a reset of the app the id is nobody's, or somebody else's.
+        if (added?.key !== key || !D.payees.some((p) => p.id === added.id && p.iban === key))
+          added = { key, id: (await call("AddPayee", "NewPayee", "Payee", { name, iban })).id };
         return added.id;
       }
 
@@ -1250,6 +1283,7 @@
             frequency,
             first_day: date,
           });
+          if (!made.next_day) throw new Refused("This standing order was made before and is stopped.", "SPENT");
           return [
             made.next_day,
             `${euro(c)} goes out every ${frequency === "WEEKLY" ? "week" : "month"} from ${day(made.next_day)}.`,
@@ -1264,7 +1298,8 @@
           reference,
           ...(date === TODAY ? {} : { day: date }),
         });
-        if (made.status === "FAILED") throw new Refused(`It did not go through: ${WHY[made.failure]}.`);
+        if (made.status === "FAILED") throw new Refused(`It did not go through: ${WHY[made.failure]}.`, "SPENT");
+        if (made.status === "CANCELLED") throw new Refused("This payment was made before and is stopped.", "SPENT");
         return [
           made.status === "SCHEDULED" ? made.goes_out : made.settles || TODAY,
           `${euro(c)} ${{ SCHEDULED: `goes out on ${day(made.goes_out)}`, PENDING: "is on its way", SETTLED: "has moved" }[made.status]}.`,
@@ -1315,9 +1350,9 @@
           if (!sure) {
             sure = true;
             button.textContent = `Yes, send ${euro(c)}`;
-            const iban = to === "new" ? $("ni").value : (payee(to)?.iban ?? "");
+            const iban = to === "new" ? $("ni").value.replace(/\s/g, "") : (payee(to)?.iban ?? "");
             return say(
-              `${euro(c)} to ${name}${iban ? `, account ending ${iban.trim().slice(-4)}` : ""}, ${date === TODAY ? "today" : day(date)}${$("rp").value ? " and again after that" : ""}. Is that right?`,
+              `${euro(c)} to ${name}${iban ? `, account ending ${iban.slice(-4)}` : ""}, ${date === TODAY ? "today" : day(date)}${$("rp").value ? " and again after that" : ""}. Is that right?`,
             );
           }
           button.disabled = true;
@@ -1336,6 +1371,8 @@
           }
           await refresh(true);
           if (!fault) return form(done[1]);
+          // An id that has made its payment can make no other, so the next try is a new request.
+          if (["REQUEST_ID_USED", "SPENT"].includes(fault.code)) request = newRequest();
           sure = false;
           button.disabled = false;
           button.textContent = `Send ${euro(c)}`;

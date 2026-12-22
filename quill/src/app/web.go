@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"context"
 	"crypto/rand"
+	"database/sql"
 	_ "embed"
 	"encoding/hex"
 	"encoding/json"
@@ -58,13 +59,29 @@ func write(rw http.ResponseWriter, status int, answer any) {
 	}
 }
 
+// date sets an answer's Date, the app's time.
+func (s *server) date(rw http.ResponseWriter) {
+	rw.Header().Set("Date", s.w.Now().Time().UTC().Format(http.TimeFormat))
+}
+
+// dated gives every answer the app's time, those the mux makes by itself too.
+func (s *server) dated(mux http.Handler) http.Handler {
+	return http.HandlerFunc(func(rw http.ResponseWriter, r *http.Request) {
+		s.date(rw)
+		mux.ServeHTTP(rw, r)
+	})
+}
+
 // run answers with what an operation gave, its status for success.
 func (s *server) run(status int, scope string, h handler) http.HandlerFunc {
 	return func(rw http.ResponseWriter, r *http.Request) {
-		rw.Header().Set("Date", s.w.Now().Time().UTC().Format(http.TimeFormat))
 		a := asked{Request: r, rw: rw}
 		if scope != "" {
-			got, ok := s.signedIn(r)
+			got, ok, err := s.signedIn(r)
+			if err != nil {
+				broken(rw, err)
+				return
+			}
 			if !ok {
 				fail(rw, 401, "not_signed_in", "send Authorization: Bearer with a token from POST /oauth/token")
 				return
@@ -76,14 +93,15 @@ func (s *server) run(status int, scope string, h handler) http.HandlerFunc {
 			a.scope = got
 		}
 		answer, err := h(a)
+		// The operation may have moved the time.
+		s.date(rw)
 		var f *Fault
 		switch {
 		case errors.As(err, &f):
 			fail(rw, f.Status, f.Code, f.Message)
 		case errors.Is(err, errStreamed):
 		case err != nil:
-			log.Print(err)
-			fail(rw, 500, "broken", "something went wrong in Quill")
+			broken(rw, err)
 		case answer == nil:
 			rw.WriteHeader(http.StatusNoContent)
 		default:
@@ -94,6 +112,12 @@ func (s *server) run(status int, scope string, h handler) http.HandlerFunc {
 			write(rw, code, answer)
 		}
 	}
+}
+
+// broken answers what failed in the app itself.
+func broken(rw http.ResponseWriter, err error) {
+	log.Print(err)
+	fail(rw, 500, "broken", "something went wrong in Quill")
 }
 
 // created is an answer whose status is not the operation's usual one.
@@ -126,26 +150,29 @@ func missing(mux *http.ServeMux, what string) handler {
 
 func malformed(message string) error { return &Fault{400, "malformed", message} }
 
-// signedIn reads the token, and gives its scope.
-func (s *server) signedIn(r *http.Request) (string, bool) {
+// signedIn reads the token, and gives its scope; an error says that it could not be looked up.
+func (s *server) signedIn(r *http.Request) (string, bool, error) {
 	token, ok := strings.CutPrefix(r.Header.Get("Authorization"), "Bearer ")
 	if !ok || token == "" {
-		return "", false
+		return "", false, nil
 	}
 	var scope, id string
 	err := s.w.db.QueryRowContext(r.Context(), "SELECT scope, client FROM tokens WHERE token = ? AND expires > ?", token, realNow().Unix()).Scan(&scope, &id)
+	if errors.Is(err, sql.ErrNoRows) {
+		return "", false, nil
+	}
 	if err != nil {
-		return "", false
+		return "", false, err
 	}
 	// Tokens outlive a reset; the clients are the data's, so a token is only as good as its client now.
 	c, ok := s.w.client(id)
 	if !ok {
-		return "", false
+		return "", false, nil
 	}
 	if !slices.Contains(c.Scopes, "trade") {
 		scope = "read"
 	}
-	return scope, true
+	return scope, true, nil
 }
 
 // body reads a JSON object into v, refusing names it does not know.
@@ -202,7 +229,6 @@ func API(w *World, origins []string) http.Handler {
 	s := &server{w: w, origins: origins}
 	mux := http.NewServeMux()
 	mux.HandleFunc("GET /openapi.json", func(rw http.ResponseWriter, _ *http.Request) {
-		rw.Header().Set("Date", w.Now().Time().UTC().Format(http.TimeFormat))
 		rw.Header().Set("Content-Type", "application/json")
 		rw.Write(openapi)
 	})
@@ -225,7 +251,7 @@ func API(w *World, origins []string) http.Handler {
 	mux.HandleFunc("POST /webhooks", s.run(201, "trade", s.addWebhook))
 	mux.HandleFunc("DELETE /webhooks/{id}", s.run(204, "trade", func(a asked) (any, error) { return nil, s.w.Drop(a.Context(), "webhooks", "wh_", a.PathValue("id")) }))
 	mux.HandleFunc("/", s.run(404, "", missing(mux, "a call of Quill")))
-	return mux
+	return s.dated(mux)
 }
 
 // tokenLife is long, since Vasishta keeps the token it was given and does not ask again.
@@ -402,7 +428,6 @@ func (s *server) candles(a asked) (any, error) {
 
 // stream checks the token or the ticket and the stocks asked for, then streams.
 func (s *server) stream(rw http.ResponseWriter, r *http.Request) {
-	rw.Header().Set("Date", s.w.Now().Time().UTC().Format(http.TimeFormat))
 	origin := ""
 	if o := r.Header.Get("Origin"); o != "" && slices.Contains(s.origins, o) {
 		origin = o
@@ -425,7 +450,10 @@ func (s *server) stream(rw http.ResponseWriter, r *http.Request) {
 			fail(rw, 401, "not_signed_in", "the ticket is unknown, used or older than 60 seconds")
 			return
 		}
-	} else if _, ok := s.signedIn(r); !ok {
+	} else if _, ok, err := s.signedIn(r); err != nil {
+		broken(rw, err)
+		return
+	} else if !ok {
 		fail(rw, 401, "not_signed_in", "send Authorization: Bearer, or ticket= from POST /stream/tickets")
 		return
 	}

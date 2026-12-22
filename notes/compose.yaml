@@ -27,6 +27,8 @@ services:
       retries: 12
   db:
     image: mongo:7@sha256:4b5bf3c2bb7516164f6dcb44acce4fdcb428abfe5771a1128304a0f34ab9ff7c
+    # A full disk, for one, makes mongod stop itself; the data is whole at its next start.
+    restart: on-failure
     # A replica set of one, since only a set can change several documents whole or not at all. With
     # passwords on, a set wants a key file; nobody else joins it, so each start makes its own.
     # The file "making" is there until users.js has made the users. Found at a start, it means that

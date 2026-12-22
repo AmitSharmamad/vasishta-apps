@@ -126,10 +126,8 @@ func NewWorld(data *Data) (*World, error) {
 		cities: map[string]*city{}, byCode: map[string]*airport{}, flights: map[string]*flight{},
 		byDay: map[Day][]*flight{}, busy: data.BusyDays,
 	}
-	for day := range data.BusyDays {
-		if _, err := ParseDay(string(day), "busy_days"); err != nil {
-			return nil, err
-		}
+	if err := realDays("busy_days", data.BusyDays); err != nil {
+		return nil, err
 	}
 	if err := world.addPlaces(data); err != nil {
 		return nil, err

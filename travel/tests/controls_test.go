@@ -2,6 +2,7 @@ package tests
 
 import (
 	"net/http"
+	"strings"
 	"testing"
 	"time"
 )
@@ -78,6 +79,24 @@ func TestTheTimeEndsWithTheYear9998(t *testing.T) {
 	data := small()
 	data["flights"] = []Object{last}
 	a.isRefusal(a.control(http.MethodPost, "/reset", data), "malformed")
+	stay := Object{"hotel": "sol", "room": "double", "rooms": 1, "guests": 1, "check_in": "9999-01-01", "check_out": "9999-01-02"}
+	for what, value := range map[string]any{
+		"busy_days":            Object{"9999-01-01": 5},
+		"seats_sold_to_others": []Object{{"traveller": ben, "flight": "SL 1", "day": "9999-01-01", "seats": 1}},
+		"rooms_sold_to_others": []Object{{"traveller": ben, "hotel": "sol", "room": "double", "check_in": "9999-01-01", "check_out": "9999-01-02", "rooms": 1}},
+		"so_far": []Object{{
+			"at": "2027-03-20T08:00:00Z", "do": "book", "booking": "SKY-20000", "fare": "prepaid", "travellers": []string{ann},
+			"payment": "card", "stay": stay,
+		}},
+	} {
+		data := small()
+		data[what] = value
+		reply := a.control(http.MethodPost, "/reset", data)
+		a.isRefusal(reply, "malformed")
+		if message := string(text(t, reply.Body)); !strings.Contains(message, "after the year 9998") {
+			t.Error(what, message)
+		}
+	}
 	same(t, "the data", a.state(), before)
 	a.forward("9998-12-31T23:59:59Z")
 	a.rooms("9999-01-01", "9999-01-03", 1)

@@ -134,6 +134,16 @@ def test_a_move_by_the_organiser_is_told(app: App, inbox: Inbox) -> None:
     assert replies(read(app, "ev_1")) == {ANN: "waiting", CARA: "waiting"}
 
 
+def test_a_move_to_the_same_time_is_no_move_and_is_not_told(app: App, inbox: Inbox) -> None:
+    """Webhooks: the user's answer stood, and yet they were told of a move."""
+    bens(app)
+    hook(app, inbox, BOTH)
+    good(reply(app, "ev_1", "yes"))
+    same = {"start": f"{WHEN[0]}:00", "end": f"{WHEN[1]}:00"}
+    assert replies(good(app.happen("move", event="ev_1", **same)))[ANN] == "yes"
+    inbox.wait(0)
+
+
 def test_what_does_not_concern_the_user_is_not_told(app: App, inbox: Inbox) -> None:
     """Webhooks: an answer to another's event, a move of an event without the user, a booking."""
     hidden = body(*WHEN, people=[CARA])

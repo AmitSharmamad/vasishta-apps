@@ -161,8 +161,7 @@ def api(store: Store, key: str, address: str) -> FastAPI:
         # Answered here rather than by the server around it, so that it is dated too.
         except Exception as error:
             answer = failed(request, error)
-        now = await run_in_threadpool(store.read, lambda book: book.now)
-        answer.headers["Date"] = format_datetime(now.astimezone(UTC), usegmt=True)
+        answer.headers["Date"] = format_datetime(store.now.astimezone(UTC), usegmt=True)
         return answer
 
     def write(act: Callable[[Book], Page]) -> object:

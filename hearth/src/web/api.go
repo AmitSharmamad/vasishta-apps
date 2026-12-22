@@ -42,18 +42,19 @@ type home struct{ store *store.Store }
 
 // API is what the agent calls. Everything but the two files needs the key.
 func API(kept *store.Store, key string) http.Handler {
-	routes := home{kept}.routes().handler()
-	mux := http.NewServeMux()
-	mux.HandleFunc("/openapi.json", file(openapi))
-	mux.HandleFunc("/asyncapi.json", file(asyncapi))
-	mux.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
+	routes := exact(home{kept}.routes().handler())
+	files := map[string]http.HandlerFunc{"/openapi.json": file(openapi), "/asyncapi.json": file(asyncapi)}
+	return dated(kept, http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if give, ok := files[r.URL.Path]; ok {
+			give(w, r)
+			return
+		}
 		if subtle.ConstantTimeCompare([]byte(r.Header.Get(keyHeader)), []byte(key)) != 1 {
 			problem(w, http.StatusUnauthorized, rules.NotSignedIn, "the key is missing or wrong; give it in the header "+keyHeader)
 			return
 		}
 		routes.ServeHTTP(w, r)
-	})
-	return dated(kept, exact(mux))
+	}))
 }
 
 // dated makes the Date of every answer the app's own time, so that no real date contradicts the data.

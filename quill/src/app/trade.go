@@ -50,7 +50,8 @@ func (w *World) write(ctx context.Context, change func(tx *sql.Tx) error) error 
 	if err := tx.Commit(); err != nil {
 		return err
 	}
-	return w.load(ctx)
+	w.reload(ctx)
+	return nil
 }
 
 // Place places an order, or gives back the one placed before with the same client_order_id.

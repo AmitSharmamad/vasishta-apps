@@ -594,7 +594,10 @@
         const out = await answer.json();
         if (out.refusal) throw new Refused(out.message, out.refusal);
         if (!out.status) throw new Refused(out.message ?? "Vasishta did not make the call.");
-        if (out.headers?.date) NOW = new Date(out.headers.date);
+        if (out.headers?.date) {
+          NOW = new Date(out.headers.date);
+          TODAY = berlin(NOW).slice(0, 10);
+        }
         const error = out.body?.error;
         if (out.body?.ok === false) throw new Refused(out.body.message, error);
         if (out.status >= 400)
@@ -614,13 +617,20 @@
       ];
       let shown = "";
       let busy = 0;
+      /** How often it was read, and which reading is on the page: a slow one never covers a later one. */
+      let turns = 0;
+      let drawn = 0;
 
       /** Read everything again and draw it when something changed. */
       async function refresh(force) {
         const before = busy;
+        const turn = ++turns;
         try {
           const next = await load();
-          if (!force && (before !== busy || busy || held())) return;
+          // What is being edited stays as it was read, also when a change made before is done only now.
+          if (turn < drawn || held()) return;
+          if (!force && (before !== busy || busy)) return;
+          drawn = turn;
           const text = JSON.stringify(next);
           $("trouble").hidden = true;
           if (text === shown && !force) return;
@@ -628,6 +638,7 @@
           D = next;
           draw();
         } catch (error) {
+          if (turn < drawn) return;
           const signIn = SIGN_IN.includes(error.code);
           $("trouble").hidden = false;
           $("trouble").innerHTML =
@@ -849,14 +860,17 @@
       }
 
       /**
-       * The tree, and the text of each page. A page is read again only when it was edited since, or at
-       * the app's present second, which can see several edits while the app's time stands still.
+       * The tree, and the text of each page. A page is read again only when it was edited since, or when
+       * it was last read in the second of its edit, which can see several while the app's time stands still.
        */
       async function load() {
         const tree = await pages("Show the pages", "/pages"),
           deleted = await pages("Show the deleted pages", "/deleted-pages");
+        const now = NOW.getTime();
         const changed = tree.filter(
-          (p) => full[p.id]?.edited_at !== p.edited_at || Date.parse(p.edited_at) >= NOW.getTime(),
+          (p) =>
+            full[p.id]?.edited_at !== p.edited_at ||
+            Date.parse(p.edited_at) >= Math.min(now, full[p.id].read_at),
         );
         for (let i = 0; i < changed.length; i += 8) {
           const read = await Promise.all(
@@ -864,7 +878,7 @@
               .slice(i, i + 8)
               .map((p) => call("Read a page", "GET", "/pages/{page_id}", { path: { page_id: p.id } })),
           );
-          for (const p of read) full[p.id] = p;
+          for (const p of read) full[p.id] = { ...p, read_at: now };
         }
         return {
           pages: tree.map((p) => ({ ...p, text: full[p.id].text, version: full[p.id].version })),
@@ -879,11 +893,12 @@
 
       /** A text in pieces: plain ones, and what stands between [[ and ]]. */
       function pieces(text) {
-        const [start, ...rest] = text.split("[["),
+        // Of three brackets or more before an id, the last two begin the link.
+        const [start, ...rest] = text.split(/\[\[(?!\[+pg_)/),
           out = [{ text: start }];
         for (const part of rest) {
           const end = part.indexOf("]]");
-          if (end < 0 || part.slice(0, end).includes("\n")) out.push({ text: `[[${part}` });
+          if (end < 1 || /[\r\n]/.test(part.slice(0, end))) out.push({ text: `[[${part}` });
           else out.push({ link: part.slice(0, end) }, { text: part.slice(end + 2) });
         }
         return out;
@@ -896,14 +911,18 @@
       /** Whether a link can be shown by its title and still be read back as the same page. */
       const plainly = (id) => {
         const name = title(id);
-        return Boolean(page(id)) && only(name) === id && !/\[\[|\]\]|^pg_/.test(name);
+        return Boolean(page(id)) && only(name) === id && !/\[\[|\]\]|\]$|^\[*pg_/.test(name);
       };
       const links = (p) => [
         ...new Set(pieces(p.text).flatMap(({ link }) => (link && page(link) && link !== p.id ? [link] : []))),
       ];
       const titled = (text) =>
         pieces(text)
-          .map(({ text, link }) => (link ? `[[${plainly(link) ? title(link) : link}]]` : text))
+          .map(({ text, link }, i, all) =>
+            link
+              ? `[[${plainly(link) && !all[i - 1].text.endsWith("[") ? title(link) : link}]]`
+              : text,
+          )
           .join("");
 
       /** Titles in brackets back to ids, when exactly one page has that title. */
@@ -1024,7 +1043,7 @@
           )
           .join("");
         const own = p.id === "new" ? "" : `<button class="g" data-a="remove">Delete</button>`;
-        return `<div class="ed"><input id="et" aria-label="Title of ${esc(p.title || "the new page")}" placeholder="Title" value="${esc(p.title)}"><textarea id="ex" aria-label="Text of ${esc(p.title || "the new page")}" placeholder="Write here.">${esc(titled(p.text))}</textarea><p class="hint">“- [ ] ” makes a box to tick, [[Title]] links a page, ** makes bold.</p><label class="se">Under<select id="ep"><option value="">Nothing, at the top</option>${parents}</select></label>${p.version > 1 ? `<label class="se">Go back to<select id="ev"><option value="">This version</option></select></label>` : ""}<p class="er" id="er" role="alert"></p><div class="ro"><button class="k" data-a="save">Save</button><button class="g" data-a="stop">Cancel</button>${own}</div></div>`;
+        return `<div class="ed"><input id="et" aria-label="Title of ${esc(p.title || "the new page")}" placeholder="Title" value="${esc(p.title)}"><textarea id="ex" aria-label="Text of ${esc(p.title || "the new page")}" placeholder="Write here.">\n${esc(titled(p.text))}</textarea><p class="hint">“- [ ] ” makes a box to tick, [[Title]] links a page, ** makes bold.</p><label class="se">Under<select id="ep"><option value="">Nothing, at the top</option>${parents}</select></label>${p.version > 1 ? `<label class="se">Go back to<select id="ev"><option value="">This version</option></select></label>` : ""}<p class="er" id="er" role="alert"></p><div class="ro"><button class="k" data-a="save">Save</button><button class="g" data-a="stop">Cancel</button>${own}</div></div>`;
       }
 
       function show() {
@@ -1082,9 +1101,15 @@
 
       /** The earlier versions of the card being edited; picking one puts its words in the fields. */
       async function older(id) {
-        const { versions } = await call("Show the versions", "GET", "/pages/{page_id}/versions", {
-          path: { page_id: id },
-        });
+        const versions = [];
+        for (let page = 1, more = true; more; page += 1) {
+          const got = await call("Show the versions", "GET", "/pages/{page_id}/versions", {
+            path: { page_id: id },
+            query: { page },
+          });
+          versions.push(...got.versions);
+          more = got.more;
+        }
         const pick = $("ev");
         if (!pick || editing !== id) return;
         pick.insertAdjacentHTML(
@@ -1097,12 +1122,13 @@
             .join(""),
         );
         pick.onchange = async () => {
-          const old = pick.value
+          const asked = pick.value;
+          const old = asked
             ? await call("Read a version", "GET", "/pages/{page_id}/versions/{number}", {
                 path: { page_id: id, number: pick.value },
               })
             : page(id);
-          if (editing !== id) return;
+          if (!pick.isConnected || pick.value !== asked) return;
           $("et").value = old.title;
           $("ex").value = titled(old.text);
           restoring = pick.value
@@ -1113,6 +1139,7 @@
 
       function draw() {
         if (chosen && chosen !== "new" && !page(chosen)) chosen = null;
+        hits = hits.filter((id) => page(id));
         if (first) {
           chosen =
             [...D.pages].sort((a, b) => Date.parse(b.edited_at) - Date.parse(a.edited_at))[0]?.id ?? null;
@@ -1194,16 +1221,20 @@
                 })
               ).id;
             else {
-              if (back)
-                await call("Bring back an older version", "POST", "/pages/{page_id}/versions/{number}/restore", {
-                  path: { page_id: id, number: back },
-                  body: { version: p.version },
-                });
-              else if (body.title !== p.title || (written && body.text !== p.text))
-                await call("Change the page", "PATCH", "/pages/{page_id}", {
-                  path: { page_id: id },
-                  body: { version: p.version, ...body },
-                });
+              // Kept in the form, so that saving again after a refused move goes on from it.
+              const kept = back
+                ? await call("Bring back an older version", "POST", "/pages/{page_id}/versions/{number}/restore", {
+                    path: { page_id: id, number: back },
+                    body: { version: p.version },
+                  })
+                : body.title !== p.title || (written && body.text !== p.text)
+                  ? await call("Change the page", "PATCH", "/pages/{page_id}", {
+                      path: { page_id: id },
+                      body: { version: p.version, ...body },
+                    })
+                  : p;
+              Object.assign(p, kept);
+              start.text = $("ex").value;
               if (parent !== p.parent_id)
                 await call("Move the page", "POST", "/pages/{page_id}/move", {
                   path: { page_id: id },
@@ -1272,16 +1303,22 @@
         clearTimeout(typing);
         typing = setTimeout(async () => {
           if (editing) return;
-          words = $("q").value.trim();
+          const asked = (words = $("q").value.trim());
+          let found = [];
           try {
-            hits = words
+            found = words
               ? (await pages("Search the pages", "/search", { q: words }))
                   .map((p) => p.id)
                   .filter((id) => page(id))
               : [];
           } catch (error) {
-            hits = [];
             toast(error.message);
+          }
+          if (words !== asked) return;
+          hits = found;
+          if (words && removed && !editing) {
+            removed = false;
+            return paint();
           }
           $("tree").innerHTML = tree();
         }, 250);

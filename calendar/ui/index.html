@@ -687,13 +687,19 @@
       ];
       let shown = "";
       let busy = 0;
+      /** How often it was read, and which reading is on the page: a slow one never covers a later one. */
+      let turns = 0;
+      let drawn = 0;
 
       /** Read everything again and draw it when something changed. */
       async function refresh(force) {
         const before = busy;
+        const turn = ++turns;
         try {
           const next = await load();
+          if (turn < drawn) return;
           if (!force && (before !== busy || busy || held())) return;
+          drawn = turn;
           const text = JSON.stringify(next);
           $("trouble").hidden = true;
           if (text === shown && !force) return;
@@ -701,6 +707,7 @@
           D = next;
           draw();
         } catch (error) {
+          if (turn < drawn) return;
           const signIn = SIGN_IN.includes(error.code);
           $("trouble").hidden = false;
           $("trouble").innerHTML =
@@ -936,7 +943,7 @@
       };
       const held = () => opener !== null;
 
-      /** Ninety days from three weeks ago, which is as far as one question may reach. */
+      /** Ninety days from three weeks ago, asked for from the day before: a day here begins before UTC's. */
       async function load() {
         const { people } = await call("Show the people", "GET", "/people");
         const { rooms } = await call("Show the rooms", "GET", "/rooms");
@@ -946,7 +953,7 @@
           events = [];
         for (let page = 1, more = true; more; page += 1) {
           const got = await call("Show the events", "GET", "/events", {
-            query: { from: `${from}T00:00:00Z`, to: `${to}T00:00:00Z`, page: String(page) },
+            query: { from: `${add(from, -1)}T00:00:00Z`, to: `${to}T00:00:00Z`, page: String(page) },
           });
           events.push(...got.events);
           more = got.more;
@@ -960,6 +967,9 @@
             day: start.slice(0, 10),
             from: minutes(start),
             to: end.slice(0, 10) > start.slice(0, 10) ? 1440 : minutes(end),
+            last: end.slice(0, 10),
+            since: minutes(start),
+            until: minutes(end),
           });
         }
         return { people, rooms, events, from, now: berlin(NOW), me: people.find(inAll) };
@@ -970,8 +980,12 @@
       const ahead = (e) => e.day > TODAY || (e.day === TODAY && e.to > minutes(D.now));
       const waits = (e) => answer(e) === "waiting" && ahead(e);
       const works = (d) => D.me.working_days.includes(W[wd(d)].toLowerCase()) && !HOLIDAYS[d];
+      /** What takes place on a day; of an event that began the day before, the part after midnight. */
       const dayEvents = (d) =>
-        D.events.filter((e) => e.day === d).sort((a, b) => a.from - b.from || b.to - a.to);
+        D.events
+          .filter((e) => e.day === d || (e.day < d && (d < e.last || (d === e.last && e.until))))
+          .map((e) => (e.day === d ? e : { ...e, from: 0, to: d < e.last ? 1440 : e.until }))
+          .sort((a, b) => a.from - b.from || b.to - a.to);
 
       /** The free stretches of a working day, of a quarter of an hour or more, as [from, to] in minutes. */
       function free(d) {
@@ -980,7 +994,8 @@
           found = [];
         let at = clock(D.me.works_from);
         for (const e of dayEvents(d).filter((e) => answer(e) !== "no")) {
-          if (e.from - at >= 15 && at < last) found.push([at, Math.min(e.from, last)]);
+          const next = Math.min(e.from, last);
+          if (next - at >= 15) found.push([at, next]);
           at = Math.max(at, e.to);
         }
         if (last - at >= 15) found.push([at, last]);
@@ -988,22 +1003,27 @@
       }
       const total = (d) => free(d).reduce((sum, [a, z]) => sum + z - a, 0);
 
+      /** The time an event takes up as it is drawn: one outside the hours shown stands at their edge. */
+      const taken = (e) => [Math.min(e.from, SHUT - 25), Math.max(e.to, OPEN + 29)];
+
       /** Events that share time stand side by side: each one's lane and how many lanes there are. */
       function lanes(list) {
         const groups = [],
           placed = {};
         let end = -1;
         for (const e of list) {
-          if (e.from >= end) groups.push([]);
+          const [a, z] = taken(e);
+          if (a >= end) groups.push([]);
           groups.at(-1).push(e);
-          end = Math.max(end, e.to);
+          end = Math.max(end, z);
         }
         for (const group of groups) {
           const ends = [];
           for (const e of group) {
-            let lane = ends.findIndex((z) => z <= e.from);
+            const [a, till] = taken(e);
+            let lane = ends.findIndex((z) => z <= a);
             if (lane < 0) lane = ends.push(0) - 1;
-            ends[lane] = e.to;
+            ends[lane] = till;
             placed[e.id] = lane;
           }
           for (const e of group) placed[e.id] = [placed[e.id], ends.length];
@@ -1022,9 +1042,10 @@
       }
 
       function event(d, e, [lane, of]) {
-        const height = Math.max(24, (e.to - e.from) * px),
+        const height = Math.max(24, (e.to - Math.max(OPEN, e.from)) * px),
+          times = `${hm(e.since)} to ${hm(e.until)}`,
           look = waits(e) ? "ask" : answer(e) === "no" ? "no" : "";
-        return `<button class="ev ${look}" data-a="show" data-v="${e.id}" aria-label="${esc(e.title)}, ${W[wd(d)].slice(0, 3)} ${day(d)}, ${hm(e.from)} to ${hm(e.to % 1440)}${{ ask: ", to answer", no: ", declined" }[look] ?? ""}" style="top:${Math.min(y(e.from), (SHUT - OPEN) * px - 21)}px;height:${height}px;left:${(lane / of) * 100}%;width:${100 / of}%"><b>${esc(e.title)}</b> ${height > 36 ? `<small>${hm(e.from)} to ${hm(e.to % 1440)}</small>` : ""}</button>`;
+        return `<button class="ev ${look}" data-a="show" data-v="${e.id}" aria-label="${esc(e.title)}, ${W[wd(e.day)].slice(0, 3)} ${day(e.day)}, ${times}${{ ask: ", to answer", no: ", declined" }[look] ?? ""}" style="top:${Math.min(y(e.from), (SHUT - OPEN) * px - 21)}px;height:${height}px;left:${(lane / of) * 100}%;width:${100 / of}%"><b>${esc(e.title)}</b> ${height > 36 ? `<small>${times}</small>` : ""}</button>`;
       }
 
       function column(d) {
@@ -1048,6 +1069,8 @@
         days = Array.from({ length: 90 }, (_, i) => add(D.from, i));
         const at = $("rib"),
           left = at.scrollLeft,
+          width = () => at.querySelector(".dy")?.offsetWidth,
+          was = width(),
           top = at.scrollTop,
           narrow = innerWidth < 560;
         // At least 0.84 px a minute, so that half an hour is a target 24 px high (WCAG 2.5.8).
@@ -1076,7 +1099,7 @@
         $("iv").textContent = asked ? `${asked} to answer` : "";
         $("iv").hidden = !asked;
         if (first) jump(TODAY, "auto");
-        else at.scrollTo({ left, top, behavior: "instant" });
+        else at.scrollTo({ left: (left * width()) / was, top, behavior: "instant" });
         first = false;
         look();
       }
@@ -1141,7 +1164,7 @@
           ? ""
           : '<div class="ro"><select id="every" aria-label="Repeat"><option value="">Once</option><option value="day">Every day</option><option value="week">Every week</option><option value="month">Every month</option></select><input id="count" class="b" type="number" min="2" max="366" value="4" aria-label="How many times" hidden></div>';
         pop(
-          `<input class="ti" id="title" placeholder="What is it?" aria-label="Title" maxlength="200" value="${esc(e.title)}"><div class="ro"><input class="b" id="day" type="date" aria-label="Day" value="${e.day}"></div> <div class="ro"><input class="b" id="from" type="time" aria-label="From" value="${hm(e.from)}"><input class="b" id="to" type="time" aria-label="Until" value="${hm(e.to % 1440)}"></div>${repeat}<div class="ms" role="group" aria-label="With">${others.map((p) => `<button data-a="invite" data-v="${p.email}" role="checkbox" aria-checked="${invited.includes(p.email)}">${esc(p.name)}</button>`).join("")}</div> <div class="ro"><select id="room" aria-label="Room"><option value="">No room</option>${D.rooms.map((r) => `<option value="${r.id}" ${r.id === e.room ? "selected" : ""}>${esc(r.name)}, ${r.seats} seats</option>`).join("")}</select></div><p class="er" id="er" role="alert"></p><div class="ro"><button class="b go" data-a="save">${e.id ? "Save" : "Add it"}</button></div>`,
+          `<input class="ti" id="title" placeholder="What is it?" aria-label="Title" maxlength="200" value="${esc(e.title)}"><div class="ro"><input class="b" id="day" type="date" aria-label="Day" value="${e.day}"></div> <div class="ro"><input class="b" id="from" type="time" aria-label="From" value="${hm(e.from)}"><input class="b" id="to" type="time" aria-label="Until" value="${hm(e.until)}"></div>${repeat}<div class="ms" role="group" aria-label="With">${others.map((p) => `<button data-a="invite" data-v="${p.email}" role="checkbox" aria-checked="${invited.includes(p.email)}">${esc(p.name)}</button>`).join("")}</div> <div class="ro"><select id="room" aria-label="Room"><option value="">No room</option>${D.rooms.map((r) => `<option value="${r.id}" ${r.id === e.room ? "selected" : ""}>${esc(r.name)}, ${r.seats} seats</option>`).join("")}</select></div><p class="er" id="er" role="alert"></p><div class="ro"><button class="b go" data-a="save">${e.id ? "Save" : "Add it"}</button></div>`,
           button,
         );
         $("title").focus();
@@ -1156,7 +1179,7 @@
         return {
           title: $("title").value.trim(),
           start: `${d}T${from}:00`,
-          end: `${to <= from ? add(d, 1) : d}T${to}:00`,
+          end: `${d && to <= from ? add(d, 1) : d}T${to}:00`,
           time_zone: "Europe/Berlin",
           people: [...document.querySelectorAll('[data-a=invite][aria-checked="true"]')].map(
             (b) => b.dataset.v,
@@ -1168,7 +1191,8 @@
       /** Only what differs, so that a new title does not ask everyone to answer again. */
       function differing(e, all) {
         const change = {};
-        if (all.title !== e.title) change.title = all.title;
+        // A line's field holds no line breaks, and its ends are trimmed.
+        if (all.title !== e.title.replace(/[\r\n]/g, "").trim()) change.title = all.title;
         if (all.room !== e.room) change.room = all.room;
         if (String([...all.people].sort()) !== String(e.people.map((p) => p.email).sort()))
           change.people = all.people;
@@ -1194,7 +1218,7 @@
           ? `<div class="ro"><button class="b" data-a="edit">Change</button><button class="b" data-a="cancel" data-v="${id}">${e.series_id ? "Cancel this one" : "Cancel it"}</button></div>${e.series_id ? `<div class="ro"><button class="b" data-a="cancel" data-v="${e.series_id}">Cancel the whole series</button></div>` : ""}`
           : "";
         pop(
-          `<h2>${esc(e.title)}</h2><p>${W[wd(e.day)]} ${day(e.day)}, ${hm(e.from)} to ${hm(e.to % 1440)}${room ? `<br>Room ${esc(room.name)}` : ""}${e.series_id ? "<br>Repeats" : ""}</p>${e.people.length ? `<p>${mine ? "" : `From ${esc(named(e.organiser))}. `}${others ? `With ${others}` : "Only you are invited"}</p>` : ""}${e.notes ? `<p style="color:inherit">${esc(e.notes)}</p>` : ""}${answers || own}`,
+          `<h2>${esc(e.title)}</h2><p>${W[wd(e.day)]} ${day(e.day)}, ${hm(e.from)} to ${hm(e.until)}${room ? `<br>Room ${esc(room.name)}` : ""}${e.series_id ? "<br>Repeats" : ""}</p>${e.people.length ? `<p>${mine ? "" : `From ${esc(named(e.organiser))}. `}${others ? `With ${others}` : "Only you are invited"}</p>` : ""}${e.notes ? `<p style="color:inherit">${esc(e.notes)}</p>` : ""}${answers || own}`,
           button,
         );
         $("pop").querySelector(".b,.x").focus();
@@ -1216,12 +1240,13 @@
           button.setAttribute("aria-checked", button.getAttribute("aria-checked") !== "true"),
         add(v, button) {
           const [d, a, z] = v.split("|");
-          form({ title: "", day: d, from: +a, to: Math.min(+z, +a + 60), people: [], room: null }, button);
+          form({ title: "", day: d, from: +a, until: Math.min(+z, +a + 60), people: [], room: null }, button);
         },
         edit: () => form(current, opener),
         async save(_, button) {
           const all = given(),
-            e = current;
+            e = current,
+            box = $("pop").firstChild;
           if (!all.title) return ($("er").textContent = "Give it a name.");
           button.disabled = true;
           try {
@@ -1239,10 +1264,12 @@
                 body: { ...all, ...(every ? { repeat: { every, count: +$("count").value } } : {}) },
               });
             }
-            close();
+            // The form may be closed by now, and another one open.
+            if (box.isConnected) close();
             await refresh(true);
             toast(e.id ? "Saved." : `${all.title} is on ${day(all.start)}.`);
           } catch (error) {
+            if (!box.isConnected) return toast(error.message);
             $("er").textContent = error.message;
             button.disabled = false;
           }
@@ -1275,12 +1302,14 @@
 
       document.addEventListener("keydown", (event) => {
         if (event.key === "Escape") close();
-        if (event.key === "Enter" && event.target.id === "title")
+        if (event.key === "Enter" && event.target.matches?.("#pop input"))
           document.querySelector("[data-a=save]").click();
       });
       document.addEventListener("pointerdown", (event) => opener && !event.target.closest(".pop") && close());
       $("rib").onscroll = () => requestAnimationFrame(look);
       addEventListener("resize", () => {
+        // With a box open, the page is drawn to its new size when it is next read.
+        if (opener) shown = "";
         if (!D.events || opener) return;
         const kept = days[seenFrom];
         draw();

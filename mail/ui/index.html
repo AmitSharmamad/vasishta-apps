@@ -625,13 +625,20 @@
       ];
       let shown = "";
       let busy = 0;
+      /** Counts what was asked for, so that an older reading never replaces a newer one. */
+      let turn = 0;
+      /** The readings themselves, which overlap: how many began, and the last of them that was used. */
+      let begun = 0,
+        used = 0;
 
       /** Read everything again and draw it when something changed. */
       async function refresh(force) {
-        const before = busy;
+        const mine = force ? ++turn : turn,
+          reading = ++begun;
         try {
           const next = await load();
-          if (!force && (before !== busy || busy || held())) return;
+          if (mine !== turn || reading < used || (!force && (busy || held()))) return;
+          used = reading;
           const text = JSON.stringify(next);
           $("trouble").hidden = true;
           if (text === shown && !force) return;
@@ -639,6 +646,7 @@
           D = next;
           draw();
         } catch (error) {
+          if (mine !== turn || reading < used) return;
           const signIn = SIGN_IN.includes(error.code);
           $("trouble").hidden = false;
           $("trouble").innerHTML =
@@ -713,11 +721,12 @@
         filed = 0,
         answered = 0;
 
-      const held = () => view === "write" || answering !== null || document.activeElement?.id === "q";
+      const held = () =>
+        view === "write" || (view === "letter" && answering !== null) || document.activeElement?.id === "q";
       const toast = (text) => say(esc(text));
 
-      /** Every mail of a search, whatever the number of pages; `most` pages at most. */
-      async function find(query, most = 8) {
+      /** Every mail of a search, whatever the number of pages. */
+      async function find(query) {
         const mails = [];
         let page;
         do {
@@ -726,8 +735,7 @@
           });
           mails.push(...got.mails);
           page = got.next_page;
-          most -= 1;
-        } while (page && most);
+        } while (page);
         return mails;
       }
 
@@ -744,10 +752,11 @@
 
       /** The list as asked for: a place, or words looked for in names, subjects and texts. */
       async function listed() {
-        if (!words) return threads(await find({ in: place }));
+        const asked = words;
+        if (!asked) return threads(await find({ in: place }));
         const found = [];
         for (const field of ["from", "to", "subject", "text"])
-          found.push(...(await find({ [field]: words }, 2)));
+          found.push(...(await find({ [field]: asked })));
         return threads(found.sort((a, b) => Date.parse(b.date) - Date.parse(a.date)));
       }
 
@@ -756,7 +765,7 @@
         const { labels } = await call("Show the labels", "GET", "/labels");
         const there = new Set(inbox.map((m) => m.thread_id));
         queue = [...new Set([...queue.filter((id) => there.has(id)), ...there])];
-        if (at === null) at = queue[0];
+        at ??= queue[0];
         const letter = at
           ? await call("Read the letter", "GET", "/threads/{id}", { path: { id: at } }).catch(gone)
           : null;
@@ -787,7 +796,9 @@
       }
 
       function marks() {
+        // The queue can be ahead of what the page last read.
         $("mk").innerHTML = queue
+          .filter(row)
           .map((id) => {
             const mail = row(id),
               text = `${esc(name(mail.from))}: ${esc(mail.subject)}, ${day(berlin(mail.date))}${mail.unread ? ", unread" : ""}`;
@@ -865,7 +876,8 @@
       const write = () =>
         `<div class="lt wr"><input class="to" id="to" list="pp" placeholder="To, several with a comma between" aria-label="To"><datalist id="pp">${[...new Set(D.inbox.map((m) => m.from.email))].map((e) => `<option value="${esc(e)}">`).join("")}</datalist><input class="to" id="cc" placeholder="Copy to" aria-label="Copy to"><input class="su" id="su" placeholder="Subject" aria-label="Subject" maxlength="200"><textarea id="bo" placeholder="Write your letter" aria-label="Letter"></textarea><p class="er" id="er" role="alert"></p></div>`;
 
-      let drawn = "";
+      let drawn = "",
+        form = "";
       function draw() {
         TODAY = berlin(D.now).slice(0, 10);
         marks();
@@ -876,11 +888,23 @@
               ? write()
               : letter();
         const key = `${view} ${at}`,
-          top = key === drawn ? $("pg").scrollTop : 0;
+          top = key === drawn ? $("pg").scrollTop : 0,
+          typed = key === form ? [...$("pg").querySelectorAll("input[id],textarea")] : [],
+          focus = typed.find((one) => one === document.activeElement);
         $("pg").innerHTML = html;
+        // What is being typed or ticked stays as it is when the page around it is drawn again.
+        for (const old of typed) {
+          const one = $(old.id);
+          if (!one) continue;
+          one.value = old.value;
+          one.checked = old.checked;
+          if (old !== focus) continue;
+          one.focus({ preventScroll: true });
+          if (old.type !== "checkbox") one.setSelectionRange(old.selectionStart, old.selectionEnd);
+        }
         $("pg").classList.toggle("still", key === drawn);
         $("pg").scrollTop = top;
-        drawn = key;
+        drawn = form = key;
         bar();
       }
 
@@ -899,6 +923,7 @@
         const left = D.letter;
         view = "letter";
         answering = null;
+        form = "";
         at = id ?? "";
         if (left?.unread && left.id !== at)
           await call("Mark the letter as read", "PATCH", "/threads/{id}", {
@@ -924,27 +949,44 @@
         await show(mail.thread_id);
       };
 
-      /** A step that may be refused while something is being written: the words stay where they are. */
+      /** Words written and not kept. What was typed is not kept by itself: saying so is better than losing it unseen. */
+      const letterTyped = () => view === "write" && ["to", "cc", "su", "bo"].some((id) => $(id)?.value.trim());
+      const answerTyped = () =>
+        answering !== null && answering !== ((D.letter && draft(D.letter)?.text) ?? "");
+      const lost = () =>
+        say("Not sent, and what you wrote is not kept. Keep it as a draft next time to come back to it.");
+
+      /** A step that may be refused while something is being written: the words stay where they are. A second click while it runs does not do it twice. */
+      let stepping = false;
       async function step(work) {
+        if (stepping) return;
+        stepping = true;
         busy += 1;
         try {
           await work();
+          form = "";
         } catch (error) {
-          $("er").textContent = error.message;
+          if ($("er")) $("er").textContent = error.message;
+          else toast(error.message);
           return;
         } finally {
+          stepping = false;
           busy -= 1;
         }
         await refresh(true);
       }
 
       const acts = {
-        go: (id) => change(() => show(id)),
+        go(id) {
+          if (letterTyped() || answerTyped()) lost();
+          change(() => show(id));
+        },
         next: () => change(() => show(following())),
         prev: () =>
           change(() => show(queue[Math.max(0, (queue.includes(at) ? queue.indexOf(at) : queue.length) - 1)])),
         again: () => change(() => show(queue[0])),
         index() {
+          if (letterTyped()) lost();
           view = view === "index" ? "letter" : "index";
           words = "";
           refresh(true);
@@ -952,6 +994,7 @@
         place(k) {
           place = k;
           words = "";
+          $("q").value = "";
           refresh(true);
         },
         write() {
@@ -960,18 +1003,16 @@
           $("to").focus();
         },
         leave() {
-          const kept = view === "write" ? "" : (draft(D.letter)?.text ?? ""),
-            typed =
-              view === "write"
-                ? [$("to").value, $("cc").value, $("su").value, $("bo").value].some((one) => one.trim())
-                : (answering ?? "") !== kept;
+          const typed = view === "write" ? letterTyped() : answerTyped();
+          // An answer begun before a new letter is still there after it.
+          if (view !== "write") answering = null;
           view = "letter";
-          answering = null;
           draw();
-          // What was typed is not kept by itself: saying so is better than losing it unseen.
-          if (typed) say("Not sent, and what you wrote is not kept. Keep it as a draft next time to come back to it.");
+          if (typed) lost();
         },
         move(to) {
+          // The next letter is on its way: what is on the page is no longer the one to act on.
+          if (D.letter.id !== at) return;
           const { id, place: from } = D.letter,
             next = following();
           change(async () => {
@@ -991,18 +1032,19 @@
           change(() => patch(D.letter.id, { [has ? "remove_labels" : "add_labels"]: [name] }));
         },
         async open(id) {
+          const under = $("file");
           try {
             const body = await call("Open the attachment", "GET", "/attachments/{id}", { path: { id } });
-            $("file").innerHTML =
+            under.innerHTML =
               `<pre class="fi">${esc(typeof body === "string" ? body : "This file can't be shown here.")}</pre>`;
           } catch (error) {
             say(esc(error.message));
           }
         },
         answer() {
+          if (D.letter.id !== at) return;
           answering = draft(D.letter)?.text ?? "";
           draw();
-          $("rt").oninput = () => (answering = $("rt").value);
           $("rt").scrollIntoView({ block: "center" });
           $("rt").focus({ preventScroll: true });
         },
@@ -1012,7 +1054,9 @@
             else {
               const thread = D.letter,
                 held = draft(thread);
-              if (held)
+              if (held && held.text === answering) {
+                // Nothing was typed: what the draft says by now stays.
+              } else if (held)
                 await call("Change the draft", "PATCH", "/drafts/{id}", {
                   path: { id: held.id },
                   body: { text: answering },
@@ -1022,8 +1066,8 @@
                   body: { in_reply_to: newest(thread).id, all: Boolean($("all")?.checked), text: answering },
                 });
             }
+            if (view !== "write") answering = null;
             view = "letter";
-            answering = null;
             say("Kept under Drafts.");
           }),
         send: () =>
@@ -1046,7 +1090,11 @@
               });
             answered += 1;
             await show(next);
-            say(`Sent to ${names(mail.to)}.`, takeBack(mail));
+            const back = takeBack(mail);
+            say(`Sent to ${names(mail.to)}.`, async () => {
+              await back();
+              answered -= 1;
+            });
           }),
         post: () =>
           step(async () => {
@@ -1057,6 +1105,7 @@
         undo() {
           const { act } = undo;
           undo = null;
+          if (letterTyped() || answerTyped()) lost();
           change(act);
         },
       };
@@ -1064,19 +1113,27 @@
 
       let typing;
       document.addEventListener("input", (event) => {
+        if (event.target.id === "rt") answering = event.target.value;
         if (event.target.id !== "q") return;
         clearTimeout(typing);
         typing = setTimeout(async () => {
           if (view !== "index") return;
           words = $("q").value.trim();
-          D.list = await listed();
-          $("fl").innerHTML = places();
-          $("rows").innerHTML = rows();
+          const mine = ++turn;
+          try {
+            const list = await listed();
+            if (mine !== turn || view !== "index") return;
+            D.list = list;
+            $("fl").innerHTML = places();
+            $("rows").innerHTML = rows();
+          } catch (error) {
+            if (mine === turn) toast(error.message);
+          }
         }, 250);
       });
       /** The two forms, a new letter and an answer: Escape leaves them, Enter sends from a one-line field, and Ctrl or ⌘ with Enter from the text. */
       document.addEventListener("keydown", (event) => {
-        if (event.isComposing || (view !== "write" && answering === null)) return;
+        if (event.isComposing || view === "index" || (view !== "write" && answering === null)) return;
         const fromText = event.target.matches("textarea");
         if (event.key === "Escape") {
           event.preventDefault();

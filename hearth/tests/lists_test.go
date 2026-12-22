@@ -130,6 +130,7 @@ func TestSignInMissingOrWrong(t *testing.T) {
 				{"GET", "/home"}, {"GET", "/devices/dv_99"}, {"POST", "/devices/dv_3/commands"}, {"GET", "/commands?x=1"}, {"GET", "/devices/dv_1/history"},
 				{"GET", "/events"}, {"PUT", "/away"}, {"DELETE", "/away"}, {"POST", "/rules"}, {"DELETE", "/rules/ru_1"}, {"GET", "/alerts"},
 				{"POST", "/alerts/al_1/seen"}, {"POST", "/webhooks"}, {"DELETE", "/webhooks/wh_1"},
+				{"GET", "//home"}, {"GET", "/home/"}, {"POST", "//rules"}, {"GET", "//openapi.json"},
 			} {
 				status, answer := a.sendWith(wrong, one[0], a.api+one[1], record{"action": "set_light", "on": true})
 				if status != 401 || codeOf(answer) != "not_signed_in" {

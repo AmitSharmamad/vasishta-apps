@@ -493,10 +493,15 @@
         font-size: 26px;
         line-height: 1.3;
       }
+      .steps {
+        display: grid;
+        grid-template-columns: minmax(78px, max-content) minmax(0, 1fr);
+        column-gap: 16px;
+      }
       .steps li {
         display: grid;
-        grid-template-columns: 78px minmax(0, 1fr);
-        gap: 16px;
+        grid-column: 1 / -1;
+        grid-template-columns: subgrid;
         padding: 12px 0;
         border-top: 1px solid var(--thin);
       }
@@ -950,8 +955,10 @@
           }
           busy -= 1;
           button.disabled = false;
-          if (fault) return ($("err").textContent = fault);
-          at.close();
+          // It may have been closed meanwhile, and another one opened, which is left alone.
+          const here = at.open && button.isConnected;
+          if (fault) return here ? ($("err").textContent = fault) : toast(fault);
+          if (here) at.close();
           refresh(true);
         };
       }
@@ -970,13 +977,18 @@
       ];
       let shown = "";
       let busy = 0;
+      /** The reads begun so far, and the one that is on the page: an older one that comes later is dropped. */
+      let begun = 0,
+        drawn = 0;
 
       /** Read everything again and draw it when something changed. */
       async function refresh(force) {
-        const before = busy;
+        const before = busy,
+          turn = ++begun;
         try {
           const next = await load();
-          if (!force && (before !== busy || busy || held())) return;
+          if (turn < drawn || (!force && (before !== busy || busy || held()))) return;
+          drawn = turn;
           const text = JSON.stringify(next);
           $("trouble").hidden = true;
           if (text === shown && !force) return;
@@ -984,6 +996,7 @@
           D = next;
           draw();
         } catch (error) {
+          if (turn < drawn) return;
           const signIn = SIGN_IN.includes(error.code);
           $("trouble").hidden = false;
           $("trouble").innerHTML =
@@ -1382,7 +1395,12 @@ ${waits ? `<div class="need"><div class="in"><p><b>${c.missing_documents.map((k)
 
       function draw() {
         if (place === "claim" && !claim()) place = "claims";
+        const at = document.activeElement,
+          caret = at.id === "q" ? [at.selectionStart, at.selectionEnd] : null;
         $("app").innerHTML = { claims, claim: sheet, policies }[place]();
+        if (!caret) return;
+        $("q")?.focus({ preventScroll: true });
+        $("q")?.setSelectionRange(...caret);
       }
 
       /** Open one claim, read whole first. */
@@ -1394,8 +1412,9 @@ ${waits ? `<div class="need"><div class="in"><p><b>${c.missing_documents.map((k)
         scrollTo(0, 0);
       }
 
-      /** Euros as typed, with a point or a comma, in cents; 0 when it is no amount. */
-      const cents = (text) => Math.round(Number(text.replace(",", ".")) * 100) || 0;
+      /** Euros as typed, with a point or a comma, in cents; 0 when it is no amount, as 1,234 could be two. */
+      const cents = (text) =>
+        /^\d*[.,]?\d{0,2}$/.test(text.trim()) ? Math.round(Number(text.replace(",", ".")) * 100) || 0 : 0;
       const field = (id, label, control) =>
         `<div class="f" id="${id}-f"><label for="${id}">${label}</label>${control}</div>`;
 

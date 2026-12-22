@@ -1,6 +1,7 @@
 package app
 
 import (
+	"context"
 	"encoding/json"
 	"io"
 	"net/http"
@@ -22,7 +23,8 @@ func Controls(w *World) http.Handler {
 		if len(text) == 0 {
 			text = w.first
 		}
-		return now(w.Reset(a.Context(), text))
+		// A reset goes on when its sender goes away: cut off, it would leave the prices of two worlds.
+		return now(w.Reset(context.WithoutCancel(a.Context()), text))
 	}))
 	mux.HandleFunc("PUT /time", s.run(200, "", func(a asked) (any, error) {
 		var b struct {
@@ -57,7 +59,7 @@ func Controls(w *World) http.Handler {
 	}))
 	mux.HandleFunc("POST /happen", s.run(200, "", s.happen))
 	mux.HandleFunc("/", s.run(404, "", missing(mux, "a control of Quill")))
-	return mux
+	return s.dated(mux)
 }
 
 // happen makes a price, a halt, a split or a dividend happen.

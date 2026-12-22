@@ -25,10 +25,10 @@ export function singleSpaced(text: string): string {
   return out;
 }
 
-/** A text as search compares it. */
+/** A text as search compares it; the Greek ς is the σ that ends a word. */
 export function plain(text: string): string {
   const letters = Array.from(text.normalize("NFD")).filter((one) => one < "̀" || one > "ͯ");
-  return singleSpaced(letters.join("").toLowerCase());
+  return singleSpaced(letters.join("").toLowerCase().replaceAll("ς", "σ"));
 }
 
 /** The order of the alphabet, the same on every machine. */

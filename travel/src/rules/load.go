@@ -48,6 +48,13 @@ func Load(data *Data) (*World, *State, error) {
 		Requests: map[string]Request{}, LastBooking: 10000,
 	}}
 	for _, sale := range slices.Concat(data.SeatsToOthers, data.RoomsToOthers) {
+		days := []Day{sale.Day}
+		if sale.Hotel != "" {
+			days = []Day{sale.CheckIn, sale.CheckOut}
+		}
+		if err := realDays("sold to others", nil, days...); err != nil {
+			return nil, nil, err
+		}
 		if err := book.sell(sale); err != nil {
 			return nil, nil, err
 		}
@@ -71,6 +78,11 @@ func Load(data *Data) (*World, *State, error) {
 }
 
 func (b *Book) run(step Step) error {
+	if step.Stay != nil {
+		if err := realDays("stay", nil, step.Stay.CheckIn, step.Stay.CheckOut); err != nil {
+			return err
+		}
+	}
 	switch step.Do {
 	case "book":
 		return b.bookStep(step)

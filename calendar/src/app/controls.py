@@ -79,11 +79,13 @@ class World:
         return seen
 
     def move(self, one: Move) -> object:
-        event, _ = self.store.book.stored(one.event)
+        event, key = self.store.book.stored(one.event)
         self.other(event["organiser"])
         given = {"start": one.start, "end": one.end}
+        before = self.store.book.view(event, key)
         seen = self.store.write(lambda book: book.change(event["organiser"], one.event, given))
-        if any(person["email"] == self.store.book.user for person in seen["people"]):
+        moved = any(seen[name] != before[name] for name in given)
+        if moved and any(person["email"] == self.store.book.user for person in seen["people"]):
             self.sender.tell(list(self.store.webhooks.values()), "event.moved", seen)
         return seen
 

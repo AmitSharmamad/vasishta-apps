@@ -44,6 +44,8 @@ type World struct {
 	// walking again writes only what comes after.
 	written Moment
 	alerts  []*alert
+	// unread says that the orders and alerts in memory are not those kept: they are read before the next second.
+	unread  bool
 	ticks   []tick
 	clients map[string]Client
 	// first is the starting data the app was started with, for a reset with no body; text is
@@ -155,7 +157,7 @@ func (w *World) Run(ctx context.Context) {
 		case <-tick.C:
 		}
 		w.mu.Lock()
-		err := errors.Join(w.repair(ctx), w.advance(ctx, w.target(), true))
+		err := errors.Join(w.repair(ctx), w.advance(ctx, w.target(), true), w.flush(ctx))
 		w.mu.Unlock()
 		if err != nil {
 			log.Print(err)
@@ -191,7 +193,8 @@ func (w *World) Reset(ctx context.Context, text []byte) (Moment, error) {
 	w.start(d, text, d.Start, true)
 	// Time went back: streams that came back with Last-Event-ID would wait for it, so all end.
 	w.hub.end()
-	return w.now, w.load(ctx)
+	w.reload(ctx)
+	return w.now, nil
 }
 
 // replace writes new data and its history, all or nothing in MySQL.
@@ -311,13 +314,20 @@ func (w *World) repair(ctx context.Context) (err error) {
 }
 
 // load reads the open orders and waiting alerts into memory.
-func (w *World) load(ctx context.Context) error {
-	var err error
+func (w *World) load(ctx context.Context) (err error) {
+	defer func() { w.unread = err != nil }()
 	if w.orders, err = openOrders(ctx, w.db); err != nil {
 		return err
 	}
 	w.alerts, err = waitingAlerts(ctx, w.db)
 	return err
+}
+
+// reload is load after a change that is committed: it happened, whatever fails now.
+func (w *World) reload(ctx context.Context) {
+	if err := w.load(ctx); err != nil {
+		log.Print(err)
+	}
 }
 
 // advance makes every second up to `to` happen, in order. live is false when walking again after a
@@ -333,6 +343,11 @@ func (w *World) advance(ctx context.Context, to Moment, live bool) error {
 			return err
 		}
 		w.unsettled = nil
+	}
+	if live && w.unread {
+		if err := w.load(ctx); err != nil {
+			return err
+		}
 	}
 	steps, err := w.happenings(ctx, live)
 	if err != nil {
@@ -384,10 +399,9 @@ func (w *World) advance(ctx context.Context, to Moment, live bool) error {
 		}
 		return nil
 	}
-	if _, err := w.db.ExecContext(ctx, "UPDATE meta SET v = ? WHERE k = 'now'", fmt.Sprint(w.now)); err != nil {
-		return err
-	}
-	return w.flush(ctx)
+	// The prices are written by the caller: money and orders don't wait for ClickHouse.
+	_, err = w.db.ExecContext(ctx, "UPDATE meta SET v = ? WHERE k = 'now'", fmt.Sprint(w.now))
+	return err
 }
 
 // second is one second of the walk: its prices and what happened besides.
@@ -417,6 +431,8 @@ func (w *World) flush(ctx context.Context) error {
 	if len(w.ticks) == 0 {
 		return nil
 	}
+	// A write goes on when the one who asked goes away: cut off, it may land and be written twice.
+	ctx = context.WithoutCancel(ctx)
 	// What was written is dropped even when a later part failed, so that it is not written twice.
 	written, err := w.prices.add(ctx, w.ticks)
 	w.ticks = w.ticks[:copy(w.ticks, w.ticks[written:])]
@@ -485,11 +501,6 @@ func (w *World) apply(ctx context.Context, h happening, live bool) error {
 		if err := tx.Commit(); err != nil {
 			return err
 		}
-		if h.Kind == "split" {
-			if err := w.load(ctx); err != nil {
-				return err
-			}
-		}
 	}
 	k := w.walk.find(h.Symbol)
 	switch h.Kind {
@@ -535,7 +546,8 @@ func (w *World) Happen(ctx context.Context, kind, symbol string, number int64, o
 	if err := w.apply(ctx, h, true); err != nil {
 		return err
 	}
-	return w.load(ctx)
+	w.reload(ctx)
+	return nil
 }
 
 // Forward moves the time on; every second in between happens.
@@ -543,12 +555,16 @@ func (w *World) Forward(ctx context.Context, to Moment) (Moment, error) {
 	w.mu.Lock()
 	defer w.mu.Unlock()
 	if to < w.now || to > w.now+366*86400 {
-		return 0, &Fault{422, "bad_time", "the time can go forward by up to 366 days only"}
+		return 0, &Fault{422, "bad_range", "the time can go forward by up to 366 days only"}
 	}
-	if err := w.advance(ctx, to, true); err != nil {
+	err := errors.Join(w.advance(ctx, to, true), w.flush(ctx))
+	// A move that failed part way may still have passed the clock, which goes on from there.
+	if err == nil || w.now == w.target() {
+		w.base, w.since = w.now, realNow()
+	}
+	if err != nil {
 		return 0, err
 	}
-	w.base, w.since = w.now, realNow()
 	return w.now, nil
 }
 

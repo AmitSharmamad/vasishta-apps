@@ -8,7 +8,7 @@ from conftest import KEY, NOW, App
 from fastapi.testclient import TestClient
 from pymongo.collection import Collection
 from pymongo.database import Database
-from pymongo.errors import OperationFailure
+from pymongo.errors import OperationFailure, ServerSelectionTimeoutError
 
 from app.store import Client
 
@@ -158,6 +158,28 @@ def test_a_fault_of_the_app_has_the_shape_of_every_error(
             assert answer.headers["date"].endswith(" 2027 08:00:00 GMT"), answer.headers.get("date")
     assert listed(app) == []
     good(delete(app, make(app)["id"]))
+
+
+def test_every_answer_is_dated_while_the_database_is_away(
+    app: App, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    def away(*given: object, **more: object) -> None:
+        raise ServerSelectionTimeoutError("the database is away")
+
+    good(app.time("2027-03-22T09:00:00Z"))
+    quiet = TestClient(app.api.app, raise_server_exceptions=False)
+    with monkeypatch.context() as patch:
+        patch.setattr(Collection, "bulk_write", away)
+        patch.setattr(Collection, "find", away)
+        answers = [
+            quiet.post("/pages", params=app.api.params, json={"title": "A"}),
+            quiet.get("/pages", params=app.api.params),
+            quiet.get("/pages", params={"key": "wrong"}),
+            quiet.get("/openapi.json"),
+        ]
+    assert [one.status_code for one in answers] == [500, 500, 401, 200]
+    assert {one.headers.get("date") for one in answers} == {"Mon, 22 Mar 2027 09:00:00 GMT"}
+    assert listed(app) == []
 
 
 def test_the_reader_has_its_right_by_the_names_of_the_collections(

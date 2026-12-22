@@ -109,6 +109,7 @@ func TestErrorOrderBeforeTheOperation(t *testing.T) {
 	for _, one := range []struct{ method, path string }{
 		{http.MethodPut, "/bookings"}, {http.MethodDelete, "/bookings/SKY-10001"}, {http.MethodGet, "/flight-searches"},
 		{http.MethodGet, "/bookings/SKY-10001/cancel"}, {http.MethodPatch, "/webhooks/wh_1"}, {http.MethodGet, "/webhooks"},
+		{http.MethodPost, "/openapi.json"},
 	} {
 		same(t, one.path, a.call(one.method, one.path, nil).Status, http.StatusMethodNotAllowed)
 		a.mustRefuse("malformed", one.method, one.path, nil)

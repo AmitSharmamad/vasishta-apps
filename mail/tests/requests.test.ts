@@ -254,6 +254,26 @@ test("malformed_for_a_query_with_a_broken_letter", async (t) => {
   }
 });
 
+test("rule_50_a_query_with_a_broken_letter_beside_the_sign_for_one_is_malformed", async (t) => {
+  const app = await started(t);
+  refused(await app.call("GET", "/mails?text=%EF%BF%BD%FF"), 400, "malformed");
+  refused(await app.call("GET", "/mails?text=%ef%bf%bd&from=%FF"), 400, "malformed");
+  good(await app.call("GET", "/mails?text=%EF%BF%BD&from=%ef%bf%bd"));
+});
+
+test("headers_that_node_refuses_by_itself_get_the_one_error_shape_and_no_real_date", async (t) => {
+  const app = await started(t);
+  for (const headers of ["Connection: close", "Host: a\r\nExpect: something"]) {
+    const socket = connect(Number(new URL(app.api).port), "127.0.0.1");
+    socket.write(`GET /labels HTTP/1.1\r\n${headers}\r\n\r\n`);
+    const [head = "", body = ""] = (await text(socket)).split("\r\n\r\n");
+    assert.match(head, /^HTTP\/1\.1 400 /);
+    assert.doesNotMatch(head, /^date:/im);
+    const { error } = JSON.parse(body) as { error: { code: string } };
+    assert.equal(error.code, "malformed");
+  }
+});
+
 test("a_request_that_cant_be_read_gets_the_one_error_shape", async (t) => {
   const app = await started(t);
   for (const query of ["from=Inês", `text=${"a".repeat(20_000)}`]) {

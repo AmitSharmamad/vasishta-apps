@@ -827,8 +827,10 @@
           }
           busy -= 1;
           button.disabled = false;
-          if (fault) return ($("err").textContent = fault);
-          at.close();
+          // It may have been closed meanwhile, and another one opened, which is left alone.
+          const here = at.open && button.isConnected;
+          if (fault) return here ? ($("err").textContent = fault) : toast(fault);
+          if (here) at.close();
           refresh(true);
         };
       }
@@ -847,13 +849,21 @@
       ];
       let shown = "";
       let busy = 0;
+      /** How often it was read, and which reading is on the page: a slow one never covers a later one. */
+      let turns = 0;
+      let drawn = 0;
 
       /** Read everything again and draw it when something changed. */
       async function refresh(force) {
         const before = busy;
+        const turn = ++turns;
         try {
           const next = await load();
+          if (turn < drawn) return;
           if (!force && (before !== busy || busy || held())) return;
+          drawn = turn;
+          // What is still on its way draws again at its end; drawn now, it would be taken back.
+          if (busy || sending || sliding) return void (shown = "");
           const text = JSON.stringify(next);
           $("trouble").hidden = true;
           if (text === shown && !force) return;
@@ -861,6 +871,7 @@
           D = next;
           draw();
         } catch (error) {
+          if (turn < drawn) return;
           const signIn = SIGN_IN.includes(error.code);
           $("trouble").hidden = false;
           $("trouble").innerHTML =
@@ -1101,6 +1112,7 @@
         month = null,
         older = 1,
         sending = null,
+        sliding = false,
         angle = -30;
       const inside = (room, kind) => D.home.devices.filter((d) => d.room === room && d.kind === kind);
       const find = (room, kind) => inside(room, kind)[0];
@@ -1195,20 +1207,30 @@
       }
       new ResizeObserver(fit).observe($("stage"));
 
-      const held = () => $("dlg").open || sending !== null || document.activeElement.type === "range";
+      const held = () => $("dlg").open || sending !== null || sliding;
       const read = (reason, endpoint, query = {}) => call(reason, "GET", endpoint, { query });
+
+      async function unseen() {
+        const all = [];
+        for (let page = 1, more = true; more; page += 1) {
+          const found = await read("Show new alerts", "/alerts", { seen: false, page });
+          all.push(...found.alerts);
+          more = found.more;
+        }
+        return all;
+      }
 
       async function load() {
         const home = await read("Show the home", "/home"),
           meter = home.devices.find((d) => d.kind === "meter");
         const [alerts, ...events] = await Promise.all([
-          read("Show new alerts", "/alerts", { seen: false }),
+          unseen(),
           ...Array.from({ length: older }, (_, i) => read("Show what happened", "/events", { page: i + 1 })),
         ]);
         const power = meter ? await days(meter.id, home.now) : [];
         return {
           home,
-          alerts: alerts.alerts,
+          alerts,
           events: events.flatMap((e) => e.events),
           more: events.at(-1).more,
           power,
@@ -1225,15 +1247,23 @@
       const START = "2026-12-01";
       async function days(id, now) {
         const year = add(now, -365),
-          from = year > START ? year : START;
-        const got = await call("Show the power used", "GET", "/devices/{id}/history", {
-          path: { id },
-          query: {
-            measure: "energy_wh",
-            per: "day",
-            from: moment(`${from}T00:00`),
-            to: moment(`${add(now, 1)}T00:00`),
-          },
+          since = async (from) =>
+            `${from}T00:00` >= now.slice(0, 16)
+              ? { points: [] }
+              : call("Show the power used", "GET", "/devices/{id}/history", {
+                  path: { id },
+                  query: {
+                    measure: "energy_wh",
+                    per: "day",
+                    from: moment(`${from}T00:00`),
+                    to: moment(`${add(now, 1)}T00:00`),
+                  },
+                });
+        const got = await since(year > START || START > now ? year : START).catch((error) => {
+          // Other data can begin later; the refusal ends with the moment it does.
+          const first = error.code === "bad_range" && error.message.match(/ from (\S+)$/)?.[1];
+          if (!first) throw error;
+          return since(add(first, first.slice(11, 16) === "00:00" ? 0 : 1));
         });
         return got.points.map((p) => ({ day: p.from.slice(0, 10), used: p.used_wh ?? 0 }));
       }
@@ -1352,11 +1382,12 @@
         if (!D.power.length) return "";
         const months = [...new Set(D.power.map((p) => p.day.slice(0, 7)))],
           named = (m) => M[+m.slice(5) - 1],
+          first = D.power[0].day,
           most = Math.max(1, ...D.power.map((p) => p.used)),
           { cents_per_kwh: price, monthly_cents: fee } = D.home.electricity;
         if (!months.includes(month)) month = months.at(-2) ?? months[0];
         const used = D.power.filter((p) => p.day.startsWith(month)).reduce((all, p) => all + p.used, 0);
-        return `<section class="wide"><h3>Electricity, day by day</h3><div class="ms" role="group" aria-label="Month">${months.map((m) => `<button class="btn" data-a="month" data-v="${m}" aria-current="${m === month}">${named(m)}</button>`).join("")}</div> <div class="pw"><span><b>${(used / 1000).toFixed(1)} kWh</b>in ${named(month)}${month === TODAY.slice(0, 7) ? " so far" : ""}</span> <span><b>${euro(Math.round((used / 1000) * price) + fee)}</b>for it, at ${price} cents a kWh and ${euro(fee)} a month to ${esc(D.home.electricity.supplier)}</span></div> <div class="bars" role="img" aria-label="Power used each day from ${day(D.power[0].day)} to ${day(D.power.at(-1).day)}">${D.power.map((p) => `<i class="${p.day.startsWith(month) ? "" : "lo"}" style="height:${(p.used / most) * 100}%" title="${day(p.day)}: ${(p.used / 1000).toFixed(1)} kWh"></i>`).join("")}</div> <div class="ax"><span>${day(D.power[0].day)}</span> <span>${day(D.power.at(-1).day)}</span></div></section>`;
+        return `<section class="wide"><h3>Electricity, day by day</h3><div class="ms" role="group" aria-label="Month">${months.map((m) => `<button class="btn" data-a="month" data-v="${m}" aria-current="${m === month}">${named(m)}</button>`).join("")}</div> <div class="pw"><span><b>${(used / 1000).toFixed(1)} kWh</b>in ${named(month)}${first.startsWith(month) && first.slice(8) !== "01" ? ` from ${day(first)}` : ""}${month === TODAY.slice(0, 7) ? " so far" : ""}</span> <span><b>${euro(Math.round((used / 1000) * price) + fee)}</b>for it, at ${price} cents a kWh and ${euro(fee)} a month to ${esc(D.home.electricity.supplier)}</span></div> <div class="bars" role="img" aria-label="Power used each day from ${day(D.power[0].day)} to ${day(D.power.at(-1).day)}">${D.power.map((p) => `<i class="${p.day.startsWith(month) ? "" : "lo"}" style="height:${(p.used / most) * 100}%" title="${day(p.day)}: ${(p.used / 1000).toFixed(1)} kWh"></i>`).join("")}</div> <div class="ax"><span>${day(D.power[0].day)}</span> <span>${day(D.power.at(-1).day)}</span></div></section>`;
       }
 
       function rest() {
@@ -1377,8 +1408,10 @@
         TODAY = D.home.now.slice(0, 10);
         const focus = document.activeElement.dataset ?? {},
           again =
-            focus.a &&
-            `[data-a="${focus.a}"][data-v="${CSS.escape(focus.v ?? "")}"]${focus.by ? `[data-by="${focus.by}"]` : ""}`;
+            focus.b
+              ? `[data-b="${focus.b}"]`
+              : focus.a &&
+                `[data-a="${focus.a}"][data-v="${CSS.escape(focus.v ?? "")}"]${focus.by ? `[data-by="${focus.by}"]` : ""}`;
         picture();
         controls();
         rest();
@@ -1386,12 +1419,16 @@
         if (again) document.querySelector(again)?.focus({ preventScroll: true });
       }
 
-      /** A device out of reach gets its command when it is back. */
+      /** A device out of reach gets its command when it is back. Commands go one after another, so that the last one counts. */
+      let line = Promise.resolve();
       const command = (id, body) =>
-        change(
-          () => call("Change a device", "POST", "/devices/{id}/commands", { path: { id }, body }),
-          outcome,
-        );
+        change(() => {
+          const sent = line.then(() =>
+            call("Change a device", "POST", "/devices/{id}/commands", { path: { id }, body }),
+          );
+          line = sent.catch(() => {});
+          return sent;
+        }, outcome);
       /** What became of a command, in words. */
       const outcome = (c) =>
         c.status === "waiting"
@@ -1500,18 +1537,22 @@
           const { away } = D.home,
             running = away?.state === "running",
             from = away ? away.from.slice(0, 16) : `${add(TODAY, 1)}T08:00`,
-            until = away ? away.until.slice(0, 16) : `${add(TODAY, 3)}T18:00`;
+            until = away ? away.until.slice(0, 16) : `${add(TODAY, 3)}T18:00`,
+            // A time not touched here is sent as the app has it, with its seconds and its offset.
+            given = (id, was, now) => (was?.slice(0, 16) === $(id).value ? now : moment($(id).value));
           ask(
             "Going away",
             `${field("from", "From", `<input id="from" type="datetime-local" value="${from}" ${running ? "disabled" : ""}>`)}${field("until", "Until", `<input id="until" type="datetime-local" value="${until}">`)}${field("target", "Heating while away, in degrees", `<input id="target" type="number" min="5" max="30" step="0.5" value="${away?.target ?? 16}">`)}`,
             "Plan it",
             async () => {
               if (!$("from").value || !$("until").value) return "Give both times.";
+              // It may have been changed elsewhere since the form was opened.
+              const now = (away && (await read("Show the home", "/home")).away) || away;
               await call("Plan the away time", "PUT", "/away", {
                 body: {
-                  from: running ? away.from : moment($("from").value),
-                  until: moment($("until").value),
-                  target: Number($("target").value),
+                  from: given("from", away?.from, now?.from),
+                  until: given("until", away?.until, now?.until),
+                  target: $("target").value === String(away?.target) ? now.target : Number($("target").value),
                 },
               });
               toast("Planned.");
@@ -1565,9 +1606,17 @@
       });
       document.addEventListener("change", ({ target }) => {
         if (!target.dataset.b) return;
-        target.blur();
         command(target.dataset.b, { action: "set_light", on: true, brightness: Number(target.value) });
       });
+
+      // Nothing is drawn while a slider is held. Let go where it was, it sends nothing, so the light is shown as it is.
+      addEventListener("pointerdown", ({ target }) => (sliding = Boolean(target.dataset?.b)));
+      for (const end of ["pointerup", "pointercancel"])
+        addEventListener(end, () => {
+          if (!sliding) return;
+          sliding = false;
+          setTimeout(() => busy || refresh(true));
+        });
 
       // A click that did not move is left to the room under it: drawing the flat again would take it away.
       let drag = null,

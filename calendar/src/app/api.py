@@ -76,6 +76,9 @@ async def known(request: Request) -> None:
             sent.decode()
         except UnicodeDecodeError as error:
             raise Refused("malformed", "write the address and the body in UTF-8") from error
+    # JSON in UTF-8 holds no zero byte; in UTF-16 or UTF-32 it does, and would be read too.
+    if b"\0" in await request.body():
+        raise Refused("malformed", "write the address and the body in UTF-8")
     if route.body_field is None and await request.body() not in (b"", b"{}"):
         raise Refused("malformed", "this call takes no body")
     kind = request.headers.get("content-type", "").partition(";")[0].strip().lower()

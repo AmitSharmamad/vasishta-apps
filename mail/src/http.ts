@@ -1,7 +1,7 @@
 /** A small HTTP server: finds the route, reads what was given, and writes answers and refusals. */
 
 import { isUtf8 } from "node:buffer";
-import { createServer, type Server } from "node:http";
+import { createServer, type IncomingMessage, type Server } from "node:http";
 
 import { z } from "zod";
 
@@ -49,10 +49,15 @@ export function shaped<Shape extends z.ZodType>(shape: Shape, given: unknown): z
   return read.data;
 }
 
+/** How often that sign stands in a query, as it is or written with % signs. */
+function signs(text: string): number {
+  return text.toUpperCase().replaceAll("\ufffd", BROKEN).split(BROKEN).length - 1;
+}
+
 /** The fields of a query or a form, each given once. */
 export function fields(text: string): Record<string, string> {
   const given = new URLSearchParams(text);
-  if (given.toString().includes(BROKEN) && !text.toUpperCase().includes(BROKEN)) {
+  if (signs(given.toString()) > signs(text)) {
     throw new Refused("malformed", "a field is not UTF-8; write ê as %C3%AA");
   }
   const twice = [...given.keys()].find((name) => given.getAll(name).length > 1);
@@ -153,8 +158,13 @@ function unreadable(): string {
 
 /** The Date of every answer is the app's own time, so that no real date contradicts the data. */
 export function server(routes: Route[], now: () => string): Server {
-  const made = createServer((request, response) => {
+  // Node would answer a request without a host by itself, with the real date.
+  const made = createServer({ requireHostHeader: false }, (request, response) => {
     const { method = "", url = "", headers } = request;
+    if (headers.host === undefined && request.httpVersion === "1.1") {
+      request.socket.end(unreadable());
+      return;
+    }
     const chunks: Buffer[] = [];
     let size = 0;
     request.on("data", (chunk: Buffer) => {
@@ -180,6 +190,9 @@ export function server(routes: Route[], now: () => string): Server {
         })
         .catch(console.error);
     });
+  });
+  made.on("checkExpectation", ({ socket }: IncomingMessage) => {
+    socket.end(unreadable());
   });
   made.on("clientError", (_, socket) => {
     if (socket.writable) {

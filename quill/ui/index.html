@@ -723,13 +723,19 @@
       ];
       let shown = "";
       let busy = 0;
+      /** How often it was read, and which reading is on the page: a slow one never covers a later one. */
+      let turns = 0;
+      let drawn = 0;
 
       /** Read everything again and draw it when something changed. */
       async function refresh(force) {
         const before = busy;
+        const turn = ++turns;
         try {
           const next = await load();
+          if (turn < drawn) return;
           if (!force && (before !== busy || busy || held())) return;
+          drawn = turn;
           const text = JSON.stringify(next);
           $("trouble").hidden = true;
           if (text === shown && !force) return;
@@ -737,6 +743,7 @@
           D = next;
           draw();
         } catch (error) {
+          if (turn < drawn) return;
           const signIn = SIGN_IN.includes(error.code);
           $("trouble").hidden = false;
           $("trouble").innerHTML =
@@ -783,9 +790,12 @@
         SIDE = "buy",
         KIND = "market",
         UNTIL = "day";
-      let orderID = crypto.randomUUID();
+      /** The order last sent and its id: the same order sent again after a lost answer keeps the id, another gets its own. */
+      let SENT = { order: "", id: "" };
       /** Prices as they came in over the stream, newer than the last read. */
       const LIVE = {};
+      /** The app's time as last drawn. */
+      let SEEN = 0;
       /** The chart's points, read when the stock or span changes and once a minute, with the stream's seconds added between. */
       let CHART = { key: "", at: 0, points: [] };
       /** The chart being read, and when a read last failed and for which chart. */
@@ -813,30 +823,47 @@
           call("Read the prices", "GET", "/stocks"),
           call("Read the account", "GET", "/accounts/{account}", acc),
           call("Read the shares held", "GET", "/accounts/{account}/positions", acc),
-          call("Read the open orders", "GET", "/accounts/{account}/orders", {
-            ...acc,
-            query: { status: "open" },
-          }),
+          openOrders(acc),
           call("Read the activity", "GET", "/accounts/{account}/activity", acc),
           call("Read the alerts", "GET", "/alerts"),
         ]);
         // The account was switched while these were read: read the one shown now.
         if (ACC !== asked) return load();
-        TODAY = berlin(market.now).slice(0, 10);
-        for (const s of stocks.stocks)
-          if (LIVE[s.symbol] && LIVE[s.symbol].at <= Date.parse(stocks.now)) delete LIVE[s.symbol];
         return {
+          now: stocks.now,
           market,
           stocks: stocks.stocks,
           account,
           positions: positions.positions,
-          open: open.orders,
+          open,
           activity: activity.activity,
           alerts: alerts.alerts,
         };
       }
 
+      /** Every open order, page by page. */
+      async function openOrders(acc) {
+        const all = [];
+        for (let page = 1, more = true; more; page += 1) {
+          const found = await call("Read the open orders", "GET", "/accounts/{account}/orders", {
+            ...acc,
+            query: { status: "open", page: String(page) },
+          });
+          all.push(...found.orders);
+          more = found.more;
+        }
+        return all;
+      }
+
       function draw() {
+        TODAY = berlin(D.market.now).slice(0, 10);
+        const now = Date.parse(D.now),
+          back = now < SEEN;
+        SEEN = now;
+        // After a reset the time is earlier: the prices and the chart from before it are of no use.
+        if (back) CHART = { key: "", at: 0, points: [] };
+        for (const s of D.stocks)
+          if (LIVE[s.symbol] && (back || LIVE[s.symbol].at <= now)) delete LIVE[s.symbol];
         $("app").classList.toggle("paper", ACC === "paper");
         for (const b of document.querySelectorAll("[data-a=acct]"))
           b.setAttribute("aria-pressed", b.dataset.v === ACC);
@@ -853,8 +880,10 @@
               `<button data-a="pick" data-v="${s.symbol}"><b>${s.symbol.replace(".QX", "")}</b><span class="n" data-p="${s.symbol}">${priceOf(s.symbol).toFixed(2)}</span> <span class="n ${tone(s.change)}">${s.change_percent > 0 ? "+" : ""}${s.change_percent.toFixed(2)}%</span></button>`,
           )
           .join("");
-        $("tape").innerHTML =
-          `<div>${tape}${tape.replaceAll("<button", '<button tabindex="-1" aria-hidden="true"')}</div>`;
+        // The strip itself stays, or it would roll from its start again at each reading.
+        if (!$("tape").firstChild) $("tape").innerHTML = "<div></div>";
+        $("tape").firstChild.innerHTML =
+          tape + tape.replaceAll("<button", '<button tabindex="-1" aria-hidden="true"');
         $("list").innerHTML = D.stocks
           .map(
             (s) =>
@@ -924,6 +953,8 @@
           })
           .catch((error) => {
             failed = { key, at: Date.now() };
+            // Another stock's or span's line must not stand under this one's name.
+            if (SYM + RANGE === key && CHART.key !== key) $("chart").innerHTML = "";
             toast(error.message);
           })
           .finally(() => {
@@ -987,7 +1018,8 @@
           : "";
         $("place").textContent =
           `${SIDE === "buy" ? "Buy" : "Sell"} ${n || ""} ${name}${ACC === "paper" ? " (practice)" : ""}`;
-        $("limitbox").hidden = KIND === "market";
+        // Off when hidden, or a value left in it that is not a price would stop the form without a word.
+        $("limitbox").hidden = $("limit").disabled = KIND === "market";
         $("limitname").textContent = KIND === "stop" ? "Sell when at or below, €" : "Limit, €";
         for (const [a, v] of [
           ["side", SIDE],
@@ -1068,9 +1100,11 @@
           symbol: SYM,
           shares: Math.floor(+$("shares").value),
           until: UNTIL,
-          client_order_id: orderID,
         };
         if (KIND !== "market") body.limit = +$("limit").value;
+        const order = JSON.stringify([ACC, body]);
+        if (order !== SENT.order) SENT = { order, id: crypto.randomUUID() };
+        const id = (body.client_order_id = SENT.id);
         change(
           () =>
             call(
@@ -1080,7 +1114,7 @@
               { path: { account: ACC }, body },
             ),
           (o) => {
-            orderID = crypto.randomUUID();
+            if (SENT.id === id) SENT = { order: "", id: "" };
             return o.status === "filled"
               ? "Order filled."
               : KIND === "market" && D.market.open && !stock(body.symbol)?.halted_until

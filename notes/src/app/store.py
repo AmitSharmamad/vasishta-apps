@@ -82,6 +82,8 @@ class Store:
         client.admin.command("killSessions", [])
         if self.places["kept"].find_one({"_id": "state"}) is None:
             self.save({name: {} for name in self.places}, State(loaded(data), data, False))
+        # The app's time as it was last known, which it still is while the database is away.
+        self.now = self.state.book.now
 
     @property
     def state(self) -> State:
@@ -103,6 +105,7 @@ class Store:
             )
             data = Data.model_validate(kept["data"])
             self.known = State(book, data, kept["state"]["revoked"])
+            self.now = book.now
         return self.known
 
     def save(self, before: Documents, state: State) -> None:
@@ -125,6 +128,7 @@ class Store:
         with self.client.start_session() as session:
             session.with_transaction(write)
         self.known = state
+        self.now = state.book.now
 
     def read[Answer](self, act: Callable[[Book], Answer]) -> Answer:
         with self.lock:

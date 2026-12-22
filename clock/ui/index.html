@@ -615,8 +615,10 @@
           }
           busy -= 1;
           button.disabled = false;
-          if (fault) return ($("err").textContent = fault);
-          at.close();
+          // It may have been closed meanwhile, and another one opened, which is left alone.
+          const here = at.open && button.isConnected;
+          if (fault) return here ? ($("err").textContent = fault) : toast(fault);
+          if (here) at.close();
           refresh(true);
         };
       }
@@ -635,13 +637,19 @@
       ];
       let shown = "";
       let busy = 0;
+      /** How often it was read, and which reading is on the page: a slow one never covers a later one. */
+      let turns = 0;
+      let drawn = 0;
 
       /** Read everything again and draw it when something changed. */
       async function refresh(force) {
         const before = busy;
+        const turn = ++turns;
         try {
           const next = await load();
+          if (turn < drawn) return;
           if (!force && (before !== busy || busy || held())) return;
+          drawn = turn;
           const text = JSON.stringify(next);
           $("trouble").hidden = true;
           if (text === shown && !force) return;
@@ -649,6 +657,7 @@
           D = next;
           draw();
         } catch (error) {
+          if (turn < drawn) return;
           const signIn = SIGN_IN.includes(error.code);
           $("trouble").hidden = false;
           $("trouble").innerHTML =
@@ -825,14 +834,19 @@
           call("Show the timers", "GET", "/timers"),
         ]);
         const offset = alarms.now.slice(19);
-        const rings = await call("Show what rings", "GET", "/rings", {
-          query: {
-            from: `${add(alarms.now, -1)}T00:00:00${offset}`,
-            to: `${add(alarms.now, 8)}T00:00:00${offset}`,
-          },
-        });
-        TODAY = alarms.now.slice(0, 10);
-        const open = rings.rings.filter((r) => ["ringing", "snoozed", "waiting"].includes(r.state));
+        const rings = [];
+        for (let page = 1, more = true; more; page += 1) {
+          const found = await call("Show what rings", "GET", "/rings", {
+            query: {
+              from: `${add(alarms.now, -1)}T00:00:00${offset}`,
+              to: `${add(alarms.now, 8)}T00:00:00${offset}`,
+              page: String(page),
+            },
+          });
+          rings.push(...found.rings);
+          more = found.more;
+        }
+        const open = rings.filter((r) => ["ringing", "snoozed", "waiting"].includes(r.state));
         return {
           now: alarms.now,
           zone: alarms.time_zone,
@@ -923,6 +937,7 @@
       }
 
       function draw() {
+        TODAY = D.now.slice(0, 10);
         const t = current(),
           s = set || (t ? t.seconds_left : 0);
         const tabs = D.timers
@@ -1098,9 +1113,13 @@
           ask("Change it", form(alarm(id)), "Save", async () => {
             const body = fields();
             if (!body.label) return "Give it a label.";
-            await call("Change the alarm", "PATCH", "/alarms/{id}", { path: { id }, body });
+            // Only what was changed here goes out: the form can't hold a line break, and the rest may have changed meanwhile.
+            for (const name in first) if (body[name] === first[name]) delete body[name];
+            if (Object.keys(body).length)
+              await call("Change the alarm", "PATCH", "/alarms/{id}", { path: { id }, body });
             toast("Saved.");
           });
+          const first = fields();
         },
         add() {
           ask(
@@ -1112,7 +1131,7 @@
               if (!body.label) return "Give it a label.";
               const made = await call("Add an alarm", "POST", "/alarms", { body });
               toast(
-                `${made.label} rings ${when(made.next_ring).toLowerCase() || "today"} at ${at(made.next_ring)}.`,
+                `${made.label} rings ${when(made.next_ring).replace("Tomorrow", "tomorrow") || "today"} at ${at(made.next_ring)}.`,
               );
             },
           );

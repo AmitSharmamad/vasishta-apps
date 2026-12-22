@@ -615,8 +615,10 @@
           }
           busy -= 1;
           button.disabled = false;
-          if (fault) return ($("err").textContent = fault);
-          at.close();
+          // It may have been closed meanwhile, and another one opened, which is left alone.
+          const here = at.open && button.isConnected;
+          if (fault) return here ? ($("err").textContent = fault) : toast(fault);
+          if (here) at.close();
           refresh(true);
         };
       }
@@ -635,13 +637,20 @@
       ];
       let shown = "";
       let busy = 0;
+      /** How often it was read, and which reading is on the page: a slow one never covers a later one. */
+      let turns = 0;
+      let drawn = 0;
 
       /** Read everything again and draw it when something changed. */
       async function refresh(force) {
         const before = busy;
+        const turn = ++turns;
         try {
           const next = await load();
+          // One of a sheet that is no longer the chosen one is not drawn either.
+          if (turn < drawn || next.sheetId !== sheetId || next.filter !== filter) return;
           if (!force && (before !== busy || busy || held())) return;
+          drawn = turn;
           const text = JSON.stringify(next);
           $("trouble").hidden = true;
           if (text === shown && !force) return;
@@ -649,6 +658,7 @@
           D = next;
           draw();
         } catch (error) {
+          if (turn < drawn) return;
           const signIn = SIGN_IN.includes(error.code);
           $("trouble").hidden = false;
           $("trouble").innerHTML =
@@ -657,8 +667,12 @@
         }
       }
 
+      /** Changes go one after the other, so that each knows what the one before it left. */
+      let queue = Promise.resolve();
+      const change = (work, done) => (queue = queue.then(() => changed(work, done)));
+
       /** Do a change, then show what the app made of it. What it refuses is said in its own words. */
-      async function change(work, done) {
+      async function changed(work, done) {
         busy += 1;
         let said = "";
         try {
@@ -950,15 +964,11 @@
         bookId = open?.id ?? null;
         if (sheetId !== sheet?.id) filter = null;
         sheetId = sheet?.id ?? null;
-        return {
-          books,
-          rows: sheet
-            ? await stream("ReadRows", "AskRows", "Row", {
-                sheet_id: sheet.id,
-                filters: filter ? [filter] : [],
-              })
-            : [],
-        };
+        const only = filter,
+          read = (filters) => stream("ReadRows", "AskRows", "Row", { sheet_id: sheet.id, filters });
+        // Every row is read under a filter too: the chosen cell may be in one that it leaves out.
+        const [rows, fitting] = sheet ? await Promise.all([read([]), only && read([only])]) : [[], null];
+        return { books, sheetId: sheet?.id ?? null, filter: only, rows, fitting };
       }
 
       const letters26 = (n) =>
@@ -975,8 +985,7 @@
         c?.error ?? c?.number ?? c?.text ?? (c?.truth === undefined ? "" : String(c.truth).toUpperCase());
 
       /** What to write into a cell to make it as it is: a text that looks like something else gets a '. */
-      function input(cell) {
-        const c = cells.get(cell);
+      function input(c) {
         if (!c) return "";
         if (c.formula) return c.formula;
         if (c.text === undefined) return shownValue(c).toLowerCase();
@@ -1004,7 +1013,7 @@
         const { columns, rows } = size(),
           paper = $("pap"),
           { scrollTop, scrollLeft } = paper;
-        const numbers = filter ? D.rows.map((r) => r.row) : Array.from({ length: rows }, (_, i) => i + 1);
+        const numbers = filter ? D.fitting.map((r) => r.row) : Array.from({ length: rows }, (_, i) => i + 1);
         const cell = (id) => {
           const c = cells.get(id);
           return `<td data-r="${id}" class="${c?.number === undefined ? (c?.error ? "bad" : "") : "n"}">${esc(shownValue(c))}</td>`;
@@ -1032,7 +1041,10 @@
           if (y + 30 > paper.scrollTop + paper.clientHeight) paper.scrollTop = y + 30 - paper.clientHeight;
         }
         if (document.activeElement !== $("ref")) $("ref").value = cell;
-        $("fx").value = input(cell);
+        // What somebody is typing stays; what is only looked at is kept up to date.
+        if (editing !== null && $("fx").value !== line) return;
+        $("fx").value = input(cells.get(cell));
+        line = $("fx").value;
       }
 
       function draw() {
@@ -1058,22 +1070,43 @@
       }
 
       /** One change to the workbook as the page last saw it; refused if somebody changed it since. */
-      const alter = (method, asked, value, reply = "Changed") =>
-        call(method, asked, reply, {
-          sheet_id: sheetId,
-          if_version: book().version,
+      async function alter(method, asked, value, reply = "Changed") {
+        const sheet_id = value.sheet_id ?? sheetId,
+          own = D.books.find((b) => b.sheets.some((s) => s.id === sheet_id));
+        const made = await call(method, asked, reply, {
+          sheet_id,
+          if_version: own?.version,
           request_id: `window-${Date.now()}-${Math.random()}`.slice(0, 64),
           ...value,
         });
+        if (own) own.version = made.version;
+        return made;
+      }
 
-      async function put(cell, text) {
-        const before = input(cell);
-        if (text === before) return;
-        const entry = { bookId, sheetId, cell, text: before };
-        await change(async () => {
-          await alter("WriteCells", "Write", { cells: [{ cell, input: text }] });
-          undo.push(entry);
-        }, `${cell} is changed.`);
+      /** What a cell holds now, on the sheet shown or on another. */
+      async function holds(sheet_id, cell) {
+        if (sheet_id === D.sheetId) return input(cells.get(cell));
+        const [row] = await stream("ReadRows", "AskRows", "Row", { sheet_id, range: cell });
+        return input(row?.cells[0]);
+      }
+
+      /** Written on the sheet that was shown when it was typed, whichever is shown by its turn. */
+      function put(cell, text) {
+        const sheet_id = D.sheetId,
+          own = D.books.find((b) => b.sheets.some((s) => s.id === sheet_id));
+        return change(
+          async () => {
+            const before = await holds(sheet_id, cell);
+            if (text === before) return "";
+            const { cells: made } = await alter("WriteCells", "Write", {
+              sheet_id,
+              cells: [{ cell, input: text }],
+            });
+            undo.push({ bookId: own.id, sheetId: sheet_id, cell, text: before, made: input(made[0]) });
+            return `${cell} is changed.`;
+          },
+          (said) => said,
+        );
       }
 
       function step(dx, dy) {
@@ -1095,9 +1128,10 @@
       const tick = (id, label) => `<label class="tick"><input id="${id}" type="checkbox">${label}</label>`;
 
       /** Rows and columns move, so earlier cells can't be put back by their names any more. */
-      async function shifted(work, done) {
-        await change(async () => {
-          await work();
+      function shifted(method, lines, done) {
+        const sheet_id = D.sheetId;
+        return change(async () => {
+          await alter(method, "Lines", { sheet_id, lines });
           undo = [];
         }, done);
       }
@@ -1105,22 +1139,19 @@
       const TOOLS = {
         "Insert a row above": () => {
           const row = String(split(at)[1]);
-          shifted(() => alter("Insert", "Lines", { lines: row }), `A row is inserted above row ${row}.`);
+          shifted("Insert", row, `A row is inserted above row ${row}.`);
         },
         "Delete this row": () => {
           const row = String(split(at)[1]);
-          shifted(() => alter("Delete", "Lines", { lines: row }), `Row ${row} is deleted.`);
+          shifted("Delete", row, `Row ${row} is deleted.`);
         },
         "Insert a column before": () => {
           const column = letters26(split(at)[0]);
-          shifted(
-            () => alter("Insert", "Lines", { lines: column }),
-            `A column is inserted before column ${column}.`,
-          );
+          shifted("Insert", column, `A column is inserted before column ${column}.`);
         },
         "Delete this column": () => {
           const column = letters26(split(at)[0]);
-          shifted(() => alter("Delete", "Lines", { lines: column }), `Column ${column} is deleted.`);
+          shifted("Delete", column, `Column ${column} is deleted.`);
         },
         "Sort by this column": () => {
           const { used } = size(),
@@ -1209,7 +1240,7 @@
               name: $("name").value,
               request_id: `window-${Date.now()}`,
             });
-            [bookId, sheetId, at] = [made.id, made.sheets[0].id, "A1"];
+            [bookId, sheetId, at, filter] = [made.id, made.sheets[0].id, "A1", null];
             toast(`The workbook ${made.name} is made.`);
           });
         },
@@ -1248,11 +1279,12 @@
       };
 
       /** Keep what was typed on the line, for the cell it was typed for. */
-      let editing = null;
+      let editing = null,
+        line = ""; // as it was before anybody typed: a text's line ends are not in it
       function keep() {
         const [cell, text] = [editing, $("fx").value];
         editing = null;
-        if (cell && text !== input(cell)) put(cell, text);
+        if (cell && text !== line) put(cell, text);
       }
       $("fx").onfocus = () => (editing = at);
       $("fx").onblur = keep;
@@ -1294,7 +1326,7 @@
               name: $("name").value,
               if_version: book().version,
             });
-            [sheetId, at] = [made.sheets.at(-1).id, "A1"];
+            [sheetId, at, filter] = [made.sheets.at(-1).id, "A1", null];
             toast(`The sheet ${made.sheets.at(-1).name} is added.`);
           });
         },
@@ -1303,17 +1335,27 @@
           refresh(true);
         },
         async undo() {
-          const last = undo.pop();
-          [bookId, sheetId, at, filter] = [last.bookId, last.sheetId, last.cell, null];
-          await refresh(true);
-          await change(async () => {
-            try {
-              await alter("WriteCells", "Write", { cells: [{ cell: last.cell, input: last.text }] });
-            } catch (error) {
-              undo.push(last); // refused: the step stays, to try again
-              throw error;
-            }
-          });
+          await change(
+            async () => {
+              const last = undo.pop();
+              if (!last) return "";
+              const { sheetId: sheet_id, cell, text, made } = last;
+              [bookId, sheetId, at, filter] = [last.bookId, sheet_id, cell, null];
+              await refresh(true);
+              try {
+                const now = await holds(sheet_id, cell);
+                // A formula's text follows what others insert and rename, so it is enough that it is one.
+                if (now !== made && !(now[0] === "=" && made[0] === "="))
+                  return `${cell} was changed or moved since, so it can't be put back.`;
+                await alter("WriteCells", "Write", { sheet_id, cells: [{ cell, input: text }] });
+              } catch (error) {
+                if (error.code !== "NO_SHEET") undo.push(last); // refused: the step stays, to try again
+                throw error;
+              }
+              return "";
+            },
+            (said) => said,
+          );
           select(at, true);
         },
       });

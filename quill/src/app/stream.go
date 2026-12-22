@@ -3,7 +3,9 @@ package app
 import (
 	"context"
 	"encoding/json"
+	"errors"
 	"fmt"
+	"log"
 	"net/http"
 	"strconv"
 	"sync"
@@ -146,7 +148,11 @@ func (w *World) Stream(rw http.ResponseWriter, r *http.Request, symbols []string
 	fmt.Fprint(rw, ": prices of Quill\n\n")
 	sent := int64(0)
 	if last, err := strconv.ParseInt(r.Header.Get("Last-Event-ID"), 10, 64); err == nil {
-		sent = w.catchUp(r.Context(), rw, Moment(last), symbols)
+		if sent, err = w.catchUp(r.Context(), rw, Moment(last), symbols); err != nil {
+			// Going on would skip what was missed: the client comes back for it.
+			log.Print(err)
+			return
+		}
 	}
 	flusher.Flush()
 	beat := time.NewTicker(15 * time.Second)
@@ -175,7 +181,7 @@ func (w *World) Stream(rw http.ResponseWriter, r *http.Request, symbols []string
 
 // catchUp sends every second after last, back to one day, prices and notices in their order, and
 // gives the number of the last publish it covers: nothing published after it is in what it sent.
-func (w *World) catchUp(ctx context.Context, rw http.ResponseWriter, last Moment, symbols []string) int64 {
+func (w *World) catchUp(ctx context.Context, rw http.ResponseWriter, last Moment, symbols []string) (int64, error) {
 	want := map[string]bool{}
 	for _, s := range symbols {
 		want[s] = true
@@ -183,16 +189,22 @@ func (w *World) catchUp(ctx context.Context, rw http.ResponseWriter, last Moment
 	// Under the world's lock nothing is published: the time, the notices and the count agree.
 	w.mu.Lock()
 	now := w.now
-	w.flush(ctx)
+	err := w.flush(ctx)
+	if err == nil && w.stale {
+		err = errors.New("ClickHouse lacks prices that are still to be written")
+	}
 	last = max(last, dayBack(now))
 	notices, upTo := w.hub.since(last, want)
 	w.mu.Unlock()
 	if last >= now {
-		return 0
+		return 0, nil
+	}
+	if err != nil {
+		return 0, err
 	}
 	ticks, err := w.prices.since(ctx, last, now, symbols)
 	if err != nil {
-		return 0
+		return 0, err
 	}
 	tell := func(through Moment) {
 		for len(notices) > 0 && notices[0].At <= through {
@@ -210,5 +222,5 @@ func (w *World) catchUp(ctx context.Context, rw http.ResponseWriter, last Moment
 		i = j
 	}
 	tell(now)
-	return upTo
+	return upTo, nil
 }

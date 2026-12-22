@@ -257,6 +257,9 @@
         color: var(--dim);
         white-space: nowrap;
       }
+      .rail .end {
+        margin: 0;
+      }
       .rail .nl {
         color: var(--red);
         font-weight: 700;
@@ -795,8 +798,10 @@
           }
           busy -= 1;
           button.disabled = false;
-          if (fault) return ($("err").textContent = fault);
-          at.close();
+          // It may have been closed meanwhile, and another one opened, which is left alone.
+          const here = at.open && button.isConnected;
+          if (fault) return here ? ($("err").textContent = fault) : toast(fault);
+          if (here) at.close();
           refresh(true);
         };
       }
@@ -815,13 +820,20 @@
       ];
       let shown = "";
       let busy = 0;
+      /** How often it was read, and which reading is on the page: a slow one never covers a later one. */
+      let turns = 0;
+      let latest = 0;
 
       /** Read everything again and draw it when something changed. */
       async function refresh(force) {
         const before = busy;
+        const turn = ++turns;
         try {
           const next = await load();
+          // Another task was chosen meanwhile: its own reading is on the way.
+          if (turn < latest || next.at !== at) return;
           if (!force && (before !== busy || busy || held())) return;
+          latest = turn;
           const text = JSON.stringify(next);
           $("trouble").hidden = true;
           if (text === shown && !force) return;
@@ -829,6 +841,7 @@
           D = next;
           draw();
         } catch (error) {
+          if (turn < latest) return;
           const signIn = SIGN_IN.includes(error.code);
           $("trouble").hidden = false;
           $("trouble").innerHTML =
@@ -1033,44 +1046,59 @@
       const held = () => $("dlg").open || (document.activeElement.classList.contains("ci") && draft !== "");
 
       const TASK =
-        "id title description state dueDate workDays blocked overdue project { id } owner { email } blockedBy(first: 100) { nodes { id } }";
+        "id title description state dueDate workDays blocked overdue project { id } owner { email } blockedBy(first: 100) { nodes { id } pageInfo { hasNextPage } }";
       async function pages(query, pick) {
         const found = [];
+        let total;
         for (let after = null, more = true; more;) {
-          const { nodes, pageInfo } = pick(await call(query, { after }));
+          const { nodes, pageInfo, totalCount } = pick(await call(query, { after }));
           found.push(...nodes);
+          total = totalCount;
           [after, more] = [pageInfo.endCursor, pageInfo.hasNextPage];
         }
-        return found;
+        // What changed its place between two pages was missed or came twice: read them again.
+        const whole = found.length === total && new Set(found.map((one) => one.id)).size === total;
+        return total === undefined || whole ? found : pages(query, pick);
       }
 
       async function load() {
-        const [{ me }, { people }, projects, tasks] = await Promise.all([
+        const [{ me }, people, projects, tasks] = await Promise.all([
           call("{ me { email } }"),
-          call("{ people(first: 100) { nodes { name email } } }"),
+          pages(
+            "query ($after: String) { people(first: 100, after: $after) { nodes { name email } pageInfo { hasNextPage endCursor } } }",
+            (d) => d.people,
+          ),
           pages(
             "query ($after: String) { projects(first: 100, after: $after) { nodes { id name description lead { email } } pageInfo { hasNextPage endCursor } } }",
             (d) => d.projects,
           ),
           pages(
-            `query ($after: String) { tasks(first: 100, after: $after) { nodes { ${TASK} } pageInfo { hasNextPage endCursor } } }`,
+            `query ($after: String) { tasks(first: 100, after: $after) { nodes { ${TASK} } pageInfo { hasNextPage endCursor } totalCount } }`,
             (d) => d.tasks,
           ),
         ]);
+        for (const { id, blockedBy } of tasks)
+          if (blockedBy.pageInfo.hasNextPage)
+            blockedBy.nodes = await pages(
+              `query ($after: String) { task(id: "${id}") { blockedBy(first: 100, after: $after) { nodes { id } pageInfo { hasNextPage endCursor } } } }`,
+              (d) => d.task.blockedBy,
+            );
         const number = (p) => +p.id.slice(p.id.indexOf("_") + 1);
         projects.sort((a, b) => number(a) - number(b));
         if (!projects.some((p) => p.id === line)) line = projects[0]?.id ?? null;
         if (!tasks.some((t) => t.id === at)) at = first(line, tasks);
-        const comments = at
+        const chosen = at;
+        const comments = chosen
           ? await pages(
-              `query ($after: String) { task(id: "${at}") { comments(first: 100, after: $after) { nodes { text createdAt author { email } } pageInfo { hasNextPage endCursor } } } }`,
+              `query ($after: String) { task(id: "${chosen}") { comments(first: 100, after: $after) { nodes { text createdAt author { email } } pageInfo { hasNextPage endCursor } } } }`,
               (d) => d.task.comments,
             )
           : [];
         return {
           today: berlin(NOW).slice(0, 10),
           me: me.email,
-          people: people.nodes,
+          at: chosen,
+          people,
           projects,
           tasks: tasks.map((t) => ({
             ...t,
@@ -1145,6 +1173,8 @@
 
       function draw() {
         TODAY = D.today;
+        const was = document.activeElement,
+          within = $("app").contains(was);
         const down = document.querySelector(".two > .sta")?.scrollTop,
           project = D.projects.find((p) => p.id === line);
         const tabs = `<div class="proj" role="group" aria-label="Projects">${D.projects.map((p) => `<button data-a="line" data-v="${p.id}" aria-current="${p.id === line}">${esc(p.name)}</button>`).join("")}<button data-a="project">New project</button></div>`;
@@ -1178,6 +1208,15 @@
             )
             .join("")}</div></div>${solo ? "" : detail()}</div>`;
         if (drawn === at && down) document.querySelector(".two > .sta").scrollTop = down;
+        // What had the focus is a new element now, and keeps it.
+        const kind = (one) => [one.dataset.a, one.dataset.v, one.className.split(" ")[0]].join();
+        const again =
+          within &&
+          [...$("app").querySelectorAll("[data-a], .ci")].find((one) => kind(one) === kind(was));
+        if (again) {
+          again.focus({ preventScroll: true });
+          if (again.matches(".ci")) again.setSelectionRange(was.selectionStart, was.selectionEnd);
+        }
         drawn = at;
       }
 
@@ -1206,14 +1245,18 @@
             t.owner,
           )}</select>`,
         )}${field("due", "Due", `<input id="due" type="date" value="${t.dueDate ?? ""}">`)}${field("work", "Working days it takes", `<input id="work" type="number" min="1" max="60" value="${t.workDays}">`)}`;
-      const given = () => ({
-        title: $("title").value.trim(),
-        description: $("text").value.trim(),
-        projectId: $("project").value,
-        ownerEmail: $("owner").value || null,
-        dueDate: $("due").value || null,
-        workDays: Number($("work").value),
-      });
+      const given = () => {
+        // The browser gives half a date as none.
+        if ($("due").validity.badInput) throw new Refused("Due must be a whole date, or empty.");
+        return {
+          title: $("title").value.trim(),
+          description: $("text").value.trim(),
+          projectId: $("project").value,
+          ownerEmail: $("owner").value || null,
+          dueDate: $("due").value || null,
+          workDays: Number($("work").value),
+        };
+      };
 
       /** One change to a task; gives the task, and says which due dates it moved. */
       async function alter(name, type, input, said) {
@@ -1309,17 +1352,8 @@
         edit() {
           const t = task(at);
           ask("Edit the task", fields(t), "Save", async () => {
-            const now = given(),
-              was = {
-                title: t.title,
-                description: t.description,
-                projectId: t.project,
-                ownerEmail: t.owner,
-                dueDate: t.dueDate,
-                workDays: t.workDays,
-              };
             const changed = Object.fromEntries(
-              Object.entries(now).filter(([key, value]) => value !== was[key]),
+              Object.entries(given()).filter(([key, value]) => value !== was[key]),
             );
             if (!Object.keys(changed).length) return;
             const { task: saved } = await asked(
@@ -1330,6 +1364,8 @@
             );
             line = saved.project.id;
           });
+          // As the form shows it: a field left alone may hold line breaks in another form.
+          const was = given();
         },
         add() {
           ask(
@@ -1404,13 +1440,21 @@
           );
         },
         say() {
-          const text = draft.trim();
+          const text = draft.trim(),
+            to = at;
           if (!text) return;
+          // Taken out at once, so that a second press posts nothing, and put back if it is refused.
+          draft = "";
+          for (const box of document.querySelectorAll(".ci")) box.value = "";
           change(async () => {
-            await call("mutation ($input: AddCommentInput!) { addComment(input: $input) { id } }", {
-              input: { taskId: at, text },
-            });
-            draft = "";
+            try {
+              await call("mutation ($input: AddCommentInput!) { addComment(input: $input) { id } }", {
+                input: { taskId: to, text },
+              });
+            } catch (error) {
+              if (at === to) draft = [text, draft].filter(Boolean).join(" ");
+              throw error;
+            }
           });
         },
       });

@@ -227,6 +227,18 @@ def test_rule_47_a_body_needs_its_content_type(app: App, kind: str | None) -> No
     assert app.changes() == before
 
 
+@pytest.mark.parametrize("kind", [None, "application/geo+json"])
+@pytest.mark.parametrize("sent", ["amount_cents=3", "[" * 100_000], ids=["form", "too_deep"])
+def test_rule_47_names_the_header_also_when_the_body_is_not_json(
+    app: App, kind: str | None, sent: str
+) -> None:
+    headers = {"Content-Type": kind} if kind else {}
+    for client, path in ((app.api, "/claims"), (app.controls, "/reset")):
+        answer = client.post(path, content=sent, headers=headers)
+        refused(answer, "malformed")
+        assert "Content-Type: application/json" in answer.json()["error"]["message"]
+
+
 def test_rule_47_a_type_with_a_charset(app: App) -> None:
     headers = {"Content-Type": "application/json; charset=utf-8"}
     good(app.api.post("/claims", content=json.dumps(body()), headers=headers))

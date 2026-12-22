@@ -41,9 +41,19 @@ func (f *Fields) Target() rules.Tenths {
 	}))
 }
 
-// List reads a list, or nil when it is not given.
+// List reads a list, or nil when it is not given. A null in it is refused like any other (42).
 func List[T any](f *Fields, name string) *[]T {
-	return maybe(f, name, "a list", func([]T) bool { return true })
+	read := maybe(f, name, "a list with no null in it", func(list []*T) bool { return !slices.Contains(list, nil) })
+	if read == nil {
+		return nil
+	}
+	list := []T{}
+	for _, one := range *read {
+		if one != nil {
+			list = append(list, *one)
+		}
+	}
+	return &list
 }
 
 // NeededList reads a list that has to be there.

@@ -681,6 +681,7 @@
         position: fixed;
         left: 50%;
         top: 14px;
+        bottom: auto;
         transform: translateX(-50%);
         background: var(--amber);
         color: #1b1206;
@@ -781,6 +782,7 @@
         placeholder="Search titles and spoken words"
         aria-label="Search titles and spoken words"
         autocomplete="off"
+        maxlength="200"
       />
     </header>
     <main id="home"></main>
@@ -924,13 +926,19 @@
       ];
       let shown = "";
       let busy = 0;
+      /** How often it was read, and which reading is on the page: a slow one never covers a later one. */
+      let turns = 0;
+      let drawn = 0;
 
       /** Read everything again and draw it when something changed. */
       async function refresh(force) {
         const before = busy;
+        const turn = ++turns;
         try {
           const next = await load();
+          if (turn < drawn) return;
           if (!force && (before !== busy || busy || held())) return;
+          drawn = turn;
           const text = JSON.stringify(next);
           $("trouble").hidden = true;
           if (text === shown && !force) return;
@@ -938,6 +946,7 @@
           D = next;
           draw();
         } catch (error) {
+          if (turn < drawn) return;
           const signIn = SIGN_IN.includes(error.code);
           $("trouble").hidden = false;
           $("trouble").innerHTML =
@@ -1170,13 +1179,14 @@
 
       /** Play; without sound where the browser wants a person's own press first. */
       async function play() {
+        if (navigator.userActivation?.isActive) video.muted = false;
         try {
           await video.play();
         } catch (error) {
           if (error.name !== "NotAllowedError") return;
           video.muted = true;
           await video.play();
-          toast("Playing without sound. Turn it on at the screen.");
+          toast("Playing without sound. Pause it and press play for the sound.");
         }
       }
 
@@ -1204,6 +1214,9 @@
         );
         if ($("cap")) $("cap").textContent = c?.text ?? "";
       }
+
+      /** A caption as WebVTT writes it, where these signs would otherwise be read as marks. */
+      const cue = (text) => text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
       /** Put a title in the player, at a second, and start it when asked. */
       async function open(id, second, start) {
@@ -1237,7 +1250,7 @@
         if (picture && captions.length) {
           track = video.addTextTrack("captions", "Captions", whole.language);
           track.mode = "showing";
-          for (const c of captions) track.addCue(new VTTCue(c.start, c.end, c.text));
+          for (const c of captions) track.addCue(new VTTCue(c.start, c.end, cue(c.text)));
         }
         $("player").hidden = false;
         document.body.style.overflow = "hidden";
@@ -1251,7 +1264,11 @@
         const second = Math.floor(video.currentTime);
         if (!film || want || second < 1 || second === told) return;
         told = second;
-        await fetch(`${film.url}&at=${second}`, { method: "POST", mode: "no-cors", keepalive: true });
+        try {
+          await fetch(`${film.url}&at=${second}`, { method: "POST", mode: "no-cors", keepalive: true });
+        } catch (error) {
+          console.error(error);
+        }
       }
 
       video.onloadedmetadata = () => {
@@ -1306,6 +1323,7 @@
         },
         run: () => (video.paused ? play() : video.pause()),
         chapter(second) {
+          if (want) want = +second;
           video.currentTime = +second;
           play();
         },

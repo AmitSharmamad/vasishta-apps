@@ -816,8 +816,10 @@
           }
           busy -= 1;
           button.disabled = false;
-          if (fault) return ($("err").textContent = fault);
-          at.close();
+          // It may have been closed meanwhile, and another one opened, which is left alone.
+          const here = at.open && button.isConnected;
+          if (fault) return here ? ($("err").textContent = fault) : toast(fault);
+          if (here) at.close();
           refresh(true);
         };
       }
@@ -836,13 +838,19 @@
       ];
       let shown = "";
       let busy = 0;
+      /** How often it was read, and which reading is on the page: a slow one never covers a later one. */
+      let turns = 0;
+      let drawn = 0;
 
       /** Read everything again and draw it when something changed. */
       async function refresh(force) {
         const before = busy;
+        const turn = ++turns;
         try {
           const next = await load();
+          if (turn < drawn) return;
           if (!force && (before !== busy || busy || held())) return;
+          drawn = turn;
           const text = JSON.stringify(next);
           $("trouble").hidden = true;
           if (text === shown && !force) return;
@@ -850,6 +858,7 @@
           D = next;
           draw();
         } catch (error) {
+          if (turn < drawn) return;
           const signIn = SIGN_IN.includes(error.code);
           $("trouble").hidden = false;
           $("trouble").innerHTML =
@@ -1042,9 +1051,7 @@
 
       async function load() {
         const { bookings } = await call("Show the bookings", "GET", "/bookings");
-        const now = berlin(NOW);
-        TODAY = now.slice(0, 10);
-        return { now, bookings };
+        return { now: berlin(NOW), at: NOW.getTime(), bookings };
       }
 
       /** Letters the board has: no accents. */
@@ -1141,6 +1148,8 @@
 <div class="stub">${stub(b)}<div class="bars" aria-hidden="true"></div></div></article>`;
 
       function draw() {
+        NOW = new Date(D.at);
+        TODAY = D.now.slice(0, 10);
         const list = rows();
         if (!list.some((r) => r.b.id === chosen)) chosen = list[0]?.b.id ?? null;
         const letters = innerWidth <= 640 ? 14 : innerWidth <= 980 ? 17 : 22;
@@ -1317,11 +1326,17 @@
         const request_id = unique(),
           b = changing,
           c = o.change;
+        // In the fare light a cheaper flight counts as no difference, yet the booking's price falls.
+        const [next] = o.flights,
+          old = b.flights.find((f) => f.direction === next?.direction),
+          lower = next ? (old.cents_per_person - next.cents_per_person) * b.travellers.length : 0;
         const cost = [
           c.fee_cents ? `The fee is ${euro(c.fee_cents)}.` : "There is no fee.",
           c.difference_cents
             ? `The price ${c.difference_cents > 0 ? "goes up" : "goes down"} by ${euro(Math.abs(c.difference_cents))}.`
-            : "The price stays the same.",
+            : lower > 0
+              ? `The price goes down by ${euro(lower)}, but nothing comes back.`
+              : "The price stays the same.",
         ].join(" ");
         ask(
           `Change ${b.id}?`,

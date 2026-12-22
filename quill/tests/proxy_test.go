@@ -8,14 +8,16 @@ import (
 	"strings"
 	"sync"
 	"testing"
+	"time"
 )
 
 // proxy passes everything to ClickHouse, but can let some writes through and fail the next ones.
 type proxy struct {
 	*httptest.Server
 	mu      sync.Mutex
-	pass    int // writes still let through before failing
-	fail    int // writes to fail after those
+	pass    int    // writes still let through before failing
+	fail    int    // writes to fail after those
+	landed  func() // called once, when a write has landed but its answer has not gone back
 	address string
 }
 
@@ -34,9 +36,18 @@ func between(address string) *proxy {
 				p.fail--
 				broken = true
 			}
+			landed := p.landed
+			p.landed = nil
 			p.mu.Unlock()
 			if broken {
 				http.Error(rw, "made to fail by the test", http.StatusServiceUnavailable)
+				return
+			}
+			if landed != nil {
+				forward.ServeHTTP(httptest.NewRecorder(), r)
+				landed()
+				time.Sleep(200 * time.Millisecond)
+				rw.WriteHeader(http.StatusOK)
 				return
 			}
 		}
@@ -49,6 +60,13 @@ func between(address string) *proxy {
 func (p *proxy) breakWrites(pass, fail int) {
 	p.mu.Lock()
 	p.pass, p.fail = pass, fail
+	p.mu.Unlock()
+}
+
+// afterWrite calls then once, when the next write has landed.
+func (p *proxy) afterWrite(then func()) {
+	p.mu.Lock()
+	p.landed = then
 	p.mu.Unlock()
 }
 

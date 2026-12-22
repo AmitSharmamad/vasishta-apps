@@ -34,10 +34,21 @@ def refused(request: Request, error: Exception) -> JSONResponse:
     return JSONResponse(error.body(), error.status)
 
 
+def sent_as_json(request: Request) -> bool:
+    kind = request.headers.get("content-type", "").partition(";")[0].strip().lower()
+    return kind == "application/json"
+
+
+def not_sent_as_json() -> Refused:
+    return Refused("malformed", "send the body with the header Content-Type: application/json")
+
+
 def malformed(request: Request, error: Exception) -> JSONResponse:
     assert isinstance(error, RequestValidationError)
     first = error.errors()[0]
     if first["type"] == "json_invalid":
+        if not sent_as_json(request):  # The body is read before `json_body` can look (47).
+            return refused(request, not_sent_as_json())
         where = f"{first['ctx']['error']}, at character {first['loc'][1]}"
         return refused(request, Refused("malformed", f"the body is not readable JSON: {where}"))
     faults = [
@@ -52,15 +63,16 @@ def missing(request: Request, error: Exception) -> JSONResponse:
     if error.status_code == 405:
         return JSONResponse(Refused("malformed", "this path has no such method").body(), 405)
     if error.status_code == 400:
+        if not sent_as_json(request):
+            return refused(request, not_sent_as_json())
         return refused(request, Refused("malformed", "the body is not readable JSON"))
     return refused(request, Refused("not_found", "there is no such path"))
 
 
 async def json_body(request: Request) -> None:
     """A body is sent as JSON, with no half of a character: that can't be kept or sent back."""
-    kind = request.headers.get("content-type", "").partition(";")[0].strip().lower()
-    if await request.body() and kind != "application/json":
-        raise Refused("malformed", "send the body with the header Content-Type: application/json")
+    if await request.body() and not sent_as_json(request):
+        raise not_sent_as_json()
     try:
         json.dumps(await request.json(), ensure_ascii=False).encode()
     except UnicodeEncodeError as error:

@@ -133,6 +133,17 @@ test("rule_45_capitals_accents_and_runs_of_spaces_make_no_difference", async (t)
   assert.equal((await app.found({ text: "inês" })).length, 2);
 });
 
+test("rule_45_capitals_make_no_difference_to_the_greek_letter_that_ends_a_word", async (t) => {
+  const app = await started(t);
+  const { id } = await app.arrive({ subject: "ΣΕΙΣΜΟΣ", text: "Ο σεισμός" });
+  for (const subject of ["ΣΕΙΣ", "σεις", "σεισμος", "ΣΕΙΣΜΟΣ"]) {
+    assert.deepEqual(await app.found({ subject }), [id]);
+  }
+  for (const piece of ["ΣΕΙΣ", "ΣΕΙΣΜΟΣ", "σεισμοσ"]) {
+    assert.deepEqual(await app.found({ text: piece }), [id]);
+  }
+});
+
 test("rule_45_an_empty_value_is_malformed", async (t) => {
   const app = await started(t);
   for (const field of ["from", "to", "subject", "text"]) {

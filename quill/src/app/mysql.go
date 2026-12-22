@@ -21,7 +21,7 @@ var tables = []string{
 	`CREATE TABLE IF NOT EXISTS positions (account VARCHAR(10) NOT NULL, symbol VARCHAR(12) NOT NULL,
 	 shares BIGINT NOT NULL, cost BIGINT NOT NULL, PRIMARY KEY (account, symbol))`,
 	`CREATE TABLE IF NOT EXISTS orders (n BIGINT AUTO_INCREMENT PRIMARY KEY, account VARCHAR(10) NOT NULL,
-	 client_order_id VARCHAR(64) COLLATE utf8mb4_bin NOT NULL, side VARCHAR(4) NOT NULL, type VARCHAR(6) NOT NULL, symbol VARCHAR(12) NOT NULL,
+	 client_order_id VARCHAR(64) COLLATE utf8mb4_0900_bin NOT NULL, side VARCHAR(4) NOT NULL, type VARCHAR(6) NOT NULL, symbol VARCHAR(12) NOT NULL,
 	 shares BIGINT NOT NULL, lim BIGINT NULL, until VARCHAR(9) NOT NULL, status VARCHAR(9) NOT NULL, reason VARCHAR(200) NULL,
 	 held BIGINT NOT NULL, placed_at BIGINT NOT NULL, expires_at BIGINT NULL, done_at BIGINT NULL, price BIGINT NULL,
 	 fee BIGINT NULL, asked VARCHAR(600) NOT NULL, UNIQUE KEY (account, client_order_id), KEY (account, status))`,
@@ -40,8 +40,9 @@ var tables = []string{
 	`CREATE TABLE IF NOT EXISTS tokens (token VARCHAR(64) COLLATE utf8mb4_bin PRIMARY KEY, client VARCHAR(64) NOT NULL, scope VARCHAR(20) NOT NULL,
 	 expires BIGINT NOT NULL)`,
 	// Ids and tokens are compared exactly, not as MySQL compares text by default, without case or accents.
+	// The collation utf8mb4_bin would still leave out spaces at the end.
 	// Tables made before are changed too.
-	`ALTER TABLE orders MODIFY client_order_id VARCHAR(64) COLLATE utf8mb4_bin NOT NULL`,
+	`ALTER TABLE orders MODIFY client_order_id VARCHAR(64) COLLATE utf8mb4_0900_bin NOT NULL`,
 	`ALTER TABLE tokens MODIFY token VARCHAR(64) COLLATE utf8mb4_bin NOT NULL`,
 	`CREATE TABLE IF NOT EXISTS first_rows (n INT PRIMARY KEY, kind VARCHAR(10) NOT NULL, id VARCHAR(40) NOT NULL, body TEXT NOT NULL)`,
 }

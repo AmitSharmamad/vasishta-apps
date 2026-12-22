@@ -716,15 +716,22 @@
           }
           busy -= 1;
           button.disabled = false;
-          if (fault) return ($("err").textContent = fault);
-          at.close();
+          // It may have been closed meanwhile, and another one opened, which is left alone.
+          const here = at.open && button.isConnected;
+          if (fault) return here ? ($("err").textContent = fault) : toast(fault);
+          if (here) at.close();
           refresh(true);
         };
       }
       /** Escape closes it wherever the focus is: the browser does that only for a person's own key. */
       document.addEventListener(
         "keydown",
-        (event) => event.key === "Escape" && $("dlg").open && $("dlg").close(),
+        (event) => {
+          if (event.key !== "Escape" || !$("dlg").open) return;
+          $("dlg").close();
+          // This Escape was for the dialog: an edit under it stays open.
+          event.stopImmediatePropagation();
+        },
       );
       /** Refusals that the user's sign-in in Vasishta settles. */
       const SIGN_IN = [
@@ -736,13 +743,27 @@
       ];
       let shown = "";
       let busy = 0;
+      /** How often it was read, which reading is on the page, and the last one that was asked for. */
+      let turns = 0;
+      let drawn = 0;
+      let asked = 0;
+      let newest;
 
       /** Read everything again and draw it when something changed. */
-      async function refresh(force) {
+      function refresh(force) {
+        turns += 1;
+        if (!force) return reread(false, turns);
+        asked = turns;
+        return (newest = reread(true, turns));
+      }
+      async function reread(force, turn) {
         const before = busy;
         try {
           const next = await load();
-          if (!force && (before !== busy || busy || held())) return;
+          // Another room or search was asked for since: what this one read is no longer wanted.
+          if (turn < asked) return newest;
+          if (turn < drawn || (!force && (before !== busy || busy || held()))) return;
+          drawn = turn;
           const text = JSON.stringify(next);
           $("trouble").hidden = true;
           if (text === shown && !force) return;
@@ -750,6 +771,8 @@
           D = next;
           draw();
         } catch (error) {
+          if (turn < asked) return newest;
+          if (turn < drawn) return;
           const signIn = SIGN_IN.includes(error.code);
           $("trouble").hidden = false;
           $("trouble").innerHTML =
@@ -899,8 +922,12 @@
       async function load() {
         const people = (await all("Show the people", "/people", "people")).items;
         const conversations = (await all("Show the conversations", "/conversations", "conversations")).items;
-        const direct = conversations.filter((c) => c.kind === "direct");
-        const me = people.find((p) => direct.every((c) => c.members.includes(p.email)))?.email;
+        const me = people.find((p) =>
+          conversations.every(
+            (c) =>
+              c.members.includes(p.email) === c.member && !(c.kind === "direct" && c.name === p.name),
+          ),
+        )?.email;
         if (!conversations.some((c) => c.id === here))
           here =
             (
@@ -926,23 +953,27 @@
         }
         const handle = me ? `@${me.split("@")[0]}` : "";
         const mentioned = handle
-          ? (await all("Find what asks for me", "/search", "messages", { query: { q: handle } }, 1)).items
-              .filter((m) => m.author !== me && !m.thread_id && m.mentions?.includes(me))
-              .slice(0, 4)
+          ? (await all("Find what asks for me", "/search", "messages", { query: { q: handle } })).items.filter(
+              (m) => m.author !== me && !m.thread_id && m.mentions?.includes(me),
+            )
           : [];
         const ask = [];
-        await Promise.all(
-          [...new Set([...unfolded, ...mentioned.map((m) => m.id)])].map(async (id) => {
-            const got = await all("Show the thread", "/messages/{id}/thread", "replies", {
-              path: { id },
-            }).catch(() => null);
-            if (got) threads[id] = got.items;
-          }),
-        );
-        for (const m of mentioned) if (!(threads[m.id] ?? []).some((r) => r.author === me)) ask.push(m);
+        const read = async (id) => {
+          const got = await all("Show the thread", "/messages/{id}/thread", "replies", {
+            path: { id },
+          }).catch(() => null);
+          if (got) threads[id] = got.items;
+        };
+        await Promise.all([...unfolded].map(read));
+        // The newest four still open: one that is answered takes no place from an older one.
+        for (const m of mentioned) {
+          if (ask.length === 4) break;
+          if (m.replies && !threads[m.id]) await read(m.id);
+          if (!(threads[m.id] ?? []).some((r) => r.author === me)) ask.push(m);
+        }
         const found = words
-          ? (await all("Search the messages", "/search", "messages", { query: { q: words } }, 2)).items
-          : [];
+          ? await all("Search the messages", "/search", "messages", { query: { q: words } }, 2)
+          : { items: [], more: false };
         return {
           people,
           conversations,
@@ -950,7 +981,8 @@
           messages,
           more,
           threads,
-          found,
+          found: found.items,
+          foundMore: found.more,
           ask,
           me,
           now: NOW.toISOString(),
@@ -983,16 +1015,19 @@
         )}</span>`;
       const roomName = (c) => (c.kind === "direct" ? (person(other(c))?.name ?? c.name) : c.name);
 
-      /** The text with its mentions marked; a mention is a word that starts with @ or #. */
-      const marked = (text) =>
-        (text ?? "")
-          .split(" ")
-          .map((word) =>
-            ["@", "#"].includes(word[0]) && word.length > 1
-              ? `<mark class="${D.me && word.startsWith("@" + D.me.split("@")[0]) ? "me" : ""}">${esc(word)}</mark>`
-              : esc(word),
+      /** The text with its mentions marked: a word that starts with @ or #, and the user's name as rules 19 and 20 have it. */
+      const marked = (text) => {
+        const name = D.me ? D.me.split("@")[0].replace(/[.*+?^${}()|[\]\\]/g, "\\$&") : "(?!)",
+          mine = `@${name}(?![\\p{L}\\d_@-])`;
+        return (text ?? "")
+          .split(new RegExp(`((?<!\\S)[@#]\\S+|(?<![\\p{L}\\d])${mine})`, "iu"))
+          .map((part, i) =>
+            i % 2
+              ? `<mark class="${new RegExp(`^${mine}`, "iu").test(part) ? "me" : ""}">${esc(part)}</mark>`
+              : esc(part),
           )
-          .join(" ");
+          .join("");
+      };
 
       /** One message: what it says, its reactions, and what can be done with it. */
       function post(m, reply) {
@@ -1037,11 +1072,11 @@
         const c = conversation(here);
         if (!c) return '<p class="note">Pick a room above.</p>';
         if (words)
-          return `<div class="rh"><h2>${D.found.length} found</h2><p>for “${esc(words)}”</p><button class="btn small" data-a="clear">Close the search</button></div>${D.found.map((m) => `<p class="day">${esc(m.conversation_name)}, ${when(m.sent_at)}</p><article class="topic found">${post(m, true)}<div class="foot" style="padding:0 14px 10px 60px"><button class="q" data-a="jump" data-v="${m.id}" aria-label="Open: “${esc(m.text?.slice(0, 40))}”">Open in ${esc(m.conversation_name)}</button></div></article>`).join("")}`;
+          return `<div class="rh"><h2>${D.found.length}${D.foundMore ? "+" : ""} found</h2><p>for “${esc(words)}”</p><button class="btn small" data-a="clear">Close the search</button></div>${D.found.map((m) => `<p class="day">${esc(m.conversation_name)}, ${when(m.sent_at)}</p><article class="topic found">${post(m, true)}<div class="foot" style="padding:0 14px 10px 60px"><button class="q" data-a="jump" data-v="${m.id}" aria-label="Open: “${esc(m.text?.slice(0, 40))}”">Open in ${esc(m.conversation_name)}</button></div></article>`).join("")}`;
         const direct = c.kind === "direct",
           p = direct && person(other(c));
         const about = direct
-          ? `${p.role}, works ${p.works_from} to ${p.works_to} ${p.time_zone.split("/")[1].replaceAll("_", " ")} time`
+          ? `${p.role}, works ${p.works_from} to ${p.works_to} ${p.time_zone.split("/").at(-1).replaceAll("_", " ")} time`
           : c.topic;
         let last = "";
         const list = (D.messages[here] ?? [])
@@ -1127,10 +1162,20 @@
         async send(key) {
           const text = drafts[key] ?? "";
           if (!text.trim()) return box(key)?.focus();
+          // Taken out of the box at once: a second click has nothing to send, and what is typed meanwhile stays.
+          const put = (draft) => {
+            drafts[key] = draft;
+            if (box(key)) box(key).value = draft;
+          };
+          put("");
           await change(
             async () => {
-              await send("Send a message", "POST", "/messages", {}, { ...target(key), text });
-              drafts[key] = "";
+              try {
+                await send("Send a message", "POST", "/messages", {}, { ...target(key), text });
+              } catch (error) {
+                put([text, drafts[key]].filter(Boolean).join("\n"));
+                throw error;
+              }
               if (key.startsWith("t:")) unfolded.add(key.slice(2));
             },
             key.startsWith("t:") ? "Replied." : "Posted.",
@@ -1148,18 +1193,19 @@
             `<div class="pair"><div class="f"><label for="ld">Day</label><input id="ld" type="date" value="${add(TODAY, 1)}"></div> <div class="f"><label for="lt">Time in Berlin</label><input id="lt" type="time" value="09:00"></div></div>`,
             "Schedule",
             async () => {
-              const local = `${$("ld").value}T${$("lt").value}`,
-                guess = new Date(`${local}:00Z`),
-                off = Date.parse(`${berlin(guess)}:00Z`) - guess;
+              const wall = Date.parse(`${$("ld").value}T${$("lt").value}:00Z`),
+                off = (moment) => Date.parse(`${berlin(moment)}:00Z`) - moment,
+                // Twice, as on a day the clocks change the first guess can lie past the change.
+                at = new Date(wall - off(wall - off(wall)));
               await send(
                 "Schedule a message",
                 "POST",
                 "/scheduled",
                 {},
-                { ...target(key), text, send_at: new Date(guess - off).toISOString().replace(".000", "") },
+                { ...target(key), text, send_at: at.toISOString().replace(".000", "") },
               );
               drafts[key] = "";
-              toast(`Scheduled for ${$("ld").value} at ${$("lt").value} in Berlin.`);
+              toast(`Scheduled for ${berlin(at).replace("T", " at ")} in Berlin.`);
             },
           );
         },
@@ -1235,9 +1281,11 @@
             await send("Delete the message", "DELETE", "/messages/{id}", { id });
             toast("Deleted.");
           }),
-        now(id) {
+        async now(id, button) {
           const s = D.scheduled.find((one) => one.id === id);
-          change(async () => {
+          // A second click would post it twice.
+          button.disabled = true;
+          await change(async () => {
             const fields = {
               ...(s.thread_id
                 ? { thread: s.thread_id, also_in_conversation: String(s.also_in_conversation) }
@@ -1257,6 +1305,7 @@
               throw new Refused(`Posted, but the scheduled one could not be cancelled: ${error.message}`);
             }
           }, "Posted.");
+          button.disabled = false;
         },
         drop: (id) =>
           change(
@@ -1275,6 +1324,7 @@
           unfolded.add(shown);
           do {
             await refresh(true);
+            if (here !== m.conversation_id) return;
             // A refresh that failed has said so already; then there is nothing more to page through.
             const list = D.messages[here];
             if (!list || list.some((one) => one.id === shown) || !D.more[here]) break;

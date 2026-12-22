@@ -323,7 +323,8 @@ test("webhooks: with the app's own waits the second try comes after 10 seconds",
 });
 
 test("webhooks: deleting one stops it and gives up what is not delivered", async (context) => {
-  const [app, to] = await hooked(context, [100, 100]);
+  // Long enough that the delete comes before the second try, also on a busy machine.
+  const [app, to] = await hooked(context, [1000, 1000]);
   await heard(app, { to: "ch_1" });
   await settled(app);
   to.status = 500;
@@ -334,7 +335,7 @@ test("webhooks: deleting one stops it and gives up what is not delivered", async
   assert.deepEqual(await app.good("DELETE", "/webhooks/wh_1"), { ok: true });
   assert.deepEqual(await statuses(app), ["delivered", "given_up", "given_up"]);
   await heard(app, { to: "ch_1" });
-  await new Promise((resolve) => setTimeout(resolve, 300));
+  await new Promise((resolve) => setTimeout(resolve, 1200));
   assert.equal(to.events.length, 2);
   assert.equal((await app.deliveries()).length, 3);
   assert.deepEqual((await app.control("GET", "/deliveries")).held, []);

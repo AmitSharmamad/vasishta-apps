@@ -108,6 +108,7 @@ func newAPI(store *Store, key signature.Key, real func() time.Time) http.Handler
 	a.add("POST /bookings/{id}/cancel", http.StatusOK, a.cancel)
 	a.add("POST /webhooks", http.StatusCreated, a.addWebhook)
 	a.add("DELETE /webhooks/{id}", http.StatusNoContent, a.dropWebhook)
+	a.mux.HandleFunc("GET /openapi.json", describe)
 	return a
 }
 
@@ -147,15 +148,20 @@ func (a *api) add(pattern string, status int, act call) {
 	})
 }
 
+// describe gives the API file.
+func describe(w http.ResponseWriter, _ *http.Request) {
+	w.Header().Set("Content-Type", "application/json")
+	if _, err := w.Write(apiText); err != nil {
+		log.Print(err)
+	}
+}
+
 // ServeHTTP checks the signature, then the path, then leaves the rest to the call.
 func (a *api) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	// The Date is the app's own time, so that no real date contradicts the data.
 	w.Header().Set("Date", a.store.Now().UTC().Format(http.TimeFormat))
 	if r.URL.Path == "/openapi.json" && r.Method == http.MethodGet {
-		w.Header().Set("Content-Type", "application/json")
-		if _, err := w.Write(apiText); err != nil {
-			log.Print(err)
-		}
+		describe(w, r)
 		return
 	}
 	body, err := io.ReadAll(http.MaxBytesReader(w, r.Body, largest))
